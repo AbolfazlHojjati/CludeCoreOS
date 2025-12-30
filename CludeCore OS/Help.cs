@@ -1,0 +1,1407 @@
+﻿using System;
+
+namespace CludeCoreOS
+{
+    public class Help : Kernel
+    {
+
+        public static void help(string command)
+        {
+            History.Add("help");
+            command = command.Trim();
+            switch(command.Trim().ToLower())
+            {
+                #region command
+                case "devlist":
+                    help_devlist();
+                    break;
+                case "wssv":
+                    help_wssv();
+                    break;
+                case "nslookup":
+                    help_nslookup();
+                    break;
+                case "dns":
+                    help_dns();
+                    break;
+                case "kill":
+                    help_kill();
+                    break;
+                case "top":
+                    help_top();
+                    break;
+                case "wget":
+                    help_wget();
+                    break;
+                case "loop":
+                    help_loop();
+                    break;
+                case "registry":
+                case "registry.default":
+                case "reg":
+                case "reg.default":
+                    help_registry();
+                    break;
+                case "unzip":
+                    help_unzip();
+                    break;
+                case "zip":
+                    help_zip();
+                    break;
+                case "grep":
+                case "grep.outbool":
+                case "grep.outline":
+                case "grep.outcount":
+                    help_grep();
+                    break;
+                case "renamedir":
+                    help_renamedir();
+                    break;
+                case "snap":
+                    help_snap();
+                    break;
+                case "tput":
+                    help_tput();
+                    break; 
+                case "cs":
+                    help_cs();
+                    break;
+                case "info":
+                    help_info();
+                    break;
+                case "help":
+                    help_help();
+                    break;
+                case "break":
+                    help_break();
+                    break;                
+                case "exit":
+                    help_exit();
+                    break;
+                case "time":
+                    help_time();
+                    break;
+                case "date":
+                    help_date();
+                    break;
+                case "echo":
+                    help_echo();
+                    break;
+                case "prompt":
+                    help_prompt();
+                    break;
+                case "color":
+                case "color.clear":
+                    help_color();
+                    break;
+                case "cd":
+                    help_cd();
+                    break;
+                case "pwd":
+                    help_pwd();
+                    break;
+                case "clear":
+                    help_clear();
+                    break;
+                case "ls":
+                case "ls.info":
+                    help_ls();
+                    break;
+                case "hello":
+                    help_hello();
+                    break;
+                case "version":
+                case "ver":
+                case "version.changelog":
+                case "ver.changelog":
+                    help_version();
+                    break;
+                case "ip":
+                    help_ip();
+                    break;
+                case "tag":
+                    help_tag();
+                    break;
+                case "beep":
+                    help_beep();
+                    break;
+                case "paste":
+                    help_paste();
+                    break;
+                case "uname":
+                    help_uname();
+                    break;
+                case "whoami":
+                    help_whoami();
+                    break;
+                case "reboot":
+                    help_reboot();
+                    break;
+                case "history":
+                case "history.save":
+                case "history.clear":
+                    help_history();
+                    break;
+                case "cal":
+                    help_cal();
+                    break;
+                case "uptime":
+                    help_uptime();
+                    break;
+                case "cboot":
+                    help_cboot();
+                    break;
+                case "touch":
+                    help_touch();
+                    break;
+                case "copy":
+                    help_copy();
+                    break;
+                case "figlet":
+                    help_figlet();
+                    break;
+                case "remove":
+                    help_remove();
+                    break;
+                case "removedir":
+                case "removedir.all":
+                    help_removedir();
+                    break;
+                case "chdrive":
+                    help_chdrive();
+                    break;
+                case "math":
+                case "math.avg":
+                case "math.bmi":
+                case "math.parity":
+                case "math.round":
+                case "math.sqrt":
+                case "math.abs":
+                case "math.comp":
+                    help_math();
+                    break;
+                case "count":
+                    help_count();
+                    break;
+                case "rename":
+                    help_rename();
+                    break;
+                case "makedir":
+                    help_makedir();
+                    break;
+                case "ishere":
+                    help_ishere();
+                    break;
+                case "read":
+                case "read.end":
+                case "read.start":
+                case "read.line":
+                    help_read();
+                    break;
+                case "random":
+                case "random.text":
+                case "random.number":
+                case "random.symbol":
+                case "random.text.number":
+                case "random.number.text":
+                case "random.text.symbol":
+                case "random.symbol.text":
+                case "random.number.symbol":
+                case "random.symbol.number":
+                case "random.text.number.symbol":
+                case "random.text.symbol.number":
+                case "random.number.text.symbol":
+                case "random.number.symbol.text":
+                case "random.symbol.text.number":
+                case "random.symbol.number.text":
+                    help_random();
+                    break;
+                case "space":
+                    help_space();
+                    break;
+                case "spell":
+                    help_spell();
+                    break;
+                case "reverse":
+                    help_reverse();
+                    break;
+                case "timer":
+                    help_timer();
+                    break;
+                case "move":
+                    help_move();
+                    break;
+                case "sleep":
+                    help_sleep();
+                    break;
+                case "run":
+                    help_run();
+                    break;
+                case "web":
+                    help_web();
+                    break;
+                case "notepad":
+                    help_notepad();
+                    break;
+                case "ping":
+                    help_ping();
+                    break;
+                case "pipe":
+                    help_pipe();
+                    break;
+                case "brix":
+                    help_brix();
+                    break;
+                default:
+                case "":
+                    Error.HelpNotFound(command.Trim());
+                    break;
+                    #endregion
+            }
+            Result = command.Trim();
+        }
+        public static void Main_Help()
+        {
+            History.Add("help");
+            Result = "help";
+            Console.WriteLine(@"beep        Make A Sound
+break       Run Break Language Project
+brix        Create New File For Edit
+cal         Show Today Calender
+cboot       Boot Other Clude OS
+cd          Change System Working Directory
+chdrive     Change System Working Drive
+clear       Clear Screen
+color       Change System Color
+copy        Copy A File
+count       Type Number Between 2 Ranges
+cs          Clude Security Tools 
+date        Show System Date
+devlist     Show All Connected Devices In OS
+dns         Show Dns And Adapter Names
+echo        Type Your Text & Echo Var
+exit        Exit CludeCore OS
+figlet      Show Large Characters Made Up Of Ordinary Screen Characters
+grep        Look For Text In File & Show The Matches
+hello       Say Hello World!
+help        Show Information About Command
+history     Show Used Command List
+ip          Show System IP & HostName
+info        Show Information About CludeCore
+ishere      Checking Existence Of File In Address
+kill        Kill A Task
+loop        Loop From Range
+ls          List Address Contents
+makedir     Create Folder In Address
+math        Powerful Calculator
+move        Move A File
+notepad     Basic Text Editor
+nslookup    Resolve HostName And IP Addresse To Each Others
+paste       Paste A Moved File In Address
+ping        Checking Access To An IP Address
+pipe        Use Last Command Result To New Command Input
+prompt      Change Shell Prompt Text & Color
+pwd         Show Current Working Address
+random      Many Random Works
+read        Show File Text Content
+reboot      Reboot CludeCore OS
+registry    Change Registry Value
+remove      Delete File
+removedir   Delete Folder
+rename      Rename A File
+renamedir   Rename A Folder
+reverse     Show Reversed Text
+run         Run System Apps
+sleep       Sleep System By Second
+space       Print Empty Line
+spell       Spelling Text & Show Text Length
+snap        Project Manager For Break Language
+tag         Change CludeCore Windows Tag
+time        Show System Time
+timer       Timer By Second
+touch       Create File
+top         Monitoring System Process
+tput        Does Work According Var
+uname       Show System Kernel Name
+unzip       Extract Zip File
+uptime      Show System Uptime
+version     Show CludeCore Or Command Version
+web         Use Chrome Browser
+wget        Download A File
+whoami      Show System UserName
+wssv        View Html Source Code Of WebSite
+zip         Zip A Folder Or File");
+
+            Console.WriteLine();
+            Console.WriteLine("Enter 'help <commandname>' To Show More About Command.");
+            Console.WriteLine();
+        }
+
+
+
+
+
+
+        public static void help_devlist()
+        {
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: devlist                              *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: devlist                             *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Show All Connected Devices In OS     *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                            *", ver_devlist);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_wssv()
+        {
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: wssv                                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: wssv <link>                         *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: View Html Source Code Of WebSite     *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_wssv);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_nslookup()
+        {
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: nslookup                             *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage1: nslookup <ip>                      *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage2: nslookup <hostname>                *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Resolve HostName And IP Addresse To  *");
+            Console.WriteLine("*       Each Others                          *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                            *", ver_nslookup);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_dns()
+        {
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: dns                                  *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: dns                                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Show Dns And Adapter Names           *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                            *", ver_dns);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_kill()
+        {
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: kill                                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: kill <pid>                          *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Kill A Task                          *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                            *", ver_kill);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_top()
+        {
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: top                                  *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: top                                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Monitoring System Process            *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                            *", ver_top);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_wget()
+        {
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: wget                                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: wget <link> <filename>              *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Download A File                      *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_wget);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_loop()
+        {
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: loop                                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage1: loop <range1>-<range2> <jump>      *");
+            Console.WriteLine("*        <commandname>                       *");
+            Console.WriteLine("* Usage2: loop <range1>-<range2> <jump>      *");
+            Console.WriteLine("*        <commandname> n<arg>                *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Info: Use $count In arg To Use Counter Num *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Loop From Range                      *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_loop);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_registry()
+        {
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: registry|reg                         *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage1: registry                           *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage2: registry <registry name> <value>   *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage3: registry default <registry name>   *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Change Registry Value                *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Option: .default                           *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_registry);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_unzip()
+        {
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: unzip                                *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: unzip <filename>                    *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Extract Zip File                     *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_unzip);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_zip()
+        {
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: zip                                  *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: zip <filename>                      *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Zip A Folder Or File                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_zip);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_renamedir()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: renamedir                            *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: renamedir <oldname> <newname>       *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Rename A Folder                      *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_renamedir);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_grep()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: grep                                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: grep <keyword> <filename>           *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Look For Text In File & Show The     *");
+            Console.WriteLine("*       Matches                              *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Option: .outbool|.outline|.outcount        *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                            *", ver_grep);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_tput()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: tput                                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage1: tput cup <x> <y>                   *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage2: tput cuv <on or off>               *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage3: tput bel                           *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage4: tput rcup                          *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage5: tput cus <size>                    *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage6: tput scr <width> <height>          *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage7: tput flash                         *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Does Work According Var              *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_tput);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_cs()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: cs                                   *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: cs                                  *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Clude Security Tools                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_cs);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_info()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: info                                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: info                                *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Show Information About CludeCore     *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_info);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_whoami()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: whoami                               *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: whoami                              *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Show System UserName                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_whoami);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_web()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: web                                  *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: web <site>                          *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Use Chrome Browser                   *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_web);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_version()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: version|ver                          *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage1: version                            *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage2: version <commandname>              *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Show CludeCore Or Command Version    *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Option: .changelog                         *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_version);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_uptime()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: uptime                               *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: uptime                              *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Show System Uptime                   *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                            *", ver_uptime);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_uname()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: uname                                *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: uname                               *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Show System Kernel Name              *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_uname);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_touch()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: touch                                *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: touch n<filename>                   *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Create File                          *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_touch);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_timer()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: timer                                *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: timer <second>                      *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Timer By Second                      *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_timer);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_time()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: time                                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage1: time                               *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage2: time <var>                         *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage3: time break <filename>              *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Var: hour|minute|second                    *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Show System Time                     *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_time);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_tag()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: tag                                  *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage1: tag                                *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage2: tag <text>                         *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Change CludeCore Windows Tag         *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_tag);
+            Console.WriteLine("**********************************************");
+        }
+
+        public static void help_spell()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: spell                                *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: spell <text>                        *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Spelling Text & Show Text Length     *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_spell);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_space()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: space                                *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: space <line>                        *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Print Empty Line                     *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_space);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_sleep()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: sleep                                *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: sleep <second>                      *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Sleep System By Second               *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_sleep);
+            Console.WriteLine("**********************************************");
+        }
+        
+        public static void help_run()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: run                                  *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage1: run <app>                          *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage2: run new                            *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Run System Apps                      *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_run);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_reverse()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: reverse                              *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: reverse <text>                      *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Show Reversed Text                   *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_reverse);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_rename()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: rename                               *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: rename <oldname> <newname>          *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Rename A File                        *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_rename);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_removedir()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: removedir                            *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: removedir n<foldername>             *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Delete Folder                        *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Option: .all                               *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_removedir);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_remove()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: remove                               *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: remove n<filename>                  *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Delete File                          *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_remove);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_reboot()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: reboot                               *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: reboot                              *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Reboot CludeCore OS                  *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_reboot);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_read()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: read                                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: read <filename>                     *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Show File Text Content               *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Option: .start|.end|.line                  *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_read);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_random()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: random                               *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage1: random n<arg>                      *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage2: random.options <length>            *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage3: random.number <range1> <range2>    *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Many Random Works                    *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Option: .text|.number|.symbol              *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Info: Can Mix Options                      *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_random);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_pwd()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: pwd                                  *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: pwd                                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Show Current Working Address         *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_pwd);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_prompt()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: prompt                               *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: prompt                              *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Change Shell Prompt Text & Color     *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Option: .default                           *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Colors: random|red|blue|cyan|gray|green    *");
+            Console.WriteLine("*         yellow|magenta|white|darkred       *");
+            Console.WriteLine("*         darkblue|darkgreen|darkgray        *");
+            Console.WriteLine("*         darkyellow|darkcyan|darkmagenta    *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_prompt);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_pipe()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: ping                                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage1: pipe <commandname>                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage2: pipe tofile <filename>             *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage3: pipe addtofile <filename>          *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage4: pipe from <filename> <commandname> *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Use Last Command Result To New       *");
+            Console.WriteLine("*       Command Input                        *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_pipe);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_ping()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: ping                                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: ping <site>                         *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Checking Access To An IP Address     *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                            *", ver_ping);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_paste()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: paste                                *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: paste                               *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Paste A Moved File In Address        *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_paste);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_notepad()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: notepad                              *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: notepad <filename>                  *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Basic Text Editor                    *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_notepad);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_move()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: move                                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: move <filename>                     *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Move A File                          *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_move);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_math()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: math                                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage1: math <formula>                     *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage2: math.avg n<num>                    *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage3: math.comp n<num>                   *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage4: math.parity <num>                  *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage5: math.abs <num>                     *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage6: math.sqrt <num>                    *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage7: math.round <num>                   *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage8: math.bmi <height> <weight>         *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Powerful Calculator                  *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Option: .avg|.comp|.parity|.abs|.sqrt      *");
+            Console.WriteLine("*         .round|.bmi                        *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_math);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_makedir()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: makedir                              *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: makedir n<foldername>               *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Create Folder In Address             *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_makedir);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_ls()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: ls                                   *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage1: ls                                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage2: ls <address>                       *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: List Address Contents                *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Option: .info                              *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_ls);
+            Console.WriteLine("**********************************************");
+        }
+
+        public static void help_ishere()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: ishere                               *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: ishere n<filename>                  *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Checking Existence Of File In Address*");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_ishere);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_ip()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: ip                                   *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: ip                                  *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Show System IP & HostName            *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                            *", ver_ip);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_history()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: history                              *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: history                             *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Show Used Command List               *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Option: .clear|.save                       *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_history);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_help()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: help                                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage1: help                               *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage2: help <commandname>                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Show Information About Command       *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_help);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_hello()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: hello                                *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: hello                               *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Say Hello World!                     *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_hello);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_figlet()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: figlet                               *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: figlet <text>                       *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Show Large Characters Made Up Of     *");
+            Console.WriteLine("*       Ordinary Screen Characters           *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_figlet);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_exit()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: exit                                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: exit                                *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Exit CludeCore OS                    *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_exit);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_echo()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: echo                                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage1: echo <text>                        *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage2: echo $color <text>                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Type Your Text & Echo Var            *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Var: $list.color|$time|$date|$shell|$user  *");
+            Console.WriteLine("*      $list.comment|$list.command|$tag      *");
+            Console.WriteLine("*      $system.version|$color|$drive|$t|$n   *");
+            Console.WriteLine("*      $prompt.color|$prompt|$runpath        *");
+            Console.WriteLine("*      $pastepath|$errorpath|$system.name    *");
+            Console.WriteLine("*      $breakrcpath|$screen|$historypath     *");
+            Console.WriteLine("*      $az|$za|$cursor.size|$screen.max      *");
+            Console.WriteLine("*      $cursor.position|$list.reg|$pid|$line *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Colors: random|red|blue|cyan|gray|green    *");
+            Console.WriteLine("*         yellow|magenta|white|darkred       *");
+            Console.WriteLine("*         darkblue|darkgreen|darkgray        *");
+            Console.WriteLine("*         darkyellow|darkcyan|darkmagenta    *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_echo);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_date()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: date                                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage1: date                               *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage2: date <var>                         *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Var: year|month|day|dayname                *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Show System Date                     *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_date);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_count()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: count                                *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage1: count <range1> <range2>            *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage2: count <jump> <range1> <range2>     *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Type Number Between 2 Ranges         *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_count);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_copy()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: copy                                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: copy n<filename>                    *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Copy A File                          *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_copy);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_color()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: color                                *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: color <colorname>                   *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Change System Color                  *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Option: .clear                             *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Colors: random|red|blue|cyan|gray|green    *");
+            Console.WriteLine("*         yellow|magenta|white|darkred       *");
+            Console.WriteLine("*         darkblue|darkgreen|darkgray        *");
+            Console.WriteLine("*         darkyellow|darkcyan|darkmagenta    *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_color);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_clear()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: clear                                *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: clear                               *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Clear Screen                         *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_clear);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_chdrive()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: chdrive                              *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: chdrive <drive>                     *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Change System Working Drive          *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_chdrive);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_cd()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: cd                                   *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage1: cd                                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage2: cd <path>                          *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage3: cd $desktop                        *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Change System Working Directory      *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_cd);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_cboot()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: cboot                                *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: cboot                               *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Boot Other Clude OS                  *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_cboot);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_cal()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: cal                                  *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage1: cal                                *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage2: cal <year>/<month>                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Show Today Calender                  *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                            *", ver_cal);
+            Console.WriteLine("**********************************************");
+        }
+       
+
+        public static void help_beep()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: beep                                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage1: beep                               *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage2: beep <frequency>                   *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Make A Sound                         *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_beep);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_brix()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: brix                                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: brix <filename>                     *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Info: Advance TextEditor For CludeCore     *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Editing A File Or Create New File    *");
+            Console.WriteLine("*       For Edit                             *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* BrixCommand: .s|.e|.ls|.cp|.p|;<line>      *");
+            Console.WriteLine("*              ;start|;end|;mid|.ch          *");
+            Console.WriteLine("*              .as <text>|.ae <text>         *");
+            Console.WriteLine("*              .ll <range> <text>            *");
+            Console.WriteLine("*              .lw <range> <text>            *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Option: .help                              *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_brix);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_snap()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: snap                                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage1: snap                               *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage2: snap <command>                     *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Command: .load|.save|.new|.exit|.help      *");
+            Console.WriteLine("*          .version|.time|.value.bool        *");
+            Console.WriteLine("*          .value.string|.value.number       *");
+            Console.WriteLine("*          .where|.change.random.range       *");
+            Console.WriteLine("*          .change.line.char                 *");
+            Console.WriteLine("*          .change.draw.char                 *");
+            Console.WriteLine("*          .change.line.char.default         *");
+            Console.WriteLine("*          .change.draw.char.default         *");
+            Console.WriteLine("*          .change.random.range.default      *");
+            Console.WriteLine("*          .save.tostartup                   *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Startup: Run Break Before System Boot      *");
+            Console.WriteLine("*          Automaticly Change breakrc File   *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Option: .help.command                      *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Project Manager For Break Language   *");
+            Console.WriteLine("*                                            *");
+            string space = "";
+            for (int i = 1; i <= 34 - Break_Version.Length; i++)
+            {
+                space += " ";
+            }
+            Console.WriteLine("* Version: {0}{1}*", Break_Version, space);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_break()
+        {
+           
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: break                                *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage1: break <filename>                   *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage2: ;<filename>                        *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage3: break tostartup <filename>         *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Info: Break Is A Shell And Programing      *");
+            Console.WriteLine("*       Language On CludeCore                *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Startup: Run Break Before System Boot      *");
+            Console.WriteLine("*          Automaticly Change breakrc File   *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Run Break Language Project           *");
+            Console.WriteLine("*                                            *");
+            string space = "";
+            for (int i = 1; i <= 34 - Break_Version.Length; i++)
+            {
+                space += " ";
+            }
+            Console.WriteLine("* Version: {0}{1}*", Break_Version,space);
+            Console.WriteLine("**********************************************");
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    }
+}

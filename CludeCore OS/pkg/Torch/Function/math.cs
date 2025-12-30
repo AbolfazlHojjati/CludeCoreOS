@@ -1,0 +1,414 @@
+﻿using System;
+using System.Data;
+using System.Text.RegularExpressions;
+
+namespace Torch
+{
+    public partial class function_class : RunTimeEnvironment
+    {      
+        public static string math_sqrt(string value)
+        {
+            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            else
+            {
+                try
+                {
+                    value = Replace_Variable_With_Value(value).Trim();
+                    return Math.Sqrt(Convert.ToDouble(value)).ToString();
+                }
+                catch (Exception)
+                {
+                    Console.WriteLine("error enter number");
+                    return value;
+                }
+            }
+        }
+        public static string math_pow(string value)
+        {
+            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            else
+            {
+                try
+                {
+                    string[] nums = value.Split(',');
+                    if (nums.Length == 2)
+                    {
+                        nums[0] = Replace_Variable_With_Value(nums[0]);
+                        nums[1] = Replace_Variable_With_Value(nums[1]);
+                        return Math.Pow(Convert.ToDouble(nums[0]), Convert.ToDouble(nums[1])).ToString();
+                    }
+                    else
+                    {
+                        Console.WriteLine("error 2 num need");
+                        return value;
+                    }
+                }
+                catch (Exception)
+                {
+                    Console.WriteLine("error enter number");
+                    return value;
+                }
+            }
+        }
+        public static string math_abs(string value)
+        {
+            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            else
+            {
+                try
+                {
+                    value = Replace_Variable_With_Value(value).Trim();
+                    return Math.Abs(Convert.ToDouble(value)).ToString();
+                }
+                catch (Exception)
+                {
+                    Console.WriteLine("error enter number");
+                    return value;
+                }
+            }
+        }
+        public static string math_round(string value)
+        {
+            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            else
+            {
+                try
+                {
+                    value = Replace_Variable_With_Value(value).Trim();
+                    return Math.Round(Convert.ToDouble(value)).ToString();
+                }
+                catch (Exception)
+                {
+                    Console.WriteLine("error enter number");
+                    return value;
+                }
+            }
+        }
+        public static string math_avg(string value)
+        {
+            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            else
+            {
+                try
+                {
+                    string[] nums = value.Split(',');
+                    for (int i = 0; i < nums.Length; i++)
+                    {
+                        nums[i] = Replace_Variable_With_Value(nums[i]);
+                    }
+                    double num = 0;
+                    for (int i = 0; i < nums.Length; i++)
+                    {
+                        num += Convert.ToDouble(nums[i]);
+                    }
+                    return (num / nums.Length).ToString();
+                }
+                catch (Exception)
+                {
+                    Console.WriteLine("error enter number");
+                    return value;
+                }
+            }
+        }
+
+       
+
+        public static string math_getbiggest(string value)
+        {
+            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            else
+            {
+                try
+                {
+                    string[] nums = value.Split(',');
+                    for (int i = 0; i < nums.Length; i++)
+                    {
+                        nums[i] = Replace_Variable_With_Value(nums[i]);
+                    }
+                    double[] num = Array.ConvertAll(nums, double.Parse);
+                    Array.Sort(num);
+                    return num[num.Length - 1].ToString();
+                }
+                catch (Exception)
+                {
+                    Console.WriteLine("error enter number");
+                    return value;
+                }
+            }
+        }
+        public static string math_getsmallest(string value)
+        {
+            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            else
+            {
+                try
+                {
+                    string[] nums = value.Split(',');
+                    for (int i = 0; i < nums.Length; i++)
+                    {
+                        nums[i] = Replace_Variable_With_Value(nums[i]);
+                    }
+                    double[] num = Array.ConvertAll(nums, double.Parse);
+                    Array.Sort(num);
+                    return num[0].ToString();
+                }
+                catch (Exception)
+                {
+                    Console.WriteLine("error enter number");
+                    return value;
+                }
+            }
+        }
+
+        public static string math_toint(string value)
+        {
+            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            else
+            {
+                try
+                {
+                    value = Replace_Variable_With_Value(value);
+                    double num = Convert.ToDouble(value.Trim());
+                    num = (int)num;
+                    return num.ToString();
+                }
+                catch (Exception)
+                {
+                    Console.WriteLine("error enter number");
+                    return value;
+                }
+            }
+        }
+        public static string isdecimal(string value)
+        {
+            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return "false"; }
+            else
+            {
+                try
+                {
+                    value = Replace_Variable_With_Value(value);
+                    double num1 = Convert.ToDouble(value.Trim());
+                    int num2 = (int)num1;
+                    if (num1.ToString().Trim() == num2.ToString().Trim())
+                    {
+                        return "false";
+                    }
+                    else
+                    {
+                        return "true";
+                    }
+                }
+                catch (Exception)
+                {
+                    Console.WriteLine("error enter number");
+                    return value;
+                }
+            }
+        }
+        public static string compare(string value)
+        {
+            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            else
+            {
+                try
+                {
+                    string[] arg = { "" }; string operator1 = ""; double num1 = 0; double num2 = 0;
+                    value = value.Trim();
+                    if (value.Contains("<="))
+                    {
+                        operator1 = "<=";
+                        arg = Regex.Split(value, Regex.Escape("<="));
+                    }
+                    else if (value.Contains(">="))
+                    {
+                        operator1 = ">=";
+                        arg = Regex.Split(value, Regex.Escape(">="));
+                    }
+                    else if (value.Contains("=="))
+                    {
+                        operator1 = "==";
+                        arg = Regex.Split(value, Regex.Escape("=="));
+                    }
+                    else if (value.Contains(">"))
+                    {
+                        operator1 = ">";
+                        arg = value.Split('>');
+                    }
+                    else if (value.Contains("<"))
+                    {
+                        operator1 = "<";
+                        arg = value.Split('<');
+                    }
+                    if (arg.Length == 2)
+                    {
+                        try
+                        {
+                            arg[0] = Replace_Variable_With_Value(arg[0]);
+                            arg[1] = Replace_Variable_With_Value(arg[1]);
+                            if (operator1 == ">=" || operator1 == "<=" || operator1 == "==")
+                            {
+                                arg[1] = arg[1].Trim().Replace("=", "");
+                            }
+                            num1 = Convert.ToDouble(arg[0]);
+                            num2 = Convert.ToDouble(arg[1]);
+                            if (operator1 == ">")
+                            {
+                                if (num1 > num2)
+                                {
+                                    return "true";
+                                }
+                                else
+                                {
+                                    return "false";
+                                }
+                            }
+                            else if (operator1 == "<")
+                            {
+                                if (num1 < num2)
+                                {
+                                    return "true";
+                                }
+                                else
+                                {
+                                    return "false";
+                                }
+                            }
+                            else if (operator1 == "<=")
+                            {
+                                if (num1 <= num2)
+                                {
+                                    return "true";
+                                }
+                                else
+                                {
+                                    return "false";
+                                }
+                            }
+                            else if (operator1 == ">=")
+                            {
+                                if (num1 >= num2)
+                                {
+                                    return "true";
+                                }
+                                else
+                                {
+                                    return "false";
+                                }
+                            }
+                            else
+                            {
+                                if (num1 == num2)
+                                {
+                                    return "true";
+                                }
+                                else
+                                {
+                                    return "false";
+                                }
+                            }
+                        }
+                        catch (Exception)
+                        {
+                            Console.WriteLine("error enter num");
+                            return value;
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine("error");
+                        return value;
+                    }
+                }
+                catch (Exception)
+                {
+                    Console.WriteLine("error enter number");
+                    return value;
+                }
+            }
+        }
+        public static string math_sin(string value)
+        {
+            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            else
+            {
+                try
+                {
+                    value = Replace_Variable_With_Value(value).Trim();
+                    return Math.Sin(Convert.ToDouble(value) * Math.PI / 180).ToString();
+                }
+                catch (Exception)
+                {
+                    Console.WriteLine("error enter number");
+                    return value;
+                }
+            }
+        }
+        public static string math_cos(string value)
+        {
+            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            else
+            {
+                try
+                {
+                    value = Replace_Variable_With_Value(value).Trim();
+                    return Math.Cos(Convert.ToDouble(value) * Math.PI / 180).ToString();
+                }
+                catch (Exception)
+                {
+                    Console.WriteLine("error enter number");
+                    return value;
+                }
+            }
+        }
+        public static string math_tan(string value)
+        {
+            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            else
+            {
+                try
+                {
+                    value = Replace_Variable_With_Value(value).Trim();
+                    return Math.Tan(Convert.ToDouble(value) * Math.PI / 180).ToString();
+                }
+                catch (Exception)
+                {
+                    Console.WriteLine("error enter number");
+                    return value;
+                }
+            }
+        }
+        public static string math_cot(string value)
+        {
+            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            else
+            {
+                try
+                {
+                    value = Replace_Variable_With_Value(value).Trim();
+                    return (1 / (Math.Tan(Convert.ToDouble(value) * Math.PI / 180))).ToString();
+                }
+                catch (Exception)
+                {
+                    Console.WriteLine("error enter number");
+                    return value;
+                }
+            }
+        }
+
+        public static string math_pi(string value)
+        {
+            if (!Is_Value_Empty(value)) { Console.WriteLine("error wls"); return "0"; }
+            else
+            {
+                return Math.PI.ToString();
+            }
+        }
+
+
+
+
+
+
+
+    }
+}
