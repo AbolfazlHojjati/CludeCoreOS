@@ -167,7 +167,7 @@ namespace Torch
         }
         public static void Debug()
         {
-           
+            Console.WriteLine();
         }
 
     }
