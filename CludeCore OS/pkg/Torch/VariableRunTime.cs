@@ -137,9 +137,8 @@ namespace Torch
         {
             if (add == true)
             {
-
-                Variable var1 = VariableEngine.Memory[name];
-                if (IsVariableTypeCorrect(type, var1.Value, name) == true)
+                Variable var1 = VariableEngine.Variable_Memory[name];
+                if (VariableEngine.IsVariableTypeCorrect(type, var1.Value, name) == true)
                 {
                     if (GetVariableType(name) == "num")
                     {
@@ -172,7 +171,7 @@ namespace Torch
                     }
                     else
                     {
-                        Variable var2 = VariableEngine.Memory[name];
+                        Variable var2 = VariableEngine.Variable_Memory[name];
                         if (var2.IsSet == true)
                         {
                             var2.Value = var2.Value + value;
@@ -191,9 +190,9 @@ namespace Torch
             }
             else
             {
-                if (IsVariableTypeCorrect(type, value, name) == true)
+                if (VariableEngine.IsVariableTypeCorrect(type, value, name) == true)
                 {
-                    Variable var = VariableEngine.Memory[name];
+                    Variable var = VariableEngine.Variable_Memory[name];
                     var.IsSet = true;
                 }
                 else

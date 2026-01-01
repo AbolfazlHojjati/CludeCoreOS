@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Linq;
+using System.Data;
 using System.Collections.Generic;
 
 namespace Torch
@@ -12,14 +14,9 @@ namespace Torch
     }
     public class VariableEngine : Core
     {
-        public static Dictionary<string, Variable> Memory;        
+        public static Dictionary<string, Variable> Variable_Memory;        
 
-        public static void MemoryReset()
-        {
-            Memory = new Dictionary<string, Variable>();
-            List_Var.Clear();
-            List_Method.Clear();
-        }
+       
         public static void MakeVariable(string name, string type)
         {
             string[] names = name.Trim().Split(' ');
@@ -28,7 +25,7 @@ namespace Torch
                 if (var_name.Trim() == "") { }
                 else
                 {
-                    if (Memory.ContainsKey(var_name.Trim()))
+                    if (Variable_Memory.ContainsKey(var_name.Trim()))
                     {
                         Console.WriteLine("error var already exist");
                     }
@@ -47,14 +44,48 @@ namespace Torch
                                 Value = GetDefaultValue(type),
                                 IsSet = false
                             };
-                            Memory[var_name.Trim()] = var;
+                            Variable_Memory[var_name.Trim()] = var;
                             List_Var.Add(var_name.Trim());
                             Sort_List_Variable();
                         }
                     }
                 }
+            }           
+        }
+        public static void UseVariable_RunTime(string input)
+        {
+            input = input.Substring(1);
+            string var_name = List_Var.FirstOrDefault(p => input.StartsWith(p));
+            if (var_name != null)
+            {
+                string value = input.Substring(var_name.Length + 1);
+                value = value.TrimStart();
+                if (value.StartsWith("= "))
+                {
+                    value = value.Substring(2);
+                    VariableRunTime.variable_set_value(var_name, value, false, GetVariableType(var_name));
+                }
+                else if (value.StartsWith("+= "))
+                {
+                    if (GetVariableType(var_name) == "bool")
+                    {
+                        Console.WriteLine("error format");
+                    }
+                    else
+                    {
+                        value = value.Substring(3);
+                        VariableRunTime.variable_set_value(var_name, value, true, GetVariableType(var_name));
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("error, syntax3");
+                }
             }
-           
+            else
+            {
+                Console.WriteLine("error, var not found");
+            }
         }
         private static string GetDefaultValue(string type)
         {
@@ -71,7 +102,63 @@ namespace Torch
                 return "false";
             }
         }
-      
+        public static bool IsVariableTypeCorrect(string type, string value, string name)
+        {
+            switch (type.Trim().ToLower())
+            {
+                case "num":
+                    try
+                    {
+                        DataTable table = new DataTable();
+                        var result = table.Compute(value, string.Empty);
+                        if (result != DBNull.Value && result.ToString() != "?" && result.ToString() != "\u221E" && result.ToString() != "NaN" && IsNumber(result.ToString()) == true)
+                        {
+                            Variable var1 = VariableEngine.Variable_Memory[name];
+                            var1.Value = result.ToString();
+                            return true;
+                        }
+                        else
+                        {
+                            Console.WriteLine("error enter number or valid operation");
+                            return false;
+                        }
+                    }
+                    catch (Exception)
+                    {
+                        return false;
+                    }
+                case "bool":
+                    if (value.Trim() == "true" || value.Trim() == "false")
+                    {
+                        Variable var2 = VariableEngine.Variable_Memory[name];
+                        var2.Value = value.Trim();
+                        return true;
+                    }
+                    else
+                    {
+                        return false;
+                    }
+                default:
+                case "string":
+                    Variable var3 = VariableEngine.Variable_Memory[name];
+                    var3.Value = value;
+                    return true;
+            }
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     }
 }
 

@@ -1,6 +1,5 @@
 ﻿using System;
 using System.IO;
-using System.Data;
 using System.Collections.Generic;
 
 using CludeCoreOS;
@@ -10,11 +9,9 @@ namespace Torch
     public class Core : Kernel
     {
         public static List<string> List_Var = new List<string>();
-        public static List<string> List_Method = new List<string>();
+        public static int i_methodline_end;
 
         public static string[] Special_Char_List = new string[] { "!", "`", "~", "@", "#", "$", "%", "^", "&", "*", "(", ")", "_", "-", "=", "+", "/", @"\", "|", "]", "[", "}", "{", "'", "\"", ";", ":", "?", ".", ",", ">", "<" };
-
-        public static string address_method = Kernel.Memory_Address + @"method\";
 
         public static string color_fg_value = "not";
         public static string color_bg_value = "not";
@@ -23,8 +20,7 @@ namespace Torch
 
         public static void Start(string filename)
         {
-            Memory_Folder_Create();
-            VariableEngine.MemoryReset();
+            MemoryReset();
             color_fg_value = "not";
             color_bg_value = "not";
             color_fg_is_random = false;
@@ -39,69 +35,28 @@ namespace Torch
                 }
                 else
                 {
-                    Console.WriteLine("format not found");
+                    Console.WriteLine("error format not found");
                 }
             }
             else
             {
-                Console.WriteLine("file not found");
+                Console.WriteLine("error file not found");
             }
         }
-        public static void Memory_Folder_Create()////////////////////////
+
+
+        public static void MemoryReset()
         {
-            Directory.Delete(Kernel.Memory_Address, true);
-            Directory.CreateDirectory(Kernel.Memory_Address);
-            Directory.CreateDirectory(address_method);
+            VariableEngine.Variable_Memory = new Dictionary<string, Variable>();
+            MethodEngine.Method_Memory = new Dictionary<string, Method>();
+            List_Var.Clear();
         }
         public static void Exit_Protecol()
         {
             function_class.color_clear();
-            Memory_Folder_Create();
-            VariableEngine.MemoryReset();
+            MemoryReset();
         }        
-        public static bool IsVariableTypeCorrect(string type, string value, string name)
-        {
-            switch (type.Trim().ToLower())
-            {
-                case "num":
-                    try
-                    {
-                        DataTable table = new DataTable();
-                        var result = table.Compute(value, string.Empty);
-                        if (result != DBNull.Value && result.ToString() != "?" && result.ToString() != "\u221E" && result.ToString() != "NaN" && IsNumber(result.ToString()) == true)
-                        {
-                            Variable var1 = VariableEngine.Memory[name];
-                            var1.Value = result.ToString();
-                            return true;
-                        }
-                        else
-                        {
-                            Console.WriteLine("error enter number or valid operation");
-                            return false;
-                        }
-                    }
-                    catch (Exception)
-                    {
-                        return false;
-                    }
-                case "bool":
-                    if (value.Trim() == "true" || value.Trim() == "false")
-                    {
-                        Variable var2 = VariableEngine.Memory[name];
-                        var2.Value = value.Trim(); 
-                        return true;
-                    }
-                    else
-                    {
-                        return false;
-                    }
-                default:
-                case "string":
-                    Variable var3 = VariableEngine.Memory[name];
-                    var3.Value = value;
-                    return true;
-            }
-        }
+        
         public static bool IsNumber(string value)
         {
             try
@@ -120,7 +75,7 @@ namespace Torch
             {
                 if (value.Contains("$" + List_Var[i]))
                 {
-                    Variable var = VariableEngine.Memory[List_Var[i]];
+                    Variable var = VariableEngine.Variable_Memory[List_Var[i]];
                     if (var.IsSet == false)
                     {
                         Console.WriteLine("error!!@@");
@@ -147,7 +102,7 @@ namespace Torch
         }
         public static string GetVariableType(string name)
         {
-            Variable var = VariableEngine.Memory[name];
+            Variable var = VariableEngine.Variable_Memory[name];
             return var.Type;
         }       
         public static bool Scan_Name_For_Special_Char(string name)
@@ -165,6 +120,7 @@ namespace Torch
             if (flag == true) { check++; }
             if (check == 0) { return false; } else { return true; }
         }
+
         public static void Debug()
         {
            

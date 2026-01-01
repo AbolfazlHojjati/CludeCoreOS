@@ -20,7 +20,7 @@ namespace Torch
                         if (type == "bool") { }
                         else if (type == "string")
                         {
-                            Variable var = VariableEngine.Memory[value.Trim()];
+                            Variable var = VariableEngine.Variable_Memory[value.Trim()];
                             string value_ = var.Value.Trim();
                             if (value_ == "true" || value_ == "false")
                             {
@@ -65,7 +65,7 @@ namespace Torch
                         {
                             try
                             {
-                                Variable var = VariableEngine.Memory[value.Trim()];
+                                Variable var = VariableEngine.Variable_Memory[value.Trim()];
                                 double value_ = Convert.ToDouble(var.Value.Trim());
                                 var.Type = "num";
                             }
@@ -106,7 +106,7 @@ namespace Torch
                         if (type == "string") { }
                         else
                         {
-                            Variable var = VariableEngine.Memory[value.Trim()];
+                            Variable var = VariableEngine.Variable_Memory[value.Trim()];
                             var.Type = "string";
                         }
                         Sort_List_Variable();

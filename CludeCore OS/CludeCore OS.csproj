@@ -97,6 +97,7 @@
     <Compile Include="pkg\Torch\Help.cs" />
     <Compile Include="pkg\Torch\RunTimeEnvironment.cs" />
     <Compile Include="pkg\Torch\Core.cs" />
+    <Compile Include="pkg\Torch\Method.cs" />
     <Compile Include="pkg\Torch\Variable.cs" />
     <Compile Include="pkg\Torch\VariableRunTime.cs" />
     <Compile Include="Security.cs" />

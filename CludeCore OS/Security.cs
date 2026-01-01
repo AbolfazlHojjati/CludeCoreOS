@@ -441,7 +441,6 @@ namespace CludeCoreOS
             if (string.Equals(input, etc_Address + @"error.txt", StringComparison.OrdinalIgnoreCase)) { check++; }
             if (string.Equals(input, etc_Address + @"history.txt", StringComparison.OrdinalIgnoreCase)) { check++; }
             if (string.Equals(input, Registry_Address, StringComparison.OrdinalIgnoreCase)) { check++; }
-            if (string.Equals(input, Memory_Address, StringComparison.OrdinalIgnoreCase)) { check++; }
 
             if (check == 0) { return true; }
             else { return false; }
@@ -611,7 +610,6 @@ namespace CludeCoreOS
             if (File.Exists(etc_Address + "error.txt") == false) { Security.Repair(etc_Address + "error.txt"); }
             if (File.Exists(etc_Address + "history.txt") == false) { Security.Repair(etc_Address + "history.txt"); }
             if (Directory.Exists(Registry_Address) == false) { Security.Repair(Registry_Address); }
-            if (Directory.Exists(Memory_Address) == false) { Security.Repair(Memory_Address); }
             Registry_Create();
             Registry_Load();
         }
@@ -625,7 +623,6 @@ namespace CludeCoreOS
             if (File.Exists(etc_Address + "error.txt") == false) { address_list.Add(etc_Address + "error.txt"); }
             if (File.Exists(etc_Address + "history.txt") == false) { address_list.Add(etc_Address + "history.txt"); }
             if (Directory.Exists(Registry_Address) == false) { address_list.Add(Registry_Address); }
-            if (Directory.Exists(Memory_Address) == false) { address_list.Add(Memory_Address); }
             Registry_Create();
             Registry_Load();
             return address_list.ToArray();
@@ -652,7 +649,7 @@ namespace CludeCoreOS
             //}
             //Console.WriteLine();
 
-            //if (path.EndsWith(@"/") == true)
+            //if (path.EndsWith(@"/") == true)  //for android you need do this
             if (path.EndsWith(@"\") == true)
             {
                 Directory.CreateDirectory(path);

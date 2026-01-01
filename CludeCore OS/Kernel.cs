@@ -45,7 +45,6 @@ namespace CludeCoreOS
         public static string Registry_Address = etc_Address + @"Registry\";
         private static string Android_Address = @"/storage/emulated/0/download/CludeCore/";
         public static string CludeOS_Address = etc_Address + @"CludeOS_Storage\";
-        public static string Memory_Address = etc_Address + @"Memory\";
         public static bool on_off;
 
         public static int Screen_w;

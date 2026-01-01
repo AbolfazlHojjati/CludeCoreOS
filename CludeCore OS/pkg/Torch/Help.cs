@@ -146,7 +146,11 @@ namespace Torch
             Console.WriteLine();
             Console.WriteLine("End: end.fn");
             Console.WriteLine();
-            Console.WriteLine("Use: @<name>()");
+            Console.WriteLine("Use{For Syntax1}: @<name>(N*args)");
+            Console.WriteLine();
+            Console.WriteLine("Use{For Syntax2}: @<name>()");
+            Console.WriteLine();
+            Console.WriteLine("Args: object");
         }
     }
     public static class HelpRegistry
@@ -177,7 +181,7 @@ namespace Torch
                 Group = "string",
                 Info = "Create New String Variable",
                 Syntax = "string <name>",
-                Value = "{name}",
+                Value = "",
                 Return = ""
             },
             new HelpEntry // num
@@ -186,7 +190,7 @@ namespace Torch
                 Group = "num",
                 Info = "Create New Num Variable",
                 Syntax = "num <name>",
-                Value = "{name}",
+                Value = "",
                 Return = ""
             },
             new HelpEntry // bool
@@ -195,7 +199,7 @@ namespace Torch
                 Group = "bool",
                 Info = "Create New Bool Variable",
                 Syntax = "bool <name>",
-                Value = "{name}",
+                Value = "",
                 Return = ""
             },
             new HelpEntry // fn + extra
@@ -203,8 +207,9 @@ namespace Torch
                 Name = "fn",
                 Group = "core",
                 Info = "Create New Method",
-                Syntax = "fn <name>()",
-                Value = "{name}",
+                Syntax = @"fn <name>(N*value)
+fn <name>()",
+                Value = "variable",
                 Return = ""
             },
             new HelpEntry // echo
