@@ -102,7 +102,7 @@ namespace Torch
                 return "false";
             }
         }
-        public static bool IsVariableTypeCorrect(string type, string value, string name)
+        private static bool IsVariableTypeCorrect(string type, string value, string name)
         {
             switch (type.Trim().ToLower())
             {
@@ -113,7 +113,7 @@ namespace Torch
                         var result = table.Compute(value, string.Empty);
                         if (result != DBNull.Value && result.ToString() != "?" && result.ToString() != "\u221E" && result.ToString() != "NaN" && IsNumber(result.ToString()) == true)
                         {
-                            Variable var1 = VariableEngine.Variable_Memory[name];
+                            Variable var1 = Variable_Memory[name];
                             var1.Value = result.ToString();
                             return true;
                         }
@@ -130,7 +130,7 @@ namespace Torch
                 case "bool":
                     if (value.Trim() == "true" || value.Trim() == "false")
                     {
-                        Variable var2 = VariableEngine.Variable_Memory[name];
+                        Variable var2 = Variable_Memory[name];
                         var2.Value = value.Trim();
                         return true;
                     }
@@ -140,13 +140,80 @@ namespace Torch
                     }
                 default:
                 case "string":
-                    Variable var3 = VariableEngine.Variable_Memory[name];
+                    Variable var3 = Variable_Memory[name];
                     var3.Value = value;
                     return true;
             }
         }
 
-
+        public static void Set_Value_For_Variable(string name, string type, string value, bool add)
+        {
+            if (add == true)
+            {
+                Variable var1 = Variable_Memory[name];
+                if (IsVariableTypeCorrect(type, var1.Value, name) == true)
+                {
+                    if (GetVariableType(name) == "num")
+                    {
+                        if (var1.IsSet == true)
+                        {
+                            try
+                            {
+                                DataTable table = new DataTable();
+                                var result = table.Compute(value, string.Empty);
+                                if (result != DBNull.Value && result.ToString() != "?" && result.ToString() != "\u221E" && result.ToString() != "NaN" && IsNumber(result.ToString()) == true)
+                                {
+                                    double num = Convert.ToDouble(var1.Value) + Convert.ToDouble(result);
+                                    var1.Value = num.ToString();
+                                    var1.IsSet = true;
+                                }
+                                else
+                                {
+                                    Console.WriteLine("error enter number or use valid operation");
+                                }
+                            }
+                            catch (Exception)
+                            {
+                                Console.WriteLine("error enter number");
+                            }
+                        }
+                        else
+                        {
+                            Console.WriteLine("error!!@@");
+                        }
+                    }
+                    else
+                    {
+                        Variable var2 = Variable_Memory[name];
+                        if (var2.IsSet == true)
+                        {
+                            var2.Value = var2.Value + value;
+                            var2.IsSet = true;
+                        }
+                        else
+                        {
+                            Console.WriteLine("error!!@@");
+                        }
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("errror format3");
+                }
+            }
+            else
+            {
+                if (IsVariableTypeCorrect(type, value, name) == true)
+                {
+                    Variable var = Variable_Memory[name];
+                    var.IsSet = true;
+                }
+                else
+                {
+                    Console.WriteLine("errror format4");
+                }
+            }
+        }
 
 
 

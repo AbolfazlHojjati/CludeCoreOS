@@ -104,7 +104,7 @@ namespace Torch
                 {
                     value = handler(arg);
                     value = Replace_Variable_With_Value(value);
-                    Set_Value_For_Variable(name, type, value, add);
+                    VariableEngine.Set_Value_For_Variable(name, type, value, add);
                 }
                 else
                 {
@@ -115,7 +115,7 @@ namespace Torch
                     }
                     else
                     {
-                        Set_Value_For_Variable(name, type, value, add);
+                        VariableEngine.Set_Value_For_Variable(name, type, value, add);
                     }
                 }
             }
@@ -128,79 +128,12 @@ namespace Torch
                 }
                 else
                 {
-                    Set_Value_For_Variable(name, type, value, add);
+                    VariableEngine.Set_Value_For_Variable(name, type, value, add);
                 }
             }                       
         }
        
-        public static void Set_Value_For_Variable(string name, string type, string value, bool add)
-        {
-            if (add == true)
-            {
-                Variable var1 = VariableEngine.Variable_Memory[name];
-                if (VariableEngine.IsVariableTypeCorrect(type, var1.Value, name) == true)
-                {
-                    if (GetVariableType(name) == "num")
-                    {
-                        if (var1.IsSet == true)
-                        {
-                            try
-                            {
-                                DataTable table = new DataTable();
-                                var result = table.Compute(value, string.Empty);
-                                if (result != DBNull.Value && result.ToString() != "?" && result.ToString() != "\u221E" && result.ToString() != "NaN" && IsNumber(result.ToString()) == true)
-                                {
-                                    double num = Convert.ToDouble(var1.Value) + Convert.ToDouble(result);
-                                    var1.Value = num.ToString();
-                                    var1.IsSet = true;
-                                }
-                                else
-                                {
-                                    Console.WriteLine("error enter number or use valid operation");
-                                }
-                            }
-                            catch(Exception)
-                            {
-                                Console.WriteLine("error enter number");
-                            }
-                        }
-                        else
-                        {
-                            Console.WriteLine("error!!@@");
-                        }
-                    }
-                    else
-                    {
-                        Variable var2 = VariableEngine.Variable_Memory[name];
-                        if (var2.IsSet == true)
-                        {
-                            var2.Value = var2.Value + value;
-                            var2.IsSet = true;
-                        }
-                        else
-                        {
-                            Console.WriteLine("error!!@@");
-                        }
-                    }
-                }
-                else
-                {
-                    Console.WriteLine("errror format3");
-                }
-            }
-            else
-            {
-                if (VariableEngine.IsVariableTypeCorrect(type, value, name) == true)
-                {
-                    Variable var = VariableEngine.Variable_Memory[name];
-                    var.IsSet = true;
-                }
-                else
-                {
-                    Console.WriteLine("errror format4");
-                }
-            }
-        }
+       
 
        
 

@@ -84,11 +84,11 @@ namespace Torch
                     {
                         value = value.Replace("$" + List_Var[i], var.Value); 
                     }
-                }
-                if (value.Contains(@"\n"))
-                {
-                    value = value.Replace(@"\n", Environment.NewLine);
-                }
+                }               
+            }
+            if (value.Contains(@"\n"))
+            {
+                value = value.Replace(@"\n", Environment.NewLine);
             }
             return value;
         }
