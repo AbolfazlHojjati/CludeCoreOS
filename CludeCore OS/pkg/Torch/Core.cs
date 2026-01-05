@@ -34,7 +34,7 @@ namespace Torch
                 if (filename.Trim().EndsWith(Extention))
                 {
                     List<string> code = new List<string>();
-                    code.AddRange(File.ReadAllLines(Kernel.Address + filename.Trim()));//////////////////////////////
+                    code.AddRange(File.ReadAllLines(Kernel.Address + filename.Trim()));
                     RunTimeEnvironment.Run(code.Count, code, false);
                 }
                 else
@@ -47,7 +47,31 @@ namespace Torch
                 Error.Show(Error.Message.FileNotFound);
             }
         }
-
+        public static void Use(string filename)
+        {
+            if (Is_Value_Empty(filename)) { Error.Show(Error.Message.WSLMethodNeedArg); }
+            else
+            {
+                filename = filename.Trim();
+                if (File.Exists(filename))
+                {
+                    if (filename.EndsWith(Extention))
+                    {
+                        List<string> code = new List<string>();
+                        code.AddRange(File.ReadAllLines(filename));
+                        RunTimeEnvironment.Run(code.Count, code, true);
+                    }
+                    else
+                    {
+                        Error.Show(Error.Message.FormatNotSupported);
+                    }
+                }
+                else
+                {
+                    Error.Show(Error.Message.FileNotFound);
+                }
+            }
+        }
 
         public static void MemoryReset()
         {

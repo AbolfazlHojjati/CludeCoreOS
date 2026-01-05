@@ -91,6 +91,7 @@ namespace Torch
                                     {
                                         { "echo", arg => function_class.echo(arg) },
                                         { "echow", arg => function_class.echow(arg) },
+                                        { "use", arg => Core.Use(arg) },
                                         { "file.make", arg => function_class.file_make(arg) },
                                         { "file.remove", arg => function_class.file_remove(arg) },
                                         { "file.copy", arg => function_class.file_copy(arg) },
