@@ -6,7 +6,7 @@ namespace Torch
 { 
     public class RunTimeEnvironment : Core
     {
-        public static void Run(int max_length, List<string> code, bool inMethod)
+        public static void Run(int max_length, List<string> code, bool inMethod, string program_name)
         {
             for (int i = 0; i < max_length; i++)
             {
@@ -18,7 +18,7 @@ namespace Torch
                         function_class.color_fg_set();
 
                         //loop here/////////////////////////////////////////
-                        Core.Line = i;
+                        Core.Line = (i+1).ToString()+"]["+program_name;
                         //loop here/////////////////////////////////////////
 
                         string input = code[i].TrimStart();

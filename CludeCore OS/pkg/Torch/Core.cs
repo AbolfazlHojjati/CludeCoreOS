@@ -10,7 +10,7 @@ namespace Torch
     {
         public static List<string> List_Var = new List<string>();
         public static int i_methodline_end;
-        public static int Line = 0;
+        public static string Line = "0";
         public static bool OffSystem = false;
         private const string Extention = ".tch";
 
@@ -24,6 +24,7 @@ namespace Torch
         public static void Start(string filename)
         {
             OffSystem = false;
+            Line = "0";
             MemoryReset();
             color_fg_value = "not";
             color_bg_value = "not";
@@ -35,7 +36,7 @@ namespace Torch
                 {
                     List<string> code = new List<string>();
                     code.AddRange(File.ReadAllLines(Kernel.Address + filename.Trim()));
-                    RunTimeEnvironment.Run(code.Count, code, false);
+                    RunTimeEnvironment.Run(code.Count, code, false, filename.Trim());
                 }
                 else
                 {
@@ -47,19 +48,20 @@ namespace Torch
                 Error.Show(Error.Message.FileNotFound);
             }
         }
-        public static void Use(string filename)
+        public static void Use(string address)
         {
-            if (Is_Value_Empty(filename)) { Error.Show(Error.Message.WSLMethodNeedArg); }
+            if (Is_Value_Empty(address)) { Error.Show(Error.Message.WSLMethodNeedArg); }
             else
             {
-                filename = filename.Trim();
-                if (File.Exists(filename))
+                address = address.Trim();
+                if (File.Exists(address))
                 {
-                    if (filename.EndsWith(Extention))
+                    if (address.EndsWith(Extention))
                     {
                         List<string> code = new List<string>();
-                        code.AddRange(File.ReadAllLines(filename));
-                        RunTimeEnvironment.Run(code.Count, code, true);
+                        code.AddRange(File.ReadAllLines(address));
+                        FileInfo info = new FileInfo(address);
+                        RunTimeEnvironment.Run(code.Count, code, true, info.Name.Trim());
                     }
                     else
                     {
@@ -84,6 +86,7 @@ namespace Torch
             function_class.color_clear();
             MemoryReset();
             OffSystem = false;
+            Line = "0";
         }        
         
         public static bool IsNumber(string value)

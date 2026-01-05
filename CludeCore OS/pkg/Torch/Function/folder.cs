@@ -180,7 +180,7 @@ namespace Torch
                 if (Directory.Exists(address))
                 {
                     DirectoryInfo info = new DirectoryInfo(address);
-                    return info.Name.ToString();
+                    return info.Name;
                 }
                 else
                 {

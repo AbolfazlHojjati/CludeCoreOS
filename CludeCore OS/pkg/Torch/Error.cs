@@ -57,7 +57,7 @@ namespace Torch
                     Console.ForegroundColor = ConsoleColor.Red;
                     break;
             }
-            string  text = $"Error[{Core.Line + 1}]: ";
+            string  text = $"Error[{Core.Line}]: ";
             switch (message)
             {
                 case Message.Syntax:

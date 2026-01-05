@@ -198,7 +198,7 @@ namespace Torch
                 if (File.Exists(address))
                 {
                     FileInfo info = new FileInfo(address);
-                    return info.DirectoryName.ToString();
+                    return info.DirectoryName;
                 }
                 else
                 {
@@ -217,7 +217,7 @@ namespace Torch
                 if (File.Exists(address))
                 {
                     FileInfo info = new FileInfo(address);
-                    return info.Extension.ToString();
+                    return info.Extension;
                 }
                 else
                 {
@@ -235,7 +235,7 @@ namespace Torch
                 if (File.Exists(address))
                 {
                     FileInfo info = new FileInfo(address);
-                    return info.Name.ToString();
+                    return info.Name;
                 }
                 else
                 {

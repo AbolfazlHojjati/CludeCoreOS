@@ -184,7 +184,7 @@ namespace Torch
                                         codes.Add(method.Args[i] + " = " + args[i]);
                                     }
                                     codes.AddRange(method.Codes);
-                                    RunTimeEnvironment.Run(codes.Count, codes, true);
+                                    RunTimeEnvironment.Run(codes.Count, codes, true, method.Name.Trim());
                                 }
                                 else
                                 {
@@ -201,7 +201,7 @@ namespace Torch
                     {
                         if (Is_Value_Empty(match.Groups[2].Value))
                         {
-                            RunTimeEnvironment.Run(method.Codes.Count, method.Codes, true);
+                            RunTimeEnvironment.Run(method.Codes.Count, method.Codes, true, method.Name.Trim());
                         }
                         else
                         {
