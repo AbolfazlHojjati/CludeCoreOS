@@ -6,7 +6,7 @@ namespace Torch
     {
         public static string time_full(string value)
         {
-            if (!Is_Value_Empty(value)) { Console.WriteLine("error wls"); return "?"; }
+            if (!Is_Value_Empty(value)) { Error.Show(Error.Message.MethodDontNeedArgButEntered); return "?"; }
             else
             {
                 string hour = DateTime.Now.Hour.ToString();
@@ -17,7 +17,7 @@ namespace Torch
         }
         public static string time_second(string value)
         {
-            if (!Is_Value_Empty(value)) { Console.WriteLine("error wls"); return "?"; }
+            if (!Is_Value_Empty(value)) { Error.Show(Error.Message.MethodDontNeedArgButEntered); return "?"; }
             else
             {
                 return DateTime.Now.Second.ToString();
@@ -25,7 +25,7 @@ namespace Torch
         }
         public static string time_minute(string value)
         {
-            if (!Is_Value_Empty(value)) { Console.WriteLine("error wls"); return "?"; }
+            if (!Is_Value_Empty(value)) { Error.Show(Error.Message.MethodDontNeedArgButEntered); return "?"; }
             else
             {
                 return DateTime.Now.Minute.ToString();
@@ -33,7 +33,7 @@ namespace Torch
         }
         public static string time_hour(string value)
         {
-            if (!Is_Value_Empty(value)) { Console.WriteLine("error wls"); return "?"; }
+            if (!Is_Value_Empty(value)) { Error.Show(Error.Message.MethodDontNeedArgButEntered); return "?"; }
             else
             {
                 return DateTime.Now.Hour.ToString();
@@ -41,7 +41,7 @@ namespace Torch
         }
         public static string date_full(string value)
         {
-            if (!Is_Value_Empty(value)) { Console.WriteLine("error wls"); return "?"; }
+            if (!Is_Value_Empty(value)) { Error.Show(Error.Message.MethodDontNeedArgButEntered); return "?"; }
             else
             {
                 int day = DateTime.Now.Day;
@@ -52,7 +52,7 @@ namespace Torch
         }
         public static string date_day(string value)
         {
-            if (!Is_Value_Empty(value)) { Console.WriteLine("error wls"); return "?"; }
+            if (!Is_Value_Empty(value)) { Error.Show(Error.Message.MethodDontNeedArgButEntered); return "?"; }
             else
             {
                 return DateTime.Now.Day.ToString();
@@ -60,7 +60,7 @@ namespace Torch
         }
         public static string date_month(string value)
         {
-            if (!Is_Value_Empty(value)) { Console.WriteLine("error wls"); return "?"; }
+            if (!Is_Value_Empty(value)) { Error.Show(Error.Message.MethodDontNeedArgButEntered); return "?"; }
             else
             {
                 return DateTime.Now.Month.ToString();
@@ -68,7 +68,7 @@ namespace Torch
         }
         public static string date_year(string value)
         {
-            if (!Is_Value_Empty(value)) { Console.WriteLine("error wls"); return "?"; }
+            if (!Is_Value_Empty(value)) { Error.Show(Error.Message.MethodDontNeedArgButEntered); return "?"; }
             else
             {
                 return DateTime.Now.Year.ToString();
@@ -76,7 +76,7 @@ namespace Torch
         }
         public static string date_dayname(string value)
         {
-            if (!Is_Value_Empty(value)) { Console.WriteLine("error wls"); return "?"; }
+            if (!Is_Value_Empty(value)) { Error.Show(Error.Message.MethodDontNeedArgButEntered); return "?"; }
             else
             {
                 return DateTime.Now.DayOfWeek.ToString();

@@ -6,81 +6,88 @@ namespace Torch
 { 
     public class RunTimeEnvironment : Core
     {
-        public static void Run(int max_length, List<string> code, bool isMethod)
+        public static void Run(int max_length, List<string> code, bool inMethod)
         {
             for (int i = 0; i < max_length; i++)
             {
                 try
                 {
-                    function_class.color_bg_set();
-                    function_class.color_fg_set();
-                    string input = code[i].TrimStart();
-                    switch (input.Trim())
+                    if (!OffSystem)
                     {
-                        case "":
-                            break;
-                        case "end":
-                            i = max_length;
-                            break;
-                        case ".debug;":
-                            Core.Debug();
-                            break;
-                                                      
-                        case "string":
-                        case "num":
-                        case "bool":
-                        case "fn":
-                            Console.WriteLine("syntax error 21");
-                            break;
+                        function_class.color_bg_set();
+                        function_class.color_fg_set();
 
-                        case "echo()":
-                            function_class.echo();
-                            break;
-                        case "screen.clear()":
-                            function_class.screen_clear();
-                            break;
-                        case "color.clear()":
-                            function_class.color_clear();
-                            break;
-                        case "input.anykey()":
-                            function_class.input_anykey();
-                            break;
+                        //loop here/////////////////////////////////////////
+                        Core.Line = i;
+                        //loop here/////////////////////////////////////////
 
-                        default:
-                            if (input.StartsWith("#")) { }
-                            else if (input.StartsWith("$"))
-                            {
-                                VariableEngine.UseVariable_RunTime(input);
-                            }
-                            else if (input.StartsWith("@"))
-                            {
-                                MethodEngine.UseMethod_RunTime(input);
-                            }
-                            else if (input.StartsWith("fn "))
-                            {
-                                MethodEngine.MakeMethod(input,code,i,max_length);
-                                i = Core.i_methodline_end;
-                            }
-                            else if (input.StartsWith("string "))
-                            {
-                                VariableEngine.MakeVariable(input.Substring(7), "string");
-                            }
-                            else if (input.StartsWith("num "))
-                            {
-                                VariableEngine.MakeVariable(input.Substring(4), "num");
-                            }
-                            else if (input.StartsWith("bool "))
-                            {
-                                VariableEngine.MakeVariable(input.Substring(5), "bool");
-                            }
-                            else
-                            {
-                                var match = Regex.Match(input.Trim(), @"^([a-zA-Z]+(?:\.[a-zA-Z]+)*)\((.*)\)$");
-                                if (match.Success)
+                        string input = code[i].TrimStart();
+                        switch (input.Trim())
+                        {
+                            case "":
+                                break;
+                            case "end":
+                                i = max_length;
+                                break;
+                            case ".debug;":
+                                Core.Debug();
+                                break;
+
+                            case "string":
+                            case "num":
+                            case "bool":
+                            case "fn":
+                                Error.Show(Error.Message.Syntax);
+                                break;
+
+                            case "echo()":
+                                function_class.echo();
+                                break;
+                            case "screen.clear()":
+                                function_class.screen_clear();
+                                break;
+                            case "color.clear()":
+                                function_class.color_clear();
+                                break;
+                            case "input.anykey()":
+                                function_class.input_anykey();
+                                break;
+
+                            default:
+                                if (input.StartsWith("#")) { }
+                                else if (input.StartsWith("$"))
                                 {
-                                    string function = match.Groups[1].Value;
-                                    string argument = match.Groups[2].Value;
-                                    var methods = new Dictionary<string, Action<string>>
+                                    VariableEngine.UseVariable_RunTime(input);
+                                }
+                                else if (input.StartsWith("@"))
+                                {
+                                    MethodEngine.UseMethod_RunTime(input);
+                                }
+                                else if (input.StartsWith("fn "))
+                                {
+                                    MethodEngine.MakeMethod(input, code, i, max_length);
+                                    i = Core.i_methodline_end;
+                                }
+                                else if (input.StartsWith("string "))
+                                {
+                                    VariableEngine.MakeVariable(input.Substring(7), "string");
+                                }
+                                else if (input.StartsWith("num "))
+                                {
+                                    VariableEngine.MakeVariable(input.Substring(4), "num");
+                                }
+                                else if (input.StartsWith("bool "))
+                                {
+                                    VariableEngine.MakeVariable(input.Substring(5), "bool");
+                                }
+                                else
+                                {
+                                    var match = Regex.Match(input.Trim(), @"^([a-zA-Z]+(?:\.[a-zA-Z]+)*)\((.*)\)$");
+                                    if (match.Success)
+                                    {
+                                        string function = match.Groups[1].Value;
+                                        string argument = match.Groups[2].Value;
+                                        var methods = new Dictionary<string, Action<string>>
                                     {
                                         { "echo", arg => function_class.echo(arg) },
                                         { "echow", arg => function_class.echow(arg) },
@@ -108,39 +115,48 @@ namespace Torch
                                         { "free", arg => function_class.free(arg) },
                                         { "sleep", arg => function_class.sleep(arg) }
                                     };
-                                    Action<string> handler;
-                                    if (methods.TryGetValue(function, out handler))
-                                    {
-                                        handler(argument);
+                                        Action<string> handler;
+                                        if (methods.TryGetValue(function, out handler))
+                                        {
+                                            handler(argument);
+                                        }
+                                        else
+                                        {
+                                            Error.Show(Error.Message.Syntax);
+                                            i = max_length;
+                                            break;
+                                        }
                                     }
                                     else
                                     {
-                                        Console.WriteLine("syntax error");
+                                        Error.Show(Error.Message.Syntax);
                                         i = max_length;
                                         break;
                                     }
                                 }
-                                else
-                                {
-                                    Console.WriteLine("syntax error");
-                                    i = max_length;
-                                    break;
-                                }
-                            }                          
-                            break;
+                                break;
+                        }
+
+                        //loop here/////////////////////////////////////////
+
+                        //loop here/////////////////////////////////////////
                     }
-
-                    //loop here/////////////////////////////////////////
-
+                    else
+                    {
+                        i = max_length;
+                        Core.Exit_Protecol();///////////check it work
+                        break;                       
+                    }
                 }
                 catch (Exception ex)
                 {
-                    Console.WriteLine("error, not sopport" + ex.Message);
+                    Error.NotSupportedError(ex.Message, i);
                     i = max_length;
+                    Core.Exit_Protecol();///////////check it work
                     break;
                 }
             }
-            if (isMethod == false)
+            if (inMethod == false)
             {
                 Core.Exit_Protecol();
             }

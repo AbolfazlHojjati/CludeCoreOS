@@ -27,13 +27,13 @@ namespace Torch
                 {
                     if (Variable_Memory.ContainsKey(var_name.Trim()))
                     {
-                        Console.WriteLine("error var already exist");
+                        Error.Show(Error.Message.VariableAlreadyExist);
                     }
                     else
                     {
                         if (Scan_Name_For_Special_Char(var_name.Trim()))
                         {
-                            Console.WriteLine("error");
+                            Error.Show(Error.Message.NamingProblem);
                         }
                         else
                         {
@@ -69,7 +69,7 @@ namespace Torch
                 {
                     if (GetVariableType(var_name) == "bool")
                     {
-                        Console.WriteLine("error format");
+                        Error.Show(Error.Message.VariableFormat);
                     }
                     else
                     {
@@ -79,12 +79,12 @@ namespace Torch
                 }
                 else
                 {
-                    Console.WriteLine("error, syntax3");
+                    Error.Show(Error.Message.Syntax);
                 }
             }
             else
             {
-                Console.WriteLine("error, var not found");
+                Error.Show(Error.Message.VariableNotFound);
             }
         }
         private static string GetDefaultValue(string type)
@@ -119,7 +119,7 @@ namespace Torch
                         }
                         else
                         {
-                            Console.WriteLine("error enter number or valid operation");
+                            Error.Show(Error.Message.EnterNumberOrValidOperation);
                             return false;
                         }
                     }
@@ -169,17 +169,17 @@ namespace Torch
                                 }
                                 else
                                 {
-                                    Console.WriteLine("error enter number or use valid operation");
+                                    Error.Show(Error.Message.EnterNumberOrValidOperation);
                                 }
                             }
                             catch (Exception)
                             {
-                                Console.WriteLine("error enter number");
+                                Error.Show(Error.Message.EnterNumber);
                             }
                         }
                         else
                         {
-                            Console.WriteLine("error!!@@");
+                            Error.Show(Error.Message.NotSetVariableIsUsed);
                         }
                     }
                     else
@@ -192,13 +192,13 @@ namespace Torch
                         }
                         else
                         {
-                            Console.WriteLine("error!!@@");
+                            Error.Show(Error.Message.NotSetVariableIsUsed);
                         }
                     }
                 }
                 else
                 {
-                    Console.WriteLine("errror format3");
+                    Error.Show(Error.Message.VariableFormat);
                 }
             }
             else
@@ -210,7 +210,7 @@ namespace Torch
                 }
                 else
                 {
-                    Console.WriteLine("errror format4");
+                    Error.Show(Error.Message.VariableFormat);
                 }
             }
         }

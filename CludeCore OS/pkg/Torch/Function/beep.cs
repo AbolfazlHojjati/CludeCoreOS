@@ -7,7 +7,7 @@ namespace Torch
 
         public static void beep(string input)
         {
-            if (Is_Value_Empty(input)) { Console.WriteLine("error wls"); }
+            if (Is_Value_Empty(input)) { Error.Show(Error.Message.WSLMethodNeedArg); }
             else
             {
                 string[] arg = input.Trim().Split(',');
@@ -25,17 +25,17 @@ namespace Torch
                         }
                         else
                         {
-                            Console.WriteLine("error num limite");
+                            Error.Show(Error.Message.NumberLimit);
                         }
                     }
                     catch(Exception)
                     {
-                        Console.WriteLine("error");
+                        Error.Show(Error.Message.EnterNumber);
                     }
                 }
                 else
                 {
-                    Console.WriteLine("error2");
+                    Error.Show(Error.Message.NotEnoughArgEntered);
                 }
             }
         }

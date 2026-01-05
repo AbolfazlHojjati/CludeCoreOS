@@ -17,7 +17,7 @@ namespace Torch
             }
             else
             {
-                Console.WriteLine("error");
+                Error.Show(Error.Message.NothingEntered);
                 return "?";
             }
         }
@@ -30,7 +30,7 @@ namespace Torch
         {
             value = Replace_Variable_With_Value(value);
             value = value.Trim();
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return "false"; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "false"; }
             else
             {
                 if (value.Length == 1)
@@ -47,7 +47,7 @@ namespace Torch
                 }
                 else
                 {
-                    Console.WriteLine("error");
+                    Error.Show(Error.Message.EnterKey);
                     return "false";
                 }
             }

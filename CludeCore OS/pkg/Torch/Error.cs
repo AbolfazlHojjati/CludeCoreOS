@@ -1,0 +1,212 @@
+﻿using System;
+
+namespace Torch
+{
+    public class Error
+    {        
+        public enum Message
+        {
+            Syntax,
+            FormatNotSupported,
+            FileNotFound,
+            FolderNotFound,
+            MethodNotFound,
+            VariableNotFound,
+            MethodAlreadyExist,
+            CantCreateMethodInMethod,
+            MethodSelfInvocation,
+            EnterVariableForMethod,
+            MethodDontHaveEnd,
+            NamingProblem,
+            MethodNeedArgButNotEntered,
+            ValueIsEmpty,
+            NotEnoughArgEntered,
+            MethodDontNeedArgButEntered,
+            VariableAlreadyExist,
+            VariableFormat,
+            EnterNumberOrValidOperation,
+            EnterNumber,
+            NotSetVariableIsUsed,
+            VariableIsEmpty,
+            WSLMethodNeedArg,
+            NumberLimit,
+            ColorNotFound,
+            FeatureNotAvailable,
+            CantConvertNumToBool,
+            CantConvertBoolToNum,
+            FileAlreadyExist,
+            FolderAlreadyExist,
+            SomethingWrong,
+            ThereIsFileWithSameName,
+            ThereIsFolderWithSameName,
+            AddressNotFound,
+            FolderIsNotEmpty,
+            EnterBool,
+            NothingEntered,
+            AppNotFound,
+            EnterKey
+        }
+        public static void Show(Message message)
+        {
+            switch (Core.color_bg_value)
+            {
+                case "red":
+                    Console.ForegroundColor = ConsoleColor.DarkRed;
+                    break;
+                default:
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    break;
+            }
+            string  text = $"Error[{Core.Line + 1}]: ";
+            switch (message)
+            {
+                case Message.Syntax:
+                    text += "Syntax Error";
+                    break;
+                case Message.FormatNotSupported:
+                    text += "File Format Not Sopported";
+                    break;
+                case Message.FileNotFound:
+                    text += "File Not Found";
+                    break;
+                case Message.FolderNotFound:
+                    text += "Folder Not Found";
+                    break;
+                case Message.MethodNotFound:
+                    text += "Method Not Found";
+                    break;
+                case Message.VariableNotFound:
+                    text += "Variable Not Found";
+                    break;
+                case Message.MethodAlreadyExist:
+                    text += "Method Already Exist";
+                    break;
+                case Message.CantCreateMethodInMethod:
+                    text += "Cant Create Method In Method";
+                    break;
+                case Message.MethodSelfInvocation:
+                    text += "Method Cant Call ItSelf";
+                    break;
+                case Message.EnterVariableForMethod:
+                    text += "Enter Variable For Method";
+                    break;
+                case Message.MethodDontHaveEnd:
+                    text += "Method Does Not Ended";
+                    break;
+                case Message.NamingProblem:
+                    text += "Naming Problem";
+                    break;
+                case Message.MethodNeedArgButNotEntered:
+                    text += "Method Need Arg But Not Entered";
+                    break;
+                case Message.ValueIsEmpty:
+                    text += "Value Is Empty";
+                    break;
+                case Message.NotEnoughArgEntered:
+                    text += "Not Enough Arg Entered";
+                    break;
+                case Message.MethodDontNeedArgButEntered:
+                    text += "Method Dont Need Arg But Entered";
+                    break;
+                case Message.VariableAlreadyExist:
+                    text += "Variable Already Exist";
+                    break;
+                case Message.VariableFormat:
+                    text += "Variable Format Is Not Correct";
+                    break;
+                case Message.EnterNumberOrValidOperation:
+                    text += "Enter Number Or Valid Math Operation";
+                    break;
+                case Message.EnterNumber:
+                    text += "Enter Number";
+                    break;
+                case Message.NotSetVariableIsUsed:
+                    text += "Not Set Variable Is Used";
+                    break;
+                case Message.VariableIsEmpty:
+                    text += "Variable Is Empty";
+                    break;
+                case Message.WSLMethodNeedArg:
+                    text += "Method Need Arg But Arg Is Empty";
+                    break;
+                case Message.NumberLimit:
+                    text += "Number Limit";
+                    break;
+                case Message.ColorNotFound:
+                    text += "Color Not Found";
+                    break;
+                case Message.FeatureNotAvailable:
+                    text += "Feature Is Not Available In This Version";
+                    break;
+                case Message.CantConvertNumToBool:
+                    text += "Cant Convert Num To Bool";
+                    break;
+                case Message.CantConvertBoolToNum:
+                    text += "Cant Convert Bool To Num";
+                    break;
+                case Message.FileAlreadyExist:
+                    text += "File Already Exists";
+                    break;
+                case Message.FolderAlreadyExist:
+                    text += "Folder Already Exists";
+                    break;
+                case Message.SomethingWrong:
+                    text += "Somethings Wrong In Method";
+                    break;
+                case Message.ThereIsFileWithSameName:
+                    text += "There Is A File With Same Name";
+                    break;
+                case Message.ThereIsFolderWithSameName:
+                    text += "There Is A Folder With Same Name";
+                    break;
+                case Message.AddressNotFound:
+                    text += "Address Not Found";
+                    break;
+                case Message.FolderIsNotEmpty:
+                    text += "Folder Is Not Empty";
+                    break;
+                case Message.EnterBool:
+                    text += "Enter Bool";
+                    break;
+                case Message.NothingEntered:
+                    text += "Nothing Entered";
+                    break;
+                case Message.AppNotFound:
+                    text += "Application Not Found";
+                    break;
+                case Message.EnterKey:
+                    text += "Enter Character Key";
+                    break;
+            }
+            Console.WriteLine(text+".");
+            Console.ResetColor();
+            Core.OffSystem = true;
+        }
+        public static void NotSupportedError(string message, int line)
+        {
+            switch (Core.color_bg_value)
+            {
+                case "red":
+                    Console.ForegroundColor = ConsoleColor.DarkRed;
+                    break;
+                default:
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    break;
+            }
+            Console.WriteLine("Error[{0}]: Not Supported Error Happend, More Info: {1}",line+1,message);
+            Console.ResetColor();
+            Core.OffSystem = true;
+        }
+
+
+
+
+
+
+
+
+
+
+
+    } 
+}

@@ -7,7 +7,7 @@ namespace Torch
     {
         public static void tobool(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); }
             else
             {
                 if (value.Trim().StartsWith("$"))
@@ -28,29 +28,29 @@ namespace Torch
                             }
                             else
                             {
-                                Console.WriteLine("error format");
+                                Error.Show(Error.Message.VariableFormat);
                             }
                         }
                         else
                         {
-                            Console.WriteLine("error cant convert num to bool");
+                            Error.Show(Error.Message.CantConvertNumToBool);
                         }
                         Sort_List_Variable();
                     }
                     else
                     {
-                        Console.WriteLine("error5");
+                        Error.Show(Error.Message.VariableNotFound);
                     }
                 }
                 else
                 {
-                    Console.WriteLine("error1");
+                    Error.Show(Error.Message.EnterVariableForMethod);
                 }
             }
         }
         public static void tonum(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); }
             else
             {
                 if (value.Trim().StartsWith("$"))
@@ -71,29 +71,29 @@ namespace Torch
                             }
                             catch (FormatException)
                             {
-                                Console.WriteLine("error format");
+                                Error.Show(Error.Message.VariableFormat);
                             }
                         }
                         else
                         {
-                            Console.WriteLine("error cant convert bool to num");
+                            Error.Show(Error.Message.CantConvertBoolToNum);
                         }
                         Sort_List_Variable();
                     }
                     else
                     {
-                        Console.WriteLine("error5");
+                        Error.Show(Error.Message.VariableNotFound);
                     }
                 }
                 else
                 {
-                    Console.WriteLine("error1");
+                    Error.Show(Error.Message.EnterVariableForMethod);
                 }
             }
         }
         public static void tostring(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); }
             else
             {
                 if (value.Trim().StartsWith("$"))
@@ -113,19 +113,19 @@ namespace Torch
                     }
                     else
                     {
-                        Console.WriteLine("error5");
+                        Error.Show(Error.Message.VariableNotFound);
                     }
                 }
                 else
                 {
-                    Console.WriteLine("error1");
+                    Error.Show(Error.Message.EnterVariableForMethod);
                 }
             }
         }
 
         public static string typeof_method(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return "?"; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 if (value.Trim().StartsWith("$"))
@@ -137,13 +137,13 @@ namespace Torch
                     }
                     else
                     {
-                        Console.WriteLine("error5");
+                        Error.Show(Error.Message.VariableNotFound);
                         return "?";
                     }
                 }
                 else
                 {
-                    Console.WriteLine("error1");
+                    Error.Show(Error.Message.EnterVariableForMethod);
                     return "?";
                 }
             }

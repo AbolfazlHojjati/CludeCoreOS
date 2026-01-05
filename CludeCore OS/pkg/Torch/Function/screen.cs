@@ -10,7 +10,7 @@ namespace Torch
         }
         public static void screen_cursor_visible(string input)
         {
-            if (Is_Value_Empty(input)) { Console.WriteLine("error wls"); }
+            if (Is_Value_Empty(input)) { Error.Show(Error.Message.WSLMethodNeedArg); }
             else
             {
                 input = Replace_Variable_With_Value(input);
@@ -24,7 +24,7 @@ namespace Torch
                 }
                 else
                 {
-                    Console.WriteLine("error");
+                    Error.Show(Error.Message.EnterBool);
                 }
             }
         }
@@ -32,7 +32,7 @@ namespace Torch
         {
             try
             {
-                if (Is_Value_Empty(input)) { Console.WriteLine("error wls"); }
+                if (Is_Value_Empty(input)) { Error.Show(Error.Message.WSLMethodNeedArg); }
                 else
                 {
                     double size = Convert.ToDouble(Replace_Variable_With_Value(input));
@@ -42,20 +42,20 @@ namespace Torch
                     }
                     else
                     {
-                        Console.WriteLine("error limit");
+                        Error.Show(Error.Message.NumberLimit);
                     }
                 }
             }
             catch (Exception)
             {
-                Console.WriteLine("error num");
+                Error.Show(Error.Message.EnterNumber);
             }
         }
         public static void screen_cursor_pos(string input)
         {
             try
             {
-                if (Is_Value_Empty(input)) { Console.WriteLine("error wls"); }
+                if (Is_Value_Empty(input)) { Error.Show(Error.Message.WSLMethodNeedArg); }
                 else
                 {
                     string[] nums = input.Trim().Split(',');
@@ -69,18 +69,18 @@ namespace Torch
                         }
                         else
                         {
-                            Console.WriteLine("error limit");
+                            Error.Show(Error.Message.NumberLimit);
                         }
                     }
                     else
                     {
-                        Console.WriteLine("eror 2 num need");
+                        Error.Show(Error.Message.NotEnoughArgEntered);
                     }
                 }
             }
             catch (Exception)
             {
-                Console.WriteLine("error");
+                Error.Show(Error.Message.EnterNumber);
             }
         }
 
@@ -92,7 +92,7 @@ namespace Torch
             }
             else
             {
-                Console.WriteLine("error wls");
+                Error.Show(Error.Message.MethodDontNeedArgButEntered);
                 return "false";
             }
         }
@@ -104,7 +104,7 @@ namespace Torch
             }
             else
             {
-                Console.WriteLine("error wls");
+                Error.Show(Error.Message.MethodDontNeedArgButEntered);
                 return "1";
             }
         }
@@ -116,7 +116,7 @@ namespace Torch
             }
             else
             {
-                Console.WriteLine("error wls");
+                Error.Show(Error.Message.MethodDontNeedArgButEntered);
                 return "0";
             }
         }
@@ -128,7 +128,7 @@ namespace Torch
             }
             else
             {
-                Console.WriteLine("error wls");
+                Error.Show(Error.Message.MethodDontNeedArgButEntered);
                 return "0";
             }
         }
@@ -144,7 +144,7 @@ namespace Torch
             }
             else
             {
-                Console.WriteLine("error wls");
+                Error.Show(Error.Message.MethodDontNeedArgButEntered);
                 return "?";
             }
         }
@@ -153,7 +153,7 @@ namespace Torch
         {
             try
             {
-                if (Is_Value_Empty(input)) { Console.WriteLine("error wls"); }
+                if (Is_Value_Empty(input)) { Error.Show(Error.Message.WSLMethodNeedArg); }
                 else
                 {
                     string[] nums = input.Trim().Split(',');
@@ -167,18 +167,18 @@ namespace Torch
                         }
                         else
                         {
-                            Console.WriteLine("error limit");
+                            Error.Show(Error.Message.NumberLimit);
                         }
                     }
                     else
                     {
-                        Console.WriteLine("eror 2 num need");
+                        Error.Show(Error.Message.NotEnoughArgEntered);
                     }
                 }
             }
             catch (Exception)
             {
-                Console.WriteLine("error");
+                Error.Show(Error.Message.EnterNumber);
             }
         }
         public static string screen_get_window_sizex(string input)
@@ -189,7 +189,7 @@ namespace Torch
             }
             else
             {
-                Console.WriteLine("error wls");
+                Error.Show(Error.Message.MethodDontNeedArgButEntered);
                 return "1";
             }
         }
@@ -201,7 +201,7 @@ namespace Torch
             }
             else
             {
-                Console.WriteLine("error wls");
+                Error.Show(Error.Message.MethodDontNeedArgButEntered);
                 return "1";
             }
         }
@@ -213,7 +213,7 @@ namespace Torch
             }
             else
             {
-                Console.WriteLine("error wls");
+                Error.Show(Error.Message.MethodDontNeedArgButEntered);
                 return "1";
             }
         }
@@ -225,7 +225,7 @@ namespace Torch
             }
             else
             {
-                Console.WriteLine("error wls");
+                Error.Show(Error.Message.MethodDontNeedArgButEntered);
                 return "1";
             }
         }

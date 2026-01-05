@@ -7,7 +7,7 @@ namespace Torch
     {
         public static string random_stringbuilder(string length)
         {
-            if (Is_Value_Empty(length)) { Console.WriteLine("error wls"); return "?"; }
+            if (Is_Value_Empty(length)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {             
                 try
@@ -27,21 +27,22 @@ namespace Torch
                     }
                     else
                     {
-                        Console.WriteLine("error");
+                        Error.Show(Error.Message.EnterNumber);
                         return "?";
                     }
                 }
-                catch (Exception)
+                catch (FormatException)
                 {
-                    Console.WriteLine("error");
+                    Error.Show(Error.Message.NumberLimit);
                     return "?";
                 }
+               
             }
         }
 
         public static string random_number(string ranges)
         {
-            if (Is_Value_Empty(ranges)) { Console.WriteLine("error wls"); return "0"; }
+            if (Is_Value_Empty(ranges)) { Error.Show(Error.Message.WSLMethodNeedArg); return "0"; }
             else
             {
                 try
@@ -67,13 +68,13 @@ namespace Torch
                     }
                     else
                     {
-                        Console.WriteLine("error 2nedd");
+                        Error.Show(Error.Message.NotEnoughArgEntered);
                         return "0";
                     }
                 }
                 catch (Exception)
                 {
-                    Console.WriteLine("error");
+                    Error.Show(Error.Message.EnterNumber);
                     return "0";
                 }
             }
@@ -81,7 +82,7 @@ namespace Torch
 
         public static string random_take(string input)
         {
-            if (Is_Value_Empty(input)) { Console.WriteLine("error wls"); return input; }
+            if (Is_Value_Empty(input)) { Error.Show(Error.Message.WSLMethodNeedArg); return input; }
             else
             {
                 sbyte check = 0;
@@ -101,7 +102,7 @@ namespace Torch
                 }
                 else
                 {
-                    Console.WriteLine("error");
+                    Error.Show(Error.Message.ValueIsEmpty);
                     return input;
                 }
             }

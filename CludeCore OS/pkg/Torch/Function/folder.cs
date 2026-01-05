@@ -7,13 +7,13 @@ namespace Torch
     {
         public static void folder_make(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); }
             else
             {
                 string foldername = Replace_Variable_With_Value(value).Trim() + @"\";
                 if (Directory.Exists(foldername))
                 {
-                    Console.WriteLine("error folder already exist");
+                    Error.Show(Error.Message.FolderAlreadyExist);
                 }
                 else
                 {
@@ -23,7 +23,7 @@ namespace Torch
         }
         public static void folder_remove(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); }
             else
             {
                 string[] parts = value.Split(',');
@@ -45,17 +45,17 @@ namespace Torch
                             }
                             catch (Exception)
                             {
-                                Console.WriteLine("error folder is not empty");
+                                Error.Show(Error.Message.FolderIsNotEmpty);
                             }
                         }
                         else
                         {
-                            Console.WriteLine("error unvalid key");
+                            Error.Show(Error.Message.EnterBool);
                         }
                     }
                     else
                     {
-                        Console.WriteLine("error folder not found");
+                        Error.Show(Error.Message.FolderNotFound);
                     }
                 }
                 else if (parts.Length == 1)
@@ -69,24 +69,24 @@ namespace Torch
                         }
                         catch (Exception)
                         {
-                            Console.WriteLine("error folder is not empty");
+                            Error.Show(Error.Message.FolderIsNotEmpty);
                         }
                     }
                     else
                     {
-                        Console.WriteLine("error folder not found");
+                        Error.Show(Error.Message.FolderNotFound);
                     }
                 }
                 else
                 {
-                    Console.WriteLine("error 2 var need");
+                    Error.Show(Error.Message.NotEnoughArgEntered);
                 }
             }
         }
 
         public static void folder_move(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); }
             else
             {
                 string[] parts = value.Split(',');
@@ -108,39 +108,39 @@ namespace Torch
                                     }
                                     else
                                     {
-                                        Console.WriteLine("error address not found");
+                                        Error.Show(Error.Message.AddressNotFound);
                                     }
                                 }
                                 else
                                 {
-                                    Console.WriteLine("error there is file with same name");
+                                    Error.Show(Error.Message.ThereIsFileWithSameName);
                                 }
 
                             }
                             else
                             {
-                                Console.WriteLine("error there is folder with same name");
+                                Error.Show(Error.Message.ThereIsFolderWithSameName);
                             }
                         }
                         else
                         {
-                            Console.WriteLine("error folder not found");
+                            Error.Show(Error.Message.FolderNotFound);
                         }
                     }
                     else
                     {
-                        Console.WriteLine("error");
+                        Error.Show(Error.Message.ValueIsEmpty);
                     }
                 }
                 else
                 {
-                    Console.WriteLine("error 2 var need");
+                    Error.Show(Error.Message.NotEnoughArgEntered);
                 }
             }
         }
         public static string folder_exist(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return "false"; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "false"; }
             else
             {
                 if (Directory.Exists(Replace_Variable_With_Value(value).Trim() + @"\"))
@@ -155,7 +155,7 @@ namespace Torch
         }
         public static string folder_info_creationtime(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return "0"; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "0"; }
             else
             {
                 string address = Replace_Variable_With_Value(value).Trim() + @"\";
@@ -166,14 +166,14 @@ namespace Torch
                 }
                 else
                 {
-                    Console.WriteLine("error folder not found");
+                    Error.Show(Error.Message.FolderNotFound);
                     return "0";
                 }
             }
         }
         public static string folder_info_name(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
                 string address = Replace_Variable_With_Value(value).Trim() + @"\";
@@ -184,14 +184,14 @@ namespace Torch
                 }
                 else
                 {
-                    Console.WriteLine("error folder not found");
+                    Error.Show(Error.Message.FolderNotFound);
                     return value;
                 }
             }
         }
         public static string folder_info_parentname(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
                 string address = Replace_Variable_With_Value(value).Trim() + @"\";
@@ -202,14 +202,14 @@ namespace Torch
                 }
                 else
                 {
-                    Console.WriteLine("error folder not found");
+                    Error.Show(Error.Message.FolderNotFound);
                     return value;
                 }
             }
         }
         public static string folder_info_drivename(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
                 string address = Replace_Variable_With_Value(value).Trim() + @"\";
@@ -220,7 +220,7 @@ namespace Torch
                 }
                 else
                 {
-                    Console.WriteLine("error folder not found");
+                    Error.Show(Error.Message.FolderNotFound);
                     return value;
                 }
             }

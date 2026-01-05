@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Data;
 using System.Text.RegularExpressions;
 
 namespace Torch
@@ -8,7 +7,7 @@ namespace Torch
     {      
         public static string math_sqrt(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
                 try
@@ -16,16 +15,16 @@ namespace Torch
                     value = Replace_Variable_With_Value(value).Trim();
                     return Math.Sqrt(Convert.ToDouble(value)).ToString();
                 }
-                catch (Exception)
+                catch (FormatException)
                 {
-                    Console.WriteLine("error enter number");
+                    Error.Show(Error.Message.EnterNumber);
                     return value;
                 }
             }
         }
         public static string math_pow(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
                 try
@@ -39,20 +38,20 @@ namespace Torch
                     }
                     else
                     {
-                        Console.WriteLine("error 2 num need");
+                        Error.Show(Error.Message.NotEnoughArgEntered);
                         return value;
                     }
                 }
-                catch (Exception)
+                catch (FormatException)
                 {
-                    Console.WriteLine("error enter number");
+                    Error.Show(Error.Message.EnterNumber);
                     return value;
                 }
             }
         }
         public static string math_abs(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
                 try
@@ -60,16 +59,16 @@ namespace Torch
                     value = Replace_Variable_With_Value(value).Trim();
                     return Math.Abs(Convert.ToDouble(value)).ToString();
                 }
-                catch (Exception)
+                catch (FormatException)
                 {
-                    Console.WriteLine("error enter number");
+                    Error.Show(Error.Message.EnterNumber);
                     return value;
                 }
             }
         }
         public static string math_round(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
                 try
@@ -77,16 +76,16 @@ namespace Torch
                     value = Replace_Variable_With_Value(value).Trim();
                     return Math.Round(Convert.ToDouble(value)).ToString();
                 }
-                catch (Exception)
+                catch (FormatException)
                 {
-                    Console.WriteLine("error enter number");
+                    Error.Show(Error.Message.EnterNumber);
                     return value;
                 }
             }
         }
         public static string math_avg(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
                 try
@@ -103,9 +102,9 @@ namespace Torch
                     }
                     return (num / nums.Length).ToString();
                 }
-                catch (Exception)
+                catch (FormatException)
                 {
-                    Console.WriteLine("error enter number");
+                    Error.Show(Error.Message.EnterNumber);
                     return value;
                 }
             }
@@ -115,7 +114,7 @@ namespace Torch
 
         public static string math_getbiggest(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
                 try
@@ -129,16 +128,16 @@ namespace Torch
                     Array.Sort(num);
                     return num[num.Length - 1].ToString();
                 }
-                catch (Exception)
+                catch (FormatException)
                 {
-                    Console.WriteLine("error enter number");
+                    Error.Show(Error.Message.EnterNumber);
                     return value;
                 }
             }
         }
         public static string math_getsmallest(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
                 try
@@ -152,9 +151,9 @@ namespace Torch
                     Array.Sort(num);
                     return num[0].ToString();
                 }
-                catch (Exception)
+                catch (FormatException)
                 {
-                    Console.WriteLine("error enter number");
+                    Error.Show(Error.Message.EnterNumber);
                     return value;
                 }
             }
@@ -162,7 +161,7 @@ namespace Torch
 
         public static string math_toint(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
                 try
@@ -172,16 +171,16 @@ namespace Torch
                     num = (int)num;
                     return num.ToString();
                 }
-                catch (Exception)
+                catch (FormatException)
                 {
-                    Console.WriteLine("error enter number");
+                    Error.Show(Error.Message.EnterNumber);
                     return value;
                 }
             }
         }
         public static string isdecimal(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return "false"; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "false"; }
             else
             {
                 try
@@ -198,16 +197,16 @@ namespace Torch
                         return "true";
                     }
                 }
-                catch (Exception)
+                catch (FormatException)
                 {
-                    Console.WriteLine("error enter number");
+                    Error.Show(Error.Message.EnterNumber);
                     return value;
                 }
             }
         }
         public static string compare(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
                 try
@@ -309,26 +308,26 @@ namespace Torch
                         }
                         catch (Exception)
                         {
-                            Console.WriteLine("error enter num");
+                            Error.Show(Error.Message.EnterNumber);
                             return value;
                         }
                     }
                     else
                     {
-                        Console.WriteLine("error");
+                        Error.Show(Error.Message.NotEnoughArgEntered);
                         return value;
                     }
                 }
                 catch (Exception)
                 {
-                    Console.WriteLine("error enter number");
+                    Error.Show(Error.Message.EnterNumber);
                     return value;
                 }
             }
         }
         public static string math_sin(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
                 try
@@ -336,16 +335,16 @@ namespace Torch
                     value = Replace_Variable_With_Value(value).Trim();
                     return Math.Sin(Convert.ToDouble(value) * Math.PI / 180).ToString();
                 }
-                catch (Exception)
+                catch (FormatException)
                 {
-                    Console.WriteLine("error enter number");
+                    Error.Show(Error.Message.EnterNumber);
                     return value;
                 }
             }
         }
         public static string math_cos(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
                 try
@@ -353,16 +352,16 @@ namespace Torch
                     value = Replace_Variable_With_Value(value).Trim();
                     return Math.Cos(Convert.ToDouble(value) * Math.PI / 180).ToString();
                 }
-                catch (Exception)
+                catch (FormatException)
                 {
-                    Console.WriteLine("error enter number");
+                    Error.Show(Error.Message.EnterNumber);
                     return value;
                 }
             }
         }
         public static string math_tan(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
                 try
@@ -370,16 +369,16 @@ namespace Torch
                     value = Replace_Variable_With_Value(value).Trim();
                     return Math.Tan(Convert.ToDouble(value) * Math.PI / 180).ToString();
                 }
-                catch (Exception)
+                catch (FormatException)
                 {
-                    Console.WriteLine("error enter number");
+                    Error.Show(Error.Message.EnterNumber);
                     return value;
                 }
             }
         }
         public static string math_cot(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
                 try
@@ -387,9 +386,9 @@ namespace Torch
                     value = Replace_Variable_With_Value(value).Trim();
                     return (1 / (Math.Tan(Convert.ToDouble(value) * Math.PI / 180))).ToString();
                 }
-                catch (Exception)
+                catch (FormatException)
                 {
-                    Console.WriteLine("error enter number");
+                    Error.Show(Error.Message.EnterNumber);
                     return value;
                 }
             }
@@ -397,7 +396,7 @@ namespace Torch
 
         public static string math_pi(string value)
         {
-            if (!Is_Value_Empty(value)) { Console.WriteLine("error wls"); return "0"; }
+            if (!Is_Value_Empty(value)) { Error.Show(Error.Message.MethodDontNeedArgButEntered); return "0"; }
             else
             {
                 return Math.PI.ToString();

@@ -246,56 +246,41 @@ namespace Torch
             {
                 case 0:
                     return "blue";
-                    break;
                 case 1:
                     return "cyan";
-                    break;
                 case 2:
                     return "darkblue";
-                    break;
                 case 3:
                     return "darkcyan";
-                    break;
                 case 4:
                     return "darkgray";
-                    break;
                 case 5:
                     return "darkgreen";
-                    break;
                 case 6:
                     return "darkmagenta";
-                    break;
                 case 7:
                     return "darkred";
-                    break;
                 case 8:
                     return "darkyellow";
-                    break;
                 case 9:
                     return "gray";
-                    break;
                 case 10:
                     return "green";
-                    break;
                 case 11:
                     return "magenta";
-                    break;
                 case 12:
                     return "red";
-                    break;
                 case 13:
                     return "yellow";
-                    break;
                 default:
                     return "not";
-                    break;
             }
 
         }
 
         public static void color_fg(string color_name)
         {
-            if (Is_Value_Empty(color_name)) { Console.WriteLine("error wls"); }
+            if (Is_Value_Empty(color_name)) { Error.Show(Error.Message.WSLMethodNeedArg); }
             else
             {
                 color_name = Replace_Variable_With_Value(color_name);
@@ -328,14 +313,14 @@ namespace Torch
                     default:
                         color_fg_value = "not";
                         color_fg_is_random = false;
-                        Console.WriteLine("error color not found");
+                        Error.Show(Error.Message.ColorNotFound);
                         break;
                 }
             }
         }
         public static void color_bg(string color_name)
         {
-            if (Is_Value_Empty(color_name)) { Console.WriteLine("error wls"); }
+            if (Is_Value_Empty(color_name)) { Error.Show(Error.Message.WSLMethodNeedArg); }
             else
             {
                 color_name = Replace_Variable_With_Value(color_name);
@@ -365,7 +350,7 @@ namespace Torch
                     default:
                         color_bg_value = "not";
                         color_bg_is_random = false;
-                        Console.WriteLine("error color not found");
+                        Error.Show(Error.Message.ColorNotFound);
                         break;
                 }
             }

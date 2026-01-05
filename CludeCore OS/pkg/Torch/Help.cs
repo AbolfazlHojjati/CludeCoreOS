@@ -56,7 +56,7 @@ namespace Torch
             var entry = HelpRegistry.Entries.FirstOrDefault(e => e.Name == name.Trim().ToLower());
             if (entry == null)
             {
-                Console.WriteLine("error method not found");
+                Error.Show(Error.Message.MethodNotFound);
             }
             else
             {

@@ -37,9 +37,9 @@ namespace Torch
                 }
                 if (Scan_Name_For_Special_Char(name) == false && name.Contains(" ") == false && Is_Value_Empty(name) == false)
                 {
-                    if (MethodEngine.Method_Memory.ContainsKey(name))
+                    if (Method_Memory.ContainsKey(name))
                     {
-                        Console.WriteLine("error method already exist");///////////////////////fix this error really bad
+                        Error.Show(Error.Message.MethodAlreadyExist);
                     }
                     else
                     {
@@ -61,14 +61,14 @@ namespace Torch
                             {
                                 if (code[t].TrimStart().StartsWith("fn"))
                                 {
-                                    Console.WriteLine("error method contain other method");
+                                    Error.Show(Error.Message.CantCreateMethodInMethod);
                                     check++;
                                     break;
                                 }
                                 else if (code[t].TrimStart().StartsWith(@"@" + name + "("))
                                 {
-                                    Console.WriteLine("error cant recall self method in self");
-                                    check++;
+                                    Error.Show(Error.Message.MethodSelfInvocation);
+                                     check++;
                                     break;
                                 }
                                 else
@@ -92,13 +92,13 @@ namespace Torch
                                             }
                                             else
                                             {
-                                                Console.WriteLine("error var not found for arg");
+                                                Error.Show(Error.Message.VariableNotFound);
                                                 break;
                                             }
                                         }
                                         else
                                         {
-                                            Console.WriteLine("error enter var for method args");
+                                            Error.Show(Error.Message.EnterVariableForMethod);
                                             break;
                                         }
                                     }
@@ -128,21 +128,18 @@ namespace Torch
                         }
                         else
                         {
-                            Console.WriteLine("error method have not end");
-                            ///////////////////////fix this error really bad
+                            Error.Show(Error.Message.MethodDontHaveEnd);
                         }
                     }
                 }
                 else
                 {
-                    Console.WriteLine("error naming");
-                    ///////////////////////fix this error really bad
+                    Error.Show(Error.Message.NamingProblem);
                 }
             }
             else
             {
-                Console.WriteLine("error syntax 8");
-                ///////////////////////fix this error really bad
+                Error.Show(Error.Message.Syntax);
             }
             i_methodline_end = method_end;
         }
@@ -162,7 +159,7 @@ namespace Torch
                     {
                         if (Is_Value_Empty(match.Groups[2].Value))
                         {
-                            Console.WriteLine("error method need arg but not entered");
+                            Error.Show(Error.Message.MethodNeedArgButNotEntered);
                         }
                         else
                         {
@@ -191,12 +188,12 @@ namespace Torch
                                 }
                                 else
                                 {
-                                    Console.WriteLine("error value for arg is empty");
+                                    Error.Show(Error.Message.ValueIsEmpty);
                                 }
                             }
                             else
                             {
-                                Console.WriteLine("error not enough arg entered");
+                                Error.Show(Error.Message.NotEnoughArgEntered);
                             }
                         }
                     }
@@ -208,18 +205,18 @@ namespace Torch
                         }
                         else
                         {
-                            Console.WriteLine("error method dont need arg but arg entered");
+                            Error.Show(Error.Message.MethodDontNeedArgButEntered);
                         }
                     }
                 }
                 else
                 {
-                    Console.WriteLine("error method not found");
+                    Error.Show(Error.Message.MethodNotFound);
                 }
             }
             else
             {
-                Console.WriteLine("error syntax 23");
+                Error.Show(Error.Message.Syntax);
             }
         }
 

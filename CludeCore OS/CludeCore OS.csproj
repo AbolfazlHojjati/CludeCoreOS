@@ -95,6 +95,7 @@
     <Compile Include="pkg\Torch\Function\sleep.cs" />
     <Compile Include="pkg\Torch\Function\string.cs" />
     <Compile Include="pkg\Torch\Help.cs" />
+    <Compile Include="pkg\Torch\Error.cs" />
     <Compile Include="pkg\Torch\RunTimeEnvironment.cs" />
     <Compile Include="pkg\Torch\Core.cs" />
     <Compile Include="pkg\Torch\Method.cs" />

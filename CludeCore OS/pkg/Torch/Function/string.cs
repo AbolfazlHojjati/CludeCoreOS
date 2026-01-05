@@ -7,7 +7,7 @@ namespace Torch
     {
         public static string string_set(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
                 value = Replace_Variable_With_Value(value);
@@ -16,7 +16,7 @@ namespace Torch
         }
         public static string string_lower(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
                 value = Replace_Variable_With_Value(value);
@@ -25,7 +25,7 @@ namespace Torch
         }
         public static string string_upper(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
                 value = Replace_Variable_With_Value(value);
@@ -34,7 +34,7 @@ namespace Torch
         }
         public static string string_trim(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
                 value = Replace_Variable_With_Value(value);
@@ -43,7 +43,7 @@ namespace Torch
         }
         public static string string_trimstart(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
                 value = Replace_Variable_With_Value(value);
@@ -52,7 +52,7 @@ namespace Torch
         }
         public static string string_trimend(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
                 value = Replace_Variable_With_Value(value);
@@ -61,7 +61,7 @@ namespace Torch
         }
         public static string string_reverse(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
                 value = Replace_Variable_With_Value(value);
@@ -76,7 +76,7 @@ namespace Torch
         }
         public static string string_length(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
                 value = Replace_Variable_With_Value(value).Trim();
@@ -86,7 +86,7 @@ namespace Torch
 
         public static string string_startwith(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return "false"; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "false"; }
             else
             {
                 string[] parts = value.Split(',');
@@ -105,7 +105,7 @@ namespace Torch
                 }
                 else
                 {
-                    Console.WriteLine("error 2 var need");
+                    Error.Show(Error.Message.NotEnoughArgEntered);
                     return "false";
                 }
             }
@@ -113,7 +113,7 @@ namespace Torch
 
         public static string string_endwith(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return "false"; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "false"; }
             else
             {
                 string[] parts = value.Split(',');
@@ -132,7 +132,7 @@ namespace Torch
                 }
                 else
                 {
-                    Console.WriteLine("error 2 var need");
+                    Error.Show(Error.Message.NotEnoughArgEntered);
                     return "false";
                 }
             }
@@ -140,7 +140,7 @@ namespace Torch
 
         public static string string_firstindex(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return "-1"; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "-1"; }
             else
             {
                 string[] parts = value.Split(',');
@@ -152,14 +152,14 @@ namespace Torch
                 }
                 else
                 {
-                    Console.WriteLine("error 2 var need");
+                    Error.Show(Error.Message.NotEnoughArgEntered);
                     return "-1";
                 }
             }
         }
         public static string string_lastindex(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return "-1"; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "-1"; }
             else
             {
                 string[] parts = value.Split(',');
@@ -171,14 +171,14 @@ namespace Torch
                 }
                 else
                 {
-                    Console.WriteLine("error 2 var need");
+                    Error.Show(Error.Message.NotEnoughArgEntered);
                     return "-1";
                 }
             }
         }
         public static string string_replace(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
                 string[] parts = value.Split(',');
@@ -193,20 +193,20 @@ namespace Torch
                     }
                     else
                     {
-                        Console.WriteLine("error");
+                        Error.Show(Error.Message.ValueIsEmpty);
                         return value;
                     }
                 }
                 else
                 {
-                    Console.WriteLine("error 3 var need");
+                    Error.Show(Error.Message.NotEnoughArgEntered);
                     return value;
                 }
             }
         }
         public static string string_remove(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
                 string[] parts = value.Split(',');
@@ -223,13 +223,13 @@ namespace Torch
                         }
                         else
                         {
-                            Console.WriteLine("error");
+                            Error.Show(Error.Message.NumberLimit);
                             return value;
                         }
                     }
                     catch(Exception)
                     {
-                        Console.WriteLine("error num");
+                        Error.Show(Error.Message.EnterNumber);
                         return value;
                     }
                 }
@@ -245,26 +245,26 @@ namespace Torch
                         }
                         else
                         {
-                            Console.WriteLine("error");
+                            Error.Show(Error.Message.NumberLimit);
                             return value;
                         }
                     }
                     catch (Exception)
                     {
-                        Console.WriteLine("error num");
+                        Error.Show(Error.Message.EnterNumber);
                         return value;
                     }
                 }
                 else
                 {
-                    Console.WriteLine("error 2 var need");
+                    Error.Show(Error.Message.NotEnoughArgEntered);
                     return value;
                 }
             }
         }
         public static string string_removeindex(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
                 string[] parts = value.Split(',');
@@ -281,13 +281,13 @@ namespace Torch
                         }
                         else
                         {
-                            Console.WriteLine("error");
+                            Error.Show(Error.Message.NumberLimit);
                             return value;
                         }
                     }
                     catch (Exception)
                     {
-                        Console.WriteLine("error num");
+                        Error.Show(Error.Message.EnterNumber);
                         return value;
                     }
                 }
@@ -303,19 +303,19 @@ namespace Torch
                         }
                         else
                         {
-                            Console.WriteLine("error");
+                            Error.Show(Error.Message.NumberLimit);
                             return value;
                         }
                     }
                     catch (Exception)
                     {
-                        Console.WriteLine("error num");
+                        Error.Show(Error.Message.EnterNumber);
                         return value;
                     }
                 }
                 else
                 {
-                    Console.WriteLine("error 2 var need");
+                    Error.Show(Error.Message.NotEnoughArgEntered);
                     return value;
                 }
             }
@@ -324,7 +324,7 @@ namespace Torch
 
         public static string string_include(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return "false"; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "false"; }
             else
             {
                 string[] parts = value.Split(',');
@@ -345,13 +345,13 @@ namespace Torch
                     }
                     else
                     {
-                        Console.WriteLine("error");
+                        Error.Show(Error.Message.ValueIsEmpty);
                         return "false";
                     }
                 }
                 else
                 {
-                    Console.WriteLine("error 2 var need");
+                    Error.Show(Error.Message.NotEnoughArgEntered);
                     return "false";
                 }
             }
@@ -361,7 +361,7 @@ namespace Torch
         public static string string_line(string value)
         {
             value = Replace_Variable_With_Value(value);
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return "?"; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 string line = "";
@@ -375,7 +375,7 @@ namespace Torch
 
         public static string string_startedchar(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
                 value = Replace_Variable_With_Value(value);
@@ -387,14 +387,14 @@ namespace Torch
                 }
                 else
                 {
-                    Console.WriteLine("error");
+                    Error.Show(Error.Message.ValueIsEmpty);
                     return value;
                 }
             }
         }
         public static string string_endedchar(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
                 value = Replace_Variable_With_Value(value);
@@ -406,7 +406,7 @@ namespace Torch
                 }
                 else
                 {
-                    Console.WriteLine("error");
+                    Error.Show(Error.Message.ValueIsEmpty);
                     return value;
                 }
             }
@@ -414,7 +414,7 @@ namespace Torch
 
         public static string string_getbyline(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return "?"; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 string[] parts = value.Split(',');
@@ -434,25 +434,25 @@ namespace Torch
                             }
                             else
                             {
-                                Console.WriteLine("error num limit");
+                                Error.Show(Error.Message.NumberLimit);
                                 return "?";
                             }
                         }
                         else
                         {
-                            Console.WriteLine("error");
+                            Error.Show(Error.Message.ValueIsEmpty);
                             return "?";
                         }
                     }
                     catch(FormatException)
                     {
-                        Console.WriteLine("error enter number");
+                        Error.Show(Error.Message.EnterNumber);
                         return "?";
                     }
                 }
                 else
                 {
-                    Console.WriteLine("error 2 var need");
+                    Error.Show(Error.Message.NotEnoughArgEntered);
                     return "?";
                 }
             }

@@ -7,7 +7,7 @@ namespace Torch
     {
         public static void open_app(string appname)
         {
-            if (Is_Value_Empty(appname)) { Console.WriteLine("error wls"); }
+            if (Is_Value_Empty(appname)) { Error.Show(Error.Message.WSLMethodNeedArg); }
             else
             {
                 appname = Replace_Variable_With_Value(appname);
@@ -17,7 +17,7 @@ namespace Torch
                 }
                 catch (Exception)
                 {
-                    Console.WriteLine("error app not found");
+                    Error.Show(Error.Message.AppNotFound);
                 }
             }
         }
@@ -30,7 +30,7 @@ namespace Torch
             }
             catch (Exception)
             {
-                Console.WriteLine("error app not found");
+                Error.Show(Error.Message.AppNotFound);
             }
         }
 

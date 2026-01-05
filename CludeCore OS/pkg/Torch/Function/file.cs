@@ -7,13 +7,13 @@ namespace Torch
     {
         public static void file_make(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); }
             else
             {
                 string filename = Replace_Variable_With_Value(value).Trim();
                 if (File.Exists(filename))
                 {
-                    Console.WriteLine("error file already exist");
+                    Error.Show(Error.Message.FileAlreadyExist);
                 }
                 else
                 {
@@ -23,14 +23,14 @@ namespace Torch
                     }
                     catch (Exception)
                     {
-                        Console.WriteLine("error ");
+                        Error.Show(Error.Message.SomethingWrong);
                     }
                 }
             }
         }
         public static void file_remove(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg);  }
             else
             {
                 string filename = Replace_Variable_With_Value(value).Trim();
@@ -40,13 +40,13 @@ namespace Torch
                 }
                 else
                 {
-                    Console.WriteLine("error file not found");
+                    Error.Show(Error.Message.FileNotFound);
                 }
             }
         }
         public static void file_copy(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); }
             else
             {
                 string old_address = Replace_Variable_With_Value(value).Trim();
@@ -75,18 +75,18 @@ namespace Torch
                     }
                     catch (IOException)
                     {
-                        Console.WriteLine("error there is file with same name");
+                        Error.Show(Error.Message.ThereIsFileWithSameName);
                     }
                 }
                 else
                 {
-                    Console.WriteLine("error file not found");
+                    Error.Show(Error.Message.FileNotFound);
                 }
             }
         }
         public static void file_move(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); }
+            if (Is_Value_Empty(value)) {  Error.Show(Error.Message.WSLMethodNeedArg); }
             else
             {
                 string[] parts = value.Split(',');
@@ -108,39 +108,39 @@ namespace Torch
                                     }
                                     else
                                     {
-                                        Console.WriteLine("error address not found");
+                                        Error.Show(Error.Message.AddressNotFound);
                                     }
                                 }
                                 else
                                 {
-                                    Console.WriteLine("error there is folder with same name");
+                                    Error.Show(Error.Message.ThereIsFolderWithSameName);
                                 }
 
                             }
                             else
                             {
-                                Console.WriteLine("error there is file with same name");
+                                Error.Show(Error.Message.ThereIsFileWithSameName);
                             }
                         }
                         else
                         {
-                            Console.WriteLine("error file not found");
+                            Error.Show(Error.Message.FileNotFound);
                         }
                     }
                     else
                     {
-                        Console.WriteLine("error");
+                        Error.Show(Error.Message.ValueIsEmpty);
                     }
                 }
                 else
                 {
-                    Console.WriteLine("error 2 var need");
+                    Error.Show(Error.Message.NotEnoughArgEntered);
                 }
             }
         }
         public static string file_exist(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return "false"; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "false"; }
             else
             {
                 if (File.Exists(Replace_Variable_With_Value(value).Trim()))
@@ -155,7 +155,7 @@ namespace Torch
         }
         public static string file_info_size(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return "0"; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "0"; }
             else
             {
                 string address = Replace_Variable_With_Value(value).Trim();
@@ -166,14 +166,14 @@ namespace Torch
                 }
                 else
                 {
-                    Console.WriteLine("error file not found");
+                    Error.Show(Error.Message.FileNotFound);
                     return "0";
                 }
             }
         }
         public static string file_info_creationtime(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return "0"; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "0"; }
             else
             {
                 string address = Replace_Variable_With_Value(value).Trim();
@@ -184,14 +184,14 @@ namespace Torch
                 }
                 else
                 {
-                    Console.WriteLine("error file not found");
+                    Error.Show(Error.Message.FileNotFound);
                     return "0";
                 }
             }
         }
         public static string file_info_foldername(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
                 string address = Replace_Variable_With_Value(value).Trim();
@@ -202,7 +202,7 @@ namespace Torch
                 }
                 else
                 {
-                    Console.WriteLine("error file not found");
+                    Error.Show(Error.Message.FileNotFound);
                     return value;
                 }
             }
@@ -210,7 +210,7 @@ namespace Torch
 
         public static string file_info_extension(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return "."; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "."; }
             else
             {
                 string address = Replace_Variable_With_Value(value).Trim();
@@ -221,14 +221,14 @@ namespace Torch
                 }
                 else
                 {
-                    Console.WriteLine("error file not found");
+                    Error.Show(Error.Message.FileNotFound);
                     return ".";
                 }
             }
         }
         public static string file_info_name(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
                 string address = Replace_Variable_With_Value(value).Trim();
@@ -239,14 +239,14 @@ namespace Torch
                 }
                 else
                 {
-                    Console.WriteLine("error file not found");
+                    Error.Show(Error.Message.FileNotFound);
                     return value;
                 }
             }
         }
         public static string file_read(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
                 string address = Replace_Variable_With_Value(value).Trim();
@@ -256,14 +256,14 @@ namespace Torch
                 }
                 else
                 {
-                    Console.WriteLine("error file not found");
+                    Error.Show(Error.Message.FileNotFound);
                     return value;
                 }
             }
         }
         public static string file_read_byline(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls"); return "?"; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 string[] parts = value.Split(',');
@@ -284,31 +284,31 @@ namespace Torch
                                 }
                                 else
                                 {
-                                    Console.WriteLine("error num limit");
+                                    Error.Show(Error.Message.NumberLimit);
                                     return "?";
                                 }
                             }
                             else
                             {
-                                Console.WriteLine("error file not found");
+                                Error.Show(Error.Message.FileNotFound);
                                 return "?";
                             }
                         }
                         else
                         {
-                            Console.WriteLine("error ");
+                            Error.Show(Error.Message.ValueIsEmpty);
                             return "?";
                         }
                     }
                     catch(FormatException)
                     {
-                        Console.WriteLine("error enter number");
+                        Error.Show(Error.Message.EnterNumber);
                         return "?";
                     }
                 }
                 else
                 {
-                    Console.WriteLine("error 2 var need");
+                    Error.Show(Error.Message.NotEnoughArgEntered);
                     return "?";
                 }
             }

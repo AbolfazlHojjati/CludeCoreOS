@@ -10,7 +10,7 @@ namespace Torch
             time = Replace_Variable_With_Value(time).Trim();
             if (time.Trim() == "")
             {
-                Console.WriteLine("error");
+                Error.Show(Error.Message.ValueIsEmpty);
             }
             else
             {
@@ -23,12 +23,12 @@ namespace Torch
                     }
                     else
                     {
-                        Console.WriteLine("error limit");
+                        Error.Show(Error.Message.NumberLimit);
                     }                  
                 }
                 catch(Exception)
                 {
-                    Console.WriteLine("errror");
+                    Error.Show(Error.Message.EnterNumber);
                 }
             }
         }

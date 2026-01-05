@@ -10,6 +10,9 @@ namespace Torch
     {
         public static List<string> List_Var = new List<string>();
         public static int i_methodline_end;
+        public static int Line = 0;
+        public static bool OffSystem = false;
+        private const string Extention = ".tch";
 
         public static string[] Special_Char_List = new string[] { "!", "`", "~", "@", "#", "$", "%", "^", "&", "*", "(", ")", "_", "-", "=", "+", "/", @"\", "|", "]", "[", "}", "{", "'", "\"", ";", ":", "?", ".", ",", ">", "<" };
 
@@ -20,6 +23,7 @@ namespace Torch
 
         public static void Start(string filename)
         {
+            OffSystem = false;
             MemoryReset();
             color_fg_value = "not";
             color_bg_value = "not";
@@ -27,7 +31,7 @@ namespace Torch
             color_bg_is_random = false;
             if (File.Exists(Kernel.Address + filename.Trim()))
             {
-                if (filename.Trim().EndsWith(".tch"))
+                if (filename.Trim().EndsWith(Extention))
                 {
                     List<string> code = new List<string>();
                     code.AddRange(File.ReadAllLines(Kernel.Address + filename.Trim()));//////////////////////////////
@@ -35,12 +39,12 @@ namespace Torch
                 }
                 else
                 {
-                    Console.WriteLine("error format not found");
+                    Error.Show(Error.Message.FormatNotSupported);
                 }
             }
             else
             {
-                Console.WriteLine("error file not found");
+                Error.Show(Error.Message.FileNotFound);
             }
         }
 
@@ -55,6 +59,7 @@ namespace Torch
         {
             function_class.color_clear();
             MemoryReset();
+            OffSystem = false;
         }        
         
         public static bool IsNumber(string value)
@@ -78,7 +83,7 @@ namespace Torch
                     Variable var = VariableEngine.Variable_Memory[List_Var[i]];
                     if (var.IsSet == false)
                     {
-                        Console.WriteLine("error!!@@");
+                        Error.Show(Error.Message.NotSetVariableIsUsed);
                     }
                     else
                     {
@@ -123,7 +128,7 @@ namespace Torch
 
         public static void Debug()
         {
-           
+            Error.Show(Error.Message.FeatureNotAvailable);
         }
 
     }

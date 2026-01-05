@@ -6,7 +6,7 @@ namespace Torch
     {
         public static void free(string value)
         {
-            if (Is_Value_Empty(value)) { Console.WriteLine("error wls");  }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); }
             else
             {
                 if (value.Trim().StartsWith("$"))
@@ -20,12 +20,12 @@ namespace Torch
                     }
                     else
                     {
-                        Console.WriteLine("error var not found");
+                        Error.Show(Error.Message.VariableNotFound);
                     }
                 }
                 else
                 {
-                    Console.WriteLine("error enter var name");
+                    Error.Show(Error.Message.EnterVariableForMethod);
                 }
             }
         }

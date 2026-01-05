@@ -111,7 +111,7 @@ namespace Torch
                     value = Replace_Variable_With_Value(value);
                     if (Is_Value_Empty(value))
                     {
-                        Console.WriteLine("error2");
+                        Error.Show(Error.Message.ValueIsEmpty);
                     }
                     else
                     {
@@ -124,7 +124,7 @@ namespace Torch
                 value = Replace_Variable_With_Value(value);
                 if (Is_Value_Empty(value))
                 {
-                    Console.WriteLine("error3");
+                    Error.Show(Error.Message.ValueIsEmpty);
                 }
                 else
                 {
