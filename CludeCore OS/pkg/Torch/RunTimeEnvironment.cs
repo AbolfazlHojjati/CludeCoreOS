@@ -151,7 +151,7 @@ namespace Torch
                 }
                 catch (Exception ex)
                 {
-                    Error.NotSupportedError(ex.Message, i);
+                    Error.NotSupportedError(ex.Message);
                     i = max_length;
                     Core.Exit_Protecol();///////////check it work
                     break;

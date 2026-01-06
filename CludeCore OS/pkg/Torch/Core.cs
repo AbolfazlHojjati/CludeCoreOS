@@ -101,7 +101,7 @@ namespace Torch
                 return false;
             }
         }
-        public static string Replace_Variable_With_Value(string value)
+        public static string Replace_Variable_With_Value(string value)//RVWV
         {
             for (int i = 0; i < List_Var.Count; i++)
             {
@@ -111,6 +111,7 @@ namespace Torch
                     if (var.IsSet == false)
                     {
                         Error.Show(Error.Message.NotSetVariableIsUsed);
+                        break;
                     }
                     else
                     {

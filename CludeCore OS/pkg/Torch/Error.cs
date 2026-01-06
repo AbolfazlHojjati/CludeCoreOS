@@ -182,7 +182,7 @@ namespace Torch
             Console.ResetColor();
             Core.OffSystem = true;
         }
-        public static void NotSupportedError(string message, int line)
+        public static void NotSupportedError(string message)
         {
             switch (Core.color_bg_value)
             {
@@ -193,7 +193,7 @@ namespace Torch
                     Console.ForegroundColor = ConsoleColor.Red;
                     break;
             }
-            Console.WriteLine("Error[{0}]: Not Supported Error Happend, More Info: {1}",line+1,message);
+            Console.WriteLine($"Error[{Core.Line}]: Not Supported Error Happend, More Info: "+message);
             Console.ResetColor();
             Core.OffSystem = true;
         }
