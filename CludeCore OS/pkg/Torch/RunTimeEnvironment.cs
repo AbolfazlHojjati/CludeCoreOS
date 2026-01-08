@@ -65,7 +65,7 @@ namespace Torch
                                 }
                                 else if (input.StartsWith("fn "))
                                 {
-                                    MethodEngine.MakeMethod(input, code, i, max_length);
+                                    MethodEngine.ForPassMethod(code, i, max_length);
                                     i = Core.i_methodline_end;
                                 }
                                 else if (input.StartsWith("string "))
@@ -91,7 +91,7 @@ namespace Torch
                                     {
                                         { "echo", arg => function_class.echo(arg) },
                                         { "echow", arg => function_class.echow(arg) },
-                                        { "use", arg => Core.Use(arg) },
+                                        { "use", arg => Use(arg,false) },
                                         { "file.make", arg => function_class.file_make(arg) },
                                         { "file.remove", arg => function_class.file_remove(arg) },
                                         { "file.copy", arg => function_class.file_copy(arg) },
@@ -137,7 +137,6 @@ namespace Torch
                                 }
                                 break;
                         }
-
                         //loop here/////////////////////////////////////////
 
                         //loop here/////////////////////////////////////////
@@ -145,7 +144,7 @@ namespace Torch
                     else
                     {
                         i = max_length;
-                        Core.Exit_Protecol();///////////check it work
+                        Core.Exit_Protecol();
                         break;                       
                     }
                 }
@@ -153,7 +152,7 @@ namespace Torch
                 {
                     Error.NotSupportedError(ex.Message);
                     i = max_length;
-                    Core.Exit_Protecol();///////////check it work
+                    Core.Exit_Protecol();
                     break;
                 }
             }
@@ -163,10 +162,72 @@ namespace Torch
             }
         }
 
+        public static void BeforRun(int max_length, List<string> code, bool inMethod, string program_name, bool IsUse)
+        {
+            for (int i = 0; i < max_length; i++)
+            {
+                try
+                {
+                    if (!OffSystem)
+                    {
+                        Core.Line = (i + 1).ToString() + "][" + program_name;
+                        string input = code[i].TrimStart();
+                        switch (input.Trim())
+                        {
+                            case "":
+                                break;
+                            default:
+                                if (input.StartsWith("fn "))
+                                {
+                                    MethodEngine.MakeMethod(input, code, i, max_length);
+                                    i = Core.i_methodline_end;
+                                }
+                                else
+                                {
+                                    var match = Regex.Match(input.Trim(), @"^([a-zA-Z]+(?:\.[a-zA-Z]+)*)\((.*)\)$");
+                                    if (match.Success)
+                                    {
+                                        string function = match.Groups[1].Value;
+                                        string argument = match.Groups[2].Value;
+                                        var methods = new Dictionary<string, Action<string>>
+                                    {
+                                        { "use", arg => Core.Use(arg,true) },
+                                    };
+                                        Action<string> handler;
+                                        if (methods.TryGetValue(function, out handler))
+                                        {
+                                            handler(argument);
+                                        }
+                                    }
+                                }
+                                break;
+                        }
+                    }
+                    else
+                    {
+                        i = max_length;
+                        break;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Error.NotSupportedError(ex.Message);
+                    i = max_length;
+                    break;
+                }
+            }
+            if (OffSystem == false)
+            {
+                Core.Line = "0";
+                if (!IsUse)
+                {
+                    Run(max_length, code, inMethod, program_name);
+                }
+            }
+        }
 
 
-      
-       
+
 
 
 

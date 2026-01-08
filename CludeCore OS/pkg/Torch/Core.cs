@@ -36,7 +36,7 @@ namespace Torch
                 {
                     List<string> code = new List<string>();
                     code.AddRange(File.ReadAllLines(Kernel.Address + filename.Trim()));
-                    RunTimeEnvironment.Run(code.Count, code, false, filename.Trim());
+                    RunTimeEnvironment.BeforRun(code.Count, code, false, filename.Trim(),false);
                 }
                 else
                 {
@@ -48,7 +48,7 @@ namespace Torch
                 Error.Show(Error.Message.FileNotFound);
             }
         }
-        public static void Use(string address)
+        public static void Use(string address, bool scan)
         {
             if (Is_Value_Empty(address)) { Error.Show(Error.Message.WSLMethodNeedArg); }
             else
@@ -61,7 +61,14 @@ namespace Torch
                         List<string> code = new List<string>();
                         code.AddRange(File.ReadAllLines(address));
                         FileInfo info = new FileInfo(address);
-                        RunTimeEnvironment.Run(code.Count, code, true, info.Name.Trim());
+                        if (scan == true)
+                        {
+                            RunTimeEnvironment.BeforRun(code.Count, code, true, info.Name.Trim(), true);
+                        }
+                        else
+                        {
+                            RunTimeEnvironment.Run(code.Count, code, true, info.Name.Trim());
+                        }
                     }
                     else
                     {
@@ -73,8 +80,7 @@ namespace Torch
                     Error.Show(Error.Message.FileNotFound);
                 }
             }
-        }
-
+        }      
         public static void MemoryReset()
         {
             VariableEngine.Variable_Memory = new Dictionary<string, Variable>();
@@ -153,7 +159,6 @@ namespace Torch
             if (flag == true) { check++; }
             if (check == 0) { return false; } else { return true; }
         }
-
         public static void Debug()
         {
             Error.Show(Error.Message.FeatureNotAvailable);

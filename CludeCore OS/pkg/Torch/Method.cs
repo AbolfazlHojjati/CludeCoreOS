@@ -220,7 +220,20 @@ namespace Torch
             }
         }
 
-
+        public static void ForPassMethod(List<string> code, int i, int max_length)
+        {
+            int method_end = 0;         
+            int method_start = i;
+            for (int j = i; j < max_length; j++)
+            {
+                if (code[j].Trim() == "end.fn")
+                {
+                    method_end = j;
+                    break;
+                }
+            }
+            i_methodline_end = method_end;
+        }
 
 
 
