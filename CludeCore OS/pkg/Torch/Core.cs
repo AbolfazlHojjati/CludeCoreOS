@@ -53,7 +53,7 @@ namespace Torch
             if (Is_Value_Empty(address)) { Error.Show(Error.Message.WSLMethodNeedArg); }
             else
             {
-                address = address.Trim();
+                address = Replace_Variable_With_Value(address.Trim());
                 if (File.Exists(address))
                 {
                     if (address.EndsWith(Extention))

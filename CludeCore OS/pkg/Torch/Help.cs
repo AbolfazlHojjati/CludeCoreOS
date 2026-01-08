@@ -175,6 +175,15 @@ namespace Torch
                 Value = "variable",
                 Return = ""
             },
+             new HelpEntry // use
+            {
+                Name = "use",
+                Group = "core",
+                Info = "Using Other Torch File For Project",
+                Syntax = "use(value)",
+                Value = "string{address}",
+                Return = ""
+            },
             new HelpEntry // string
             {
                 Name = "string",
