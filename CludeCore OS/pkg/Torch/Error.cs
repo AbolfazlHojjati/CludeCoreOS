@@ -44,6 +44,7 @@ namespace Torch
             EnterBool,
             NothingEntered,
             AppNotFound,
+            ExecutionTerminatedInfLoop,
             EnterKey
         }
         public static void Show(Message message)
@@ -173,6 +174,9 @@ namespace Torch
                     break;
                 case Message.AppNotFound:
                     text += "Application Not Found";
+                    break;
+                case Message.ExecutionTerminatedInfLoop:
+                    text += "Execution Terminated To Prevent Infinite Loop";
                     break;
                 case Message.EnterKey:
                     text += "Enter Character Key";

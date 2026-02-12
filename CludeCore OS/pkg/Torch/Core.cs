@@ -9,6 +9,7 @@ namespace Torch
     public class Core : Kernel
     {
         public static List<string> List_Var = new List<string>();
+        public static Stack<string> MethodRunTime_Stack = new Stack<string>();
         public static int i_methodline_end;
         public static string Line = "0";
         public static bool OffSystem = false;

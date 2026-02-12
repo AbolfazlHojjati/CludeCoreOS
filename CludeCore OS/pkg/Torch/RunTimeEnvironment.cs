@@ -156,6 +156,10 @@ namespace Torch
                     break;
                 }
             }
+            if (inMethod == true)
+            {
+                MethodRunTime_Stack.Pop();
+            }
             if (inMethod == false)
             {
                 Core.Exit_Protecol();

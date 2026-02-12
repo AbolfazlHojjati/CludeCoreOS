@@ -183,8 +183,13 @@ namespace Torch
                                     {
                                         codes.Add(method.Args[i] + " = " + args[i]);
                                     }
-                                    codes.AddRange(method.Codes);
-                                    RunTimeEnvironment.Run(codes.Count, codes, true, method.Name.Trim());
+                                    codes.AddRange(method.Codes);                                  
+                                    if (MethodRunTime_Stack.Contains(method.Name.Trim())) { Error.Show(Error.Message.ExecutionTerminatedInfLoop); }
+                                    else
+                                    {
+                                        MethodRunTime_Stack.Push(method.Name.Trim());
+                                        RunTimeEnvironment.Run(codes.Count, codes, true, method.Name.Trim());
+                                    }
                                 }
                                 else
                                 {
@@ -200,8 +205,13 @@ namespace Torch
                     else
                     {
                         if (Is_Value_Empty(match.Groups[2].Value))
-                        {
-                            RunTimeEnvironment.Run(method.Codes.Count, method.Codes, true, method.Name.Trim());
+                        {                            
+                            if (MethodRunTime_Stack.Contains(method.Name.Trim())) { Error.Show(Error.Message.ExecutionTerminatedInfLoop); }
+                            else
+                            {
+                                MethodRunTime_Stack.Push(method.Name.Trim());
+                                RunTimeEnvironment.Run(method.Codes.Count, method.Codes, true, method.Name.Trim());
+                            }
                         }
                         else
                         {
