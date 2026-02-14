@@ -286,6 +286,24 @@ namespace Torch
                 Value = "variable",
                 Return = "string"
             },
+            new HelpEntry // isnum
+            {
+                Name = "isnum",
+                Group = "Convert",
+                Info = "Check If Variable Type Is Num",
+                Syntax = "isnum(value)",
+                Value = "variable",
+                Return = "bool"
+            },
+            new HelpEntry // isbool
+            {
+                Name = "isbool",
+                Group = "Convert",
+                Info = "Check If Variable Type Is Bool",
+                Syntax = "isbool(value)",
+                Value = "variable",
+                Return = "bool"
+            },
             new HelpEntry // string
             {
                 Name = "string",
@@ -772,6 +790,35 @@ num",
                 Syntax = "file.move(value1,value2)",
                 Value = @"string{address}
 string{address}",
+                Return = ""
+            },
+            new HelpEntry // file.addtext
+            {
+                Name = "file.addtext",
+                Group = "File",
+                Info = "Add Text To File",
+                Syntax = "file.addtext(value1,value2)",
+                Value = @"string{address}
+object{text}",
+                Return = ""
+            },
+            new HelpEntry // file.writetext
+            {
+                Name = "file.writetext",
+                Group = "File",
+                Info = "Write Text To File",
+                Syntax = "file.writetext(value1,value2)",
+                Value = @"string{address}
+object{text}",
+                Return = ""
+            },
+            new HelpEntry // file.cleartext
+            {
+                Name = "file.cleartext",
+                Group = "File",
+                Info = "Clear Text Of File",
+                Syntax = "file.cleartext(value1)",
+                Value = @"string{address}",
                 Return = ""
             },
             new HelpEntry // file.exist

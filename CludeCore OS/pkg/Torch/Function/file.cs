@@ -314,6 +314,96 @@ namespace Torch
             }
         }
 
+        public static void file_addtext(string value)
+        {
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); }
+            else
+            {
+                string[] arg = value.Trim().Split(',');
+                if (arg.Length == 2)
+                {
+                    string address = Replace_Variable_With_Value(arg[0].Trim());
+                    arg[1] = Replace_Variable_With_Value(arg[1].Trim());
+                    if (!Is_Value_Empty(address) && !Is_Value_Empty(arg[1]))
+                    {
+                        if (File.Exists(address))
+                        {
+                            File.AppendAllText(address, arg[1]);
+                        }
+                        else
+                        {
+                            Error.Show(Error.Message.FileNotFound);
+                        }
+                    }
+                    else
+                    {
+                        Error.Show(Error.Message.ValueIsEmpty);
+                    }
+                }
+                else
+                {
+                    Error.Show(Error.Message.NotEnoughArgEntered);
+                }
+            }
+        }
+        public static void file_writetext(string value)
+        {
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); }
+            else
+            {
+                string[] arg = value.Trim().Split(',');
+                if (arg.Length == 2)
+                {
+                    string address = Replace_Variable_With_Value(arg[0].Trim());
+                    arg[1] = Replace_Variable_With_Value(arg[1].Trim());
+                    if (!Is_Value_Empty(address) && !Is_Value_Empty(arg[1]))
+                    {
+                        if (File.Exists(address))
+                        {
+                            File.WriteAllText(address, arg[1]);
+                        }
+                        else
+                        {
+                            Error.Show(Error.Message.FileNotFound);
+                        }
+                    }
+                    else
+                    {
+                        Error.Show(Error.Message.ValueIsEmpty);
+                    }
+                }
+                else
+                {
+                    Error.Show(Error.Message.NotEnoughArgEntered);
+                }
+            }
+        }
+
+        public static void file_cleartext(string value)
+        {
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); }
+            else
+            {
+                value = Replace_Variable_With_Value(value.Trim());
+                if (!Is_Value_Empty(value))
+                {
+                    if (File.Exists(value))
+                    {
+                        File.WriteAllText(value, "");
+                    }
+                    else
+                    {
+                        Error.Show(Error.Message.FileNotFound);
+                    }
+                }
+                else
+                {
+                    Error.Show(Error.Message.ValueIsEmpty);
+                }
+            }
+        }
+
+
 
 
     }

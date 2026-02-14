@@ -148,8 +148,70 @@ namespace Torch
                 }
             }
         }
-
-
+        public static string isnum_variable(string value)
+        {
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "false"; }
+            else
+            {
+                if (value.Trim().StartsWith("$"))
+                {
+                    value = value.Substring(1);
+                    if (List_Var.Contains(value.Trim()))
+                    {
+                        if (GetVariableType(value.Trim()) == "num")
+                        {
+                            return "true";
+                        }
+                        else
+                        {
+                            return "false";
+                        }
+                    }
+                    else
+                    {
+                        Error.Show(Error.Message.VariableNotFound);
+                        return "false";
+                    }
+                }
+                else
+                {
+                    Error.Show(Error.Message.EnterVariableForMethod);
+                    return "false";
+                }
+            }
+        }
+        public static string isbool_variable(string value)
+        {
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "false"; }
+            else
+            {
+                if (value.Trim().StartsWith("$"))
+                {
+                    value = value.Substring(1);
+                    if (List_Var.Contains(value.Trim()))
+                    {
+                        if (GetVariableType(value.Trim()) == "bool")
+                        {
+                            return "true";
+                        }
+                        else
+                        {
+                            return "false";
+                        }
+                    }
+                    else
+                    {
+                        Error.Show(Error.Message.VariableNotFound);
+                        return "false";
+                    }
+                }
+                else
+                {
+                    Error.Show(Error.Message.EnterVariableForMethod);
+                    return "false";
+                }
+            }
+        }
 
 
 
