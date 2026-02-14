@@ -32,6 +32,9 @@ namespace CludeCoreOS
                 case "torch":
                     Torch.Core.Start("q.tch");
                     break;
+
+
+
                 case "prompt":
                     Command.prompt();
                     break;
@@ -244,12 +247,17 @@ namespace CludeCoreOS
                     break;
                 //// arg need command                
                 default:
+
+
                     if (input.ToLower().StartsWith("thelp ") == true)///////////////////////////////////////////////////////////////
                     {/////////////////////////////////////
                         string arg = input.Substring(6);
-                        Torch.Help.Show_Method(arg);
+                        Torch.Help.Show_Method(arg);                       
                         check++;
                     }
+
+
+
                     if (input.ToLower().StartsWith("break ") == true) // break
                     {
                         string arg = input.Substring(6);
