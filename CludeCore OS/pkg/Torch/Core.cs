@@ -22,7 +22,7 @@ namespace Torch
         public static bool color_fg_is_random = false;
         public static bool color_bg_is_random = false;
 
-        public static void Start(string filename)
+        public static void Start(string filename, bool startup)
         {
             OffSystem = false;
             Line = "0";
@@ -31,23 +31,107 @@ namespace Torch
             color_bg_value = "not";
             color_fg_is_random = false;
             color_bg_is_random = false;
-            if (File.Exists(Kernel.Address + filename.Trim()))
+            string address = "";
+            if (startup == true)
             {
-                if (filename.Trim().EndsWith(Extention))
-                {
-                    List<string> code = new List<string>();
-                    code.AddRange(File.ReadAllLines(Kernel.Address + filename.Trim()));
-                    RunTimeEnvironment.BeforRun(code.Count, code, false, filename.Trim(),false);
-                }
-                else
-                {
-                    Error.Show(Error.Message.FormatNotSupported);
-                }
+                address = Kernel.breakrc_Address;
+                filename = "breakrc.tch";
             }
             else
             {
-                Error.Show(Error.Message.FileNotFound);
+                address = Kernel.Address + filename.Trim();
             }
+            string[] args = filename.Trim().Split(' ');
+            if (args.Length == 1)
+            {
+                if (File.Exists(address))
+                {
+                    if (filename.Trim().EndsWith(Extention))
+                    {
+                        List<string> code = new List<string>();
+                        code.AddRange(File.ReadAllLines(address));
+                        RunTimeEnvironment.BeforRun(code.Count, code, false, filename.Trim(), false);
+                    }
+                    else
+                    {
+                        Error.Show(Error.Message.FormatNotSupported);
+                    }
+                }
+                else
+                {
+                    Error.Show(Error.Message.FileNotFound);
+                }
+            }
+            else if (args.Length == 2)
+            {
+                if (args[0].Trim().ToLower() == "help")
+                {
+                    switch (args[1].Trim().ToLower())
+                    {
+                        default:
+                            Help.Show_Method(args[1].Trim().ToLower());
+                            break;
+                        case "byname":
+                            Help.Show_All_Method_ByName();
+                            break;
+                        case "bygroup":
+                            Help.Show_All_Method_ByGroup();
+                            break;
+                    }
+                }
+                else if (args[0].Trim().ToLower() == "startup")
+                {
+
+                    if (File.Exists(Kernel.Address + args[1].Trim()))
+                    {
+                        if (args[1].Trim().EndsWith(Extention))
+                        {
+                            File.WriteAllText(breakrc_Address, "");
+                            List<string> text = new List<string>();
+                            text.AddRange(File.ReadAllLines(Kernel.Address + args[1].Trim()));
+                            int length = text.Count;
+                            for (int i = 0; i < length; i++)
+                            {
+                                File.AppendAllText(breakrc_Address, text[i] + Environment.NewLine);
+                            }
+                        }
+                        else
+                        {
+                            Error.Show(Error.Message.FormatNotSupported);
+                        }
+
+                    }
+                    else
+                    {
+                        Error.Show(Error.Message.FileNotFound);
+                    }
+                }
+                else
+                {
+                    CludeCoreOS.Error.BadUsage("Torch");
+                }               
+            }
+            else
+            {
+                CludeCoreOS.Error.BadUsage("Torch");
+            }
+        }
+
+        public static void Startup_Load()
+        {
+            if (File.Exists(breakrc_Address))
+            {
+                Torch.Core.Start(Kernel.breakrc_Address,true);
+                Kernel.Result = "";
+            }
+            else
+            {
+                CludeCoreOS.Error.FileNotFound(breakrc_Address);
+            }
+        }
+        public static void Idle()
+        {
+            Console.WriteLine("Torch Programing Language v{0} For CludeCore Release In 2026/6/1.", Kernel.Torch_Version);
         }
         public static void Use(string address, bool scan)
         {
@@ -64,11 +148,11 @@ namespace Torch
                         FileInfo info = new FileInfo(address);
                         if (scan == true)
                         {
-                            RunTimeEnvironment.BeforRun(code.Count, code, true, info.Name.Trim(), true);
+                            RunTimeEnvironment.BeforRun(code.Count, code, false, info.Name.Trim(), true);
                         }
                         else
                         {
-                            RunTimeEnvironment.Run(code.Count, code, true, info.Name.Trim());
+                            RunTimeEnvironment.Run(code.Count, code, false, info.Name.Trim());
                         }
                     }
                     else

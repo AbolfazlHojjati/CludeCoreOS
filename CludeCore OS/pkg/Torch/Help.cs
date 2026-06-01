@@ -15,7 +15,7 @@ namespace Torch
     }
     public class Help : Core
     {
-        public static void Show_All_Method_Name()
+        public static void Show_All_Method_ByName()
         {
             string line = "";
             for (int i = 0; i < Console.WindowWidth; i++)

@@ -205,16 +205,7 @@ namespace Break_Language
                 Error.enter_name();
             }
         }
-        public static void SaveAsStartup()
-        {
-            Build();
-            File.WriteAllText(CludeCoreOS.Kernel.breakrc_Address, "");
-            int num = save.Count();
-            for (int i = 0; i < num; i++)
-            {
-                File.AppendAllText(CludeCoreOS.Kernel.breakrc_Address , save[i] + Environment.NewLine);
-            }
-        }
+
 
     }   
 }

@@ -12,6 +12,9 @@ namespace CludeCoreOS
             switch(command.Trim().ToLower())
             {
                 #region command
+                case "torch":
+                    help_torch();
+                    break;
                 case "devlist":
                     help_devlist();
                     break;
@@ -319,8 +322,9 @@ snap        Project Manager For Break Language
 tag         Change CludeCore Windows Tag
 time        Show System Time
 timer       Timer By Second
-touch       Create File
 top         Monitoring System Process
+torch       Run Torch Language Project
+touch       Create File
 tput        Does Work According Var
 uname       Show System Kernel Name
 unzip       Extract Zip File
@@ -1343,10 +1347,6 @@ zip         Zip A Folder Or File");
             Console.WriteLine("*          .change.line.char.default         *");
             Console.WriteLine("*          .change.draw.char.default         *");
             Console.WriteLine("*          .change.random.range.default      *");
-            Console.WriteLine("*          .save.tostartup                   *");
-            Console.WriteLine("*                                            *");
-            Console.WriteLine("* Startup: Run Break Before System Boot      *");
-            Console.WriteLine("*          Automaticly Change breakrc File   *");
             Console.WriteLine("*                                            *");
             Console.WriteLine("* Option: .help.command                      *");
             Console.WriteLine("*                                            *");
@@ -1370,13 +1370,8 @@ zip         Zip A Folder Or File");
             Console.WriteLine("*                                            *");
             Console.WriteLine("* Usage2: ;<filename>                        *");
             Console.WriteLine("*                                            *");
-            Console.WriteLine("* Usage3: break tostartup <filename>         *");
-            Console.WriteLine("*                                            *");
             Console.WriteLine("* Info: Break Is A Shell And Programing      *");
             Console.WriteLine("*       Language On CludeCore                *");
-            Console.WriteLine("*                                            *");
-            Console.WriteLine("* Startup: Run Break Before System Boot      *");
-            Console.WriteLine("*          Automaticly Change breakrc File   *");
             Console.WriteLine("*                                            *");
             Console.WriteLine("* Work: Run Break Language Project           *");
             Console.WriteLine("*                                            *");
@@ -1389,7 +1384,40 @@ zip         Zip A Folder Or File");
             Console.WriteLine("**********************************************");
         }
 
+        public static void help_torch()
+        {
 
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: Torch                                *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage1: torch <filename>                   *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage2: ;<filename>                        *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage3: torch startup <filename>           *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage4: torch help <methodname>            *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage5: torch help byname                  *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage6: torch help bygroup                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Info: Torch Is Programing Language On      *");
+            Console.WriteLine("*       CludeCore                            *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Startup: Run Torch Script Before System    *");
+            Console.WriteLine("*          Boot                              *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Run Torch Language Project           *");
+            Console.WriteLine("*                                            *");
+            string space = "";
+            for (int i = 1; i <= 34 - Torch_Version.Length; i++)
+            {
+                space += " ";
+            }
+            Console.WriteLine("* Version: {0}{1}*", Torch_Version, space);
+            Console.WriteLine("**********************************************");
+        }
 
 
 

@@ -29,17 +29,14 @@ namespace CludeCoreOS
             {
                 //// default command
 
-                case "torch":
-                    Torch.Core.Start("q.tch");
-                    break;
-
-
-
                 case "prompt":
                     Command.prompt();
                     break;
                 case "pwd":
                     Command.pwd();
+                    break;
+                case "torch":
+                    Torch.Core.Idle();
                     break;
                 case "clear":
                     Command.clear();
@@ -247,27 +244,22 @@ namespace CludeCoreOS
                     break;
                 //// arg need command                
                 default:
-
-
-                    if (input.ToLower().StartsWith("thelp ") == true)///////////////////////////////////////////////////////////////
-                    {/////////////////////////////////////
-                        string arg = input.Substring(6);
-                        Torch.Help.Show_Method(arg);                       
-                        check++;
-                    }
-
-
-
                     if (input.ToLower().StartsWith("break ") == true) // break
                     {
                         string arg = input.Substring(6);
                         Kernel.Break_Language_Load(arg);
                         check++;
                     }
-                    if (input.ToLower().StartsWith(";") == true) // break
+                    if (input.ToLower().StartsWith("torch ") == true) // torch
+                    {
+                        string arg = input.Substring(6);
+                        Torch.Core.Start(arg,false);
+                        check++;
+                    }
+                    if (input.ToLower().StartsWith(";") == true) // torch
                     {
                         string arg = input.Substring(1);
-                        Kernel.Break_Language_Load(arg);
+                        Torch.Core.Start(arg,false);
                         check++;
                     }
                     if (input.ToLower().StartsWith("echo ") == true) // echo

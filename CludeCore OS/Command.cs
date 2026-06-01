@@ -437,6 +437,9 @@ namespace CludeCoreOS
                     switch (command)
                     {
                         #region command arg
+                        case "torch":
+                            Torch.Core.Start(currentArg,false);
+                            break;
                         case "wssv":
                             wssv(currentArg);
                             break;

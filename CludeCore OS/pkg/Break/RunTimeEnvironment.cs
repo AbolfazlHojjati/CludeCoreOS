@@ -395,17 +395,9 @@ namespace Break_Language
             }
         }
 
-        public static void Load(string filename,string mode)
+        public static void Load(string filename)
         {
-            string address = "";
-            if (mode == "startup")
-            {
-                address = CludeCoreOS.Kernel.breakrc_Address;
-            }
-            else
-            {
-                address = CludeCoreOS.Kernel.Address + filename;
-            }
+            string address = CludeCoreOS.Kernel.Address + filename;
             string check = File.ReadAllText(address);
             if (check != "")
             {

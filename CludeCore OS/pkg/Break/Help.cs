@@ -1139,7 +1139,6 @@ namespace Break_Language
             Console.WriteLine("* .load                          load project without saving file                               *");
             Console.WriteLine("* .new                           create new project                                             *");
             Console.WriteLine("* .save                          save project to break file                                     *");
-            Console.WriteLine("* .save.tostart                  run break before system boot automaticly, change breakrc file  *");
             Console.WriteLine("* .exit                          exit from snap                                                 *");
             Console.WriteLine("* .help                          show main help of break                                        *");
             Console.WriteLine("* .help.[Command]                show more info about command                                   *");

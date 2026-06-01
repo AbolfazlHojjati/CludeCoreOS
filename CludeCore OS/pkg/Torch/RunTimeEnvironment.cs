@@ -18,7 +18,7 @@ namespace Torch
                         function_class.color_fg_set();
 
                         //loop here/////////////////////////////////////////
-                        Core.Line = (i+1).ToString()+"]["+program_name;
+                        Core.Line = (i + 1).ToString() + "][" + program_name;
                         //loop here/////////////////////////////////////////
 
                         string input = code[i].TrimStart();
@@ -148,7 +148,7 @@ namespace Torch
                     {
                         i = max_length;
                         Core.Exit_Protecol();
-                        break;                       
+                        break;
                     }
                 }
                 catch (Exception ex)

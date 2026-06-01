@@ -14,6 +14,7 @@ namespace CludeCoreOS
     public class Kernel
     { 
         public const string CludeCore_Version = "1.3";
+        public const string Torch_Version = "0.9";
         public const string Break_Version = "1.6.5";
         public const string Patch_Version = "23";
 
@@ -40,7 +41,7 @@ namespace CludeCoreOS
         public static string Default_Address = @"D:\CludeCore\";
         public static string Home_Address = Default_Address + @"Home\";
         public static string etc_Address = Default_Address + @"etc\";
-        public static string breakrc_Address = etc_Address + @"breakrc.brk";
+        public static string breakrc_Address = etc_Address + @"breakrc.tch";
         public static string Registry_Address = etc_Address + @"Registry\";
         private static string Android_Address = @"/storage/emulated/0/download/CludeCore/";
         public static string CludeOS_Address = etc_Address + @"CludeOS_Storage\";
@@ -71,7 +72,7 @@ namespace CludeCoreOS
         public static string[] Command_List = new string[]
         {
             "exit", "time", "date", "echo", "prompt", "color", "cd", "pwd", "clear", "ls", "hello", "version" , "ip", "tag", "beep", "paste", "wget","nslookup",
-             "uname", "whoami", "break", "reboot", "history", "cal", "uptime", "cboot", "touch", "copy", "figlet", "remove", "removedir", "chdrive", "dns",
+             "uname", "whoami", "break", "reboot", "history", "cal", "uptime", "cboot", "touch", "copy", "figlet", "remove", "removedir", "chdrive", "dns", "torch",
                "math", "count", "rename", "makedir", "ishere", "read", "random", "space", "spell", "reverse", "timer", "move", "registry", "loop","kill", "devlist",
                "sleep", "run", "web", "notepad", "ping", "pipe","brix","help","info", "cs", "tput", "snap", "renamedir", "grep", "zip" , "unzip","top","wssv",
         };
@@ -101,13 +102,13 @@ namespace CludeCoreOS
                 isDownloading = false;
                 Console.WriteLine();
                 Security.RealTime_Scan_Repair();
+                Break_Language.SetUp.new_program_set();
                 Registry_Create();
                 Registry_OneTime_Load();
                 Registry_Load();
-                Break_Language.SetUp.new_program_set();
                 if (startup_switch == "on")
                 {
-                    Break_Language_StartUp_Load();
+                    Torch.Core.Startup_Load();
                 }
                 if (boot_into_clude_switch == "off")
                 {
@@ -830,109 +831,56 @@ namespace CludeCoreOS
         public static void Break_Language_Load(string filename)
         {
             filename = filename.Trim();
-            string[] arg = filename.Split(' ');
-            if (arg.Length == 1)
+            if (File.Exists(Address + filename))
             {
-                if (File.Exists(Address + filename))
+                if (filename.EndsWith(".brk"))
                 {
-                    if (filename.EndsWith(".brk"))
+                    if (high_security_switch == "on")
                     {
-                        if (high_security_switch == "on")
+                        string scan = Security.CS_Break_Scan(Address + filename);
+                        string[] parts = scan.Split('|');
+                        if (parts.Length == 1)
                         {
-                            string scan = Security.CS_Break_Scan(Address + filename);
-                            string[] parts = scan.Split('|');
-                            if(parts.Length == 1)
-                            {
-                                Break_Language.RunTimeEnvironment.Load(filename, "basic");
-                            }
-                            else if (parts.Length == 2)
-                            {                                
-                                string text = parts[1];
-                                text = text.Trim();
-                                int index = text.Trim().LastIndexOf(",");
-                                text = text.Remove(index);
-                                text += ".";
-                                switch (ColorCH)
-                                {
-                                    case "red":
-                                        Console.ForegroundColor = ConsoleColor.DarkRed;
-                                        break;
-                                    default:
-                                        Console.ForegroundColor = ConsoleColor.Red;
-                                        break;
-                                }
-                                Console.Write(" CludeCore: Cant Load This Break File When High Security Mode Is On Because This File Is Dangerous: Can " + text);
-                                Console.WriteLine();
-                                Console.WriteLine();
-                                Console.ForegroundColor = ConsoleColor.White;
-                            }
+                            Break_Language.RunTimeEnvironment.Load(filename);
                         }
-                        else
+                        else if (parts.Length == 2)
                         {
-                            Break_Language.RunTimeEnvironment.Load(filename, "basic");
+                            string text = parts[1];
+                            text = text.Trim();
+                            int index = text.Trim().LastIndexOf(",");
+                            text = text.Remove(index);
+                            text += ".";
+                            switch (ColorCH)
+                            {
+                                case "red":
+                                    Console.ForegroundColor = ConsoleColor.DarkRed;
+                                    break;
+                                default:
+                                    Console.ForegroundColor = ConsoleColor.Red;
+                                    break;
+                            }
+                            Console.Write(" CludeCore: Cant Load This Break File When High Security Mode Is On Because This File Is Dangerous: Can " + text);
+                            Console.WriteLine();
+                            Console.WriteLine();
+                            Console.ForegroundColor = ConsoleColor.White;
                         }
                     }
                     else
                     {
-                        Error.FormatNotSupported();
-                    }
-
-                }
-                else
-                {
-                    Error.FileNotFound(filename);
-                }
-            }           
-            else if (arg.Length == 2)
-            {
-                if (arg[0].ToLower() == "tostartup")
-                {
-                    if (File.Exists(Address + arg[1].Trim()))
-                    {
-                        if (arg[1].Trim().EndsWith(".brk"))
-                        {
-                            File.WriteAllText(breakrc_Address, "");
-                            List<string> text = new List<string>();
-                            text.AddRange(File.ReadAllLines(Address + arg[1].Trim()));
-                            int length = text.Count();
-                            for (int i = 0; i < length; i++)
-                            {
-                                File.AppendAllText(breakrc_Address, text[i] + Environment.NewLine);
-                            }
-                        }
-                        else
-                        {
-                            Error.FormatNotSupported();
-                        }
-
-                    }
-                    else
-                    {
-                        Error.FileNotFound(arg[1].Trim());
+                        Break_Language.RunTimeEnvironment.Load(filename);
                     }
                 }
                 else
                 {
-                    Error.BadUsage("break");
+                    Error.FormatNotSupported();
                 }
+
             }
             else
             {
-                Error.BadUsage("break");
+                Error.FileNotFound(filename);
             }
-        }
-        public static void Break_Language_StartUp_Load()
-        {           
-            if (File.Exists(breakrc_Address))
-            {
-                Break_Language.RunTimeEnvironment.Load("breakrc.brk","startup");
-                Kernel.Result = "";
-            }
-            else
-            {
-                Error.FileNotFound(breakrc_Address);
-            }
-        }
+        }      
 #endregion
         #region Random Colors System
         public static void prompt_color_random_system()
@@ -1353,6 +1301,9 @@ namespace CludeCoreOS
                 switch (command.Trim().ToLower())
                 {
                     #region command
+                    case "torch":
+                        Torch.Core.Start(Result,false);
+                        break;
                     case "wssv":
                         Command.wssv(Result);
                         break;
@@ -1696,6 +1647,9 @@ namespace CludeCoreOS
             switch (name.Trim().ToLower())
             {
                 #region command
+                case "torch":
+                    text += "v" + Torch_Version;
+                    break;
                 case "devlist":
                     text += "v" + ver_devlist;
                     break;

@@ -732,9 +732,6 @@ namespace Break_Language
                 case ".save":
                     Save.SaveToFile();
                     break;
-                case ".save.tostartup":
-                    Save.SaveAsStartup();
-                    break;
                 case ".help":
                     Help.help_text();
                     break;
