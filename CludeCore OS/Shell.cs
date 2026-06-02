@@ -100,7 +100,7 @@ namespace CludeCoreOS
                     Kernel.Break_Language_Edit();
                     break;
                 case "cboot":
-                    Kernel.CBoot_Page1();
+                    Kernel.cboot("CludeCoreOS");
                     break;
                 case "cs":
                     Security.CS_menu();

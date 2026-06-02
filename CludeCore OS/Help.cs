@@ -271,7 +271,7 @@ namespace CludeCoreOS
 break       Run Break Language Project
 brix        Create New File For Edit
 cal         Show Today Calender
-cboot       Boot Other Clude OS
+cboot       Boot To Clude OS
 cd          Change System Working Directory
 chdrive     Change System Working Drive
 clear       Clear Screen
@@ -1267,7 +1267,7 @@ zip         Zip A Folder Or File");
             Console.WriteLine("*                                            *");
             Console.WriteLine("* Usage: cboot                               *");
             Console.WriteLine("*                                            *");
-            Console.WriteLine("* Work: Boot Other Clude OS                  *");
+            Console.WriteLine("* Work: Boot To Clude OS                     *");
             Console.WriteLine("*                                            *");
             Console.WriteLine("* Version: {0}                               *", ver_cboot);
             Console.WriteLine("**********************************************");

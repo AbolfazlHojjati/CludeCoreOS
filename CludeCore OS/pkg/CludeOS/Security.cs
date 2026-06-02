@@ -41,6 +41,7 @@ namespace Security
                 Console.WriteLine();
                 Console.WriteLine("CS Security");
                 Console.ReadKey();
+                Environment.Exit(0);
             }
             else
             {

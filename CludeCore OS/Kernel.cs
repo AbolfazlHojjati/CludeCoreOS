@@ -40,11 +40,11 @@ namespace CludeCoreOS
         public static string Address;
         public static string Default_Address = @"D:\CludeCore\";
         public static string Home_Address = Default_Address + @"Home\";
-        public static string etc_Address = Default_Address + @"etc\";
-        public static string breakrc_Address = etc_Address + @"breakrc.tch";
-        public static string Registry_Address = etc_Address + @"Registry\";
+        public static string Core_Address = Default_Address + @"Core\";
+        public static string breakrc_Address = Core_Address + @"breakrc.tch";
+        public static string Registry_Address = Core_Address + @"Registry\";
         private static string Android_Address = @"/storage/emulated/0/download/CludeCore/";
-        public static string CludeOS_Address = etc_Address + @"CludeOS_Storage\";
+        public static string CludeOS_Address = Core_Address + @"CludeOS_Storage\";
         public static bool on_off;
 
         public static int Screen_w;
@@ -63,7 +63,7 @@ namespace CludeCoreOS
 
         public static string char_word = "qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM";
         public static string char_number = "0123456789";
-        public static string char_symbol = "add more";///////////////////////////////
+        public static string char_symbol = "`~!@#$%^&*()-_=+[]{}|;:',.<>/?";
 
         public static bool Color_Is_Random;
         public static string ColorCH;
@@ -134,7 +134,7 @@ namespace CludeCoreOS
         public const string ver_echo = "2.3";
         public const string ver_prompt = "1.7";
         public const string ver_color = "1.1";
-        public const string ver_cd = "1.1";
+        public const string ver_cd = "1.2";
         public const string ver_pwd = "1.0";
         public const string ver_clear = "1.0";
         public const string ver_ls = "1.3";
@@ -150,7 +150,7 @@ namespace CludeCoreOS
         public const string ver_history = "1.2";
         public const string ver_cal = "1.2.AI";
         public const string ver_uptime = "1.0.AI";
-        public const string ver_cboot = "1.4";
+        public const string ver_cboot = "1.5";
         public const string ver_touch = "1.4";
         public const string ver_copy = "1.2";
         public const string ver_figlet = "1.2";
@@ -163,7 +163,7 @@ namespace CludeCoreOS
         public const string ver_makedir = "1.1";
         public const string ver_ishere = "1.1";
         public const string ver_read = "1.8";
-        public const string ver_random = "1.5";
+        public const string ver_random = "1.6";
         public const string ver_space = "1.1";
         public const string ver_spell = "1.1";
         public const string ver_reverse = "1.0";
@@ -1921,168 +1921,19 @@ namespace CludeCoreOS
         #endregion
         #region cboot 
 
-        public static void CBoot_Page1()
+        public static void cboot(string os)
         {
-            on_off = false;
-            Console.Clear();
-            Console.ResetColor();
-            Console.ForegroundColor = ConsoleColor.Black;
-            Console.BackgroundColor = ConsoleColor.White;
-            if (Console.WindowWidth == 211)
+            if (os == "cludeos")
             {
-                Console.Write("                                                                                                     CBoot                                                                                                         ");
-            }
-            else
-            {
-                string space1 = "";
-                for (int i = 1; i <= (int)(Console.WindowWidth / 2); i++)
-                {
-                    space1 += " ";
-                }
-                string space2 = "";
-                for (int i = 1; i <= (int)(Console.WindowWidth / 2) - 5; i++)
-                {
-                    space2 += " ";
-                }
-                Console.Write(space1 + "CBoot" + space2);
-
-            }
-            Console.ResetColor();
-            Console.WriteLine();
-            Console.WriteLine();
-            Console.WriteLine();
-            Console.WriteLine();
-            Console.WriteLine();
-            Console.ForegroundColor = ConsoleColor.Black;
-            Console.BackgroundColor = ConsoleColor.White;
-            string[] check = Security.Scan_Resources();
-            if (check.Length == 0)
-            {
-                Console.WriteLine(" *CludeCore OS");
-            }
-            else
-            {
-                Console.Write(" *CludeCore OS");
-                Console.ResetColor();
-                Console.Write(" *Need To Repair.");
-                Console.WriteLine();
-            }
-            Console.ResetColor();
-            if (Directory.Exists(CludeOS_Alpha.Kernel.storage_address))
-            {
-                Console.WriteLine("  Clude OS");
-            }
-            else
-            {
-                Console.WriteLine("  Clude OS *Need To Repair.");
-            }
-            for (sbyte i = 0; i <= 37; i++)
-            {
-                Console.WriteLine();
-            }
-            CBoot_Text();
-            Console.SetCursorPosition(0, 0);
-            Console.CursorVisible = false;
-            string input = Console.ReadKey().Key.ToString().Trim();
-            if (input == ConsoleKey.Enter.ToString())
-            {
-                Console.CursorVisible = true;
                 reg_def_boot_into_clude();
                 CludeCoreOS.Kernel.Reboot();
             }
-            if (input == ConsoleKey.DownArrow.ToString())
-            {
-                Kernel.CBoot_Page2();
-            }
-            if (input != ConsoleKey.Enter.ToString() || input != ConsoleKey.DownArrow.ToString())
-            {
-                Kernel.CBoot_Page1();
-            }
-        }
-        public static void CBoot_Page2()
-        {
-            on_off = false;
-            Console.Clear();
-            Console.ResetColor();
-            Console.ForegroundColor = ConsoleColor.Black;
-            Console.BackgroundColor = ConsoleColor.White;
-            if (Console.WindowWidth == 211)
-            {
-                Console.Write("                                                                                                     CBoot                                                                                                         ");
-            }
             else
             {
-                string space1 = "";
-                for (int i = 1; i <= (int)(Console.WindowWidth / 2); i++)
-                {
-                    space1 += " ";
-                }
-                string space2 = "";
-                for (int i = 1; i <= (int)(Console.WindowWidth / 2) - 5; i++)
-                {
-                    space2 += " ";
-                }
-                Console.Write(space1 + "CBoot" + space2);
-            }
-            Console.ResetColor();
-            Console.WriteLine();
-            Console.WriteLine();
-            Console.WriteLine();
-            Console.WriteLine();
-            Console.WriteLine();
-            string[] check = Security.Scan_Resources();
-            if (check.Length == 0)
-            {
-                Console.WriteLine("  CludeCore OS");
-            }
-            else
-            {
-                Console.WriteLine("  CludeCore OS *Need To Repair.");
-            }
-            if (Directory.Exists(CludeOS_Alpha.Kernel.storage_address))
-            {
-                Console.ForegroundColor = ConsoleColor.Black;
-                Console.BackgroundColor = ConsoleColor.White;
-                Console.WriteLine(" *Clude OS");
-            }
-            else
-            {
-                Console.ForegroundColor = ConsoleColor.Black;
-                Console.BackgroundColor = ConsoleColor.White;
-                Console.Write(" *Clude OS");
-                Console.ResetColor();
-                Console.Write(" *Need To Repair.");
-                Console.WriteLine();
-            }
-            Console.ResetColor();
-            for (sbyte i = 0; i <= 37; i++)
-            {
-                Console.WriteLine();
-            }
-            CBoot_Text();
-            Console.SetCursorPosition(0, 0);
-            Console.CursorVisible = false;
-            string input = Console.ReadKey().Key.ToString().Trim();
-            if (input == ConsoleKey.Enter.ToString())
-            {
-                Console.CursorVisible = true;
                 CludeOS_Alpha.Kernel.Reboot();
             }
-            if (input == ConsoleKey.UpArrow.ToString())
-            {
-                Kernel.CBoot_Page1();
-            }
-            if (input != ConsoleKey.Enter.ToString() || input != ConsoleKey.UpArrow.ToString())
-            {
-                Kernel.CBoot_Page2();
-            }
         }
-        private static void CBoot_Text()
-        {
-            Console.WriteLine("                                                                           Use The Arrow Keys To Select Which Entry Is Highlighted.");
-            Console.WriteLine("                                                                           Press 'Enter' To Boot The Selected OS.");
-        }
-
+        
         #endregion
         
 

@@ -2,7 +2,6 @@
 using Shell;       //Break Shell
 using Helps;       //Help,MoreHelps
 using Home_Clear;  //Home,Clear
-using ShortCut;    //ShortCut
 using Security;    //CS Security
 using Version_Info;//Vereion,Version Note
 using Error;       //Errors,Did
@@ -46,8 +45,8 @@ public class Commands
     public static string colorCH = "white";
     public static string prompt_color = "white";
     public static string CludeOS_Version = "2.5";
-    public static string Patch_Version = "6.5";
-    public static string Shell_Version = "3.1";
+    public static string Patch_Version = "6.6";
+    public static string Shell_Version = "3.2";
     public static string Security_Version = "1.3.2";
    
 
@@ -1098,16 +1097,7 @@ public class Commands
         Console.WriteLine("    Not Save Data To Your Personal Data.");
         Shell.Shell.Break();
     }
-    public static void ShortcutOpened()
-    {
-        ++count;
-        history.Add(" -ShortCut");
-        Console.WriteLine();
-        Console.ForegroundColor = ConsoleColor.Gray;
-        Console.WriteLine(" You Now In ShortCut!");
-        Console.ForegroundColor = ConsoleColor.White;
-        ShortCut.ShortCut.Shortcut();
-    }
+ 
     public static void Math_Power()
     {
         ++count;

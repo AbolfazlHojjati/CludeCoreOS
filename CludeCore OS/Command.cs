@@ -7,6 +7,7 @@ using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using System.Diagnostics;
 using System.Data;
+using System.Linq;
 using System.Collections.Generic;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -390,11 +391,11 @@ namespace CludeCoreOS
             }
             if (text.Trim().ToLower().Contains("$historypath"))
             {
-                text = text.Replace("$historypath", etc_Address + "history.txt");
+                text = text.Replace("$historypath", Core_Address + "history.txt");
             }
             if (text.Trim().ToLower().Contains("$errorpath"))
             {
-                text = text.Replace("$errorpath", etc_Address + "error.txt");
+                text = text.Replace("$errorpath", Core_Address + "error.txt");
             }
             if (text.Trim().ToLower().Contains("$az"))
             {
@@ -929,10 +930,10 @@ namespace CludeCoreOS
         {
             int i = 1;
             string text = "";
-            File.WriteAllText(etc_Address + "history.txt", "");
+            File.WriteAllText(Core_Address + "history.txt", "");
             foreach (var item in History)
             {
-                File.AppendAllText(etc_Address + "history.txt", i + " -" + item + Environment.NewLine);
+                File.AppendAllText(Core_Address + "history.txt", i + " -" + item + Environment.NewLine);
                 text += item + Environment.NewLine;
                 i++;
             }
@@ -1067,38 +1068,43 @@ namespace CludeCoreOS
             History.Add("cd");
             if (path.Trim() == "..")
             {
-                try
+                DirectoryInfo info = new DirectoryInfo(Address);
+                string address = Address.Remove(Address.LastIndexOf(info.Name));
+                if (Directory.Exists(address))
                 {
-                    int id1 = Address.Length;
-                    Address = Address.Remove(id1 - 1);
-                    int id2 = Address.LastIndexOf(@"\");
-                    Address = Address.Remove(id2);
-                    Address = Address + @"\";
-                    Result = Address;
+                    Address = address;
                 }
-                catch (ArgumentOutOfRangeException)
+                else
                 {
                     Error.DirectoryAccess();
-                    Address = Address + @"\";
+                    Address = info.Root.ToString();
                 }
+                Result = Address;
             }
             else if (path.Trim().ToLower() == "$desktop")
             {
-                Address = @"C:\Users\"+ Environment.UserName +@"\Desktop\";
+                Address = @"C:\Users\" + Environment.UserName + @"\Desktop\";
                 Result = Address;
             }
-            else 
+            else
             {
-                if (Directory.Exists(Address + path.Trim()))
+                DirectoryInfo info = new DirectoryInfo(Address + path.Trim());
+                if (Directory.Exists(info.FullName))
                 {
-                    Address = Address + path.Trim() + @"\";
+                    if (info.FullName.EndsWith(@"\"))
+                    {
+                        Address = info.FullName;
+                    }
+                    else
+                    {
+                        Address = info.FullName + @"\";
+                    }
                     Result = Address;
                 }
                 else
                 {
-                    Error.DirectoryNotFound(path.Trim());
+                    Error.DirectoryNotFound(info.Name);
                 }
-
             }
         }
         public static void cd()
@@ -2937,176 +2943,24 @@ namespace CludeCoreOS
             input = input.Trim().ToLower();
             try
             {
-                string text = "";
-                uint range = Convert.ToUInt32(input);
-                Random rnd = new Random();
-                for (int i = 0; i < range; i++)
+                int range = Convert.ToInt32(input);
+                if (range >= 1)
                 {
-                    sbyte number = Convert.ToSByte(rnd.Next(52));
-                    switch (number)
+                    Random rnd = new Random();
+                    StringBuilder sb = new StringBuilder();
+                    int num;
+                    for (int i = 0; i < range; i++)
                     {
-                        #region text
-                        case 0:
-                            text += "A";
-                            break;
-                        case 1:
-                            text += "Q";
-                            break;
-                        case 2:
-                            text += "W";
-                            break;
-                        case 3:
-                            text += "E";
-                            break;
-                        case 4:
-                            text += "R";
-                            break;
-                        case 5:
-                            text += "T";
-                            break;
-                        case 6:
-                            text += "Y";
-                            break;
-                        case 7:
-                            text += "U";
-                            break;
-                        case 8:
-                            text += "I";
-                            break;
-                        case 9:
-                            text += "O";
-                            break;
-                        case 10:
-                            text += "P";
-                            break;
-                        case 11:
-                            text += "S";
-                            break;
-                        case 12:
-                            text += "D";
-                            break;
-                        case 13:
-                            text += "F";
-                            break;
-                        case 14:
-                            text += "G";
-                            break;
-                        case 15:
-                            text += "H";
-                            break;
-                        case 16:
-                            text += "J";
-                            break;
-                        case 17:
-                            text += "K";
-                            break;
-                        case 18:
-                            text += "L";
-                            break;
-                        case 19:
-                            text += "Z";
-                            break;
-                        case 20:
-                            text += "X";
-                            break;
-                        case 21:
-                            text += "C";
-                            break;
-                        case 22:
-                            text += "V";
-                            break;
-                        case 23:
-                            text += "B";
-                            break;
-                        case 24:
-                            text += "N";
-                            break;
-                        case 25:
-                            text += "M";
-                            break;
-                        case 26:
-                            text += "a";
-                            break;
-                        case 27:
-                            text += "q";
-                            break;
-                        case 28:
-                            text += "w";
-                            break;
-                        case 29:
-                            text += "e";
-                            break;
-                        case 30:
-                            text += "r";
-                            break;
-                        case 31:
-                            text += "t";
-                            break;
-                        case 32:
-                            text += "y";
-                            break;
-                        case 33:
-                            text += "u";
-                            break;
-                        case 34:
-                            text += "i";
-                            break;
-                        case 35:
-                            text += "o";
-                            break;
-                        case 36:
-                            text += "p";
-                            break;
-                        case 37:
-                            text += "s";
-                            break;
-                        case 38:
-                            text += "d";
-                            break;
-                        case 39:
-                            text += "f";
-                            break;
-                        case 40:
-                            text += "g";
-                            break;
-                        case 41:
-                            text += "h";
-                            break;
-                        case 42:
-                            text += "j";
-                            break;
-                        case 43:
-                            text += "k";
-                            break;
-                        case 44:
-                            text += "l";
-                            break;
-                        case 45:
-                            text += "z";
-                            break;
-                        case 46:
-                            text += "x";
-                            break;
-                        case 47:
-                            text += "c";
-                            break;
-                        case 48:
-                            text += "v";
-                            break;
-                        case 49:
-                            text += "b";
-                            break;
-                        case 50:
-                            text += "n";
-                            break;
-                        case 51:
-                            text += "m";
-                            break;
-                            #endregion
+                        num = rnd.Next(0, Kernel.char_word.Length);
+                        sb.Append(Kernel.char_word[num]);
                     }
+                    Console.WriteLine(sb.ToString());                  
+                    Result = sb.ToString();
                 }
-                Console.WriteLine(text);
-                Result = text;
+                else
+                {
+                    Error.NumberNotLimited();
+                }
             }
             catch (FormatException)
             {
@@ -3126,50 +2980,28 @@ namespace CludeCoreOS
             {
                 try
                 {
-                    string text = "";
-                    uint range = Convert.ToUInt32(input);
-                    Random rnd = new Random();
-                    for (int i = 0; i < range; i++)
+                    int range = Convert.ToInt32(input);
+                    if (range >= 1)
                     {
-                        sbyte number = Convert.ToSByte(rnd.Next(10));
-                        switch (number)
+                        Random rnd = new Random();
+                        StringBuilder sb = new StringBuilder();
+                        int num;
+                        for (int i = 0; i < range; i++)
                         {
-                            #region number
-                            case 0:
-                                text += "1";
-                                break;
-                            case 1:
-                                text += "2";
-                                break;
-                            case 2:
-                                text += "3";
-                                break;
-                            case 3:
-                                text += "4";
-                                break;
-                            case 4:
-                                text += "5";
-                                break;
-                            case 5:
-                                text += "6";
-                                break;
-                            case 6:
-                                text += "7";
-                                break;
-                            case 7:
-                                text += "8";
-                                break;
-                            case 8:
-                                text += "9";
-                                break;
-                            case 9:
-                                text += "0";
-                                break;
-                                #endregion
+                            num = rnd.Next(0, Kernel.char_number.Length);
+                            sb.Append(Kernel.char_number[num]);
                         }
+                        if (sb[0].ToString() == "0")
+                        {
+                            sb[0] = (char)('0' + rnd.Next(1, 10));
+                        }
+                        Console.WriteLine(sb.ToString());
+                        Result = sb.ToString();
                     }
-                    Console.WriteLine(text);
-                    Result = text;
+                    else
+                    {
+                        Error.NumberNotLimited();
+                    }
                 }
                 catch (FormatException)
                 {
@@ -3220,107 +3052,24 @@ namespace CludeCoreOS
             input = input.Trim().ToLower();
             try
             {
-                string text = "";
-                uint range = Convert.ToUInt32(input);
-                Random rnd = new Random();
-                for (int i = 0; i < range; i++)
+                int range = Convert.ToInt32(input);
+                if (range >= 1)
                 {
-                    sbyte number = Convert.ToSByte(rnd.Next(29));
-                    switch (number)
+                    Random rnd = new Random();
+                    StringBuilder sb = new StringBuilder();
+                    int num;
+                    for (int i = 0; i < range; i++)
                     {
-                        #region symbol
-                        case 0:
-                            text += "!";
-                            break;
-                        case 1:
-                            text += "@";
-                            break;
-                        case 2:
-                            text += "#";
-                            break;
-                        case 3:
-                            text += "$";
-                            break;
-                        case 4:
-                            text += "%";
-                            break;
-                        case 5:
-                            text += "^";
-                            break;
-                        case 6:
-                            text += "&";
-                            break;
-                        case 7:
-                            text += "*";
-                            break;
-                        case 8:
-                            text += "(";
-                            break;
-                        case 9:
-                            text += ")";
-                            break;
-                        case 10:
-                            text += "-";
-                            break;
-                        case 11:
-                            text += "_";
-                            break;
-                        case 12:
-                            text += "=";
-                            break;
-                        case 13:
-                            text += "+";
-                            break;
-                        case 14:
-                            text += "`";
-                            break;
-                        case 15:
-                            text += "~";
-                            break;
-                        case 16:
-                            text += "{";
-                            break;
-                        case 17:
-                            text += "}";
-                            break;
-                        case 18:
-                            text += "[";
-                            break;
-                        case 19:
-                            text += "]";
-                            break;
-                        case 20:
-                            text += @"\";
-                            break;
-                        case 21:
-                            text += "|";
-                            break;
-                        case 22:
-                            text += "<";
-                            break;
-                        case 23:
-                            text += ">";
-                            break;
-                        case 24:
-                            text += ",";
-                            break;
-                        case 25:
-                            text += ".";
-                            break;
-                        case 26:
-                            text += "/";
-                            break;
-                        case 27:
-                            text += "?";
-                            break;
-                        case 28:
-                            text += "'";
-                            break;
-                            #endregion
+                        num = rnd.Next(0, Kernel.char_symbol.Length);
+                        sb.Append(Kernel.char_symbol[num]);
                     }
+                    Console.WriteLine(sb.ToString());
+                    Result = sb.ToString();
                 }
-                Console.WriteLine(text);
-                Result = text;
+                else
+                {
+                    Error.NumberNotLimited();
+                }
             }
             catch (FormatException)
             {
@@ -3337,206 +3086,25 @@ namespace CludeCoreOS
             input = input.Trim().ToLower();
             try
             {
-                string text = "";
-                uint range = Convert.ToUInt32(input);
-                Random rnd = new Random();
-                for (int i = 0; i < range; i++)
+                int range = Convert.ToInt32(input);
+                if (range >= 1)
                 {
-                    sbyte number = Convert.ToSByte(rnd.Next(62));
-                    switch (number)
+                    Random rnd = new Random();
+                    StringBuilder sb = new StringBuilder();
+                    int num;
+                    string sum = char_word+char_number;
+                    for (int i = 0; i < range; i++)
                     {
-                        #region text number
-                        case 0:
-                            text += "A";
-                            break;
-                        case 1:
-                            text += "Q";
-                            break;
-                        case 2:
-                            text += "W";
-                            break;
-                        case 3:
-                            text += "E";
-                            break;
-                        case 4:
-                            text += "R";
-                            break;
-                        case 5:
-                            text += "T";
-                            break;
-                        case 6:
-                            text += "Y";
-                            break;
-                        case 7:
-                            text += "U";
-                            break;
-                        case 8:
-                            text += "I";
-                            break;
-                        case 9:
-                            text += "O";
-                            break;
-                        case 10:
-                            text += "P";
-                            break;
-                        case 11:
-                            text += "S";
-                            break;
-                        case 12:
-                            text += "D";
-                            break;
-                        case 13:
-                            text += "F";
-                            break;
-                        case 14:
-                            text += "G";
-                            break;
-                        case 15:
-                            text += "H";
-                            break;
-                        case 16:
-                            text += "J";
-                            break;
-                        case 17:
-                            text += "K";
-                            break;
-                        case 18:
-                            text += "L";
-                            break;
-                        case 19:
-                            text += "Z";
-                            break;
-                        case 20:
-                            text += "X";
-                            break;
-                        case 21:
-                            text += "C";
-                            break;
-                        case 22:
-                            text += "V";
-                            break;
-                        case 23:
-                            text += "B";
-                            break;
-                        case 24:
-                            text += "N";
-                            break;
-                        case 25:
-                            text += "M";
-                            break;
-                        case 26:
-                            text += "a";
-                            break;
-                        case 27:
-                            text += "q";
-                            break;
-                        case 28:
-                            text += "w";
-                            break;
-                        case 29:
-                            text += "e";
-                            break;
-                        case 30:
-                            text += "r";
-                            break;
-                        case 31:
-                            text += "t";
-                            break;
-                        case 32:
-                            text += "y";
-                            break;
-                        case 33:
-                            text += "u";
-                            break;
-                        case 34:
-                            text += "i";
-                            break;
-                        case 35:
-                            text += "o";
-                            break;
-                        case 36:
-                            text += "p";
-                            break;
-                        case 37:
-                            text += "s";
-                            break;
-                        case 38:
-                            text += "d";
-                            break;
-                        case 39:
-                            text += "f";
-                            break;
-                        case 40:
-                            text += "g";
-                            break;
-                        case 41:
-                            text += "h";
-                            break;
-                        case 42:
-                            text += "j";
-                            break;
-                        case 43:
-                            text += "k";
-                            break;
-                        case 44:
-                            text += "l";
-                            break;
-                        case 45:
-                            text += "z";
-                            break;
-                        case 46:
-                            text += "x";
-                            break;
-                        case 47:
-                            text += "c";
-                            break;
-                        case 48:
-                            text += "v";
-                            break;
-                        case 49:
-                            text += "b";
-                            break;
-                        case 50:
-                            text += "n";
-                            break;
-                        case 51:
-                            text += "m";
-                            break;
-                        case 52:
-                            text += "1";
-                            break;
-                        case 53:
-                            text += "2";
-                            break;
-                        case 54:
-                            text += "3";
-                            break;
-                        case 55:
-                            text += "4";
-                            break;
-                        case 56:
-                            text += "5";
-                            break;
-                        case 57:
-                            text += "6";
-                            break;
-                        case 58:
-                            text += "7";
-                            break;
-                        case 59:
-                            text += "8";
-                            break;
-                        case 60:
-                            text += "9";
-                            break;
-                        case 61:
-                            text += "0";
-                            break;
-                            #endregion
+                        num = rnd.Next(0, sum.Length);
+                        sb.Append(sum[num]);
                     }
+                    Console.WriteLine(sb.ToString());
+                    Result = sb.ToString();
                 }
-                Console.WriteLine(text);
-                Result = text;
+                else
+                {
+                    Error.NumberNotLimited();
+                }
             }
             catch (FormatException)
             {
@@ -3553,137 +3121,25 @@ namespace CludeCoreOS
             input = input.Trim().ToLower();
             try
             {
-                string text = "";
-                uint range = Convert.ToUInt32(input);
-                Random rnd = new Random();
-                for (int i = 0; i < range; i++)
+                int range = Convert.ToInt32(input);
+                if (range >= 1)
                 {
-                    sbyte number = Convert.ToSByte(rnd.Next(39));
-                    switch (number)
+                    Random rnd = new Random();
+                    StringBuilder sb = new StringBuilder();
+                    int num;
+                    string sum = char_symbol + char_number;
+                    for (int i = 0; i < range; i++)
                     {
-                        #region number symbol
-                        case 0:
-                            text += "!";
-                            break;
-                        case 1:
-                            text += "@";
-                            break;
-                        case 2:
-                            text += "#";
-                            break;
-                        case 3:
-                            text += "$";
-                            break;
-                        case 4:
-                            text += "%";
-                            break;
-                        case 5:
-                            text += "^";
-                            break;
-                        case 6:
-                            text += "&";
-                            break;
-                        case 7:
-                            text += "*";
-                            break;
-                        case 8:
-                            text += "(";
-                            break;
-                        case 9:
-                            text += ")";
-                            break;
-                        case 10:
-                            text += "-";
-                            break;
-                        case 11:
-                            text += "_";
-                            break;
-                        case 12:
-                            text += "=";
-                            break;
-                        case 13:
-                            text += "+";
-                            break;
-                        case 14:
-                            text += "`";
-                            break;
-                        case 15:
-                            text += "~";
-                            break;
-                        case 16:
-                            text += "{";
-                            break;
-                        case 17:
-                            text += "}";
-                            break;
-                        case 18:
-                            text += "[";
-                            break;
-                        case 19:
-                            text += "]";
-                            break;
-                        case 20:
-                            text += @"\";
-                            break;
-                        case 21:
-                            text += "|";
-                            break;
-                        case 22:
-                            text += "<";
-                            break;
-                        case 23:
-                            text += ">";
-                            break;
-                        case 24:
-                            text += ",";
-                            break;
-                        case 25:
-                            text += ".";
-                            break;
-                        case 26:
-                            text += "/";
-                            break;
-                        case 27:
-                            text += "?";
-                            break;
-                        case 28:
-                            text += "'";
-                            break;
-                        case 29:
-                            text += "1";
-                            break;
-                        case 30:
-                            text += "2";
-                            break;
-                        case 31:
-                            text += "3";
-                            break;
-                        case 32:
-                            text += "4";
-                            break;
-                        case 33:
-                            text += "5";
-                            break;
-                        case 34:
-                            text += "6";
-                            break;
-                        case 35:
-                            text += "7";
-                            break;
-                        case 36:
-                            text += "8";
-                            break;
-                        case 37:
-                            text += "9";
-                            break;
-                        case 38:
-                            text += "0";
-                            break;
-                            #endregion
+                        num = rnd.Next(0, sum.Length);
+                        sb.Append(sum[num]);
                     }
+                    Console.WriteLine(sb.ToString());
+                    Result = sb.ToString();
                 }
-                Console.WriteLine(text);
-                Result = text;
+                else
+                {
+                    Error.NumberNotLimited();
+                }
             }
             catch (FormatException)
             {
@@ -3700,263 +3156,25 @@ namespace CludeCoreOS
             input = input.Trim().ToLower();
             try
             {
-                string text = "";
-                uint range = Convert.ToUInt32(input);
-                Random rnd = new Random();
-                for (int i = 0; i < range; i++)
+                int range = Convert.ToInt32(input);
+                if (range >= 1)
                 {
-                    sbyte number = Convert.ToSByte(rnd.Next(81));
-                    switch (number)
+                    Random rnd = new Random();
+                    StringBuilder sb = new StringBuilder();
+                    int num;
+                    string sum = char_word + char_symbol;
+                    for (int i = 0; i < range; i++)
                     {
-                        #region text symbol
-                        case 0:
-                            text += "A";
-                            break;
-                        case 1:
-                            text += "Q";
-                            break;
-                        case 2:
-                            text += "W";
-                            break;
-                        case 3:
-                            text += "E";
-                            break;
-                        case 4:
-                            text += "R";
-                            break;
-                        case 5:
-                            text += "T";
-                            break;
-                        case 6:
-                            text += "Y";
-                            break;
-                        case 7:
-                            text += "U";
-                            break;
-                        case 8:
-                            text += "I";
-                            break;
-                        case 9:
-                            text += "O";
-                            break;
-                        case 10:
-                            text += "P";
-                            break;
-                        case 11:
-                            text += "S";
-                            break;
-                        case 12:
-                            text += "D";
-                            break;
-                        case 13:
-                            text += "F";
-                            break;
-                        case 14:
-                            text += "G";
-                            break;
-                        case 15:
-                            text += "H";
-                            break;
-                        case 16:
-                            text += "J";
-                            break;
-                        case 17:
-                            text += "K";
-                            break;
-                        case 18:
-                            text += "L";
-                            break;
-                        case 19:
-                            text += "Z";
-                            break;
-                        case 20:
-                            text += "X";
-                            break;
-                        case 21:
-                            text += "C";
-                            break;
-                        case 22:
-                            text += "V";
-                            break;
-                        case 23:
-                            text += "B";
-                            break;
-                        case 24:
-                            text += "N";
-                            break;
-                        case 25:
-                            text += "M";
-                            break;
-                        case 26:
-                            text += "a";
-                            break;
-                        case 27:
-                            text += "q";
-                            break;
-                        case 28:
-                            text += "w";
-                            break;
-                        case 29:
-                            text += "e";
-                            break;
-                        case 30:
-                            text += "r";
-                            break;
-                        case 31:
-                            text += "t";
-                            break;
-                        case 32:
-                            text += "y";
-                            break;
-                        case 33:
-                            text += "u";
-                            break;
-                        case 34:
-                            text += "i";
-                            break;
-                        case 35:
-                            text += "o";
-                            break;
-                        case 36:
-                            text += "p";
-                            break;
-                        case 37:
-                            text += "s";
-                            break;
-                        case 38:
-                            text += "d";
-                            break;
-                        case 39:
-                            text += "f";
-                            break;
-                        case 40:
-                            text += "g";
-                            break;
-                        case 41:
-                            text += "h";
-                            break;
-                        case 42:
-                            text += "j";
-                            break;
-                        case 43:
-                            text += "k";
-                            break;
-                        case 44:
-                            text += "l";
-                            break;
-                        case 45:
-                            text += "z";
-                            break;
-                        case 46:
-                            text += "x";
-                            break;
-                        case 47:
-                            text += "c";
-                            break;
-                        case 48:
-                            text += "v";
-                            break;
-                        case 49:
-                            text += "b";
-                            break;
-                        case 50:
-                            text += "n";
-                            break;
-                        case 51:
-                            text += "m";
-                            break;
-                        case 52:
-                            text += "!";
-                            break;
-                        case 53:
-                            text += "@";
-                            break;
-                        case 54:
-                            text += "#";
-                            break;
-                        case 55:
-                            text += "$";
-                            break;
-                        case 56:
-                            text += "%";
-                            break;
-                        case 57:
-                            text += "^";
-                            break;
-                        case 58:
-                            text += "&";
-                            break;
-                        case 59:
-                            text += "*";
-                            break;
-                        case 60:
-                            text += "(";
-                            break;
-                        case 61:
-                            text += ")";
-                            break;
-                        case 62:
-                            text += "-";
-                            break;
-                        case 63:
-                            text += "_";
-                            break;
-                        case 64:
-                            text += "=";
-                            break;
-                        case 65:
-                            text += "+";
-                            break;
-                        case 66:
-                            text += "`";
-                            break;
-                        case 67:
-                            text += "~";
-                            break;
-                        case 68:
-                            text += "{";
-                            break;
-                        case 69:
-                            text += "}";
-                            break;
-                        case 70:
-                            text += "[";
-                            break;
-                        case 71:
-                            text += "]";
-                            break;
-                        case 72:
-                            text += @"\";
-                            break;
-                        case 73:
-                            text += "|";
-                            break;
-                        case 74:
-                            text += "<";
-                            break;
-                        case 75:
-                            text += ">";
-                            break;
-                        case 76:
-                            text += ",";
-                            break;
-                        case 77:
-                            text += ".";
-                            break;
-                        case 78:
-                            text += "/";
-                            break;
-                        case 79:
-                            text += "?";
-                            break;
-                        case 80:
-                            text += "'";
-                            break;
-                            #endregion
+                        num = rnd.Next(0, sum.Length);
+                        sb.Append(sum[num]);
                     }
+                    Console.WriteLine(sb.ToString());
+                    Result = sb.ToString();
                 }
-                Console.WriteLine(text);
-                Result = text;
+                else
+                {
+                    Error.NumberNotLimited();
+                }
             }
             catch (FormatException)
             {
@@ -3973,293 +3191,25 @@ namespace CludeCoreOS
             input = input.Trim().ToLower();
             try
             {
-                string text = "";
-                uint range = Convert.ToUInt32(input);
-                Random rnd = new Random();
-                for (int i = 0; i < range; i++)
+                int range = Convert.ToInt32(input);
+                if (range >= 1)
                 {
-                    sbyte number = Convert.ToSByte(rnd.Next(91));
-                    switch (number)
+                    Random rnd = new Random();
+                    StringBuilder sb = new StringBuilder();
+                    int num;
+                    string sum = char_word + char_number + char_symbol;
+                    for (int i = 0; i < range; i++)
                     {
-                        #region text number symbol
-                        case 0:
-                            text += "A";
-                            break;
-                        case 1:
-                            text += "Q";
-                            break;
-                        case 2:
-                            text += "W";
-                            break;
-                        case 3:
-                            text += "E";
-                            break;
-                        case 4:
-                            text += "R";
-                            break;
-                        case 5:
-                            text += "T";
-                            break;
-                        case 6:
-                            text += "Y";
-                            break;
-                        case 7:
-                            text += "U";
-                            break;
-                        case 8:
-                            text += "I";
-                            break;
-                        case 9:
-                            text += "O";
-                            break;
-                        case 10:
-                            text += "P";
-                            break;
-                        case 11:
-                            text += "S";
-                            break;
-                        case 12:
-                            text += "D";
-                            break;
-                        case 13:
-                            text += "F";
-                            break;
-                        case 14:
-                            text += "G";
-                            break;
-                        case 15:
-                            text += "H";
-                            break;
-                        case 16:
-                            text += "J";
-                            break;
-                        case 17:
-                            text += "K";
-                            break;
-                        case 18:
-                            text += "L";
-                            break;
-                        case 19:
-                            text += "Z";
-                            break;
-                        case 20:
-                            text += "X";
-                            break;
-                        case 21:
-                            text += "C";
-                            break;
-                        case 22:
-                            text += "V";
-                            break;
-                        case 23:
-                            text += "B";
-                            break;
-                        case 24:
-                            text += "N";
-                            break;
-                        case 25:
-                            text += "M";
-                            break;
-                        case 26:
-                            text += "a";
-                            break;
-                        case 27:
-                            text += "q";
-                            break;
-                        case 28:
-                            text += "w";
-                            break;
-                        case 29:
-                            text += "e";
-                            break;
-                        case 30:
-                            text += "r";
-                            break;
-                        case 31:
-                            text += "t";
-                            break;
-                        case 32:
-                            text += "y";
-                            break;
-                        case 33:
-                            text += "u";
-                            break;
-                        case 34:
-                            text += "i";
-                            break;
-                        case 35:
-                            text += "o";
-                            break;
-                        case 36:
-                            text += "p";
-                            break;
-                        case 37:
-                            text += "s";
-                            break;
-                        case 38:
-                            text += "d";
-                            break;
-                        case 39:
-                            text += "f";
-                            break;
-                        case 40:
-                            text += "g";
-                            break;
-                        case 41:
-                            text += "h";
-                            break;
-                        case 42:
-                            text += "j";
-                            break;
-                        case 43:
-                            text += "k";
-                            break;
-                        case 44:
-                            text += "l";
-                            break;
-                        case 45:
-                            text += "z";
-                            break;
-                        case 46:
-                            text += "x";
-                            break;
-                        case 47:
-                            text += "c";
-                            break;
-                        case 48:
-                            text += "v";
-                            break;
-                        case 49:
-                            text += "b";
-                            break;
-                        case 50:
-                            text += "n";
-                            break;
-                        case 51:
-                            text += "m";
-                            break;
-                        case 52:
-                            text += "!";
-                            break;
-                        case 53:
-                            text += "@";
-                            break;
-                        case 54:
-                            text += "#";
-                            break;
-                        case 55:
-                            text += "$";
-                            break;
-                        case 56:
-                            text += "%";
-                            break;
-                        case 57:
-                            text += "^";
-                            break;
-                        case 58:
-                            text += "&";
-                            break;
-                        case 59:
-                            text += "*";
-                            break;
-                        case 60:
-                            text += "(";
-                            break;
-                        case 61:
-                            text += ")";
-                            break;
-                        case 62:
-                            text += "-";
-                            break;
-                        case 63:
-                            text += "_";
-                            break;
-                        case 64:
-                            text += "=";
-                            break;
-                        case 65:
-                            text += "+";
-                            break;
-                        case 66:
-                            text += "`";
-                            break;
-                        case 67:
-                            text += "~";
-                            break;
-                        case 68:
-                            text += "{";
-                            break;
-                        case 69:
-                            text += "}";
-                            break;
-                        case 70:
-                            text += "[";
-                            break;
-                        case 71:
-                            text += "]";
-                            break;
-                        case 72:
-                            text += @"\";
-                            break;
-                        case 73:
-                            text += "|";
-                            break;
-                        case 74:
-                            text += "<";
-                            break;
-                        case 75:
-                            text += ">";
-                            break;
-                        case 76:
-                            text += ",";
-                            break;
-                        case 77:
-                            text += ".";
-                            break;
-                        case 78:
-                            text += "/";
-                            break;
-                        case 79:
-                            text += "?";
-                            break;
-                        case 80:
-                            text += "'";
-                            break;
-                        case 81:
-                            text += "1";
-                            break;
-                        case 82:
-                            text += "2";
-                            break;
-                        case 83:
-                            text += "3";
-                            break;
-                        case 84:
-                            text += "4";
-                            break;
-                        case 85:
-                            text += "5";
-                            break;
-                        case 86:
-                            text += "6";
-                            break;
-                        case 87:
-                            text += "7";
-                            break;
-                        case 88:
-                            text += "8";
-                            break;
-                        case 89:
-                            text += "9";
-                            break;
-                        case 90:
-                            text += "0";
-                            break;
-                            #endregion
+                        num = rnd.Next(0, sum.Length);
+                        sb.Append(sum[num]);
                     }
+                    Console.WriteLine(sb.ToString());
+                    Result = sb.ToString();
                 }
-                Console.WriteLine(text);
-                Result = text;
+                else
+                {
+                    Error.NumberNotLimited();
+                }
             }
             catch (FormatException)
             {

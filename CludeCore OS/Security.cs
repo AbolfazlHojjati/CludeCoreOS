@@ -76,7 +76,7 @@ namespace CludeCoreOS
         private static bool CS_Restore_Point_Compatibility_Check(string address)
         {
             string ver = File.ReadAllText(address + "ver");
-            if (ver.Trim() == "21" || ver.Trim() == "22") { return true; }
+            if (ver.Trim() == "23") { return true; }
             else { return false; }
         }
         private static void CS_on_off_hsm(string mode)
@@ -104,12 +104,12 @@ namespace CludeCoreOS
             if (History.Max() == null)
             {
                 Console.WriteLine(" Error Not Found, Last Command(?), Time: {0}, Info: {1}", DateTime.Now.ToLongTimeString(), error_text);
-                File.AppendAllText(etc_Address + "error.txt", "Error Not Found, Last Command(?), Time: " + DateTime.Now.ToLongTimeString() + ", Info: " + error_text + Environment.NewLine + Environment.NewLine);
+                File.AppendAllText(Core_Address + "error.txt", "Error Not Found, Last Command(?), Time: " + DateTime.Now.ToLongTimeString() + ", Info: " + error_text + Environment.NewLine + Environment.NewLine);
             }
             else
             {
                 Console.WriteLine(" Error Not Found, Last Command({0}), Time: {1}, Info: {2}", History.Max(), DateTime.Now.ToLongTimeString(), error_text);
-                File.AppendAllText(etc_Address + "error.txt", "Error Not Found, Last Command(" + History.Max() + "), Time: " + DateTime.Now.ToLongTimeString() + ", Info: " + error_text + Environment.NewLine + Environment.NewLine);
+                File.AppendAllText(Core_Address + "error.txt", "Error Not Found, Last Command(" + History.Max() + "), Time: " + DateTime.Now.ToLongTimeString() + ", Info: " + error_text + Environment.NewLine + Environment.NewLine);
             }
             Console.ReadKey();
             Kernel.Reboot();
@@ -182,10 +182,10 @@ namespace CludeCoreOS
                                                 }
                                                 File.Delete(breakrc_Address);
                                                 File.Copy(work_address + "breakrc.brk", breakrc_Address);
-                                                File.Delete(etc_Address + "error.txt");
-                                                File.Copy(work_address + "error", etc_Address + "error.txt");
-                                                File.Delete(etc_Address + "history.txt");
-                                                File.Copy(work_address + "saved_history", etc_Address + "history.txt");
+                                                File.Delete(Core_Address + "error.txt");
+                                                File.Copy(work_address + "error", Core_Address + "error.txt");
+                                                File.Delete(Core_Address + "history.txt");
+                                                File.Copy(work_address + "saved_history", Core_Address + "history.txt");
                                                 History.Clear();
                                                 List<string> history_in_file = new List<string>();
                                                 history_in_file.AddRange(File.ReadAllLines(work_address + "history"));
@@ -297,8 +297,8 @@ namespace CludeCoreOS
                         File.AppendAllText(address + "history", item + Environment.NewLine);
                     }
                     File.WriteAllText(address + "result", Result);
-                    File.Copy(etc_Address + "error.txt", address + "error");
-                    File.Copy(etc_Address + "history.txt", address + "saved_history");
+                    File.Copy(Core_Address + "error.txt", address + "error");
+                    File.Copy(Core_Address + "history.txt", address + "saved_history");
                     File.WriteAllText(address + "time", DateTime.Now.ToLongTimeString());
                     File.WriteAllText(address + "ver", Patch_Version);
                     File.Copy(breakrc_Address, address + "breakrc.brk");
@@ -436,10 +436,10 @@ namespace CludeCoreOS
             sbyte check = 0;
             if (string.Equals(input, Default_Address, StringComparison.OrdinalIgnoreCase)) { check++; }
             if (string.Equals(input, Home_Address, StringComparison.OrdinalIgnoreCase)) { check++; }
-            if (string.Equals(input, etc_Address, StringComparison.OrdinalIgnoreCase)) { check++; }
+            if (string.Equals(input, Core_Address, StringComparison.OrdinalIgnoreCase)) { check++; }
             if (string.Equals(input, breakrc_Address, StringComparison.OrdinalIgnoreCase)) { check++; }
-            if (string.Equals(input, etc_Address + @"error.txt", StringComparison.OrdinalIgnoreCase)) { check++; }
-            if (string.Equals(input, etc_Address + @"history.txt", StringComparison.OrdinalIgnoreCase)) { check++; }
+            if (string.Equals(input, Core_Address + @"error.txt", StringComparison.OrdinalIgnoreCase)) { check++; }
+            if (string.Equals(input, Core_Address + @"history.txt", StringComparison.OrdinalIgnoreCase)) { check++; }
             if (string.Equals(input, Registry_Address, StringComparison.OrdinalIgnoreCase)) { check++; }
 
             if (check == 0) { return true; }
@@ -555,10 +555,10 @@ namespace CludeCoreOS
               
         public static void CS_show_last_error()
         {
-            if (File.Exists(etc_Address + "error.txt") == true)
+            if (File.Exists(Core_Address + "error.txt") == true)
             {
                 Console.WriteLine();
-                string text = File.ReadAllText(etc_Address + "error.txt");
+                string text = File.ReadAllText(Core_Address + "error.txt");
                 if (text != "")
                 {
                     Console.WriteLine(text);
@@ -578,10 +578,10 @@ namespace CludeCoreOS
         }
         public static void CS_show_last_history()
         {
-            if (File.Exists(etc_Address + "history.txt") == true)
+            if (File.Exists(Core_Address + "history.txt") == true)
             {
                 Console.WriteLine();
-                string text = File.ReadAllText(etc_Address + "history.txt");
+                string text = File.ReadAllText(Core_Address + "history.txt");
                 if (text != "")
                 {
                     Console.WriteLine(text);
@@ -605,10 +605,10 @@ namespace CludeCoreOS
         {
             if (Directory.Exists(Default_Address) == false) { Security.Repair(Default_Address); }
             if (Directory.Exists(Home_Address) == false) { Security.Repair(Home_Address); }
-            if (Directory.Exists(etc_Address) == false) { Security.Repair(etc_Address); }
+            if (Directory.Exists(Core_Address) == false) { Security.Repair(Core_Address); }
             if (File.Exists(breakrc_Address) == false) { Security.Repair(breakrc_Address); }
-            if (File.Exists(etc_Address + "error.txt") == false) { Security.Repair(etc_Address + "error.txt"); }
-            if (File.Exists(etc_Address + "history.txt") == false) { Security.Repair(etc_Address + "history.txt"); }
+            if (File.Exists(Core_Address + "error.txt") == false) { Security.Repair(Core_Address + "error.txt"); }
+            if (File.Exists(Core_Address + "history.txt") == false) { Security.Repair(Core_Address + "history.txt"); }
             if (Directory.Exists(Registry_Address) == false) { Security.Repair(Registry_Address); }
             Registry_Create();
             Registry_Load();
@@ -618,10 +618,10 @@ namespace CludeCoreOS
             List<string> address_list = new List<string>();
             if (Directory.Exists(Default_Address) == false) { address_list.Add(Default_Address); }
             if (Directory.Exists(Home_Address) == false) { address_list.Add(Home_Address); }
-            if (Directory.Exists(etc_Address) == false) { address_list.Add(etc_Address); }
+            if (Directory.Exists(Core_Address) == false) { address_list.Add(Core_Address); }
             if (File.Exists(breakrc_Address) == false) { address_list.Add(breakrc_Address); }
-            if (File.Exists(etc_Address + "error.txt") == false) { address_list.Add(etc_Address + "error.txt"); }
-            if (File.Exists(etc_Address + "history.txt") == false) { address_list.Add(etc_Address + "history.txt"); }
+            if (File.Exists(Core_Address + "error.txt") == false) { address_list.Add(Core_Address + "error.txt"); }
+            if (File.Exists(Core_Address + "history.txt") == false) { address_list.Add(Core_Address + "history.txt"); }
             if (Directory.Exists(Registry_Address) == false) { address_list.Add(Registry_Address); }
             Registry_Create();
             Registry_Load();

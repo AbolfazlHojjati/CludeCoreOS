@@ -12,75 +12,74 @@ namespace Helps
             ++count;
             history.Add(" -Help");
             Console.WriteLine();
-            Console.WriteLine(" Age Calc           (37)   +         Convert Age to Other Times.");
-            Console.WriteLine(" Average            (1)              Average Between 2 Number.");
-            Console.WriteLine(" Banner             (2)              Show Clude OS Banner.");
-            Console.WriteLine(" Big To Small       (3)              Sort 3 Number.");
-            Console.WriteLine(" Bmi                (4)              Calculate Your Bmi.");
-            Console.WriteLine(" Break              (00)             Open Break Shell & Close Some Command.");
-            Console.WriteLine(" Calculator         (5)    +         Go To Calculator Folder.");
-            Console.WriteLine(" CBoot              (#)              Open a CBoot To Boot OS.");
-            Console.WriteLine(" Character          (6)              Show Your Text Character.");
-            Console.WriteLine(" Clear              (#)              Clear The Screen.");
-            Console.WriteLine(" Clear All          (#)              Clear The Total Screen.");
-            Console.WriteLine(" Clear History      (#)              Clear Commands History.");
-            Console.WriteLine(" Coin               (7)              Flip a Coin Game.");
-            Console.WriteLine(" Color              (34)   +         Change Clude OS Color.");
-            Console.WriteLine(" Comparator         (8)              Comparator Between 2 Number.");
-            Console.WriteLine(" Counter            (9)              Counter Number.");
-            Console.WriteLine(" Date               (10)   +         Show Your System Date Now.");
-            Console.WriteLine(" Dice               (11)             Dice Rolling Game.");
-            Console.WriteLine(" Division           (12)             Division Your Number.");
-            Console.WriteLine(" Echo               (13)   +         Show Text With Random Color.");
-            Console.WriteLine(" Even               (14)             Show Your Number Is Odd Or Even.");
-            Console.WriteLine(" Exit               (#)              Exit Clude OS.");
-            Console.WriteLine(" FamilyName         (15)             FamilyName Game.");
-            Console.WriteLine(" File               (42)   +         Many Work With File.");
-            Console.WriteLine(" Game               (16)   +         Go To Game Folder.");
-            Console.WriteLine(" Geometry           (36)   +         Calculation Of P & S of ​​Shapes.");
-            Console.WriteLine(" Hello              (#)              Print a Friendly Text.");
-            Console.WriteLine(" Help               (#)              Show All Commands Names.");
-            Console.WriteLine(" History            (#)              Show You History Of Used Commands.");
-            Console.WriteLine(" Home               (#)              Clear Screen & Go to Home Menu.");
-            Console.WriteLine(" Info               (17)   +         More About Clude OS.");
-            Console.WriteLine(" Letter             (18)   +         Show All English Letters.");
-            Console.WriteLine(" Lucky Draw         (19)             Lucky Draw Game.");
-            Console.WriteLine(" Math               (20)   +         Calculator Works.");
-            Console.WriteLine(" MathPower          (21)             Show Your Number Powers.");
-            Console.WriteLine(" Multiplication     (22)             Multiplication Your Number.");
-            Console.WriteLine(" Music              (46)   +         Plays Sounds.");
-            Console.WriteLine(" NotePad            (41)   +         Create and Show Your Notes.");
-            Console.WriteLine(" Odd                (14)             Show Your Number Is Odd Or Even.");
-            Console.WriteLine(" Paint              (47)             Create Pixel Picture.");
-            Console.WriteLine(" Password           (35)             Generate Random Password.");
-            Console.WriteLine(" Pause              (#)              Pause Clude OS.");
-            Console.WriteLine(" Percen             (23)             Show Percen for Your Number.");
-            Console.WriteLine(" Persian Date       (39)   +         Show Your System Persian Date Now.");
-            Console.WriteLine(" Print              (24)             Print & Copy Your Text.");
-            Console.WriteLine(" Prompt             (25)             Set a New Prompt for Shell.");
-            Console.WriteLine(" Pwd                (#)              Show Your Name Of Curent Directory.");
-            Console.WriteLine(" Random Game        (26)             Guess a Number Game.");
-            Console.WriteLine(" Random Letter      (27)             Creat Random Text.");
-            Console.WriteLine(" Random Number      (28)             Creat Random Number.");
-            Console.WriteLine(" Reboot             (#)              Reboot System & Clear All Data.");
-            Console.WriteLine(" Round              (44)             Round Your Number.");
-            Console.WriteLine(" Rps                (29)   +         Rock Paper Scissors Game.");
-            Console.WriteLine(" ShourtCut          (#)              Open ShortCut Commands.");
-            Console.WriteLine(" Sleep              (48)             Sleep Clude OS.");
-            Console.WriteLine(" Small To Big       (3)              Sort 3 Number.");
-            Console.WriteLine(" Space              (#)              Print Empty Line For Space.");
-            Console.WriteLine(" Spell              (40)             It Breaks The Words of Your Text");
-            Console.WriteLine(" Spin               (30)             Game to Get 2 Same Number.");
-            Console.WriteLine(" Sqrt               (43)             Sqrt Your Number.");
-            Console.WriteLine(" Tag                (#)              Show Your Tag On Clude Control Panel.");
-            Console.WriteLine(" Time               (31)   +         Show Your System Time Now.");
-            Console.WriteLine(" Timer              (32)             Timer Work.");
-            Console.WriteLine(" Uname              (#)              Show Your System Platform Name.");
-            Console.WriteLine(" Version            (33)   +         Show Clude OS & Shell & Security & System Versions.");
-            Console.WriteLine(" Version Note       (38)             It Show Features Of New Version.");
-            Console.WriteLine(" War                (45)             Play Action Game.");
-            Console.WriteLine(" Web                (49)             Open Google Browser.");
-            Console.WriteLine(" Whoami             (#)    +         Show Your System OS & UserName & HostName.");
+            Console.WriteLine(" Age Calc                         Convert Age to Other Times.");
+            Console.WriteLine(" Average                          Average Between 2 Number.");
+            Console.WriteLine(" Banner                           Show Clude OS Banner.");
+            Console.WriteLine(" Big To Small                     Sort 3 Number.");
+            Console.WriteLine(" Bmi                              Calculate Your Bmi.");
+            Console.WriteLine(" Break                            Open Break Shell & Close Some Command.");
+            Console.WriteLine(" Calculator                       Go To Calculator Folder.");
+            Console.WriteLine(" CBoot                            Boot To CludeCore OS.");
+            Console.WriteLine(" Character                        Show Your Text Character.");
+            Console.WriteLine(" Clear                            Clear The Screen.");
+            Console.WriteLine(" Clear All                        Clear The Total Screen.");
+            Console.WriteLine(" Clear History                    Clear Commands History.");
+            Console.WriteLine(" Coin                             Flip a Coin Game.");
+            Console.WriteLine(" Color                            Change Clude OS Color.");
+            Console.WriteLine(" Comparator                       Comparator Between 2 Number.");
+            Console.WriteLine(" Counter                          Counter Number.");
+            Console.WriteLine(" Date                             Show Your System Date Now.");
+            Console.WriteLine(" Dice                             Dice Rolling Game.");
+            Console.WriteLine(" Division                         Division Your Number.");
+            Console.WriteLine(" Echo                             Show Text With Random Color.");
+            Console.WriteLine(" Even                             Show Your Number Is Odd Or Even.");
+            Console.WriteLine(" Exit                             Exit Clude OS.");
+            Console.WriteLine(" FamilyName                       FamilyName Game.");
+            Console.WriteLine(" File                             Many Work With File.");
+            Console.WriteLine(" Game                             Go To Game Folder.");
+            Console.WriteLine(" Geometry                         Calculation Of P & S of ​​Shapes.");
+            Console.WriteLine(" Hello                            Print a Friendly Text.");
+            Console.WriteLine(" Help                             Show All Commands Names.");
+            Console.WriteLine(" History                          Show You History Of Used Commands.");
+            Console.WriteLine(" Home                             Clear Screen & Go to Home Menu.");
+            Console.WriteLine(" Info                             More About Clude OS.");
+            Console.WriteLine(" Letter                           Show All English Letters.");
+            Console.WriteLine(" Lucky Draw                       Lucky Draw Game.");
+            Console.WriteLine(" Math                             Calculator Works.");
+            Console.WriteLine(" MathPower                        Show Your Number Powers.");
+            Console.WriteLine(" Multiplication                   Multiplication Your Number.");
+            Console.WriteLine(" Music                            Plays Sounds.");
+            Console.WriteLine(" NotePad                          Create and Show Your Notes.");
+            Console.WriteLine(" Odd                              Show Your Number Is Odd Or Even.");
+            Console.WriteLine(" Paint                            Create Pixel Picture.");
+            Console.WriteLine(" Password                         Generate Random Password.");
+            Console.WriteLine(" Pause                            Pause Clude OS.");
+            Console.WriteLine(" Percen                           Show Percen for Your Number.");
+            Console.WriteLine(" Persian Date                     Show Your System Persian Date Now.");
+            Console.WriteLine(" Print                            Print & Copy Your Text.");
+            Console.WriteLine(" Prompt                           Set a New Prompt for Shell.");
+            Console.WriteLine(" Pwd                              Show Your Name Of Curent Directory.");
+            Console.WriteLine(" Random Game                      Guess a Number Game.");
+            Console.WriteLine(" Random Letter                    Creat Random Text.");
+            Console.WriteLine(" Random Number                    Creat Random Number.");
+            Console.WriteLine(" Reboot                           Reboot System & Clear All Data.");
+            Console.WriteLine(" Round                            Round Your Number.");
+            Console.WriteLine(" Rps                              Rock Paper Scissors Game.");
+            Console.WriteLine(" Sleep                            Sleep Clude OS.");
+            Console.WriteLine(" Small To Big                     Sort 3 Number.");
+            Console.WriteLine(" Space                            Print Empty Line For Space.");
+            Console.WriteLine(" Spell                            It Breaks The Words of Your Text");
+            Console.WriteLine(" Spin                             Game to Get 2 Same Number.");
+            Console.WriteLine(" Sqrt                             Sqrt Your Number.");
+            Console.WriteLine(" Tag                              Show Your Tag On Clude Control Panel.");
+            Console.WriteLine(" Time                             Show Your System Time Now.");
+            Console.WriteLine(" Timer                            Timer Work.");
+            Console.WriteLine(" Uname                            Show Your System Platform Name.");
+            Console.WriteLine(" Version                          Show Clude OS & Shell & Security & System Versions.");
+            Console.WriteLine(" Version Note                     It Show Features Of New Version.");
+            Console.WriteLine(" War                              Play Action Game.");
+            Console.WriteLine(" Web                              Open Google Browser.");
+            Console.WriteLine(" Whoami                           Show Your System OS & UserName & HostName.");
             Console.WriteLine();
             Console.WriteLine(" Enter Help[.Command] To Show More About");
             Console.WriteLine(" Command.");
@@ -96,9 +95,7 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: CBoot");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: No");
-            Console.WriteLine();
-            Console.WriteLine(" Works: Open a CBoot To Boot OS.");
+            Console.WriteLine(" Works: Boot To CludeCore OS.");
             Console.WriteLine("*******************************************");
             Shell.Shell.Break();
         }
@@ -109,8 +106,6 @@ namespace Helps
             Console.WriteLine();
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Web");
-            Console.WriteLine();
-            Console.WriteLine(" Short Cut: 49");
             Console.WriteLine();
             Console.WriteLine(" Works: Open Google Browser.");
             Console.WriteLine();
@@ -125,8 +120,6 @@ namespace Helps
             Console.WriteLine();
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Sleep");
-            Console.WriteLine();
-            Console.WriteLine(" Short Cut: 48");
             Console.WriteLine();
             Console.WriteLine(" Works: Sleep Clude OS.");
             Console.WriteLine();
@@ -144,8 +137,6 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Paint");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 47");
-            Console.WriteLine();
             Console.WriteLine(" Works: Create Pixel Picture.");
             Console.WriteLine();
             Console.WriteLine(" ?: Enter Any Line To Create Picture.");
@@ -161,8 +152,6 @@ namespace Helps
             Console.WriteLine();
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Music");
-            Console.WriteLine();
-            Console.WriteLine(" Short Cut: 46");
             Console.WriteLine();
             Console.WriteLine(" Works: Plays Sounds.");
             Console.WriteLine();
@@ -182,8 +171,6 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Tag");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: No");
-            Console.WriteLine();
             Console.WriteLine(" Works: Show Your Tag On Clude Control");
             Console.WriteLine("        Panel.");
             Console.WriteLine();
@@ -201,8 +188,6 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: War");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 45");
-            Console.WriteLine();
             Console.WriteLine(" Works: Play Action Game.");
             Console.WriteLine();
             Console.WriteLine(" ?: Enter Your Choose, Attack Or Heal.");
@@ -219,8 +204,6 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Pwd");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: No");
-            Console.WriteLine();
             Console.WriteLine(" Works: Show Your Name Of Curent Directory.");
             Console.WriteLine();
             Console.WriteLine(" Version: {0}", Versions.ver_pwd);
@@ -234,8 +217,6 @@ namespace Helps
             Console.WriteLine();
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Round");
-            Console.WriteLine();
-            Console.WriteLine(" Short Cut: 44");
             Console.WriteLine();
             Console.WriteLine(" Works: Round Your Number.");
             Console.WriteLine();
@@ -253,8 +234,6 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Sqrt");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 43");
-            Console.WriteLine();
             Console.WriteLine(" Works: Sqrt Your Number.");
             Console.WriteLine();
             Console.WriteLine(" ?: Enter Your Number.");
@@ -271,8 +250,6 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Uname");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: No");
-            Console.WriteLine();
             Console.WriteLine(" Works: Show Your System Platform Name.");
             Console.WriteLine();
             Console.WriteLine(" Version: {0}", Versions.ver_uname);
@@ -287,8 +264,6 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Commands: Hello|Hi");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: No");
-            Console.WriteLine();
             Console.WriteLine(" Works: Print a Friendly Text.");
             Console.WriteLine();
             Console.WriteLine(" Version: {0}", Versions.ver_hello);
@@ -302,8 +277,6 @@ namespace Helps
             Console.WriteLine();
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Whoami");
-            Console.WriteLine();
-            Console.WriteLine(" Short Cut: No");
             Console.WriteLine();
             Console.WriteLine(" Works: Show Your System OS & UserName &");
             Console.WriteLine("        HostName.");
@@ -321,8 +294,6 @@ namespace Helps
             Console.WriteLine();
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: File");
-            Console.WriteLine();
-            Console.WriteLine(" Short Cut: 42");
             Console.WriteLine();
             Console.WriteLine(" Works: Many Work With File.");
             Console.WriteLine();
@@ -343,8 +314,6 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Reboot");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: No");
-            Console.WriteLine();
             Console.WriteLine(" Works: Reboot System & Clear All Data.");
             Console.WriteLine();
             Console.WriteLine(" Version: {0}", Versions.ver_reboot);
@@ -359,8 +328,6 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Clear History");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: No");
-            Console.WriteLine();
             Console.WriteLine(" Works: Clear Commands History.");
             Console.WriteLine();
             Console.WriteLine(" Version: {0}", Versions.ver_clearhistory);
@@ -374,8 +341,6 @@ namespace Helps
             Console.WriteLine();
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: NotePad");
-            Console.WriteLine();
-            Console.WriteLine(" Short Cut: 41");
             Console.WriteLine();
             Console.WriteLine(" Works: Create and Show Your Notes.");
             Console.WriteLine();
@@ -395,8 +360,6 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: History");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: No");
-            Console.WriteLine();
             Console.WriteLine(" Works: Show You History Of Used Commands.");
             Console.WriteLine();
             Console.WriteLine(" Option: .Clear");
@@ -412,8 +375,6 @@ namespace Helps
             Console.WriteLine();
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Commands: Spell");
-            Console.WriteLine();
-            Console.WriteLine(" Short Cut: 40");
             Console.WriteLine();
             Console.WriteLine(" Works: It Breaks The Words of Your Text.");
             Console.WriteLine();
@@ -431,8 +392,6 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Persian Date");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 39");
-            Console.WriteLine();
             Console.WriteLine(" Works: Show Your System Persian Date Now.");
             Console.WriteLine();
             Console.WriteLine(" Option: .D .M .Y [.Dates]");
@@ -449,8 +408,6 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Version Note");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 38");
-            Console.WriteLine();
             Console.WriteLine(" Works: It Show Features Of New Version.");
             Console.WriteLine();
             Console.WriteLine(" Version: {0}", Versions.ver_versionnote);
@@ -464,10 +421,6 @@ namespace Helps
             Console.WriteLine();
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Commands: Age Calc|Age Calculator");
-            Console.WriteLine();
-            Console.WriteLine(" Short Cut: 37");
-            Console.WriteLine();
-            Console.WriteLine(" History: Yes");
             Console.WriteLine();
             Console.WriteLine(" Works: Convert Age to Other Times.");
             Console.WriteLine();
@@ -488,8 +441,6 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Geometry");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 36");
-            Console.WriteLine();
             Console.WriteLine(" Works: Calculation Of P & S of ​​Shapes.");
             Console.WriteLine();
             Console.WriteLine(" ?: Select P or S & Next Enter Number Of");
@@ -509,8 +460,6 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Password");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 35");
-            Console.WriteLine();
             Console.WriteLine(" Works: Generate Random Password.");
             Console.WriteLine();
             Console.WriteLine(" Version: {0}", Versions.ver_password);
@@ -524,8 +473,6 @@ namespace Helps
             Console.WriteLine();
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Color");
-            Console.WriteLine();
-            Console.WriteLine(" Short Cut: 34");
             Console.WriteLine();
             Console.WriteLine(" Works: Change Clude OS Color.");
             Console.WriteLine();
@@ -545,8 +492,6 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Space");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: No");
-            Console.WriteLine();
             Console.WriteLine(" Works: Print Empty Line For Space.");
             Console.WriteLine();
             Console.WriteLine(" ?: Enter Number Of Line.");
@@ -562,8 +507,6 @@ namespace Helps
             Console.WriteLine();
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Commands: Ver|Version");
-            Console.WriteLine();
-            Console.WriteLine(" Short Cut: 33");
             Console.WriteLine();
             Console.WriteLine(" Works: Show Clude OS,Shell,Security,System");
             Console.WriteLine("        Versions.");
@@ -582,8 +525,6 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Timer");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 32");
-            Console.WriteLine();
             Console.WriteLine(" Works: Timer Work.");
             Console.WriteLine();
             Console.WriteLine(" ?: Enter Your Time for Timer.");
@@ -599,8 +540,6 @@ namespace Helps
             Console.WriteLine();
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Time");
-            Console.WriteLine();
-            Console.WriteLine(" Short Cut: 31");
             Console.WriteLine();
             Console.WriteLine(" Works: Show Your System Time Now.");
             Console.WriteLine();
@@ -618,31 +557,11 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Spin");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 30");
-            Console.WriteLine();
             Console.WriteLine(" Works: Game to Get 2 Same Number.");
             Console.WriteLine();
             Console.WriteLine(" ?: Enter Any Key To Spin.");
             Console.WriteLine();
             Console.WriteLine(" Version: {0}", Versions.ver_spin);
-            Console.WriteLine("*******************************************");
-            Shell.Shell.Break();
-        }
-        public static void help_shortcut()
-        {
-            ++count;
-            history.Add(" -Help");
-            Console.WriteLine();
-            Console.WriteLine("*******************************************");
-            Console.WriteLine(" Commands: S|ShortCut");
-            Console.WriteLine();
-            Console.WriteLine(" Short Cut: No");
-            Console.WriteLine();
-            Console.WriteLine(" Works: Open ShortCut Commands.");
-            Console.WriteLine();
-            Console.WriteLine(" ?: Enter Number of Command.");
-            Console.WriteLine();
-            Console.WriteLine(" Version: {0}", Shell_Version);
             Console.WriteLine("*******************************************");
             Shell.Shell.Break();
         }
@@ -653,8 +572,6 @@ namespace Helps
             Console.WriteLine();
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Commands: Rps|Rock Paper Scissors");
-            Console.WriteLine();
-            Console.WriteLine(" Short Cut: 29");
             Console.WriteLine();
             Console.WriteLine(" Works: Rock Paper Scissors Game.");
             Console.WriteLine();
@@ -674,8 +591,7 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Random Number");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 28");
-            Console.WriteLine();
+ 
             Console.WriteLine(" Works: Creat Random Number.");
             Console.WriteLine();
             Console.WriteLine(" ?: Enter 2 Number & Creat Random Between 2");
@@ -693,8 +609,7 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Random Letter");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 27");
-            Console.WriteLine();
+         
             Console.WriteLine(" Works: Creat Random Text.");
             Console.WriteLine();
             Console.WriteLine(" ?: Enter Numbers of Letter.");
@@ -711,8 +626,7 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Random Game");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 26");
-            Console.WriteLine();
+       
             Console.WriteLine(" Works: Guess a Number Game.");
             Console.WriteLine();
             Console.WriteLine(" ?: Enter 2 Number & Guess 3 Time Between 2");
@@ -730,8 +644,7 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Prompt");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 25");
-            Console.WriteLine();
+         
             Console.WriteLine(" Works: Set a New Prompt for Shell.");
             Console.WriteLine();
             Console.WriteLine(" ?: Enter New Prompt & Prompt Color.");
@@ -748,8 +661,7 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Print");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 24");
-            Console.WriteLine();
+       
             Console.WriteLine(" Works: Print & Copy Your Text.");
             Console.WriteLine();
             Console.WriteLine(" ?: Enter Text & Number of Copy.");
@@ -766,8 +678,7 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Commands: Percen");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 23");
-            Console.WriteLine();
+       
             Console.WriteLine(" Works: Show Percen for Your Number.");
             Console.WriteLine();
             Console.WriteLine(" ?: Enter Number & Show.");
@@ -784,8 +695,7 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Pause");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: No");
-            Console.WriteLine();
+         
             Console.WriteLine(" Works: Pause Clude OS.");
             Console.WriteLine();
             Console.WriteLine(" ?: Enter Key To Continue.");
@@ -802,8 +712,7 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Commands: Multiplication");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 22");
-            Console.WriteLine();
+        
             Console.WriteLine(" Works: Multiplication Your Number.");
             Console.WriteLine();
             Console.WriteLine(" ?: Enter Number & Multiplication.");
@@ -820,8 +729,7 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Commands: MathPower|MPower");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 21");
-            Console.WriteLine();
+       
             Console.WriteLine(" Works: Show Your Number Powers.");
             Console.WriteLine();
             Console.WriteLine(" ?: Enter Number & Show Powers.");
@@ -838,8 +746,7 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Math");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 20");
-            Console.WriteLine();
+         
             Console.WriteLine(" Works: Calculator Works.");
             Console.WriteLine();
             Console.WriteLine(" ?: Enter 2 Number & Calculatored.");
@@ -859,8 +766,7 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Lucky Draw");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 19");
-            Console.WriteLine();
+        
             Console.WriteLine(" Works: Lucky Draw Game.");
             Console.WriteLine();
             Console.WriteLine(" ?: Enter 5 Name & Test Your Luck.");
@@ -877,8 +783,7 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Letter");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 18");
-            Console.WriteLine();
+       
             Console.WriteLine(" Works: Show All English Letters.");
             Console.WriteLine();
             Console.WriteLine(" Option: .Total [.Letters] [.Number]");
@@ -895,8 +800,7 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Info");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 17");
-            Console.WriteLine();
+         
             Console.WriteLine(" Works: More About Clude OS.");
             Console.WriteLine();
             Console.WriteLine(" Option: .1 .2 .3 .4");
@@ -913,8 +817,7 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Home");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: No");
-            Console.WriteLine();
+      
             Console.WriteLine(" Works: Clear Screen & Go to Home Menu.");
             Console.WriteLine();
             Console.WriteLine(" Version: {0}", Versions.ver_home);
@@ -929,8 +832,7 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Commands: Help|#");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: No");
-            Console.WriteLine();
+         
             Console.WriteLine(" Works: Show All Commands Names.");
             Console.WriteLine();
             Console.WriteLine(" Option: [.Commands]");
@@ -947,8 +849,7 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Game");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 16");
-            Console.WriteLine();
+      
             Console.WriteLine(" Works: Go To Game Folder.");
             Console.WriteLine();
             Console.WriteLine(" ?: Select Your Game Command.");
@@ -967,8 +868,7 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: FamilyName");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 15");
-            Console.WriteLine();
+        
             Console.WriteLine(" Works: FamilyName Game.");
             Console.WriteLine();
             Console.WriteLine(" ?: Enter FirstName,LastName,Food,Color,");
@@ -986,8 +886,7 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Exit");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: No");
-            Console.WriteLine();
+        
             Console.WriteLine(" Works: Exit Clude OS.");
             Console.WriteLine();
             Console.WriteLine(" Version: {0}", Versions.ver_exit);
@@ -1002,8 +901,7 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Commands: Odd|Even");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 14");
-            Console.WriteLine();
+        
             Console.WriteLine(" Works: Show Your Number Is Odd Or Even.");
             Console.WriteLine();
             Console.WriteLine(" ?: Enter Number & Show.");
@@ -1020,8 +918,7 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Commands: Even|Odd");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 14");
-            Console.WriteLine();
+      
             Console.WriteLine(" Works: Show Your Number Is Odd Or Even.");
             Console.WriteLine();
             Console.WriteLine(" ?: Enter Number & Show.");
@@ -1038,8 +935,7 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Echo");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 13");
-            Console.WriteLine();
+          
             Console.WriteLine(" Works: Show Text With Random Color.");
             Console.WriteLine();
             Console.WriteLine(" ?: Enter Your Text.");
@@ -1058,8 +954,7 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Commands: Division");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 12");
-            Console.WriteLine();
+          
             Console.WriteLine(" Works: Division Your Number.");
             Console.WriteLine();
             Console.WriteLine(" ?: Enter Number & Division.");
@@ -1076,8 +971,7 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Dice");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 11");
-            Console.WriteLine();
+      
             Console.WriteLine(" History: Yes");
             Console.WriteLine();
             Console.WriteLine(" Works: Dice Rolling Game.");
@@ -1094,10 +988,8 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Average");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 1");
-            Console.WriteLine();
-            Console.WriteLine(" History: Yes");
-            Console.WriteLine();
+      
+        
             Console.WriteLine(" Works: Average Between 2 Number.");
             Console.WriteLine();
             Console.WriteLine(" ?: Enter 2 Number & Show Average.");
@@ -1114,8 +1006,7 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Banner");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 2");
-            Console.WriteLine();
+     
             Console.WriteLine(" Works: Show Clude OS Banner.");
             Console.WriteLine();
             Console.WriteLine(" Version: {0}", Versions.ver_banner);
@@ -1130,10 +1021,8 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Commands: Big To Small|Small To Big");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 3");
-            Console.WriteLine();
-            Console.WriteLine(" History: Yes");
-            Console.WriteLine();
+       
+          
             Console.WriteLine(" Works: Sort 3 Number.");
             Console.WriteLine();
             Console.WriteLine(" ?: Enter 3 Number & Sort.");
@@ -1150,10 +1039,8 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Commands: Small To Big|Big To Small");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 3");
-            Console.WriteLine();
-            Console.WriteLine(" History: Yes");
-            Console.WriteLine();
+     
+         
             Console.WriteLine(" Works: Sort 3 Number.");
             Console.WriteLine();
             Console.WriteLine(" ?: Enter 3 Number & Sort.");
@@ -1170,10 +1057,8 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Bmi");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 4");
-            Console.WriteLine();
-            Console.WriteLine(" History: Yes");
-            Console.WriteLine();
+     
+          
             Console.WriteLine(" Works: Calculate Your Bmi.");
             Console.WriteLine();
             Console.WriteLine(" ?: Enter Height & Weight to Work.");
@@ -1190,8 +1075,7 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Break");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 00");
-            Console.WriteLine();
+        
             Console.WriteLine(" Works: Open Break Shell & Close Some");
             Console.WriteLine("        Command.");
             Console.WriteLine();
@@ -1207,8 +1091,7 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Commands: Calculator|Calc");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 5");
-            Console.WriteLine();
+            
             Console.WriteLine(" Works: Go To Calculator Folder.");
             Console.WriteLine();
             Console.WriteLine(" ?: Select Your Calculator Command.");
@@ -1227,10 +1110,7 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Commands: Character|Char");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 6");
-            Console.WriteLine();
-            Console.WriteLine(" History: Yes");
-            Console.WriteLine();
+     
             Console.WriteLine(" Works: Show Your Text Character.");
             Console.WriteLine();
             Console.WriteLine(" ?: Enter Text & Show You.");
@@ -1247,8 +1127,7 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Commands: Clear|Cls");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: No");
-            Console.WriteLine();
+        
             Console.WriteLine(" Works: Clear The Screen.");
             Console.WriteLine();
             Console.WriteLine(" Version: {0}", Versions.ver_clear);
@@ -1263,8 +1142,7 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Clear All");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: No");
-            Console.WriteLine();
+         
             Console.WriteLine(" Works: Clear The Total Screen.");
             Console.WriteLine();
             Console.WriteLine(" ?: Enter Home, Clear, Cls, 01 to Back");
@@ -1282,10 +1160,7 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Coin");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 7");
-            Console.WriteLine();
-            Console.WriteLine(" History: Yes");
-            Console.WriteLine();
+  
             Console.WriteLine(" Works: Flip a Coin Game.");
             Console.WriteLine();
             Console.WriteLine(" Version: {0}", Versions.ver_coin);
@@ -1300,10 +1175,8 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Commands: Comparator|Comp");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 8");
-            Console.WriteLine();
-            Console.WriteLine(" History: Yes");
-            Console.WriteLine();
+        
+           
             Console.WriteLine(" Works: Comparator Between 2 Number.");
             Console.WriteLine();
             Console.WriteLine(" ?: Enter 2 Number & Show.");
@@ -1320,10 +1193,8 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Counter");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 9");
-            Console.WriteLine();
-            Console.WriteLine(" History: Yes");
-            Console.WriteLine();
+       
+       
             Console.WriteLine(" Works: Counter Number.");
             Console.WriteLine();
             Console.WriteLine(" ?: Enter Any Key to add Number & Break to");
@@ -1341,8 +1212,7 @@ namespace Helps
             Console.WriteLine("*******************************************");
             Console.WriteLine(" Command: Date");
             Console.WriteLine();
-            Console.WriteLine(" Short Cut: 10");
-            Console.WriteLine();
+      
             Console.WriteLine(" Works: Show Your System Date Now.");
             Console.WriteLine();
             Console.WriteLine(" Option: .D .M .Y [.Dates]");

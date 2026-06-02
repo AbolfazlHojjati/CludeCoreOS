@@ -2,7 +2,6 @@
 using Version_Info;
 using Home_Clear;
 using Helps;
-using ShortCut;
 using Error;
 using HistoryCommand;
 
@@ -172,37 +171,36 @@ namespace Shell
                     Helps.Helps.help_cboot();
                     break;
                 case "help.web":
-                case "help.49":
                     Helps.Helps.help_web();
                     break;
                 case "help.sleep":
-                case "help.48":
+           
                     Helps.Helps.help_sleep();
                     break;
                 case "help.paint":
-                case "help.47":
+              
                     Helps.Helps.help_paint();
                     break;
                 case "help.music":
-                case "help.46":
+              
                     Helps.Helps.help_music();
                     break;
                 case "help.tag":
                     Helps.Helps.help_tag();
                     break;
                 case "help.war":
-                case "help.45":
+              
                     Helps.Helps.help_war();
                     break;
                 case "help.pwd":
                     Helps.Helps.help_pwd();
                     break;
                 case "help.round":
-                case "help.44":
+               
                     Helps.Helps.help_round();
                     break;
                 case "help.sqrt":
-                case "help.43":
+            
                     Helps.Helps.help_sqrt();
                     break;
                 case "help.hello":
@@ -216,7 +214,7 @@ namespace Shell
                     Helps.Helps.help_whoami();
                     break;
                 case "help.file":
-                case "help.42":
+          
                     Helps.Helps.help_file();
                     break;
                 case "help.reboot":
@@ -230,26 +228,26 @@ namespace Shell
                 case "help.notepad":
                 case "help.note pad":
                 case "help.note_pad":
-                case "help.41":
+           
                     Helps.Helps.help_notepad();
                     break;
                 case "help.history":
                     Helps.Helps.help_history();
                     break;
                 case "help.spell":
-                case "help.40":
+             
                     Helps.Helps.help_spell();
                     break;
                 case "help.persiandate":
                 case "help.persian date":
                 case "help.persian_date":
-                case "help.39":
+                
                     Helps.Helps.help_persian_date();
                     break;
                 case "help.versionnote":
                 case "help.version note":
                 case "help.version_note":
-                case "help.38":
+               
                     Helps.Helps.help_version_note();
                     break;
                 case "help.age calc":
@@ -258,19 +256,19 @@ namespace Shell
                 case "help.age calculator":
                 case "help.agecalculator":
                 case "help.age_calculator":
-                case "help.37":
+          
                     Helps.Helps.help_age_calc();
                     break;
                 case "help.geometry":
-                case "help.36":
+            
                     Helps.Helps.help_geometry();
                     break;
                 case "help.password":
-                case "help.35":
+              
                     Helps.Helps.help_password();
                     break;
                 case "help.color":
-                case "help.34":
+             
                     Helps.Helps.help_color();
                     break;
                 case "help.space":
@@ -278,26 +276,20 @@ namespace Shell
                     break;
                 case "help.version":
                 case "help.ver":
-                case "help.33":
+            
                     Helps.Helps.help_version();
                     break;
                 case "help.timer":
-                case "help.32":
+             
                     Helps.Helps.help_timer();
                     break;
                 case "help.time":
-                case "help.31":
+               
                     Helps.Helps.help_time();
                     break;
                 case "help.spin":
-                case "help.30":
+                
                     Helps.Helps.help_spin();
-                    break;
-                case "help.shortcut":
-                case "help.s":
-                case "help.short cut":
-                case "help.short_cut":
-                    Helps.Helps.help_shortcut();
                     break;
                 case "help.rps":
                 case "help.rockpaperscissors":
@@ -307,44 +299,44 @@ namespace Shell
                 case "help.rockpaper_scissors":
                 case "help.rock paperscissors":
                 case "help.rock_paperscissors":
-                case "help.29":
+            
                     Helps.Helps.help_rps();
                     break;
                 case "help.randomletter":
                 case "help.random letter":
                 case "help.random_letter":
-                case "help.27":
+              
                     Helps.Helps.help_random_letter();
                     break;
                 case "help.randomnumber":
                 case "help.random number":
                 case "help.random_number":
-                case "help.28":
+             
                     Helps.Helps.help_random_number();
                     break;
                 case "help.randomgame":
                 case "help.random game":
                 case "help.random_game":
-                case "help.26":
+              
                     Helps.Helps.help_random_game();
                     break;
                 case "help.prompt":
-                case "help.25":
+             
                     Helps.Helps.help_prompt();
                     break;
                 case "help.print":
-                case "help.24":
+            
                     Helps.Helps.help_print();
                     break;
                 case "help.percen":
-                case "help.23":
+                
                     Helps.Helps.help_percen();
                     break;
                 case "help.pause":
                     Helps.Helps.help_pause();
                     break;
                 case "help.multiplication":
-                case "help.22":
+              
                     Helps.Helps.help_multiplication();
                     break;
                 case "help.mathpower":
@@ -353,25 +345,25 @@ namespace Shell
                 case "help.m power":
                 case "help.math_power":
                 case "help.m_power":
-                case "help.21":
+               
                     Helps.Helps.help_math_power();
                     break;
                 case "help.math":
-                case "help.20":
+             
                     Helps.Helps.help_math();
                     break;
                 case "help.luckydraw":
                 case "help.lucky draw":
                 case "help.lucky_draw":
-                case "help.19":
+            
                     Helps.Helps.help_lucky_draw();
                     break;
                 case "help.letter":
-                case "help.18":
+              
                     Helps.Helps.help_letter();
                     break;
                 case "help.info":
-                case "help.17":
+           
                     Helps.Helps.help_info();
                     break;
                 case "help.home":
@@ -381,45 +373,43 @@ namespace Shell
                     Helps.Helps.help_help();
                     break;
                 case "help.game":
-                case "help.16":
+             
                     Helps.Helps.help_game();
                     break;
                 case "help.familyname":
                 case "help.family name":
                 case "help.family_name":
-                case "help.15":
+            
                     Helps.Helps.help_familyname();
                     break;
                 case "help.exit":
                     Helps.Helps.help_exit();
                     break;
                 case "help.odd":
-                case "help.14":
+            
                     Helps.Helps.help_odd();
                     break;
                 case "help.even":
                     Helps.Helps.help_even();
                     break;
                 case "help.echo":
-                case "help.13":
+                
                     Helps.Helps.help_echo();
                     break;
                 case "help.division":
-                case "help.12":
+              
                     Helps.Helps.help_division();
                     break;
                 case "help.dice":
-                case "help.11":
+               
                     Helps.Helps.help_dice();
                     break;
                 case "help.average":
-                case "help.1":
-                case "help.01":
+        
                     Helps.Helps.help_average();
                     break;
                 case "help.banner":
-                case "help.2":
-                case "help.02":
+     
                     Helps.Helps.help_banner();
                     break;
                 case "help.big to small":
@@ -429,8 +419,7 @@ namespace Shell
                 case "help.bigto_small":
                 case "help.big tosmall":
                 case "help.big_tosmall":
-                case "help.3":
-                case "help.03":
+       
                     Helps.Helps.help_bigtosmall();
                     break;
                 case "help.small_to_big":
@@ -443,8 +432,7 @@ namespace Shell
                     Helps.Helps.help_smalltobig();
                     break;
                 case "help.bmi":
-                case "help.4":
-                case "help.04":
+         
                     Helps.Helps.help_bmi();
                     break;
                 case "help.break":
@@ -453,14 +441,12 @@ namespace Shell
                     break;
                 case "help.calculator":
                 case "help.calc":
-                case "help.5":
-                case "help.05":
+          
                     Helps.Helps.help_calculator();
                     break;
                 case "help.character":
                 case "help.char":
-                case "help.6":
-                case "help.06":
+           
                     Helps.Helps.help_character();
                     break;
                 case "help.clear":
@@ -473,56 +459,43 @@ namespace Shell
                     Helps.Helps.help_clearall();
                     break;
                 case "help.coin":
-                case "help.7":
-                case "help.07":
+        
                     Helps.Helps.help_coin();
                     break;
                 case "help.comparator":
                 case "help.comp":
-                case "help.8":
-                case "help.08":
+         
                     Helps.Helps.help_comparator();
                     break;
                 case "help.counter":
-                case "help.9":
-                case "help.09":
+            
                     Helps.Helps.help_counter();
                     break;
                 case "help.date":
-                case "help.10":
+           
                     Helps.Helps.help_date();
                     break;
                 ////////////////////////////////////////////////////////////////////////////////////////////////////////////					 
                 case "ver.date":
                 case "version.date":
-                case "ver.10":
-                case "version.10":
+          
                     Versions.ver_command_date();
                     break;
                 case "ver.counter":
                 case "version.counter":
-                case "ver.9":
-                case "version.9":
-                case "ver.09":
-                case "version.09":
+   
                     Versions.ver_command_counter();
                     break;
                 case "ver.comp":
                 case "version.comp":
                 case "ver.comparator":
                 case "version.comparator":
-                case "ver.8":
-                case "version.8":
-                case "ver.08":
-                case "version.08":
+           
                     Versions.ver_command_comparator();
                     break;
                 case "ver.coin":
                 case "version.coin":
-                case "ver.7":
-                case "version.7":
-                case "ver.07":
-                case "version.07":
+       
                     Versions.ver_command_coin();
                     break;
                 case "ver.clearall":
@@ -541,28 +514,19 @@ namespace Shell
                 case "version.char":
                 case "ver.character":
                 case "version.character":
-                case "ver.6":
-                case "version.6":
-                case "ver.06":
-                case "version.06":
+        
                     Versions.ver_command_character();
                     break;
                 case "ver.calc":
                 case "version.calc":
                 case "ver.calculator":
                 case "version.calculator":
-                case "ver.5":
-                case "version.5":
-                case "ver.05":
-                case "version.05":
+       
                     Versions.ver_command_calculator();
                     break;
                 case "ver.bmi":
                 case "version.bmi":
-                case "ver.4":
-                case "version.4":
-                case "ver.04":
-                case "version.04":
+      
                     Versions.ver_command_bmi();
                     break;
                 case "ver.big to small":
@@ -593,52 +557,39 @@ namespace Shell
                 case "version.smallto_big":
                 case "version.small tobig":
                 case "version.small_tobig":
-                case "ver.3":
-                case "version.3":
-                case "ver.03":
-                case "version.03":
+         
                     Versions.ver_command_bigtosmall();
                     break;
                 case "ver.banner":
                 case "version.banner":
-                case "ver.2":
-                case "version.2":
-                case "ver.02":
-                case "version.02":
+            
                     Versions.ver_command_banner();
                     break;
                 case "ver.average":
                 case "version.average":
-                case "ver.1":
-                case "version.1":
-                case "ver.01":
-                case "version.01":
+  
                     Versions.ver_command_average();
                     break;
                 case "ver.dice":
                 case "version.dice":
-                case "ver.11":
-                case "version.11":
+           
                     Versions.ver_command_dice();
                     break;
                 case "ver.division":
                 case "version.division":
-                case "ver.12":
-                case "version.12":
+             
                     Versions.ver_command_division();
                     break;
                 case "ver.echo":
                 case "version.echo":
-                case "ver.13":
-                case "version.13":
+                
                     Versions.ver_command_echo();
                     break;
                 case "ver.odd":
                 case "version.odd":
                 case "ver.even":
                 case "version.even":
-                case "ver.14":
-                case "version.14":
+               
                     Versions.ver_command_odd();
                     break;
                 case "ver.exit":
@@ -651,14 +602,12 @@ namespace Shell
                 case "version.family name":
                 case "ver.family_name":
                 case "version.family_name":
-                case "ver.15":
-                case "version.15":
+          
                     Versions.ver_command_familyname();
                     break;
                 case "ver.game":
                 case "version.game":
-                case "ver.16":
-                case "version.16":
+         
                     Versions.ver_command_game();
                     break;
                 case "ver.help":
@@ -671,14 +620,12 @@ namespace Shell
                     break;
                 case "ver.info":
                 case "version.info":
-                case "ver.17":
-                case "version.17":
+             
                     Versions.ver_command_info();
                     break;
                 case "ver.letter":
                 case "version.letter":
-                case "ver.18":
-                case "version.18":
+      
                     Versions.ver_command_letter();
                     break;
                 case "ver.luckydraw":
@@ -687,14 +634,12 @@ namespace Shell
                 case "version.lucky draw":
                 case "ver.lucky_draw":
                 case "version.lucky_draw":
-                case "ver.19":
-                case "version.19":
+           
                     Versions.ver_command_luckydraw();
                     break;
                 case "ver.math":
                 case "version.math":
-                case "ver.20":
-                case "version.20":
+        
                     Versions.ver_command_math();
                     break;
                 case "ver.mathpower":
@@ -709,14 +654,12 @@ namespace Shell
                 case "version.m power":
                 case "version.math_power":
                 case "version.m_power":
-                case "ver.21":
-                case "version.21":
+               
                     Versions.ver_command_mathpower();
                     break;
                 case "ver.multiplication":
                 case "version.multiplication":
-                case "ver.22":
-                case "version.22":
+            
                     Versions.ver_command_multiplication();
                     break;
                 case "ver.pause":
@@ -725,20 +668,17 @@ namespace Shell
                     break;
                 case "ver.percen":
                 case "version.percen":
-                case "ver.23":
-                case "version.23":
+         
                     Versions.ver_command_percen();
                     break;
                 case "ver.print":
                 case "version.print":
-                case "ver.24":
-                case "version.24":
+           
                     Versions.ver_command_print();
                     break;
                 case "ver.prompt":
                 case "version.prompt":
-                case "ver.25":
-                case "version.25":
+           
                     Versions.ver_command_prompt();
                     break;
                 case "ver.randomgame":
@@ -747,8 +687,7 @@ namespace Shell
                 case "version.randomgame":
                 case "version.random game":
                 case "version.random_game":
-                case "ver.26":
-                case "version.26":
+          
                     Versions.ver_command_randomgame();
                     break;
                 case "ver.randomnumber":
@@ -757,8 +696,7 @@ namespace Shell
                 case "version.randomnumber":
                 case "version.random number":
                 case "version.random_number":
-                case "ver.28":
-                case "version.28":
+           
                     Versions.ver_command_randomnumber();
                     break;
                 case "ver.randomletter":
@@ -767,8 +705,7 @@ namespace Shell
                 case "version.randomletter":
                 case "version.random letter":
                 case "version.random_letter":
-                case "ver.27":
-                case "version.27":
+            
                     Versions.ver_command_randomletter();
                     break;
                 case "ver.rps":
@@ -787,34 +724,29 @@ namespace Shell
                 case "version.rockpaper_scissors":
                 case "version.rock paperscissors":
                 case "version.rock_paperscissors":
-                case "ver.29":
-                case "version.29":
+           
                     Versions.ver_command_rps();
                     break;
                 case "ver.spin":
                 case "version.spin":
-                case "ver.30":
-                case "version.30":
+            
                     Versions.ver_command_spin();
                     break;
                 case "ver.time":
                 case "version.time":
-                case "ver.31":
-                case "version.31":
+          
                     Versions.ver_command_time();
                     break;
                 case "ver.timer":
                 case "version.timer":
-                case "ver.32":
-                case "version.32":
+           
                     Versions.ver_command_timer();
                     break;
                 case "ver.version":
                 case "version.version":
                 case "ver.ver":
                 case "version.ver":
-                case "ver.33":
-                case "version.33":
+           
                     Versions.ver_command_version();
                     break;
                 case "ver.space":
@@ -823,20 +755,17 @@ namespace Shell
                     break;
                 case "ver.color":
                 case "version.color":
-                case "ver.34":
-                case "version.34":
+
                     Versions.ver_command_color();
                     break;
                 case "ver.password":
                 case "version.password":
-                case "ver.35":
-                case "version.35":
+               
                     Versions.ver_command_password();
                     break;
                 case "ver.geometry":
                 case "version.geometry":
-                case "ver.36":
-                case "version.36":
+             
                     Versions.ver_command_geometry();
                     break;
                 case "ver.agecalc":
@@ -851,8 +780,7 @@ namespace Shell
                 case "version.age calculator":
                 case "version.agecalculator":
                 case "version.age_calculator":
-                case "ver.37":
-                case "version.37":
+          
                     Versions.ver_command_agecalc();
                     break;
                 case "ver.versionnote":
@@ -861,8 +789,7 @@ namespace Shell
                 case "version.versionnote":
                 case "version.version note":
                 case "version.version_note":
-                case "ver.38":
-                case "version.38":
+             
                     Versions.ver_command_versionnote();
                     break;
                 case "ver.persiandate":
@@ -871,14 +798,12 @@ namespace Shell
                 case "version.persiandate":
                 case "version.persian date":
                 case "version.persian_date":
-                case "ver.39":
-                case "version.39":
+             
                     Versions.ver_command_persiandate();
                     break;
                 case "ver.spell":
                 case "version.spell":
-                case "ver.40":
-                case "version.40":
+         
                     Versions.ver_command_spell();
                     break;
                 case "ver.history":
@@ -891,8 +816,7 @@ namespace Shell
                 case "version.notepad":
                 case "version.note pad":
                 case "version.note_pad":
-                case "ver.41":
-                case "version.41":
+                
                     Versions.ver_command_notepad();
                     break;
                 case "ver.clearhistory":
@@ -909,8 +833,7 @@ namespace Shell
                     break;
                 case "ver.file":
                 case "version.file":
-                case "ver.42":
-                case "version.42":
+        
                     Versions.ver_command_file();
                     break;
                 case "ver.whoami":
@@ -927,14 +850,12 @@ namespace Shell
                     break;
                 case "ver.sqrt":
                 case "version.sqrt":
-                case "ver.43":
-                case "version.43":
+             
                     Versions.ver_command_sqrt();
                     break;
                 case "ver.round":
                 case "version.round":
-                case "ver.44":
-                case "version.44":
+          
                     Versions.ver_command_round();
                     break;
                 case "ver.pwd":
@@ -943,8 +864,7 @@ namespace Shell
                     break;
                 case "ver.war":
                 case "version.war":
-                case "ver.45":
-                case "version.45":
+              
                     Versions.ver_command_war();
                     break;
                 case "ver.tag":
@@ -953,26 +873,22 @@ namespace Shell
                     break;
                 case "ver.music":
                 case "version.music":
-                case "ver.46":
-                case "version.46":
+             
                     Versions.ver_command_music();
                     break;
                 case "ver.paint":
                 case "version.paint":
-                case "ver.47":
-                case "version.47":
+           
                     Versions.ver_command_paint();
                     break;
                 case "ver.sleep":
                 case "version.sleep":
-                case "ver.48":
-                case "version.48":
+            
                     Versions.ver_command_sleep();
                     break;
                 case "ver.web":
                 case "version.web":
-                case "ver.49":
-                case "version.49":
+              
                     Versions.ver_command_web();
                     break;              
                 case "color.0":
@@ -982,27 +898,27 @@ namespace Shell
                     Commands.Color_Not();
                     break;
                 case "color.1":
-                case "color.01":
+           
                 case "color.yellow":
                     Commands.Color_Yellow();
                     break;
                 case "color.3":
-                case "color.03":
+           
                 case "color.green":
                     Commands.Color_Green();
                     break;
                 case "color.5":
-                case "color.05":
+  
                 case "color.cyan":
                     Commands.Color_Cyan();
                     break;
                 case "color.7":
-                case "color.07":
+             
                 case "color.blue":
                     Commands.Color_Blue();
                     break;
                 case "color.9":
-                case "color.09":
+           
                 case "color.magenta":
                     Commands.Color_Magenta();
                     break;
@@ -1011,7 +927,7 @@ namespace Shell
                     Commands.Color_Red();
                     break;
                 case "color.6":
-                case "color.06":
+         
                 case "color.darkcyan":
                 case "color.dark cyan":
                 case "color.dark_cyan":
@@ -1024,21 +940,21 @@ namespace Shell
                     Commands.Color_DarkRed();
                     break;
                 case "color.8":
-                case "color.08":
+       
                 case "color.darkblue":
                 case "color.dark blue":
                 case "color.dark_blue":
                     Commands.Color_DarkBlue();
                     break;
                 case "color.4":
-                case "color.04":
+             
                 case "color.darkgreen":
                 case "color.dark green":
                 case "color.dark_green":
                     Commands.Color_DarkGreen();
                     break;
                 case "color.2":
-                case "color.02":
+           
                 case "color.darkyellow":
                 case "color.dark yellow":
                 case "color.dark_yellow":
@@ -1136,43 +1052,43 @@ namespace Shell
                 case "file.new":
                 case "file.create":
                 case "file.1":
-                case "file.01":
+            
                     Commands.Set_File_New();
                     break;
                 case "file.search":
                 case "file.2":
-                case "file.02":
+              
                     Commands.Set_File_Search();
                     break;
                 case "file.write":
                 case "file.3":
-                case "file.03":
+               
                     Commands.Set_File_Write();
                     break;
                 case "file.read":
                 case "file.4":
-                case "file.04":
+          
                     Commands.Set_File_Read();
                     break;
                 case "file.delete":
                 case "file.del":
                 case "file.5":
-                case "file.05":
+             
                     Commands.Set_File_Delete();
                     break;
                 case "file.rename":
                 case "file.6":
-                case "file.06":
+              
                     Commands.Set_File_Rename();
                     break;
                 case "file.copy":
                 case "file.7":
-                case "file.07":
+              
                     Commands.Set_File_Copy();
                     break;
                 case "file.info":
                 case "file.8":
-                case "file.08":
+            
                     Commands.Set_File_Info();
                     break;
                 case "persiandate.day":
@@ -1201,47 +1117,47 @@ namespace Shell
                     break;
                 case "geometry.square":
                 case "geometry.1":
-                case "geometry.01":
+          
                     Commands.Set_Square();
                     break;
                 case "geometry.rectangle":
                 case "geometry.2":
-                case "geometry.02":
+                
                     Commands.Set_Rectangle();
                     break;
                 case "geometry.parallelogram":
                 case "geometry.3":
-                case "geometry.03":
+              
                     Commands.Set_Parallelogram();
                     break;
                 case "geometry.rhombus":
                 case "geometry.4":
-                case "geometry.04":
+               
                     Commands.Set_Rhombus();
                     break;
                 case "geometry.triangle":
                 case "geometry.5":
-                case "geometry.05":
+               
                     Commands.Set_Triangle();
                     break;
                 case "geometry.trapezoid":
                 case "geometry.6":
-                case "geometry.06":
+               
                     Commands.Set_Trapezoid();
                     break;
                 case "geometry.pentagon":
                 case "geometry.7":
-                case "geometry.07":
+              
                     Commands.Set_Pentagon();
                     break;
                 case "geometry.hexagon":
                 case "geometry.8":
-                case "geometry.08":
+               
                     Commands.Set_Hexagon();
                     break;
                 case "geometry.octagonal":
                 case "geometry.9":
-                case "geometry.09":
+              
                     Commands.Set_Octagonal();
                     break;
                 case "history.clear":
@@ -1265,14 +1181,6 @@ namespace Shell
                 case "ver.break":
                 case "ver.00":
                 case "version.00":
-                case "ver.s":
-                case "ver.shortcut":
-                case "ver.short cut":
-                case "ver.short_cut":
-                case "version.s":
-                case "version.shortcut":
-                case "version.short cut":
-                case "version.short_cut":
                     Versions.Version_Shell();
                     break;
                 case "version.security":
@@ -1286,19 +1194,19 @@ namespace Shell
                     Versions.Version_System();
                     break;
                 case "info.1":
-                case "info.01":
+            
                     Commands.Info_1();
                     break;
                 case "info.2":
-                case "info.02":
+               
                     Commands.Info_2();
                     break;
                 case "info.3":
-                case "info.03":
+               
                     Commands.Info_3();
                     break;
                 case "info.4":
-                case "info.04":
+               
                     Commands.Info_4();
                     break;
                 case "whoami.username":
@@ -1380,39 +1288,39 @@ namespace Shell
                     Commands.Math_Command_Power();
                     break;
                 case "letter.1":
-                case "letter.01":
+           
                     Commands.Letter_1();
                     break;
                 case "letter.2":
-                case "letter.02":
+              
                     Commands.Letter_2();
                     break;
                 case "letter.3":
-                case "letter.03":
+              
                     Commands.Letter_3();
                     break;
                 case "letter.4":
-                case "letter.04":
+              
                     Commands.Letter_4();
                     break;
                 case "letter.5":
-                case "letter.05":
+              
                     Commands.Letter_5();
                     break;
                 case "letter.6":
-                case "letter.06":
+            
                     Commands.Letter_6();
                     break;
                 case "letter.7":
-                case "letter.07":
+              
                     Commands.Letter_7();
                     break;
                 case "letter.8":
-                case "letter.08":
+               
                     Commands.Letter_8();
                     break;
                 case "letter.9":
-                case "letter.09":
+              
                     Commands.Letter_9();
                     break;
                 case "letter.10":
@@ -1722,38 +1630,38 @@ namespace Shell
                     Commands.music_m();
                     break;
                 case "game.1":
-                case "game.01":
+       
                 case "game.coin":
                     Commands.Coin();
                     break;
                 case "game.2":
-                case "game.02":
+           
                 case "game.dice":
                     Commands.Dice();
                     break;
                 case "game.3":
-                case "game.03":
+             
                 case "game.familyname":
                 case "game.family name":
                 case "game.family_name":
                     Commands.FamilyName();
                     break;
                 case "game.4":
-                case "game.04":
+        
                 case "game.luckydraw":
                 case "game.lucky draw":
                 case "game.lucky_draw":
                     Commands.LuckyDraw();
                     break;
                 case "game.5":
-                case "game.05":
+            
                 case "game.randomgame":
                 case "game.random game":
                 case "game.random_game":
                     Commands.Random_Game();
                     break;
                 case "game.6":
-                case "game.06":
+                
                 case "game.rps":
                 case "game.rockpaperscissors":
                 case "game.rock paper scissors":
@@ -1765,27 +1673,25 @@ namespace Shell
                     Commands.Rps();
                     break;
                 case "game.7":
-                case "game.07":
+           
                 case "game.spin":
                     Commands.Spin();
                     break;
                 case "game.8":
-                case "game.08":
+               
                 case "game.war":
                     Commands.War();
                     break;
                 case "calculator.1":
                 case "calc.1":
-                case "calculator.01":
-                case "calc.01":
+
                 case "calculator.average":
                 case "calc.average":
                     Commands.Average();
                     break;
                 case "calculator.2":
                 case "calc.2":
-                case "calculator.02":
-                case "calc.02":
+
                 case "calculator.big to small":
                 case "calculator.bigtosmall":
                 case "calculator.small to big":
@@ -1818,16 +1724,14 @@ namespace Shell
                     break;
                 case "calculator.3":
                 case "calc.3":
-                case "calculator.03":
-                case "calc.03":
+    
                 case "calculator.bmi":
                 case "calc.bmi":
                     Commands.Bmi();
                     break;
                 case "calculator.4":
                 case "calc.4":
-                case "calculator.04":
-                case "calc.04":
+       
                 case "calculator.comparator":
                 case "calculator.comp":
                 case "calc.comparator":
@@ -1836,24 +1740,21 @@ namespace Shell
                     break;
                 case "calculator.5":
                 case "calc.5":
-                case "calculator.05":
-                case "calc.05":
+       
                 case "calculator.counter":
                 case "calc.counter":
                     Commands.Counter();
                     break;
                 case "calculator.6":
                 case "calc.6":
-                case "calculator.06":
-                case "calc.06":
+          
                 case "calculator.division":
                 case "calc.division":
                     Commands.Division();
                     break;
                 case "calculator.7":
                 case "calc.7":
-                case "calculator.07":
-                case "calc.07":
+       
                 case "calculator.odd":
                 case "calc.odd":
                 case "calculator.even":
@@ -1862,16 +1763,14 @@ namespace Shell
                     break;
                 case "calculator.8":
                 case "calc.8":
-                case "calculator.08":
-                case "calc.08":
+              
                 case "calculator.math":
                 case "calc.math":
                     Commands.Math_Command();
                     break;
                 case "calculator.9":
                 case "calc.9":
-                case "calculator.09":
-                case "calc.09":
+             
                 case "calculator.mathpower":
                 case "calculator.mpower":
                 case "calculator.math power":
@@ -2061,24 +1960,15 @@ namespace Shell
                     break;
                 case "ver":
                 case "version":
-                case "s //33":
-                case "s//33":
-                case "s // 33":
-                case "s// 33":
+       
                     Versions.Version();
                     break;
                 case "time":
-                case "s //31":
-                case "s//31":
-                case "s // 31":
-                case "s// 31":
+        
                     Commands.Time();
                     break;
                 case "date":
-                case "s //10":
-                case "s//10":
-                case "s // 10":
-                case "s// 10":
+        
                     Commands.Date();
                     break;
                 case "help":
@@ -2090,66 +1980,33 @@ namespace Shell
                     Commands.Hello();
                     break;
                 case "echo":
-                case "s //13":
-                case "s//13":
-                case "s // 13":
-                case "s// 13":
+          
                     Commands.Echo();
                     break;
                 case "math":
-                case "s //20":
-                case "s//20":
-                case "s // 20":
-                case "s// 20":
+         
                     Commands.Math_Command();
                     break;
                 case "odd":
                 case "even":
-                case "s //14":
-                case "s//14":
-                case "s // 14":
-                case "s// 14":
+       
                     Commands.Odd();
                     break;
                 case "average":
-                case "s //1":
-                case "s//1":
-                case "s // 1":
-                case "s// 1":
-                case "s //01":
-                case "s//01":
-                case "s // 01":
-                case "s// 01":
+   
                     Commands.Average();
                     break;
                 case "comparator":
                 case "comp":
-                case "s //8":
-                case "s//8":
-                case "s // 8":
-                case "s// 8":
-                case "s //08":
-                case "s//08":
-                case "s // 08":
-                case "s// 08":
+      
                     Commands.Comparator();
                     break;
                 case "banner":
-                case "s //2":
-                case "s//2":
-                case "s // 2":
-                case "s// 2":
-                case "s //02":
-                case "s//02":
-                case "s // 02":
-                case "s// 02":
+        
                     Commands.Banner();
                     break;
                 case "letter":
-                case "s //18":
-                case "s//18":
-                case "s // 18":
-                case "s// 18":
+        
                     Commands.Letter();
                     break;
                 case "pause":
@@ -2164,53 +2021,24 @@ namespace Shell
                     Homes.Clear();
                     break;
                 case "coin":
-                case "s //7":
-                case "s//7":
-                case "s // 7":
-                case "s// 7":
-                case "s //07":
-                case "s//07":
-                case "s // 07":
-                case "s// 07":
+      
                     Commands.Coin();
                     break;
                 case "bmi":
-                case "s //4":
-                case "s//4":
-                case "s // 4":
-                case "s// 4":
-                case "s //04":
-                case "s//04":
-                case "s // 04":
-                case "s// 04":
+        
                     Commands.Bmi();
                     break;
                 case "dice":
-                case "s //11":
-                case "s//11":
-                case "s // 11":
-                case "s// 11":
+          
                     Commands.Dice();
                     break;
                 case "info":
-                case "s //17":
-                case "s//17":
-                case "s // 17":
-                case "s// 17":
+           
                     Commands.Info();
                     break;
                 case "prompt":
-                case "s //25":
-                case "s//25":
-                case "s // 25":
-                case "s// 25":
+      
                     Commands.Prompt();
-                    break;
-                case "s":
-                case "shortcut":
-                case "short cut":
-                case "short_cut":
-                    ShortCut.ShortCut.Shortcut();
                     break;
                 case "mathpower":
                 case "mpower":
@@ -2218,10 +2046,7 @@ namespace Shell
                 case "m power":
                 case "math_power":
                 case "m_power":
-                case "s //21":
-                case "s//21":
-                case "s // 21":
-                case "s// 21":
+       
                     Commands.Math_Power();
                     break;
                 case "big to small":
@@ -2238,90 +2063,48 @@ namespace Shell
                 case "bigto_small":
                 case "big tosmall":
                 case "big_tosmall":
-                case "s //3":
-                case "s//3":
-                case "s // 3":
-                case "s// 3":
-                case "s //03":
-                case "s//03":
-                case "s // 03":
-                case "s// 03":
+ 
                     Commands.Big_To_Small();
                     break;
                 case "character":
                 case "char":
-                case "s //6":
-                case "s//6":
-                case "s // 6":
-                case "s// 6":
-                case "s //06":
-                case "s//06":
-                case "s // 06":
-                case "s// 06":
+ 
                     Commands.Character();
                     break;
                 case "counter":
-                case "s //9":
-                case "s//9":
-                case "s // 9":
-                case "s// 9":
-                case "s //09":
-                case "s//09":
-                case "s // 09":
-                case "s// 09":
+
                     Commands.Counter();
                     break;
                 case "randomgame":
                 case "random game":
                 case "random_game":
-                case "s //26":
-                case "s//26":
-                case "s // 26":
-                case "s// 26":
+     
                     Commands.Random_Game();
                     break;
                 case "timer":
-                case "s //32":
-                case "s//32":
-                case "s // 32":
-                case "s// 32":
+        
                     Commands.Timer();
                     break;
                 case "division":
-                case "s //12":
-                case "s//12":
-                case "s // 12":
-                case "s// 12":
+          
                     Commands.Division();
                     break;
                 case "multiplication":
-                case "s //22":
-                case "s//22":
-                case "s // 22":
-                case "s// 22":
+             
                     Commands.Multiplication();
                     break;
                 case "percen":
-                case "s //23":
-                case "s//23":
-                case "s // 23":
-                case "s// 23":
+        
                     Commands.Percen();
                     break;
                 case "familyname":
                 case "family name":
                 case "family_name":
-                case "s //15":
-                case "s//15":
-                case "s // 15":
-                case "s// 15":
+       
                     Commands.FamilyName();
                     break;
                 case "game":
-                case "s //16":
-                case "s//16":
-                case "s // 16":
-                case "s// 16":
+        
                     Commands.Game();
                     break;
                 case "rps":
@@ -2332,17 +2115,11 @@ namespace Shell
                 case "rockpaper_scissors":
                 case "rock paperscissors":
                 case "rock_paperscissors":
-                case "s //29":
-                case "s//29":
-                case "s // 29":
-                case "s// 29":
+      
                     Commands.Rps();
                     break;
                 case "spin":
-                case "s //30":
-                case "s//30":
-                case "s // 30":
-                case "s// 30":
+              
                     Commands.Spin();
                     break;
                 case "home":
@@ -2354,49 +2131,30 @@ namespace Shell
                     Commands.ClearAll();
                     break;
                 case "print":
-                case "s //24":
-                case "s//24":
-                case "s // 24":
-                case "s// 24":
+        
                     Commands.Print();
                     break;
                 case "calculator":
                 case "calc":
-                case "s //5":
-                case "s//5":
-                case "s // 5":
-                case "s// 5":
-                case "s //05":
-                case "s//05":
-                case "s // 05":
-                case "s// 05":
+
                     Commands.Calculator();
                     break;
                 case "randomnumber":
                 case "random number":
                 case "random_number":
-                case "s //28":
-                case "s//28":
-                case "s // 28":
-                case "s// 28":
+     
                     Commands.Random_Number();
                     break;
                 case "randomletter":
                 case "random letter":
                 case "random_letter":
-                case "s //27":
-                case "s//27":
-                case "s // 27":
-                case "s// 27":
+          
                     Commands.Random_Letter();
                     break;
                 case "luckydraw":
                 case "lucky draw":
                 case "lucky_draw":
-                case "s //19":
-                case "s//19":
-                case "s // 19":
-                case "s// 19":
+           
                     Commands.LuckyDraw();
                     break;
                 case "exit":
@@ -2406,24 +2164,15 @@ namespace Shell
                     Commands.Space();
                     break;
                 case "color":
-                case "s //34":
-                case "s//34":
-                case "s // 34":
-                case "s// 34":
+       
                     Commands.Color();
                     break;
                 case "password":
-                case "s //35":
-                case "s//35":
-                case "s // 35":
-                case "s// 35":
+         
                     Commands.Password();
                     break;
                 case "geometry":
-                case "s //36":
-                case "s//36":
-                case "s // 36":
-                case "s// 36":
+          
                     Commands.Geometry();
                     break;
                 case "age calc":
@@ -2432,35 +2181,23 @@ namespace Shell
                 case "age calculator":
                 case "agecalculator":
                 case "age_calculator":
-                case "s //37":
-                case "s//37":
-                case "s // 37":
-                case "s// 37":
+        
                     Commands.Age_Calc();
                     break;
                 case "versionnote":
                 case "version note":
                 case "version_note":
-                case "s //38":
-                case "s//38":
-                case "s // 38":
-                case "s// 38":
+           
                     Versions.Version_Note();
                     break;
                 case "persiandate":
                 case "persian date":
                 case "persian_date":
-                case "s //39":
-                case "s//39":
-                case "s // 39":
-                case "s// 39":
+           
                     Commands.Persian_Date();
                     break;
                 case "spell":
-                case "s //40":
-                case "s//40":
-                case "s // 40":
-                case "s// 40":
+     
                     Commands.Spell();
                     break;
                 case "history":
@@ -2469,10 +2206,7 @@ namespace Shell
                 case "notepad":
                 case "note pad":
                 case "note_pad":
-                case "s //41":
-                case "s//41":
-                case "s // 41":
-                case "s// 41":
+     
                     Commands.NotePad();
                     break;
                 case "clearhistory":
@@ -2484,10 +2218,7 @@ namespace Shell
                     Commands.Reboot();
                     break;
                 case "file":
-                case "s //42":
-                case "s//42":
-                case "s // 42":
-                case "s// 42":
+   
                     Commands.File_Manager();
                     break;
                 case "whoami":
@@ -2497,62 +2228,41 @@ namespace Shell
                     Commands.UName();
                     break;
                 case "sqrt":
-                case "s //43":
-                case "s//43":
-                case "s // 43":
-                case "s// 43":
+           
                     Commands.Sqrt();
                     break;
                 case "round":
-                case "s //44":
-                case "s//44":
-                case "s // 44":
-                case "s// 44":
+           
                     Commands.Round();
                     break;
                 case "pwd":
                     Commands.Pwd();
                     break;
                 case "war":
-                case "s //45":
-                case "s//45":
-                case "s // 45":
-                case "s// 45":
+          
                     Commands.War();
                     break;
                 case "tag":
                     Commands.Tag();
                     break;
                 case "music":
-                case "s //46":
-                case "s//46":
-                case "s // 46":
-                case "s// 46":
+   
                     Commands.Music();
                     break;
                 case "paint":
-                case "s //47":
-                case "s//47":
-                case "s // 47":
-                case "s// 47":
+            
                     Commands.Paint();
                     break;
                 case "sleep":
-                case "s //48":
-                case "s//48":
-                case "s // 48":
-                case "s// 48":
+        
                     Commands.Sleep();
                     break;
                 case "web":
-                case "s //49":
-                case "s//49":
-                case "s // 49":
-                case "s// 49":
+          
                     Commands.Web();
                     break;
                 case "cboot":
-                    CludeCoreOS.Kernel.CBoot_Page2();
+                    CludeCoreOS.Kernel.cboot("cludeos");
                     break;
 
 

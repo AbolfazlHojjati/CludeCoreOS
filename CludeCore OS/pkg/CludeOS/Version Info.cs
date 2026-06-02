@@ -16,8 +16,11 @@ namespace Version_Info
             Console.WriteLine("*****************************************************************");
             Console.WriteLine(" *Update {0} Patch {1} Notes", CludeOS_Version, Patch_Version);
             Console.WriteLine();
-            Console.WriteLine(" -Update Boot System.");
-            Console.WriteLine(" -Update Home Banner Line.");
+            Console.WriteLine(" -Update CBoot Command.");
+            Console.WriteLine(" -Remove Shortcut At All.");
+            Console.WriteLine(" -Update All Help Texts.");
+            Console.WriteLine(" -Better Performance In Shell");
+            Console.WriteLine(" -Fix Some Security Bug.");
             Console.WriteLine("*****************************************************************");
             Shell.Shell.Break();
         }
@@ -776,5 +779,12 @@ namespace Version_Info
    v2.5 >> Patch 6.5
    -Update Boot System.    
    -Update Home Banner Line.
+//////////////////////////////////////////////////////////////////////////
+  v2.5 >> Patch 6.6
+   -Update CBoot Command.    
+   -Remove Shortcut At All.
+   -Update All Help Texts.
+   -Better Performance In Shell
+   -Fix Some Security Bug.
 //////////////////////////////////////////////////////////////////////////
 */
