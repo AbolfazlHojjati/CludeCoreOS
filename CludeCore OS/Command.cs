@@ -7,7 +7,6 @@ using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using System.Diagnostics;
 using System.Data;
-using System.Linq;
 using System.Collections.Generic;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -437,8 +436,9 @@ namespace CludeCoreOS
                     }
                     switch (command)
                     {
-                        #region command arg
+                        #region command arg                        
                         case "torch":
+                        case ";":
                             Torch.Core.Start(currentArg,false);
                             break;
                         case "wssv":
@@ -447,11 +447,7 @@ namespace CludeCoreOS
                         case "nslookup":
                             if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
                             else { nslookup(currentArg); }
-                            break;
-                        case "kill":
-                            if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
-                            else { kill(currentArg); }
-                            break;
+                            break;                        
                         case "math.comp":
                             math_comp(currentArg);
                             break;
@@ -482,12 +478,7 @@ namespace CludeCoreOS
                             break;
                         case "unzip":
                             unzip(currentArg);
-                            break;
-                        default:
-                        case "":
-                            Error.Command_Not_Found(command);
-                            shouldBreak = true;
-                            break;
+                            break;                      
                         case "time":
                             time(currentArg);
                             break;
@@ -523,7 +514,6 @@ namespace CludeCoreOS
                             cal(currentArg);
                             break;
                         case "break":
-                        case ";":
                             Break_Language.Plugins.Break_Language_Load(currentArg);
                             break;
                         case "color":
@@ -666,6 +656,11 @@ namespace CludeCoreOS
                         case "zip":
                             zip(currentArg);
                             break;
+                        default:
+                        case "":
+                            Error.Command_Not_Found(command);
+                            shouldBreak = true;
+                            break;
                             #endregion
                     }
                     if (shouldBreak == true)
@@ -698,12 +693,7 @@ namespace CludeCoreOS
                         case "top":
                             if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
                             else { top(); }
-                            break;
-                        default:
-                        case "":
-                            Error.Command_Not_Found(command);
-                            shouldBreak = true;
-                            break;
+                            break;                      
                         case "time":
                             time();
                             break;
@@ -793,6 +783,11 @@ namespace CludeCoreOS
                             break;
                         case "prompt.default":
                             prompt_default();
+                            break;
+                        default:
+                        case "":
+                            Error.Command_Not_Found(command);
+                            shouldBreak = true;
                             break;
                             #endregion
                     }

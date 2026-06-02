@@ -1,7 +1,7 @@
 ﻿using System;
+using System.IO;
 using System.Linq;
 using System.Collections.Generic;
-using System.IO;
 
 //pkg
 using CludeOS_Alpha;
@@ -35,7 +35,7 @@ namespace CludeCoreOS
         public static string[] Registry_Default_Value_List = new string[] { "$pwd-> ", "white", @"D:\CludeCore\Home\", "105", "25", " CludeCore OS", "not", "1", "on", "on" , "off" , "off" , "off"};
         public static string[] Registry_Type_List = new string[] { "str", "str", "str", "int", "int", "str", "str", "int", "swt", "swt", "swt", "swt", "swt" };
 
-        public static string[] Restore_Points_Parts = new string[] { "breakrc.brk", "error", "history", "reg", "result", "saved_history", "time", "ver" };
+        public static string[] Restore_Points_Parts = new string[] { "breakrc.tch", "error", "history", "reg", "result", "saved_history", "time", "ver" };
 
         public static string Address;
         public static string Default_Address = @"D:\CludeCore\";
@@ -175,7 +175,7 @@ namespace CludeCoreOS
         public const string ver_notepad = "1.3";
         public const string ver_ping = "1.0.AI";
         public const string ver_pipe = "1.0";
-        public const string ver_brix = "1.6";
+        public const string ver_brix = "1.7";
         public const string ver_help = "1.4";
         public const string ver_info = "1.0";
         public const string ver_cs = "0.9";
@@ -185,7 +185,7 @@ namespace CludeCoreOS
         public const string ver_zip = "1.1";
         public const string ver_unzip = "1.0";
         public const string ver_registry = "1.2";
-        public const string ver_loop = "1.1";
+        public const string ver_loop = "1.2";
         public const string ver_wget = "1.1";
         public const string ver_top = "1.0.AI";
         public const string ver_kill = "1.0.AI";

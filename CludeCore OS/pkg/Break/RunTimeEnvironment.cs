@@ -510,11 +510,7 @@ namespace Break_Language
                 case "command.nslockup":
                     if (high_security_switch == "on") { CludeCoreOS.Error.HighSecurityIsOn(); }
                     else { CludeCoreOS.Command.kill(arg); }
-                    break;
-                case "command.kill":
-                    if (high_security_switch == "on") { CludeCoreOS.Error.HighSecurityIsOn(); }
-                    else { CludeCoreOS.Command.kill(arg); }                    
-                    break;
+                    break;              
                 case "command.echo":
                     CludeCoreOS.Command.echo(arg);
                     break;

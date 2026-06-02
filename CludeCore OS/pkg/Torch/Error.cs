@@ -8,6 +8,7 @@ namespace Torch
         {
             Syntax,
             FormatNotSupported,
+            CommandNotSupported,
             FileNotFound,
             FolderNotFound,
             MethodNotFound,
@@ -66,6 +67,9 @@ namespace Torch
                     break;
                 case Message.FormatNotSupported:
                     text += "File Format Not Sopported";
+                    break;
+                case Message.CommandNotSupported:
+                    text += "Command Not Sopported In Torch";
                     break;
                 case Message.FileNotFound:
                     text += "File Not Found";

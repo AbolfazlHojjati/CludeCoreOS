@@ -191,7 +191,6 @@ namespace Break_Language
                             case "math.abs;":
                             case "math.comp;":
                             case "count;":
-                            case "kill;":
                             case "rename;":
                             case "makedir;":
                             case "ishere;":

@@ -133,6 +133,15 @@ namespace Brix
                         }
                         Console.WriteLine("Text {0} Saved.",filename.Trim());
                         break;
+                    case ".se":
+                        File.WriteAllText(address + filename, "");
+                        for (int i = 1; i <= pointer_cache; i++)
+                        {
+                            File.AppendAllText(address + filename, text_list[i] + Environment.NewLine);
+                        }
+                        Console.WriteLine("Text {0} Saved.", filename.Trim());
+                        loop_on = false;
+                        break;
                     case ";end":
                         EditorPackage.goto_end_cmd();
                         break;
@@ -172,8 +181,9 @@ namespace Brix
         public static void help()
         {
             Console.WriteLine("*************************************************************");
-            Console.WriteLine("* .s                    saveing file content                *");
+            Console.WriteLine("* .s                    save file content                   *");
             Console.WriteLine("* .e                    exit brix without save              *");
+            Console.WriteLine("* .se                   exit brix and save file content     *");
             Console.WriteLine("* .cp                   copy text of line                   *");
             Console.WriteLine("* .p                    paste copyed text in line           *");
             Console.WriteLine("* .ch                   show file all character number      *");
@@ -376,7 +386,7 @@ namespace Brix
         }
 
 
-    
+      
 
 
 

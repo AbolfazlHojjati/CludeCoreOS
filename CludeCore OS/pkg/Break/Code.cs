@@ -304,7 +304,6 @@ namespace Break_Language
                         case "unzip;":
                         case "loop;":
                         case "wget;":
-                        case "kill;":
                         case "wssv;":
                         case "nslockup;":
                             input = input.Trim().Remove(input.Length - 1);

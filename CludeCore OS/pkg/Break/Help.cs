@@ -161,7 +161,6 @@ namespace Break_Language
             Console.WriteLine("*  -loop;                                  *");
             Console.WriteLine("*  -wget;                                  *");
             Console.WriteLine("*  -top;                                   *");
-            Console.WriteLine("*  -kill;                                  *");
             Console.WriteLine("*  -dns;                                   *");
             Console.WriteLine("*  -devlist;                               *");
             Console.WriteLine("*  -wssv;                                  *");
