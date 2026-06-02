@@ -1,14 +1,5 @@
 ﻿using System;
-using System.Linq;
-using System.Collections;
 using System.Collections.Generic;
-using System.IO;
-using System.Threading;
-using System.Threading.Tasks;
-using System.Globalization;
-using System.Text;
-using System.Net;
-using System.Diagnostics;
 
 using CludeCoreOS;
 
@@ -28,12 +19,6 @@ namespace Break_Language
         public static string[] echo_colorCH = new string[9999];
         public static string[] echo_list = new string[9999];
         public static double[] sleep_list = new double[9999];
-        public static string[] string_list = new string[9999];
-        public static double[] number_list = new double[9999];
-        public static bool[] bool_list = new bool[9999];
-        public static uint number_count = 0;
-        public static uint string_count = 0;
-        public static uint bool_count = 0;
         public static int[] loop_range_list = new int[9999];
         public static int[] loop_jump_list = new int[9999];
         public static string[] loop_code_list = new string[9999];
@@ -56,19 +41,15 @@ namespace Break_Language
         public static void Break()
         {
             SetUp.start_banner();
-            for (int i = 0; i < 9999; i++)
-            {
-                string_list[i] = "";
-            }
             input = "";
             while (input != ".exit")
             {
                 try
                 {
-                        Console.ForegroundColor = ConsoleColor.Cyan;
-                        Console.Write(" >>> ");
-                        Console.ForegroundColor = ConsoleColor.White;
-                        input = Console.ReadLine().Trim();
+                    Console.ForegroundColor = ConsoleColor.Cyan;
+                    Console.Write(" >>> ");
+                    Console.ForegroundColor = ConsoleColor.White;
+                    input = Console.ReadLine().Trim();
                     switch (input.Trim())
                     {
                         case "echo":
@@ -86,115 +67,10 @@ namespace Break_Language
                             count++;
                             code_name[count] = "echo.empty";
                             break;
-                        case "str.lower":
-                        case "string.lower":
-                            count++;
-                            string_class.string_lower_method();
-                            break;
-                        case "str.upper":
-                        case "string.upper":
-                            count++;
-                            string_class.string_upper_method();
-                            break;
-                        case "str.trim":
-                        case "string.trim":
-                            count++;
-                            string_class.string_trim_method();
-                            break;
-                        case "str.reverse":
-                        case "string.reverse":
-                            count++;
-                            string_class.string_reverse_method();
-                            break;
-                        case "str.length":
-                        case "string.length":
-                            count++;
-                            string_class.string_length_method();
-                            number_count++;
-                            break;
-                        case "set.str":
-                        case "set.string":
-                            count++;
-                            string_class.pointer_string_method();
-                            break;
-                        case "set.num":
-                        case "set.number":
-                            count++;
-                            number_class.pointer_number_method();
-                            break;
-                        case "num.next":
-                        case "number.next":
-                            count++;
-                            number_class.number_next_method();
-                            break;
-                        case "num.back":
-                        case "number.back":
-                            count++;
-                            number_class.number_back_method();
-                            break;
-                        case "set.bool":
-                            count++;
-                            bool_class.pointer_bool_method();
-                            break;
-                        case "equals":
-                            count++;
-                            equals_class.equals_method();
-                            bool_count++;
-                            break;
                         case "sleep":
                             count++;
                             code_name[count] = "sleep";
                             sleep_class.sleep_method();
-                            break;
-                        case "math.+":
-                        case "math.add":
-                            count++;
-                            math_class.math_system_method("add");
-                            number_count++;
-                            break;
-                        case "math.-":
-                        case "math.sub":
-                            count++;
-                            math_class.math_system_method("sun");
-                            number_count++;
-                            break;
-                        case "math./":
-                        case "math.div":
-                            count++;
-                            math_class.math_system_method("div");
-                            number_count++;
-                            break;
-                        case "math.*":
-                        case "math.mul":
-                            count++;
-                            math_class.math_system_method("mul");
-                            number_count++;
-                            break;
-                        case "math.**":
-                        case "math.pow":
-                            count++;
-                            math_class.math_system_method("pow");
-                            number_count++;
-                            break;
-                        case "math.sqrt":
-                            count++;
-                            math_class.math_sqrt_method();
-                            number_count++;
-                            break;
-                        case "math.abs":
-                            count++;
-                            math_class.math_abs_method();
-                            number_count++;
-                            break;
-                        case "math.avg":
-                            count++;
-                            math_class.math_system_method("avg");
-                            number_count++;
-                            break;
-                        case "math.round":
-                            count++;
-                            math_class.math_round_method();
-                            number_count++;
                             break;
                         case "loop":
                             count++;
@@ -311,23 +187,6 @@ namespace Break_Language
                             count++;
                             code_name[count] = "end";
                             break;
-                        case "convert.tobool":
-                            count++;
-                            convert_class.convert_tobool();
-                            bool_count++;
-                            break;
-                        case "convert.tonumber":
-                        case "convert.tonum":
-                            count++;
-                            convert_class.convert_tonumber();
-                            number_count++;
-                            break;
-                        case "convert.tostring":
-                        case "convert.tostr":
-                            count++;
-                            convert_class.convert_tostring();
-                            string_count++;
-                            break;
                         case "use":
                             count++;
                             code_name[count] = "command";
@@ -370,13 +229,15 @@ namespace Break_Language
                         case "version.changelog;":
                         case "ver.changelog;":
                         case "top;":
+                        case "dns;":
+                        case "devlist;":
                             count++;
                             code_name[count] = "command";
                             input = input.Trim().Remove(input.Length - 1);
-                            command_code[count] = "command."+input;
+                            command_code[count] = "command." + input;
                             command_arg[count] = "";
                             break;
-                                               
+
                         case "echo;":
                         case "color;":
                         case "cd;":
@@ -426,7 +287,7 @@ namespace Break_Language
                         case "move;":
                         case "sleep;":
                         case "run;":
-                        case "web;":  
+                        case "web;":
                         case "ping;":
                         case "help;":
                         case "read.end;":
@@ -444,184 +305,19 @@ namespace Break_Language
                         case "loop;":
                         case "wget;":
                         case "kill;":
+                        case "wssv;":
+                        case "nslockup;":
                             input = input.Trim().Remove(input.Length - 1);
                             count++;
                             code_name[count] = "command";
                             BreakCommands.command_cludecore(input);
-                            break;                                                                 
-                       
-                       
+                            break;
+
+
 
 
                         default:
                             sbyte check = 0;
-                            if (input.StartsWith("new ") == true) //new
-                            {
-                                string arg = input.Substring(4);
-                                switch (arg.Trim())
-                                {
-                                    #region new
-                                    case "str":
-                                    case "string":
-                                        count++;
-                                        string_class.new_string_method();
-                                        string_count++;
-                                        check++;
-                                        break;
-                                    case "str.random":
-                                    case "string.random":
-                                        count++;
-                                        string_class.new_string_random_method();
-                                        string_count++;
-                                        check++;
-                                        break;
-                                    case "str.random.lower":
-                                    case "string.random.lower":
-                                        count++;
-                                        string_class.new_string_random_lower_method();
-                                        string_count++;
-                                        check++;
-                                        break;
-                                    case "str.random.upper":
-                                    case "string.random.upper":
-                                        count++;
-                                        string_class.new_string_random_upper_method();
-                                        string_count++;
-                                        check++;
-                                        break;
-                                    case "num":
-                                    case "number":
-                                        count++;
-                                        number_class.new_number_method();
-                                        number_count++;
-                                        check++;
-                                        break;
-                                    case "num.random":
-                                    case "number.random":
-                                        count++;
-                                        number_class.new_number_random_method();
-                                        number_count++;
-                                        check++;
-                                        break;
-                                    case "bool":
-                                        count++;
-                                        bool_class.new_bool_method();
-                                        bool_count++;
-                                        check++;
-                                        break;
-                                        #endregion
-                                }
-                            }
-                            if (input.StartsWith("if ") == true) //if
-                            {
-                                string arg = input.Substring(3);
-                                switch (arg.Trim())
-                                {
-                                    #region if
-                                    case "num.compare":
-                                    case "number.compare":
-                                        count++;
-                                        if_class.if_number_compare_method();
-                                        bool_count++;
-                                        check++;
-                                        break;
-                                    case "str.startwith":
-                                    case "string.startwith":
-                                        count++;
-                                        if_class.if_string_startwith_method();
-                                        bool_count++;
-                                        check++;
-                                        break;
-                                    case "str.endwith":
-                                    case "string.endwith":
-                                        count++;
-                                        if_class.if_string_endwith_method();
-                                        bool_count++;
-                                        check++;
-                                        break;
-                                    case "str.indexof":
-                                    case "string.indexof":
-                                        count++;
-                                        if_class.if_string_indexof_method();
-                                        bool_count++;
-                                        check++;
-                                        break;
-                                        #endregion
-                                }
-
-                            }
-                            if (input.StartsWith(".help.new ") == true) //help new
-                            {
-                                string arg = input.Substring(9);
-                                switch (arg.Trim())
-                                {
-                                    #region new
-                                    case "str":
-                                    case "string":
-                                        Help.new_string_help();
-                                        check++;
-                                        break;
-                                    case "str.random":
-                                    case "string.random":
-                                        Help.new_string_random_help();
-                                        check++;
-                                        break;
-                                    case "str.random.lower":
-                                    case "string.random.lower":
-                                        Help.new_string_random_lower_help();
-                                        check++;
-                                        break;
-                                    case "str.random.upper":
-                                    case "string.random.upper":
-                                        Help.new_string_random_upper_help();
-                                        check++;
-                                        break;
-                                    case "num":
-                                    case "number":
-                                        Help.new_number_help();
-                                        check++;
-                                        break;
-                                    case "num.random":
-                                    case "number.random":
-                                        Help.new_number_random_help();
-                                        check++;
-                                        break;
-                                    case "bool":
-                                        Help.new_bool_help();
-                                        check++;
-                                        break;
-                                        #endregion
-                                }
-                            }
-                            if (input.StartsWith(".help.if ") == true) //help if
-                            {
-                                string arg = input.Substring(8);
-                                switch (arg.Trim())
-                                {
-                                    #region if
-                                    case "num.compare":
-                                    case "number.compare":
-                                        Help.if_number_compare_help();
-                                        check++;
-                                        break;
-                                    case "str.startwith":
-                                    case "string.startwith":
-                                        Help.if_string_startwith_help();
-                                        check++;
-                                        break;
-                                    case "str.endwith":
-                                    case "string.endwith":
-                                        Help.if_string_endwith_help();
-                                        check++;
-                                        break;
-                                    case "str.indexof":
-                                    case "string.indexof":
-                                        Help.if_string_indexof_help();
-                                        check++;
-                                        break;
-                                        #endregion
-                                }
-                            }
                             if (input.StartsWith(".help ") == true) // help cludecore command
                             {
                                 string arg = input.Substring(6);
@@ -673,20 +369,6 @@ namespace Break_Language
                         case ".new":
                             Control.new_project_control();
                             break;
-                        case ".value.num":
-                        case ".value.number":
-                            Control.value_num_control();
-                            break;
-                        case ".value.str":
-                        case ".value.string":
-                            Control.value_str_control();
-                            break;
-                        case ".value.bool":
-                            Control.value_bool_control();
-                            break;
-                        case ".where":
-                            Control.where_control();
-                            break;
                         case ".change.random.range":
                             Control.random_number_range_control();
                             break;
@@ -731,82 +413,8 @@ namespace Break_Language
                         case ".help.echo.empty":
                             Help.echo_empty_help();
                             break;
-                        case ".help.str.lower":
-                        case ".help.string.lower":
-                            Help.string_lower_help();
-                            break;
-                        case ".help.str.upper":
-                        case ".help.string.upper":
-                            Help.string_upper_help();
-                            break;
-                        case ".help.str.trim":
-                        case ".help.string.trim":
-                            Help.string_trim_help();
-                            break;
-                        case ".help.str.reverse":
-                        case ".help.string.reverse":
-                            Help.string_reverse_help();
-                            break;
-                        case ".help.str.length":
-                        case ".help.string.length":
-                            Help.string_length_help();
-                            break;
-                        case ".help.set.str":
-                        case ".help.set.string":
-                            Help.set_string_help();
-                            break;
-                        case ".help.set.num":
-                        case ".help.set.number":
-                            Help.set_number_help();
-                            break;
-                        case ".help.num.next":
-                        case ".help.number.next":
-                            Help.number_next_help();
-                            break;
-                        case ".help.num.back":
-                        case ".help.number.back":
-                            Help.number_back_help();
-                            break;
-                        case ".help.set.bool":
-                            Help.set_bool_help();
-                            break;
-                        case ".help.equals":
-                            Help.equals_help();
-                            break;
                         case ".help.sleep":
                             Help.sleep_help();
-                            break;
-                        case ".help.math.+":
-                        case ".help.math.add":
-                            Help.math_add_help();
-                            break;
-                        case ".help.math.-":
-                        case ".help.math.sub":
-                            Help.math_sub_help();
-                            break;
-                        case ".help.math./":
-                        case ".help.math.div":
-                            Help.math_div_help();
-                            break;
-                        case ".help.math.*":
-                        case ".help.math.mul":
-                            Help.math_mul_help();
-                            break;
-                        case ".help.math.**":
-                        case ".help.math.pow":
-                            Help.math_pow_help();
-                            break;
-                        case ".help.math.sqrt":
-                            Help.math_sqrt_help();
-                            break;
-                        case ".help.math.abs":
-                            Help.math_abs_help();
-                            break;
-                        case ".help.math.avg":
-                            Help.math_avg_help();
-                            break;
-                        case ".help.math.round":
-                            Help.math_round_help();
                             break;
                         case ".help.loop":
                             Help.loop_help();
@@ -825,17 +433,6 @@ namespace Break_Language
                             break;
                         case ".help.end":
                             Help.end_help();
-                            break;
-                        case ".help.convert.tobool":
-                            Help.convert_tobool_help();
-                            break;
-                        case ".help.convert.tonumber":
-                        case ".help.convert.tonum":
-                            Help.convert_tonumber_help();
-                            break;
-                        case ".help.convert.tostring":
-                        case ".help.convert.tostr":
-                            Help.convert_tostring_help();
                             break;
                             #endregion
 

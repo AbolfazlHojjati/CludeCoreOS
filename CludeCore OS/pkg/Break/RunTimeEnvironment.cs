@@ -1,13 +1,7 @@
 ﻿using System;
-using System.Linq;
-using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading;
-using System.Threading.Tasks;
-using System.Globalization;
-using System.Text;
-using System.Net;
 using System.Diagnostics;
 using System.Security.Cryptography;
 
@@ -501,6 +495,22 @@ namespace Break_Language
             string arg = is_localvar(input).ToString();
             switch(command.Trim())
             {
+                case "command.dns":
+                    if (high_security_switch == "on") { CludeCoreOS.Error.HighSecurityIsOn(); }
+                    else { CludeCoreOS.Command.dns(); }
+                    break;
+                case "command.devlist":
+                    if (high_security_switch == "on") { CludeCoreOS.Error.HighSecurityIsOn(); }
+                    else { CludeCoreOS.Command.devlist(); }
+                    break;
+                case "command.wssv":
+                    if (high_security_switch == "on") { CludeCoreOS.Error.HighSecurityIsOn(); }
+                    else { CludeCoreOS.Command.wssv(arg); }
+                    break;
+                case "command.nslockup":
+                    if (high_security_switch == "on") { CludeCoreOS.Error.HighSecurityIsOn(); }
+                    else { CludeCoreOS.Command.kill(arg); }
+                    break;
                 case "command.kill":
                     if (high_security_switch == "on") { CludeCoreOS.Error.HighSecurityIsOn(); }
                     else { CludeCoreOS.Command.kill(arg); }                    

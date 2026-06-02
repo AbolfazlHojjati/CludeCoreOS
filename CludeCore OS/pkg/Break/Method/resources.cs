@@ -1,12 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Threading;
-using System.Threading.Tasks;
-using System.Globalization;
-using System.Text;
-using System.Net;
-using System.Diagnostics;
 using System.Security.Cryptography;
 
 namespace Break_Language
@@ -17,16 +9,10 @@ namespace Break_Language
         {
             count = 0;
             input = "";
-            number_count = 0;
-            string_count = 0;
-            bool_count = 0;
             Array.Clear(code_name, 0, 9999);
             Array.Clear(echo_colorCH, 0, 9999);
             Array.Clear(echo_list, 0, 9999);
             Array.Clear(sleep_list, 0, 9999);
-            Array.Clear(string_list, 0, 9999);
-            Array.Clear(number_list, 0, 9999);
-            Array.Clear(bool_list, 0, 9999);
             Array.Clear(loop_code_list, 0, 9999);
             Array.Clear(loop_range_list, 0, 9999);
             Array.Clear(loop_jump_list, 0, 9999);
@@ -50,10 +36,6 @@ namespace Break_Language
             LocalVar.line_char = "-";
             LocalVar.draw_char = "█";
             save.Clear();
-            for (int i = 0; i < 9999; i++)
-            {
-                string_list[i] = "";
-            }
         }
         public static void start_banner()
         {
@@ -744,20 +726,7 @@ namespace Break_Language
                 case ".new":
                     Control.new_project_control();
                     break;
-                case ".value.num":
-                case ".value.number":
-                    Control.value_num_control();
-                    break;
-                case ".value.str":
-                case ".value.string":
-                    Control.value_str_control();
-                    break;
-                case ".value.bool":
-                    Control.value_bool_control();
-                    break;
-                case ".where":
-                    Control.where_control();
-                    break;
+              
                 case ".change.random.range":
                     Control.random_number_range_control();
                     break;
@@ -800,84 +769,10 @@ namespace Break_Language
                     break;
                 case ".help.echo.empty":
                     Help.echo_empty_help();
-                    break;
-                case ".help.str.lower":
-                case ".help.string.lower":
-                    Help.string_lower_help();
-                    break;
-                case ".help.str.upper":
-                case ".help.string.upper":
-                    Help.string_upper_help();
-                    break;
-                case ".help.str.trim":
-                case ".help.string.trim":
-                    Help.string_trim_help();
-                    break;
-                case ".help.str.reverse":
-                case ".help.string.reverse":
-                    Help.string_reverse_help();
-                    break;
-                case ".help.str.length":
-                case ".help.string.length":
-                    Help.string_length_help();
-                    break;
-                case ".help.set.str":
-                case ".help.set.string":
-                    Help.set_string_help();
-                    break;
-                case ".help.set.num":
-                case ".help.set.number":
-                    Help.set_number_help();
-                    break;
-                case ".help.num.next":
-                case ".help.number.next":
-                    Help.number_next_help();
-                    break;
-                case ".help.num.back":
-                case ".help.number.back":
-                    Help.number_back_help();
-                    break;
-                case ".help.set.bool":
-                    Help.set_bool_help();
-                    break;
-                case ".help.equals":
-                    Help.equals_help();
-                    break;
+                    break;              
                 case ".help.sleep":
                     Help.sleep_help();
-                    break;
-                case ".help.math.+":
-                case ".help.math.add":
-                    Help.math_add_help();
-                    break;
-                case ".help.math.-":
-                case ".help.math.sub":
-                    Help.math_sub_help();
-                    break;
-                case ".help.math./":
-                case ".help.math.div":
-                    Help.math_div_help();
-                    break;
-                case ".help.math.*":
-                case ".help.math.mul":
-                    Help.math_mul_help();
-                    break;
-                case ".help.math.**":
-                case ".help.math.pow":
-                    Help.math_pow_help();
-                    break;
-                case ".help.math.sqrt":
-                    Help.math_sqrt_help();
-                    break;
-                case ".help.math.abs":
-                    Help.math_abs_help();
-                    break;
-                case ".help.math.avg":
-                    Help.math_avg_help();
-                    break;
-                case ".help.math.round":
-                    Help.math_round_help();
-                    break;
+                    break;              
                 case ".help.loop":
                     Help.loop_help();
                     break;
@@ -895,180 +790,14 @@ namespace Break_Language
                     break;
                 case ".help.end":
                     Help.end_help();
-                    break;
-                case ".help.convert.tobool":
-                    Help.convert_tobool_help();
-                    break;
-                case ".help.convert.tonumber":
-                case ".help.convert.tonum":
-                    Help.convert_tonumber_help();
-                    break;
-                case ".help.convert.tostring":
-                case ".help.convert.tostr":
-                    Help.convert_tostring_help();
-                    break;
+                    break;             
                 default:
                 case "":
                     Error.command_is_not_defind_in_snap();
                     break;
             }
         }
-        public static void where_control()
-        {
-            Console.ForegroundColor = ConsoleColor.DarkGray;
-            Console.Write(" >>");
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.Write("snap");
-            Console.ForegroundColor = ConsoleColor.DarkGray;
-            Console.Write("> ");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.Write("Enter: ");
-            var text = Console.ReadLine();
-            sbyte check = 0;
-            for (int i = 0; i <= 9998; i++)
-            {
-                if (string_list[i] == text.ToString())
-                {
-                    Console.ForegroundColor = ConsoleColor.DarkGray;
-                    Console.Write(" >>");
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    Console.Write("snap");
-                    Console.ForegroundColor = ConsoleColor.DarkGray;
-                    Console.Write("> ");
-                    Console.ForegroundColor = ConsoleColor.White;
-                    Console.WriteLine("Found {0} In ${1}.", text, i);
-                    check++;
-                }
-                if (number_list[i].ToString().Trim() == text.ToString().Trim())
-                {
-                    Console.ForegroundColor = ConsoleColor.DarkGray;
-                    Console.Write(" >>");
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    Console.Write("snap");
-                    Console.ForegroundColor = ConsoleColor.DarkGray;
-                    Console.Write("> ");
-                    Console.ForegroundColor = ConsoleColor.White;
-                    Console.WriteLine("Found {0} In $${1}.", text, i);
-                    check++;
-                }
-                if (bool_list[i].ToString().Trim().ToLower() == text.ToString().Trim().ToLower())
-                {
-                    Console.ForegroundColor = ConsoleColor.DarkGray;
-                    Console.Write(" >>");
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    Console.Write("snap");
-                    Console.ForegroundColor = ConsoleColor.DarkGray;
-                    Console.Write("> ");
-                    Console.ForegroundColor = ConsoleColor.White;
-                    Console.WriteLine("Found {0} In $!{1}.", text, i);
-                    check++;
-                }             
-            }
-            if (check == 0)
-            {
-                Console.ForegroundColor = ConsoleColor.DarkGray;
-                Console.Write(" >>");
-                Console.ForegroundColor = ConsoleColor.Red;
-                Console.Write("snap");
-                Console.ForegroundColor = ConsoleColor.DarkGray;
-                Console.Write("> ");
-                Console.ForegroundColor = ConsoleColor.White;
-                Console.WriteLine("{0} Not Found", text);
-            }
-        }
-        public static void value_str_control()
-        {
-            Console.ForegroundColor = ConsoleColor.DarkGray;
-            Console.Write(" >>");
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.Write("snap");
-            Console.ForegroundColor = ConsoleColor.DarkGray;
-            Console.Write("> ");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.Write("Enter Value Id: ");
-            int value_number_str;
-            bool flag = int.TryParse(Console.ReadLine(), out value_number_str);
-            if (flag == true)
-            {
-                Console.ForegroundColor = ConsoleColor.DarkGray;
-                Console.Write(" >>");
-                Console.ForegroundColor = ConsoleColor.Red;
-                Console.Write("snap");
-                Console.ForegroundColor = ConsoleColor.DarkGray;
-                Console.Write("> ");
-                Console.ForegroundColor = ConsoleColor.White;
-                Console.Write("${0}: {1}", value_number_str, string_list[value_number_str]);
-                Console.WriteLine();
-            }
-            else
-            {
-                Console.ForegroundColor = ConsoleColor.DarkRed;
-                Console.WriteLine(" Type Id For Value!");
-                Console.ForegroundColor = ConsoleColor.White;
-            }
-        }
-        public static void value_num_control()
-        {
-            Console.ForegroundColor = ConsoleColor.DarkGray;
-            Console.Write(" >>");
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.Write("snap");
-            Console.ForegroundColor = ConsoleColor.DarkGray;
-            Console.Write("> ");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.Write("Enter Value Id: ");
-            int value_number_num;
-            bool flag = int.TryParse(Console.ReadLine(), out value_number_num);
-            if (flag == true)
-            {
-                Console.ForegroundColor = ConsoleColor.DarkGray;
-                Console.Write(" >>");
-                Console.ForegroundColor = ConsoleColor.Red;
-                Console.Write("snap");
-                Console.ForegroundColor = ConsoleColor.DarkGray;
-                Console.Write("> ");
-                Console.ForegroundColor = ConsoleColor.White;
-                Console.Write("$${0}: {1}", value_number_num, number_list[value_number_num]);
-                Console.WriteLine();
-            }
-            else
-            {
-                Console.ForegroundColor = ConsoleColor.DarkRed;
-                Console.WriteLine(" Type Id For Value!");
-                Console.ForegroundColor = ConsoleColor.White;
-            }
-        }
-        public static void value_bool_control()
-        {
-            Console.ForegroundColor = ConsoleColor.DarkGray;
-            Console.Write(" >>");
-            Console.ForegroundColor = ConsoleColor.Red;
-            Console.Write("snap");
-            Console.ForegroundColor = ConsoleColor.DarkGray;
-            Console.Write("> ");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.Write("Enter Value Id: ");
-            int value_number_bool;
-            bool flag = int.TryParse(Console.ReadLine(), out value_number_bool);
-            if (flag == true)
-            {
-                Console.ForegroundColor = ConsoleColor.DarkGray;
-                Console.Write(" >>");
-                Console.ForegroundColor = ConsoleColor.Red;
-                Console.Write("snap");
-                Console.ForegroundColor = ConsoleColor.DarkGray;
-                Console.Write("> ");
-                Console.ForegroundColor = ConsoleColor.White;
-                Console.Write("$!{0}: {1}", value_number_bool, bool_list[value_number_bool]);
-                Console.WriteLine();
-            }
-            else
-            {
-                Console.ForegroundColor = ConsoleColor.DarkRed;
-                Console.WriteLine(" Type Id For Value!");
-                Console.ForegroundColor = ConsoleColor.White;
-            }
-        }
+       
         public static void version_control()
         {
             Console.ForegroundColor = ConsoleColor.DarkGray;
@@ -1261,8 +990,6 @@ namespace Break_Language
         public static int random_number_range1 = 0;
         public static int random_number_range2 = 64000;
         public static string line_char = "-";
-        public const bool var_bool_false = false;
-        public const bool var_bool_true = true;
         public static string var_date_full;
         public static string var_date_day;
         public static string var_date_dayname;
@@ -1362,60 +1089,14 @@ namespace Break_Language
 
     public class Error : Exception
     {
-        public static void string_not_found()
-        {
-            Console.ForegroundColor = ConsoleColor.DarkRed;
-            Console.WriteLine(" String Not Found!");
-            Console.ForegroundColor = ConsoleColor.White;
-        }
-        public static void cant_convert_string_to_bool()
-        {
-            Console.ForegroundColor = ConsoleColor.DarkRed;
-            Console.WriteLine(" Cant Convert String To Bool!");
-            Console.ForegroundColor = ConsoleColor.White;
-        }
-        public static void type_id_of_string()
-        {
-            Console.ForegroundColor = ConsoleColor.DarkRed;
-            Console.WriteLine(" Type Id Of String!");
-            Console.ForegroundColor = ConsoleColor.White;
-        }
-        public static void bool_not_found()
-        {
-            Console.ForegroundColor = ConsoleColor.DarkRed;
-            Console.WriteLine(" Bool Not Found!");
-            Console.ForegroundColor = ConsoleColor.White;
-        }
-        public static void type_id_of_bool()
-        {
-            Console.ForegroundColor = ConsoleColor.DarkRed;
-            Console.WriteLine(" Type Id Of Bool!");
-            Console.ForegroundColor = ConsoleColor.White;
-        }
-        public static void type_true_or_false()
-        {
-            Console.ForegroundColor = ConsoleColor.DarkRed;
-            Console.WriteLine($" Type 'True,False' For Bool!");
-            Console.ForegroundColor = ConsoleColor.White;
-        }
+      
         public static void type_time_for_sleep()
         {
             Console.ForegroundColor = ConsoleColor.DarkRed;
             Console.WriteLine(" Type Time Number For Sleep!");
             Console.ForegroundColor = ConsoleColor.White;
         }
-        public static void number_not_found()
-        {
-            Console.ForegroundColor = ConsoleColor.DarkRed;
-            Console.WriteLine(" Number Not Found!");
-            Console.ForegroundColor = ConsoleColor.White;
-        }
-        public static void type_id_of_number()
-        {
-            Console.ForegroundColor = ConsoleColor.DarkRed;
-            Console.WriteLine(" Type Id Of Number!");
-            Console.ForegroundColor = ConsoleColor.White;
-        }
+      
         public static void type_something()
         {
             Console.ForegroundColor = ConsoleColor.DarkRed;
@@ -1428,12 +1109,7 @@ namespace Break_Language
             Console.WriteLine(" Type Number For Range!");
             Console.ForegroundColor = ConsoleColor.White;
         }
-        public static void cant_convert_string_to_number()
-        {
-            Console.ForegroundColor = ConsoleColor.DarkRed;
-            Console.WriteLine(" Cant Convert String To Number!");
-            Console.ForegroundColor = ConsoleColor.White;
-        }
+     
         public static void type_character()
         {
             Console.ForegroundColor = ConsoleColor.DarkRed;
@@ -1452,72 +1128,23 @@ namespace Break_Language
             Console.WriteLine(" Name Is Not Defined In Loop!");
             Console.ForegroundColor = ConsoleColor.White;
         }
-        public static void type_number_for_a()
-        {
-            Console.ForegroundColor = ConsoleColor.DarkRed;
-            Console.WriteLine(" Type Number For A!");
-            Console.ForegroundColor = ConsoleColor.White;
-        }
-        public static void type_number_for_b()
-        {
-            Console.ForegroundColor = ConsoleColor.DarkRed;
-            Console.WriteLine(" Type Number For B!");
-            Console.ForegroundColor = ConsoleColor.White;
-        }
+       
+       
         public static void type_number_for_points()
         {
             Console.ForegroundColor = ConsoleColor.DarkRed;
             Console.WriteLine(" Type Number For Points!");
             Console.ForegroundColor = ConsoleColor.White;
         }
-        public static void type_op_for_comparator_sigh()
-        {
-            Console.ForegroundColor = ConsoleColor.DarkRed;
-            Console.WriteLine($" Type '<,=,>,<=,!=,>=' For Comparator Sign!");
-            Console.ForegroundColor = ConsoleColor.White;
-        }
-        public static void type_number_for_number()
-        {
-            Console.ForegroundColor = ConsoleColor.DarkRed;
-            Console.WriteLine(" Type Number For Number!");
-            Console.ForegroundColor = ConsoleColor.White;
-        }
-        public static void string_is_empty()
-        {
-            Console.ForegroundColor = ConsoleColor.DarkRed;
-            Console.WriteLine(" String Is Empty!");
-            Console.ForegroundColor = ConsoleColor.White;
-        }
+      
         public static void type_name_of_app()
         {
             Console.ForegroundColor = ConsoleColor.DarkRed;
             Console.WriteLine(" Type Name Of App!");
             Console.ForegroundColor = ConsoleColor.White;
         }
-        public static void name_is_not_defind_in_convert_tobool()
-        {
-            Console.ForegroundColor = ConsoleColor.DarkRed;
-            Console.WriteLine(" Name Is Not Defined In Convert ToBool!");
-            Console.ForegroundColor = ConsoleColor.White;
-        }
-        public static void name_is_not_defind_in_convert_tonumber()
-        {
-            Console.ForegroundColor = ConsoleColor.DarkRed;
-            Console.WriteLine(" Name Is Not Defined In Convert ToNumber!");
-            Console.ForegroundColor = ConsoleColor.White;
-        }
-        public static void name_is_not_defind_in_convert_tostring()
-        {
-            Console.ForegroundColor = ConsoleColor.DarkRed;
-            Console.WriteLine(" Name Is Not Defined In Convert ToString!");
-            Console.ForegroundColor = ConsoleColor.White;
-        }
-        public static void cant_reverse_string()
-        {
-            Console.ForegroundColor = ConsoleColor.DarkRed;
-            Console.WriteLine(" Cant Reverse String!");
-            Console.ForegroundColor = ConsoleColor.White;
-        }
+      
+       
         public static void enter_name()
         {
             Console.ForegroundColor = ConsoleColor.DarkRed;

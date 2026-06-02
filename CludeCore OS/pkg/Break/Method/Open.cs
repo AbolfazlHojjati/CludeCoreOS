@@ -1,14 +1,4 @@
 ﻿using System;
-using System.Linq;
-using System.Collections;
-using System.Collections.Generic;
-using System.IO;
-using System.Threading;
-using System.Threading.Tasks;
-using System.Globalization;
-using System.Text;
-using System.Net;
-using System.Diagnostics;
 
 namespace Break_Language
 {
@@ -21,50 +11,7 @@ namespace Break_Language
             string link = Console.ReadLine();
             switch (link.Trim())
             {
-                case "$str":
-                case "$string":
-                    SetUp.banner("string id", 2);
-                    Console.Write("$: ");
-                    int var_num;
-                    bool flag = int.TryParse(Console.ReadLine(), out var_num);
-                    if (flag == true)
-                    {
-                        try
-                        {
-                            open_link_list[count] = string_list[var_num];
-                        }
-                        catch (IndexOutOfRangeException)
-                        {
-                            Error.string_not_found();
-                        }
-                    }
-                    else
-                    {
-                        Error.type_id_of_string();
-                    }
-                    break;
-                case "$$num":
-                case "$$number":
-                    SetUp.banner("number id", 2);
-                    Console.Write("$$: ");
-                    int var_num2;
-                    bool flag2 = int.TryParse(Console.ReadLine(), out var_num2);
-                    if (flag2 == true)
-                    {
-                        try
-                        {
-                            open_link_list[count] = Convert.ToString(number_list[var_num2]);
-                        }
-                        catch (IndexOutOfRangeException)
-                        {
-                            Error.number_not_found();
-                        }
-                    }
-                    else
-                    {
-                        Error.type_id_of_number();
-                    }
-                    break;
+               
                 case "$time":
                 case "$time.full":
                     open_link_list[count] = "$time.full";
@@ -103,33 +50,8 @@ namespace Break_Language
                 case "$line":
                     open_link_list[count] = "line";
                     break;
-                case "$!bool":
-                    SetUp.banner("bool id", 2);
-                    Console.Write("$: ");
-                    int var_num8;
-                    bool flag8 = int.TryParse(Console.ReadLine(), out var_num8);
-                    if (flag8 == true)
-                    {
-                        try
-                        {
-                            open_link_list[count] = Convert.ToString(bool_list[var_num8]);
-                        }
-                        catch (IndexOutOfRangeException)
-                        {
-                            Error.bool_not_found();
-                        }
-                    }
-                    else
-                    {
-                        Error.type_id_of_bool();
-                    }
-                    break;
-                case "$!false":
-                    open_link_list[count] = Convert.ToString(LocalVar.var_bool_false);
-                    break;
-                case "$!true":
-                    open_link_list[count] = Convert.ToString(LocalVar.var_bool_true);
-                    break;
+               
+              
                 default:
                     if (link.Trim() == "|")
                     {
@@ -149,35 +71,7 @@ namespace Break_Language
             string name = Console.ReadLine();
             switch (name.Trim())
             {
-                case "$str":
-                case "$string":
-                    SetUp.banner("string id", 2);
-                    Console.Write("$: ");
-                    int var_num;
-                    bool flag = int.TryParse(Console.ReadLine(), out var_num);
-                    if (flag == true)
-                    {
-                        try
-                        {
-                            if (string_list[var_num] != "" || string_list[var_num] != null)
-                            {
-                                open_app_list[count] = string_list[var_num];
-                            }
-                            else
-                            {
-                                Error.string_is_empty();
-                            }
-                        }
-                        catch (IndexOutOfRangeException)
-                        {
-                            Error.string_not_found();
-                        }
-                    }
-                    else
-                    {
-                        Error.type_id_of_string();
-                    }
-                    break;
+              
                 default:
                     if (name != "" && name.Trim() != "|")
                     {

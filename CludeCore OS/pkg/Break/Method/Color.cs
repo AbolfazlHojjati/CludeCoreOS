@@ -1,14 +1,4 @@
 ﻿using System;
-using System.Linq;
-using System.Collections;
-using System.Collections.Generic;
-using System.IO;
-using System.Threading;
-using System.Threading.Tasks;
-using System.Globalization;
-using System.Text;
-using System.Net;
-using System.Diagnostics;
 
 namespace Break_Language
 {
@@ -23,33 +13,7 @@ namespace Break_Language
             {
                 case "random":
                     color[count] = "random";
-                    break;
-                case "$str":
-                case "$string":
-                    SetUp.banner("string id", 2);
-                    Console.Write("$: ");
-                    int var_num;
-                    bool flag = int.TryParse(Console.ReadLine(), out var_num);
-                    if (flag == true)
-                    {
-                        try
-                        {
-                            if (string_list[var_num] == null || string_list[var_num].Trim() == "|") { color[count] = "white"; }
-                            else
-                            {
-                                color[count] = string_list[var_num].Trim();
-                            }
-                        }
-                        catch (IndexOutOfRangeException)
-                        {
-                            Error.string_not_found();
-                        }
-                    }
-                    else
-                    {
-                        Error.type_id_of_string();
-                    }
-                    break;
+                    break;               
                 case "red":
                     color[count] = "red";
                     break;
