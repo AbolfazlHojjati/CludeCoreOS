@@ -97,7 +97,7 @@ namespace CludeCoreOS
                     Command.tag_default();
                     break;
                 case "snap":
-                    Kernel.Break_Language_Edit();
+                    Break_Language.Plugins.Break_Language_Edit();
                     break;
                 case "cboot":
                     Kernel.cboot("CludeCoreOS");
@@ -247,7 +247,7 @@ namespace CludeCoreOS
                     if (input.ToLower().StartsWith("break ") == true) // break
                     {
                         string arg = input.Substring(6);
-                        Kernel.Break_Language_Load(arg);
+                        Break_Language.Plugins.Break_Language_Load(arg);
                         check++;
                     }
                     if (input.ToLower().StartsWith("torch ") == true) // torch

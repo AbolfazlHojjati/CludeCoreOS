@@ -76,6 +76,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Command.cs" />
+    <Compile Include="pkg\Break\Plugins.cs" />
+    <Compile Include="pkg\Break\Security.cs" />
     <Compile Include="pkg\Break\Method\Draw.cs" />
     <Compile Include="pkg\Torch\Function\beep.cs" />
     <Compile Include="pkg\Torch\Function\bool.cs" />

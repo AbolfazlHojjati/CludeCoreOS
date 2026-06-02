@@ -823,65 +823,6 @@ namespace CludeCoreOS
             Environment.Exit(0);
         }
         #endregion
-        #region Break Language System
-        public static void Break_Language_Edit()
-        {
-            Break_Language.Code.Break();
-        }
-        public static void Break_Language_Load(string filename)
-        {
-            filename = filename.Trim();
-            if (File.Exists(Address + filename))
-            {
-                if (filename.EndsWith(".brk"))
-                {
-                    if (high_security_switch == "on")
-                    {
-                        string scan = Security.CS_Break_Scan(Address + filename);
-                        string[] parts = scan.Split('|');
-                        if (parts.Length == 1)
-                        {
-                            Break_Language.RunTimeEnvironment.Load(filename);
-                        }
-                        else if (parts.Length == 2)
-                        {
-                            string text = parts[1];
-                            text = text.Trim();
-                            int index = text.Trim().LastIndexOf(",");
-                            text = text.Remove(index);
-                            text += ".";
-                            switch (ColorCH)
-                            {
-                                case "red":
-                                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                                    break;
-                                default:
-                                    Console.ForegroundColor = ConsoleColor.Red;
-                                    break;
-                            }
-                            Console.Write(" CludeCore: Cant Load This Break File When High Security Mode Is On Because This File Is Dangerous: Can " + text);
-                            Console.WriteLine();
-                            Console.WriteLine();
-                            Console.ForegroundColor = ConsoleColor.White;
-                        }
-                    }
-                    else
-                    {
-                        Break_Language.RunTimeEnvironment.Load(filename);
-                    }
-                }
-                else
-                {
-                    Error.FormatNotSupported();
-                }
-
-            }
-            else
-            {
-                Error.FileNotFound(filename);
-            }
-        }      
-#endregion
         #region Random Colors System
         public static void prompt_color_random_system()
         {

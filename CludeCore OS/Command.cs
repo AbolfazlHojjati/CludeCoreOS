@@ -524,7 +524,7 @@ namespace CludeCoreOS
                             break;
                         case "break":
                         case ";":
-                            Kernel.Break_Language_Load(currentArg);
+                            Break_Language.Plugins.Break_Language_Load(currentArg);
                             break;
                         case "color":
                             color(currentArg);
@@ -987,7 +987,7 @@ namespace CludeCoreOS
                         if (File.Exists(Address + arg[1].Trim()))
                         {
                             DateTime time1 = DateTime.Now;
-                            Break_Language_Load(arg[1].Trim());
+                            Break_Language.Plugins.Break_Language_Load(arg[1].Trim());
                             DateTime time2 = DateTime.Now;
                             TimeSpan dif = time2 - time1;
                             double time = dif.TotalSeconds;
@@ -2643,7 +2643,7 @@ namespace CludeCoreOS
                             List<string> break_text = new List<string>();
                             break_text.AddRange(File.ReadAllLines(Address + filename.ToLower()));
                             int length = Convert.ToInt32(break_text.Count / 2);
-                            Break_Language.SetUp.color_theme_syntax_for_break(length, break_text.ToArray() , "read");
+                            Break_Language.Plugins.Break_Theme(length, break_text.ToArray() , "read");
                         }
                         else if (start_end == "end")
                         {
@@ -2651,14 +2651,14 @@ namespace CludeCoreOS
                             break_text.AddRange(File.ReadAllLines(Address + filename.ToLower()));
                             int length = Convert.ToInt32(break_text.Count / 2);
                             if (length < 1) { length = 0; }
-                            Break_Language.SetUp.color_theme_syntax_for_break(length, break_text.ToArray(), "read");
+                            Break_Language.Plugins.Break_Theme(length, break_text.ToArray(), "read");
                         }
                         else
                         {
                             List<string> break_text = new List<string>();
                             break_text.AddRange(File.ReadAllLines(Address + filename.ToLower()));
                             int length = break_text.Count;
-                            Break_Language.SetUp.color_theme_syntax_for_break(length, break_text.ToArray(), "read");
+                            Break_Language.Plugins.Break_Theme(length, break_text.ToArray(), "read");
                         }
                     }
                     catch (IndexOutOfRangeException) { }

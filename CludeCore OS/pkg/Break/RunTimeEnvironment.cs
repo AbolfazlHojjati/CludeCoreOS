@@ -717,7 +717,7 @@ namespace Break_Language
                     CludeCoreOS.Command.info();
                     break;
                 case "command.break.load":
-                    CludeCoreOS.Kernel.Break_Language_Load(arg);
+                    Break_Language.Plugins.Break_Language_Load(arg);
                     break;
                 case "command.read.end":
                     CludeCoreOS.Command.read(arg, "end");

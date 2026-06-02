@@ -249,13 +249,13 @@ namespace Brix
         public static void list_cmd()
         {
             Console.WriteLine();
-            Break_Language.SetUp.color_theme_syntax_for_break(pointer_cache, text_list, "brix");
+            Break_Language.Plugins.Break_Theme(pointer_cache, text_list, "brix");
             Console.WriteLine();
         }
         public static void list_for_textedfile_cmd()
         {
             Console.WriteLine();
-            Break_Language.SetUp.color_theme_syntax_for_break(pointer_cache, text_list, "brix");
+            Break_Language.Plugins.Break_Theme(pointer_cache, text_list, "brix");
         }
         public static void goto_start_cmd()
         {
