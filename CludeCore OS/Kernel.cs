@@ -493,15 +493,9 @@ namespace CludeCoreOS
             if (File.Exists(Registry_Address + "boot_into_clude") == true) { }
             else { reg_def_boot_into_clude(); }
             if (File.Exists(Registry_Address + "high_security") == true) { }
-            else { reg_def_high_security(); }
-            if (File.Exists(Registry_Address + "boot_status_show") == true) { }
-            else { reg_def_boot_status_show(); }
+            else { reg_def_high_security(); }           
         }
-
-        public static void reg_def_boot_status_show()
-        {
-            File.WriteAllText(Registry_Address + "boot_status_show", Registry_Default_Value_List[Array.IndexOf(Registry_List, "boot_status_show")]);
-        }
+       
         public static void reg_def_high_security()
         {
             File.WriteAllText(Registry_Address + "high_security", Registry_Default_Value_List[Array.IndexOf(Registry_List, "high_security")]);
