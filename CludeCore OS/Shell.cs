@@ -103,7 +103,7 @@ namespace CludeCoreOS
                     Kernel.cboot("CludeCoreOS");
                     break;
                 case "cs":
-                    Security.CS_menu();
+                    Security.CS_Menu();
                     break;
                 case "version.changelog":
                 case "ver.changelog":
@@ -761,6 +761,12 @@ namespace CludeCoreOS
                             Command.wssv(arg);
                             check++;
                         }
+                    }
+                    if (input.ToLower().StartsWith("cs ") == true) // cs
+                    {
+                        string arg = input.Substring(3);
+                        Security.CS_Shortcut(arg);
+                        check++;
                     }
 
 

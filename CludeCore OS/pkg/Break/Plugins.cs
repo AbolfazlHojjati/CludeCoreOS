@@ -656,19 +656,20 @@ namespace Break_Language
                 {
                     if (high_security_switch == "on")
                     {
-                        string scan = Break_Language.Security.Break_SecurityScan(Address + filename);
+                        string scan = Break_Language.Security.Break_SecurityScan(filename);
                         string[] parts = scan.Split('|');
-                        if (parts.Length == 1)
+                        int securityLevel = Convert.ToInt32(parts[0]);
+                        if (securityLevel == 0)
                         {
                             Break_Language.RunTimeEnvironment.Load(filename);
                         }
-                        else if (parts.Length == 2)
+                        else 
                         {
-                            string text = parts[1];
-                            text = text.Trim();
-                            int index = text.Trim().LastIndexOf(",");
-                            text = text.Remove(index);
-                            text += ".";
+                            string result_text = "";
+                            result_text = parts[1].Trim();
+                            int index = result_text.Trim().LastIndexOf(",");
+                            result_text = result_text.Remove(index);
+                            result_text += ".";
                             switch (ColorCH)
                             {
                                 case "red":
@@ -678,7 +679,7 @@ namespace Break_Language
                                     Console.ForegroundColor = ConsoleColor.Red;
                                     break;
                             }
-                            Console.Write(" CludeCore: Cant Load This Break File When High Security Mode Is On Because This File Is Dangerous: Can " + text);
+                            Console.Write(" CludeCore: Cant Load This Break File When High Security Mode Is On Because This File Is Dangerous: Can " + result_text);
                             Console.WriteLine();
                             Console.WriteLine();
                             Console.ForegroundColor = ConsoleColor.White;

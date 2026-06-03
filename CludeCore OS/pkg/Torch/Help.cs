@@ -987,12 +987,12 @@ string{address}",
                 Value = "string{app name}",
                 Return = ""
             },
-            new HelpEntry // command
+            new HelpEntry // shell
             {
-                Name = "command",
+                Name = "shell",
                 Group = "Core",
                 Info = "Use Break Shell Of CludeCore To Run Command",
-                Syntax = "command(value)",
+                Syntax = "shell(value)",
                 Value = "object",
                 Return = ""
             },

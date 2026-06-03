@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Threading;
 using System.IO;
 using System.IO.Compression;
 using System.Collections.Generic;
@@ -10,10 +9,10 @@ namespace CludeCoreOS
     public class Security : Kernel
     {
         #region Security Menu
-        public static void CS_menu()
+        public static void CS_Menu()
         {
             History.Add("cs");
-            Console.WriteLine("Clude Security v"+Kernel.ver_cs);
+            Console.WriteLine("Clude Security v" + Kernel.ver_cs);
             Console.WriteLine();
             if (high_security_switch == "on")
             {
@@ -37,27 +36,27 @@ namespace CludeCoreOS
                 case "1":
                     if (high_security_switch == "on")
                     {
-                        CS_on_off_hsm("off");
+                        CS_Switch_HSM("off");
                     }
                     else
                     {
-                        CS_on_off_hsm("on");
+                        CS_Switch_HSM("on");
                     }
                     break;
                 case "2":
-                    CS_show_last_error();
+                    CS_ShowError();
                     break;
                 case "3":
-                    CS_show_last_history();
+                    CS_ShowHistory();
                     break;
                 case "4":
-                    Break_Language.Security.Break_ShowScriptSecurity();
+                    CS_ShowScriptSecurity();
                     break;
                 case "5":
-                    CS_Save_Restore_Point();
+                    CS_SaveRestorePoint();
                     break;
                 case "6":
-                    CS_Load_Restore_Point();
+                    CS_LoadRestorePoint();
                     break;           
                 case "7":
                 case "!":
@@ -70,16 +69,159 @@ namespace CludeCoreOS
                     break;
             }
         }
+        public static void CS_Shortcut(string num)
+        {
+            switch (num.Trim().ToLower())
+            {
+                case "1":
+                    if (high_security_switch == "on")
+                    {
+                        CS_Switch_HSM("off");
+                    }
+                    else
+                    {
+                        CS_Switch_HSM("on");
+                    }
+                    break;
+                case "2":
+                    CS_ShowError();
+                    break;
+                case "3":
+                    CS_ShowHistory();
+                    break;
+                case "4":
+                    CS_ShowScriptSecurity();
+                    break;
+                case "5":
+                    CS_SaveRestorePoint();
+                    break;
+                case "6":
+                    CS_LoadRestorePoint();
+                    break;
+                case "":
+                default:
+                    Error.PleaseSelectOption();
+                    break;
+            }
+        }
         #endregion
         #region Security Tools
 
-        private static bool CS_Restore_Point_Compatibility_Check(string address)
+        private static bool CS_RestorePointCompatibilityCheck(string address)
         {
             string ver = File.ReadAllText(address + "ver");
             if (ver.Trim() == "23") { return true; }
             else { return false; }
         }
-        private static void CS_on_off_hsm(string mode)
+
+
+        public static void CS_ShowScriptSecurity()
+        {
+            Console.WriteLine();
+            Console.WriteLine("Path: " + CludeCoreOS.Kernel.Address);
+            Console.WriteLine();
+            string[] files = Directory.GetFiles(CludeCoreOS.Kernel.Address);
+            if (files.Length == 0)
+            {
+                Console.WriteLine("No Script File Find In Address: " + Address);
+            }
+            else
+            {
+                string output = "";
+                foreach (var file in files)
+                {
+                    if (file.EndsWith(".tch") == false && file.EndsWith(".brk") == false) { }
+                    else
+                    {
+                        if (file.EndsWith(".tch"))
+                        {
+                            output = Torch.Security.Torch_SecurityScan(file,false);
+                        }
+                        if (file.EndsWith(".brk"))
+                        {
+                            output = Break_Language.Security.Break_SecurityScan(file);
+                        }
+                        string[] arg = output.Split('|');
+                        int securityLevel = Convert.ToInt32(arg[0]);
+                        string result_text = " This File Can Be Dangerous Because: Can " + arg[1];
+                        if (securityLevel >= 1)
+                        {
+                            if (securityLevel == 1)
+                            {
+                                switch (ColorCH)
+                                {
+                                    case "yellow":
+                                        Console.ForegroundColor = ConsoleColor.DarkYellow;
+                                        break;
+                                    default:
+                                        Console.ForegroundColor = ConsoleColor.Yellow;
+                                        break;
+                                }
+                            }
+                            if (securityLevel == 2 || securityLevel == 3)
+                            {
+                                switch (ColorCH)
+                                {
+                                    case "red":
+                                        Console.ForegroundColor = ConsoleColor.DarkRed;
+                                        break;
+                                    default:
+                                        Console.ForegroundColor = ConsoleColor.Red;
+                                        break;
+                                }
+                            }
+                            if (securityLevel >= 4)
+                            {
+                                switch (ColorCH)
+                                {
+                                    case "darkred":
+                                        Console.ForegroundColor = ConsoleColor.Red;
+                                        break;
+                                    default:
+                                        Console.ForegroundColor = ConsoleColor.DarkRed;
+                                        break;
+                                }
+                            }
+                            Console.Write(Path.GetFileName(file));
+                            Console.ForegroundColor = ConsoleColor.White;
+                            int index = result_text.Trim().LastIndexOf(",");
+                            result_text = result_text.Remove(index + 1);
+                            result_text += ".";
+                            string space = "";
+                            for (int i = 0; i < 10 - Path.GetFileName(file).Length; i++)
+                            {
+                                space += " ";
+                            }
+                            Console.Write("{0}|{1}", space, result_text);
+                            Console.WriteLine();
+                        }
+                        else
+                        {
+                            switch (ColorCH)
+                            {
+                                case "green":
+                                    Console.ForegroundColor = ConsoleColor.DarkGreen;
+                                    break;
+                                default:
+                                    Console.ForegroundColor = ConsoleColor.Green;
+                                    break;
+                            }
+                            Console.Write(Path.GetFileName(file));
+                            string space = "";
+                            for (int i = 0; i < 10 - Path.GetFileName(file).Length; i++)
+                            {
+                                space += " ";
+                            }
+                            Console.ForegroundColor = ConsoleColor.White;
+                            Console.Write("{0}| This File Is Safe.", space);
+                            Console.WriteLine();
+                        }
+                    }
+                }
+            }
+            Console.WriteLine();
+        }
+        private static void CS_Switch_HSM(string mode)
         {
             Registry_Create();
             switch (mode)
@@ -95,8 +237,7 @@ namespace CludeCoreOS
             }
             Console.WriteLine();
             Registry_Load();
-        }
-        
+        }        
         public static void RealTime_Protection(string error_text)
         {
             Console.ResetColor();
@@ -114,7 +255,7 @@ namespace CludeCoreOS
             Console.ReadKey();
             Kernel.Reboot();
         }
-        public static void CS_Load_Restore_Point()
+        public static void CS_LoadRestorePoint()
         {
             Console.WriteLine();
             string[] files = Directory.GetFiles(Address);
@@ -167,7 +308,7 @@ namespace CludeCoreOS
                                 }
                                 if (count == Restore_Points_Parts.Length)
                                 {
-                                    if (CS_Restore_Point_Compatibility_Check(work_address) == true)
+                                    if (CS_RestorePointCompatibilityCheck(work_address) == true)
                                     {
                                         try
                                         {
@@ -268,7 +409,7 @@ namespace CludeCoreOS
                 Console.WriteLine();
             }
         }
-        public static void CS_Save_Restore_Point()
+        public static void CS_SaveRestorePoint()
         {
             Console.WriteLine();
             Random rnd = new Random();
@@ -311,37 +452,8 @@ namespace CludeCoreOS
             {
                 Error.PleaseEnterName();
             }
-        }
-        
-        public static bool CS_is_special_resources(string input)
-        {
-            input = input.Trim().ToLower();
-            if (input.EndsWith(@"\") == true)
-            {
-                for (int i = 0; i < input.Length; i++)
-                {
-                    if (input.EndsWith(@"\") == true)
-                    {
-                        input = input.Remove(input.Length - 1);
-                    }
-                }
-                input = input + @"\";
-            }
-            sbyte check = 0;
-            if (string.Equals(input, Default_Address, StringComparison.OrdinalIgnoreCase)) { check++; }
-            if (string.Equals(input, Home_Address, StringComparison.OrdinalIgnoreCase)) { check++; }
-            if (string.Equals(input, Core_Address, StringComparison.OrdinalIgnoreCase)) { check++; }
-            if (string.Equals(input, breakrc_Address, StringComparison.OrdinalIgnoreCase)) { check++; }
-            if (string.Equals(input, Core_Address + @"error.txt", StringComparison.OrdinalIgnoreCase)) { check++; }
-            if (string.Equals(input, Core_Address + @"history.txt", StringComparison.OrdinalIgnoreCase)) { check++; }
-            if (string.Equals(input, Registry_Address, StringComparison.OrdinalIgnoreCase)) { check++; }
-
-            if (check == 0) { return true; }
-            else { return false; }
-        }
-       
-              
-        public static void CS_show_last_error()
+        }                                    
+        public static void CS_ShowError()
         {
             if (File.Exists(Core_Address + "error.txt") == true)
             {
@@ -364,7 +476,7 @@ namespace CludeCoreOS
             }
             Console.WriteLine();
         }
-        public static void CS_show_last_history()
+        public static void CS_ShowHistory()
         {
             if (File.Exists(Core_Address + "history.txt") == true)
             {
@@ -401,43 +513,35 @@ namespace CludeCoreOS
             Registry_Create();
             Registry_Load();
         }
-        public static string[] Scan_Resources()
+        public static bool CS_IsSpecialResources(string input)
         {
-            List<string> address_list = new List<string>();
-            if (Directory.Exists(Default_Address) == false) { address_list.Add(Default_Address); }
-            if (Directory.Exists(Home_Address) == false) { address_list.Add(Home_Address); }
-            if (Directory.Exists(Core_Address) == false) { address_list.Add(Core_Address); }
-            if (File.Exists(breakrc_Address) == false) { address_list.Add(breakrc_Address); }
-            if (File.Exists(Core_Address + "error.txt") == false) { address_list.Add(Core_Address + "error.txt"); }
-            if (File.Exists(Core_Address + "history.txt") == false) { address_list.Add(Core_Address + "history.txt"); }
-            if (Directory.Exists(Registry_Address) == false) { address_list.Add(Registry_Address); }
-            Registry_Create();
-            Registry_Load();
-            return address_list.ToArray();
+            input = input.Trim().ToLower();
+            if (input.EndsWith(@"\") == true)
+            {
+                for (int i = 0; i < input.Length; i++)
+                {
+                    if (input.EndsWith(@"\") == true)
+                    {
+                        input = input.Remove(input.Length - 1);
+                    }
+                }
+                input = input + @"\";
+            }
+            sbyte check = 0;
+            if (string.Equals(input, Default_Address, StringComparison.OrdinalIgnoreCase)) { check++; }
+            if (string.Equals(input, Home_Address, StringComparison.OrdinalIgnoreCase)) { check++; }
+            if (string.Equals(input, Core_Address, StringComparison.OrdinalIgnoreCase)) { check++; }
+            if (string.Equals(input, breakrc_Address, StringComparison.OrdinalIgnoreCase)) { check++; }
+            if (string.Equals(input, Core_Address + @"error.txt", StringComparison.OrdinalIgnoreCase)) { check++; }
+            if (string.Equals(input, Core_Address + @"history.txt", StringComparison.OrdinalIgnoreCase)) { check++; }
+            if (string.Equals(input, Registry_Address, StringComparison.OrdinalIgnoreCase)) { check++; }
+
+            if (check == 0) { return true; }
+            else { return false; }
         }
-
         public static void Repair(string path)
-        {
-            //string text = "";
-            //Console.Write(" Repairing: ");
-            //switch (ColorCH)
-            //{
-            //    case "green":
-            //        Console.ForegroundColor = ConsoleColor.DarkGreen;
-            //        break;
-            //    default:
-            //        Console.ForegroundColor = ConsoleColor.Green;
-            //        break;
-            //}
-            //for (int i = 0; i < 10; i++)
-            //{
-            //    Thread.Sleep(110);
-            //    text += "\u2551";
-            //    Console.Write(text);
-            //}
-            //Console.WriteLine();
-
-            //if (path.EndsWith(@"/") == true)  //for android you need do this
+        {           
+            //if (path.EndsWith(@"/") == true)  //for android you need do this;; ANDROID
             if (path.EndsWith(@"\") == true)
             {
                 Directory.CreateDirectory(path);
@@ -447,6 +551,27 @@ namespace CludeCoreOS
                 File.WriteAllText(path, "");
             }
         }
+
+        // PROGRESS BAR CODE
+        //string text = "";
+        //Console.Write(" Repairing: ");
+        //switch (ColorCH)
+        //{
+        //    case "green":
+        //        Console.ForegroundColor = ConsoleColor.DarkGreen;
+        //        break;
+        //    default:
+        //        Console.ForegroundColor = ConsoleColor.Green;
+        //        break;
+        //}
+        //for (int i = 0; i < 10; i++)
+        //{
+        //    Thread.Sleep(110);
+        //    text += "\u2551";
+        //    Console.Write(text);
+        //}
+        //Console.WriteLine();
+
         #endregion
     }
     public class Error : Kernel
@@ -510,6 +635,21 @@ namespace CludeCoreOS
                     break;
             }
             Console.WriteLine(" CludeCore: Please Select An Option!");
+            Console.ForegroundColor = ConsoleColor.White;
+            Console.WriteLine();
+        }
+        public static void PleaseEnterOption()
+        {
+            switch (ColorCH)
+            {
+                case "red":
+                    Console.ForegroundColor = ConsoleColor.DarkRed;
+                    break;
+                default:
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    break;
+            }
+            Console.WriteLine(" CludeCore: Please Enter An Option!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }

@@ -31,9 +31,9 @@ namespace CludeCoreOS
 
         public static List<string> Comment = new List<string>();
 
-        public static string[] Registry_List = new string[] { "prompt", "prompt_color", "start_address", "screen_w", "screen_h", "tag", "color", "cursor_size", "cursor_show", "startup" , "boot_into_clude" , "high_security", "boot_status_show" };
-        public static string[] Registry_Default_Value_List = new string[] { "$pwd-> ", "white", @"D:\CludeCore\Home\", "105", "25", " CludeCore OS", "not", "1", "on", "on" , "off" , "off" , "off"};
-        public static string[] Registry_Type_List = new string[] { "str", "str", "str", "int", "int", "str", "str", "int", "swt", "swt", "swt", "swt", "swt" };
+        public static string[] Registry_List = new string[] { "prompt", "prompt_color", "start_address", "screen_w", "screen_h", "tag", "color", "cursor_size", "cursor_show", "startup" , "boot_into_clude" , "high_security" };
+        public static string[] Registry_Default_Value_List = new string[] { "$pwd-> ", "white", @"D:\CludeCore\Home\", "105", "25", " CludeCore OS", "not", "1", "on", "on" , "off" , "off" };
+        public static string[] Registry_Type_List = new string[] { "str", "str", "str", "int", "int", "str", "str", "int", "swt", "swt", "swt", "swt" };
 
         public static string[] Restore_Points_Parts = new string[] { "breakrc.tch", "error", "history", "reg", "result", "saved_history", "time", "ver" };
 
@@ -112,10 +112,6 @@ namespace CludeCoreOS
                 }
                 if (boot_into_clude_switch == "off")
                 {
-                    if (boot_status_show_switch == "on")
-                    {
-                        Boot_Status_Show();
-                    }
                     Shell.Shell_Loop();///////////////////////////////////////////////////////////               
                 }
                 else
@@ -128,6 +124,7 @@ namespace CludeCoreOS
                 Security.RealTime_Protection(e.Message);
             }
         }
+        public const string ver_cs = "1.0";
         public const string ver_exit = "1.0";
         public const string ver_time = "1.1";
         public const string ver_date = "1.1";
@@ -177,8 +174,7 @@ namespace CludeCoreOS
         public const string ver_pipe = "1.0";
         public const string ver_brix = "1.7";
         public const string ver_help = "1.4";
-        public const string ver_info = "1.0";
-        public const string ver_cs = "0.9";
+        public const string ver_info = "1.0";       
         public const string ver_tput = "1.3";
         public const string ver_renamedir = "1.0";
         public const string ver_grep = "1.0.AI";
@@ -469,29 +465,7 @@ namespace CludeCoreOS
                     boot_into_clude_switch = "off";
                     break;
             }
-            #endregion
-            #region boot status show
-            boot_status_show_switch = File.ReadAllText(Registry_Address + "boot_status_show").Trim().ToLower();
-            switch (boot_status_show_switch)
-            {
-                case "on":
-                case "1":
-                case "true":
-                case "t":
-                case "y":
-                    boot_status_show_switch = "on";
-                    break;
-                case "":
-                default:
-                case "off":
-                case "0":
-                case "false":
-                case "f":
-                case "n":
-                    boot_status_show_switch = "off";
-                    break;
-            }
-            #endregion
+            #endregion          
         }
 
         public static void Registry_Create()
@@ -797,24 +771,7 @@ namespace CludeCoreOS
         {
             Kernel.Boot();
         }
-        private static void Boot_Status_Show()
-        {
-            Console.WriteLine("Kernel:   Starting...");
-            Console.WriteLine("Kernel:   Clearing Screen And Colors...");
-            Console.WriteLine("Kernel:   Reseting History And Comments...");
-            Console.WriteLine("Kernel:   Setup Paste And Result...");
-            Console.WriteLine("Kernel:   Change Cursor Positions...");
-            Console.WriteLine("Security: RealTime Scan Starting...");
-            Console.WriteLine("Security: All Resources Checkup...");
-            Console.WriteLine("Kernel:   Registry OneTime Loading...");
-            Console.WriteLine("Kernel:   Registry Load...");
-            Console.WriteLine("Break:    Startup File Loading...");
-            Console.WriteLine("Break:    Break Language Setuping New Program...");
-            Console.WriteLine("Security: RealTime Error Protection In Running...");
-            Console.WriteLine("Kernel:   Check For Clude Boot...");
-            Console.WriteLine("Kernel:   Boot Successful.");
-            Console.WriteLine();
-        }
+       
 #endregion
         #region Exit
         public static void exit()
@@ -1243,6 +1200,7 @@ namespace CludeCoreOS
                 {
                     #region command
                     case "torch":
+                    case ";":
                         Torch.Core.Start(Result,false);
                         break;
                     case "wssv":
@@ -1573,12 +1531,24 @@ namespace CludeCoreOS
         {
             History.Add("version");
             Console.WriteLine("CludeCore: v{0} Patch {1}", CludeCore_Version, Patch_Version);
-            Console.WriteLine("Break: v{0}", Break_Version);
-            Result = CludeCore_Version + " Patch " +Patch_Version + Environment.NewLine + Break_Version;
+            Console.WriteLine("Torch: v{0}", Torch_Version);
+            Result = CludeCore_Version + " Patch " +Patch_Version + Environment.NewLine + Torch_Version;
             Console.WriteLine();
             Console.WriteLine("Version Notes: ");
             Console.WriteLine();
-            Console.WriteLine("-.");
+            Console.WriteLine("-New Torch Programing Language Added, Stronger Than Break, Replace All Break System With Torch.");
+            Console.WriteLine("-Update Break Language, Remove Compeletly All Unnecessary Thing Like String Num Bool, This Is Last Update And No Longer Support.");
+            Console.WriteLine("-Update Clude OS, Remove Compeletly Shortcut System, Bug Fix And Much More See On Patch v6.6 Note.");
+            Console.WriteLine("-Both Clude OS And Break Language Are Now Faster And Low Weight.");
+            Console.WriteLine("-Redesign Security Scan Of Break.");            
+            Console.WriteLine("-Recreated random,cd Command, Fix Bug And Performance.");
+            Console.WriteLine("-Redesign cboot, Now Its Only Command Not Menu.");
+            Console.WriteLine("-Add Git To CludeCore Source Code.");
+            Console.WriteLine("-Add New Brix Command.");
+            Console.WriteLine("-Remove Registry boot_status_show.");
+            Console.WriteLine("-Update Syntax Of Var In Command echo,loop,cd.");
+            Console.WriteLine("-Change etc Foldern Name To Core.");
+            Console.WriteLine("-Update And Fix Bug On Command loop,cs,echo,shell,count.");
             Console.WriteLine();
         }
         public static void version(string name)
@@ -1856,8 +1826,8 @@ namespace CludeCoreOS
         {
             History.Add("version");
             Console.WriteLine("CludeCore: v{0} Patch {1}", CludeCore_Version, Patch_Version);
-            Console.WriteLine("Break: v{0}", Break_Version);
-            Result = CludeCore_Version + " Patch " + Patch_Version + Environment.NewLine + Break_Version;          
+            Console.WriteLine("Torch: v{0}", Torch_Version);
+            Result = CludeCore_Version + " Patch " + Patch_Version + Environment.NewLine + Torch_Version;          
         }
         #endregion
         #region cboot 
@@ -2058,6 +2028,21 @@ namespace CludeCoreOS
 -Better Color System In Command color,prompt.
 -Update Clude OS.
 -Fix Some Bugs.
+{0}
+1.3 >> Patch 23
+-New Torch Programing Language Added, Stronger Than Break, Replace All Break System With Torch.
+-Update Break Language, Remove Compeletly All Unnecessary Thing Like String Num Bool, This Is Last Update And No Longer Support.
+-Update Clude OS, Remove Compeletly Shortcut System, Bug Fix And Much More See On Patch v6.6 Note.
+-Both Clude OS And Break Language Are Now Faster And Low Weight.
+-Redesign Security Scan Of Break.
+-Recreated random,cd Command, Fix Bug And Performance.
+-Redesign cboot, Now Its Only Command Not Menu.
+-Add Git To CludeCore Source Code.
+-Add New Brix Command.
+-Remove Registry boot_status_show.
+-Update Syntax Of Var In Command echo,loop,cd.
+-Change etc Foldern Name To Core.
+-Update And Fix Bug On Command loop,cs,echo,shell,count.
 {0}
 ", line);
         }

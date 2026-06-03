@@ -5,7 +5,7 @@ namespace Torch
 {
     public partial class function_class : RunTimeEnvironment
     {
-        public static void command(string input)
+        public static void shell(string input)
         {
             input = Replace_Variable_With_Value(input);
             string[] not_run_commands =

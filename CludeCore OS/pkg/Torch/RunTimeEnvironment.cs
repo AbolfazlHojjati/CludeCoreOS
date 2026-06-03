@@ -106,7 +106,7 @@ namespace Torch
                                         { "open.link", arg => function_class.open_link(arg) },
                                         { "color.fg", arg => function_class.color_fg(arg) },
                                         { "color.bg", arg => function_class.color_bg(arg) },
-                                        { "command", arg => function_class.command(arg) },
+                                        { "shell", arg => function_class.shell(arg) },
                                         { "beep", arg => function_class.beep(arg) },
                                         { "screen.cursor.visible", arg => function_class.screen_cursor_visible(arg) },
                                         { "screen.cursor.size", arg => function_class.screen_cursor_size(arg) },

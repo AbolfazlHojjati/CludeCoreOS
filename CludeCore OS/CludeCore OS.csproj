@@ -82,7 +82,7 @@
     <Compile Include="pkg\Torch\Function\beep.cs" />
     <Compile Include="pkg\Torch\Function\bool.cs" />
     <Compile Include="pkg\Torch\Function\color.cs" />
-    <Compile Include="pkg\Torch\Function\command.cs" />
+    <Compile Include="pkg\Torch\Function\shell.cs" />
     <Compile Include="pkg\Torch\Function\convert.cs" />
     <Compile Include="pkg\Torch\Function\datetime.cs" />
     <Compile Include="pkg\Torch\Function\echo.cs" />
@@ -101,6 +101,7 @@
     <Compile Include="pkg\Torch\RunTimeEnvironment.cs" />
     <Compile Include="pkg\Torch\Core.cs" />
     <Compile Include="pkg\Torch\Method.cs" />
+    <Compile Include="pkg\Torch\Security.cs" />
     <Compile Include="pkg\Torch\Variable.cs" />
     <Compile Include="pkg\Torch\VariableRunTime.cs" />
     <Compile Include="Security.cs" />

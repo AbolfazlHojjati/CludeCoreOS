@@ -25,7 +25,7 @@ namespace CludeCoreOS
             #region code
 
             #region color
-            if (text.Trim().ToLower().StartsWith("$darkblue "))
+            if (text.Trim().ToLower().StartsWith("@darkblue "))
             {
                 switch (ColorCH)
                 {
@@ -36,10 +36,10 @@ namespace CludeCoreOS
                         Console.ForegroundColor = ConsoleColor.DarkBlue;
                         break;
                 }
-                int n = text.Trim().ToLower().IndexOf("$darkblue");
+                int n = text.Trim().ToLower().IndexOf("@darkblue");
                 text = text.ToLower().Trim().Remove(n, n + 10);
             }
-            else if (text.Trim().ToLower().StartsWith("$darkcyan "))
+            else if (text.Trim().ToLower().StartsWith("@darkcyan "))
             {
                 switch (ColorCH)
                 {
@@ -50,11 +50,11 @@ namespace CludeCoreOS
                         Console.ForegroundColor = ConsoleColor.DarkCyan;
                         break;
                 }
-                int n = text.Trim().ToLower().IndexOf("$darkcyan");
+                int n = text.Trim().ToLower().IndexOf("@darkcyan");
                 text = text.ToLower().Trim().Remove(n, n + 10);
             }
-            else if (text.Trim().ToLower().StartsWith("$darkgray "))
-            {
+            else if (text.Trim().ToLower().StartsWith("@darkgray "))
+            { 
                 switch (ColorCH)
                 {
                     case "darkgray":
@@ -64,10 +64,10 @@ namespace CludeCoreOS
                         Console.ForegroundColor = ConsoleColor.DarkGray;
                         break;
                 }
-                int n = text.Trim().ToLower().IndexOf("$darkgray");
+                int n = text.Trim().ToLower().IndexOf("@darkgray");
                 text = text.ToLower().Trim().Remove(n, n + 10);
             }
-            else if (text.Trim().ToLower().StartsWith("$darkgreen "))
+            else if (text.Trim().ToLower().StartsWith("@darkgreen "))
             {
                 switch (ColorCH)
                 {
@@ -78,10 +78,10 @@ namespace CludeCoreOS
                         Console.ForegroundColor = ConsoleColor.DarkGreen;
                         break;
                 }
-                int n = text.Trim().ToLower().IndexOf("$darkgreen");
+                int n = text.Trim().ToLower().IndexOf("@darkgreen");
                 text = text.ToLower().Trim().Remove(n, n + 11);
             }
-            else if (text.Trim().ToLower().StartsWith("$darkmagenta "))
+            else if (text.Trim().ToLower().StartsWith("@darkmagenta "))
             {
                 switch (ColorCH)
                 {
@@ -92,10 +92,10 @@ namespace CludeCoreOS
                         Console.ForegroundColor = ConsoleColor.DarkMagenta;
                         break;
                 }
-                int n = text.Trim().ToLower().IndexOf("$darkmagenta");
+                int n = text.Trim().ToLower().IndexOf("@darkmagenta");
                 text = text.ToLower().Trim().Remove(n, n + 13);
             }
-            else if (text.Trim().ToLower().StartsWith("$darkred "))
+            else if (text.Trim().ToLower().StartsWith("@darkred "))
             {
                 switch (ColorCH)
                 {
@@ -106,10 +106,10 @@ namespace CludeCoreOS
                         Console.ForegroundColor = ConsoleColor.DarkRed;
                         break;
                 }
-                int n = text.Trim().ToLower().IndexOf("$darkred");
+                int n = text.Trim().ToLower().IndexOf("@darkred");
                 text = text.ToLower().Trim().Remove(n, n + 8);
             }
-            else if (text.Trim().ToLower().StartsWith("$darkyellow "))
+            else if (text.Trim().ToLower().StartsWith("@darkyellow "))
             {
                 switch (ColorCH)
                 {
@@ -120,10 +120,10 @@ namespace CludeCoreOS
                         Console.ForegroundColor = ConsoleColor.DarkYellow;
                         break;
                 }
-                int n = text.Trim().ToLower().IndexOf("$darkyellow");
+                int n = text.Trim().ToLower().IndexOf("@darkyellow");
                 text = text.ToLower().Trim().Remove(n, n + 12);
             }
-            else if (text.Trim().ToLower().StartsWith("$blue "))
+            else if (text.Trim().ToLower().StartsWith("@blue "))
             {
                 switch (ColorCH)
                 {
@@ -134,10 +134,10 @@ namespace CludeCoreOS
                         Console.ForegroundColor = ConsoleColor.Blue;
                         break;
                 }
-                int n = text.Trim().ToLower().IndexOf("$blue");
+                int n = text.Trim().ToLower().IndexOf("@blue");
                 text = text.ToLower().Trim().Remove(n, n + 6);
             }
-            else if (text.Trim().ToLower().StartsWith("$cyan "))
+            else if (text.Trim().ToLower().StartsWith("@cyan "))
             {
                 switch (ColorCH)
                 {
@@ -148,10 +148,10 @@ namespace CludeCoreOS
                         Console.ForegroundColor = ConsoleColor.Cyan;
                         break;
                 }
-                int n = text.Trim().ToLower().IndexOf("$cyan");
+                int n = text.Trim().ToLower().IndexOf("@cyan");
                 text = text.ToLower().Trim().Remove(n, n + 6);
             }
-            else if (text.Trim().ToLower().StartsWith("$gray "))
+            else if (text.Trim().ToLower().StartsWith("@gray "))
             {
                 switch (ColorCH)
                 {
@@ -162,10 +162,10 @@ namespace CludeCoreOS
                         Console.ForegroundColor = ConsoleColor.Gray;
                         break;
                 }
-                int n = text.Trim().ToLower().IndexOf("$gray");
+                int n = text.Trim().ToLower().IndexOf("@gray");
                 text = text.ToLower().Trim().Remove(n, n + 6);
             }
-            else if (text.Trim().ToLower().StartsWith("$green "))
+            else if (text.Trim().ToLower().StartsWith("@green "))
             {
                 switch (ColorCH)
                 {
@@ -176,10 +176,10 @@ namespace CludeCoreOS
                         Console.ForegroundColor = ConsoleColor.Green;
                         break;
                 }
-                int n = text.Trim().ToLower().IndexOf("$green");
+                int n = text.Trim().ToLower().IndexOf("@green");
                 text = text.ToLower().Trim().Remove(n, n + 7);
             }
-            else if (text.Trim().ToLower().StartsWith("$magenta "))
+            else if (text.Trim().ToLower().StartsWith("@magenta "))
             {
                 switch (ColorCH)
                 {
@@ -190,10 +190,10 @@ namespace CludeCoreOS
                         Console.ForegroundColor = ConsoleColor.Magenta;
                         break;
                 }
-                int n = text.Trim().ToLower().IndexOf("$magenta");
+                int n = text.Trim().ToLower().IndexOf("@magenta");
                 text = text.ToLower().Trim().Remove(n, n + 9);
             }
-            else if (text.Trim().ToLower().StartsWith("$red "))
+            else if (text.Trim().ToLower().StartsWith("@red "))
             {
                 switch (ColorCH)
                 {
@@ -204,10 +204,10 @@ namespace CludeCoreOS
                         Console.ForegroundColor = ConsoleColor.Red;
                         break;
                 }
-                int n = text.Trim().ToLower().IndexOf("$red");
+                int n = text.Trim().ToLower().IndexOf("@red");
                 text = text.ToLower().Trim().Remove(n, n + 5);
             }
-            else if (text.Trim().ToLower().StartsWith("$yellow "))
+            else if (text.Trim().ToLower().StartsWith("@yellow "))
             {
                 switch (ColorCH)
                 {
@@ -218,10 +218,10 @@ namespace CludeCoreOS
                         Console.ForegroundColor = ConsoleColor.Yellow;
                         break;
                 }
-                int n = text.Trim().ToLower().IndexOf("$yellow");
+                int n = text.Trim().ToLower().IndexOf("@yellow");
                 text = text.ToLower().Trim().Remove(n, n + 8);
             }
-            else if (text.Trim().ToLower().StartsWith("$cyan "))
+            else if (text.Trim().ToLower().StartsWith("@cyan "))
             {
                 switch (ColorCH)
                 {
@@ -232,13 +232,13 @@ namespace CludeCoreOS
                         Console.ForegroundColor = ConsoleColor.Cyan;
                         break;
                 }
-                int n = text.Trim().ToLower().IndexOf("$cyan");
+                int n = text.Trim().ToLower().IndexOf("@cyan");
                 text = text.ToLower().Trim().Remove(n, n + 6);
             }
-            else if (text.Trim().ToLower().StartsWith("$random "))
+            else if (text.Trim().ToLower().StartsWith("@random "))
             {
                 Kernel.text_color_random_system();
-                int n = text.Trim().ToLower().IndexOf("$random");
+                int n = text.Trim().ToLower().IndexOf("@random");
                 text = text.ToLower().Trim().Remove(n, n + 8);
             }
             else
@@ -247,16 +247,16 @@ namespace CludeCoreOS
             }
             #endregion
 
-            if (text.Trim().ToLower().Contains("$list.comment"))
+            if (text.Trim().ToLower().Contains("@list.comment"))
             {
                 string t = "";
                 foreach (var item in Comment)
                 {
                     t += item + Environment.NewLine;
                 }
-                text = text.Replace("$list.comment", t);
+                text = text.Replace("@list.comment", t);
             }
-            if (text.Trim().ToLower().Contains("$list.command"))
+            if (text.Trim().ToLower().Contains("@list.command"))
             {
                 Array.Sort(Command_List);
                 string t = "";
@@ -264,76 +264,76 @@ namespace CludeCoreOS
                 {
                     t += item + Environment.NewLine;
                 }
-                text = text.Replace("$list.command", t);
+                text = text.Replace("@list.command", t);
             }
-            if (text.Trim().ToLower().Contains("$list.reg"))
+            if (text.Trim().ToLower().Contains("@list.reg"))
             {
                 string t = "";
                 foreach (var item in Registry_List)
                 {
                     t += item + Environment.NewLine;
                 }
-                text = text.Replace("$list.reg", t);
+                text = text.Replace("@list.reg", t);
             }
-            if (text.Trim().ToLower().Contains("$list.color"))
+            if (text.Trim().ToLower().Contains("@list.color"))
             {
                 string t = "";
                 foreach (var item in Color_List)
                 {
                     t += item + Environment.NewLine;
                 }
-                text = text.Replace("$list.color", t);
+                text = text.Replace("@list.color", t);
             }
-            if (text.Trim().ToLower().Contains("$time"))
+            if (text.Trim().ToLower().Contains("@time"))
             {
-                text = text.Replace("$time", DateTime.Now.ToLongTimeString());
+                text = text.Replace("@time", DateTime.Now.ToLongTimeString());
             }
-            if (text.Trim().ToLower().Contains("$tag"))
+            if (text.Trim().ToLower().Contains("@tag"))
             {
-                text = text.Replace("$tag", Console.Title);
+                text = text.Replace("@tag", Console.Title);
             }
-            if (text.Trim().ToLower().Contains("$user"))
+            if (text.Trim().ToLower().Contains("@user"))
             {
-                text = text.Replace("$user", Environment.UserName);
+                text = text.Replace("@user", Environment.UserName);
             }
-            if (text.Trim().ToLower().Contains("$t"))
+            if (text.Trim().ToLower().Contains("@t"))
             {
-                text = text.Replace("$t", "     ");
+                text = text.Replace("@t", "     ");
             }
-            if (text.Trim().ToLower().Contains("$n"))
+            if (text.Trim().ToLower().Contains("@n"))
             {
-                text = text.Replace("$n", Environment.NewLine);
+                text = text.Replace("@n", Environment.NewLine);
             }
-            if (text.Trim().ToLower().Contains("$line"))
+            if (text.Trim().ToLower().Contains("@line"))
             {
                 string line = "";
                 for (int i = 0; i < Console.WindowWidth; i++)
                 {
                     line += "-";
                 }
-                text = text.Replace("$line", line);
+                text = text.Replace("@line", line);
             }
-            if (text.Trim().ToLower().Contains("$pid"))
+            if (text.Trim().ToLower().Contains("@pid"))
             {
                 int currentPID = Process.GetCurrentProcess().Id;
-                text = text.Replace("$pid", currentPID.ToString());
+                text = text.Replace("@pid", currentPID.ToString());
             }         
-            if (text.Trim().ToLower().Contains("$date"))
+            if (text.Trim().ToLower().Contains("@date"))
             {
-                text = text.Replace("$date", DateTime.Now.ToLongDateString());
+                text = text.Replace("@date", DateTime.Now.ToLongDateString());
             }
-            if (text.Trim().ToLower().Contains("$shell"))
+            if (text.Trim().ToLower().Contains("@shell"))
             {
-                text = text.Replace("$shell", "Break");
+                text = text.Replace("@shell", "Break");
             }
-            if (text.Trim().ToLower().Contains("$system.version"))
+            if (text.Trim().ToLower().Contains("@system.version"))
             {
                 string bit;
                 if (Environment.Is64BitOperatingSystem) { bit = "64"; }
                 else { bit = "32"; }
-                text = text.Replace("$system.version", Environment.OSVersion + " & " + bit + " bit");
+                text = text.Replace("@system.version", Environment.OSVersion + " & " + bit + " bit");
             }
-            if (text.Trim().ToLower().Contains("$color"))
+            if (text.Trim().ToLower().Contains("@color"))
             {
                 string color;
                 if (Color_Is_Random == true)
@@ -344,9 +344,9 @@ namespace CludeCoreOS
                 {
                     color = ColorCH;
                 }
-                text = text.Replace("$color", color);
+                text = text.Replace("@color", color);
             }
-            if (text.Trim().ToLower().Contains("$prompt.color"))
+            if (text.Trim().ToLower().Contains("@prompt.color"))
             {
                 string color;
                 if (Shell_Prompt_Color_Is_Random == true)
@@ -357,64 +357,64 @@ namespace CludeCoreOS
                 {
                     color = Shell_Prompt_Color;
                 }
-                text = text.Replace("$prompt.color", color);
+                text = text.Replace("@prompt.color", color);
             }
-            if (text.Trim().ToLower().Contains("$prompt"))
+            if (text.Trim().ToLower().Contains("@prompt"))
             {
-                text = text.Replace("$prompt", Shell_Prompt);
+                text = text.Replace("@prompt", Shell_Prompt);
             }
-            if (text.Trim().ToLower().Contains("$drive"))
+            if (text.Trim().ToLower().Contains("@drive"))
             {
                 string drive = Address.Remove(3);
-                text = text.Replace("$drive", drive);
+                text = text.Replace("@drive", drive);
             }
-            if (text.Trim().ToLower().Contains("$runpath"))
+            if (text.Trim().ToLower().Contains("@runpath"))
             {
-                text = text.Replace("$runpath", Environment.CommandLine);
+                text = text.Replace("@runpath", Environment.CommandLine);
             }
-            if (text.Trim().ToLower().Contains("$pastepath"))
+            if (text.Trim().ToLower().Contains("@pastepath"))
             {
-                text = text.Replace("$pastepath", Paste);
+                text = text.Replace("@pastepath", Paste);
             }
-            if (text.Trim().ToLower().Contains("$screen"))
+            if (text.Trim().ToLower().Contains("@screen"))
             {
-                text = text.Replace("$screen", Console.WindowWidth + "," + Console.WindowHeight);
+                text = text.Replace("@screen", Console.WindowWidth + "," + Console.WindowHeight);
             }         
-            if (text.Trim().ToLower().Contains("$system.name"))
+            if (text.Trim().ToLower().Contains("@system.name"))
             {
-                text = text.Replace("$system.name", Environment.MachineName);
+                text = text.Replace("@system.name", Environment.MachineName);
             }
-            if (text.Trim().ToLower().Contains("$breakrcpath"))
+            if (text.Trim().ToLower().Contains("@breakrcpath"))
             {
-                text = text.Replace("$breakrcpath", breakrc_Address);
+                text = text.Replace("@breakrcpath", breakrc_Address);
             }
-            if (text.Trim().ToLower().Contains("$historypath"))
+            if (text.Trim().ToLower().Contains("@historypath"))
             {
-                text = text.Replace("$historypath", Core_Address + "history.txt");
+                text = text.Replace("@historypath", Core_Address + "history.txt");
             }
-            if (text.Trim().ToLower().Contains("$errorpath"))
+            if (text.Trim().ToLower().Contains("@errorpath"))
             {
-                text = text.Replace("$errorpath", Core_Address + "error.txt");
+                text = text.Replace("@errorpath", Core_Address + "error.txt");
             }
-            if (text.Trim().ToLower().Contains("$az"))
+            if (text.Trim().ToLower().Contains("@az"))
             {
-                text = text.Replace("$az", "A-B-C-D-E-F-G-H-I-J-K-L-M-N-O-P-Q-R-S-T-U-V-W-X-Y-Z");
+                text = text.Replace("@az", "A-B-C-D-E-F-G-H-I-J-K-L-M-N-O-P-Q-R-S-T-U-V-W-X-Y-Z");
             }
-            if (text.Trim().ToLower().Contains("$za"))
+            if (text.Trim().ToLower().Contains("@za"))
             {
-                text = text.Replace("$za", "Z-Y-X-W-V-U-T-S-R-Q-P-O-N-M-L-K-J-I-H-G-F-E-D-C-B-A");
+                text = text.Replace("@za", "Z-Y-X-W-V-U-T-S-R-Q-P-O-N-M-L-K-J-I-H-G-F-E-D-C-B-A");
             }
-            if (text.Trim().ToLower().Contains("$cursor.position"))
+            if (text.Trim().ToLower().Contains("@cursor.position"))
             {
-                text = text.Replace("$cursor.position", Console.CursorLeft + "," + Console.CursorTop);
+                text = text.Replace("@cursor.position", Console.CursorLeft + "," + Console.CursorTop);
             }
-            if (text.Trim().ToLower().Contains("$cursor.size"))
+            if (text.Trim().ToLower().Contains("@cursor.size"))
             {
-                text = text.Replace("$cursor.size", Console.CursorSize.ToString());
+                text = text.Replace("@cursor.size", Console.CursorSize.ToString());
             }
-            if (text.Trim().ToLower().Contains("$screen.max"))
+            if (text.Trim().ToLower().Contains("@screen.max"))
             {
-                text = text.Replace("$screen.max", Console.LargestWindowWidth + "," + Console.LargestWindowHeight);
+                text = text.Replace("@screen.max", Console.LargestWindowWidth + "," + Console.LargestWindowHeight);
             }
             Console.WriteLine(text);
             Result = text;
@@ -430,9 +430,9 @@ namespace CludeCoreOS
                 for (int i = range1; i <= range2; i += jump)
                 {
                     string currentArg = og_arg;
-                    if (currentArg.Contains("$count"))
+                    if (currentArg.Contains("@count"))
                     {
-                        currentArg = currentArg.Replace("$count", i.ToString());
+                        currentArg = currentArg.Replace("@count", i.ToString());
                     }
                     switch (command)
                     {
@@ -1076,7 +1076,7 @@ namespace CludeCoreOS
                 }
                 Result = Address;
             }
-            else if (path.Trim().ToLower() == "$desktop")
+            else if (path.Trim().ToLower() == "@desktop")
             {
                 Address = @"C:\Users\" + Environment.UserName + @"\Desktop\";
                 Result = Address;
@@ -2043,7 +2043,7 @@ namespace CludeCoreOS
                 string path = Address + arg[i].Trim();
                 if (File.Exists(path))
                 {
-                    if (Security.CS_is_special_resources(path) == true)
+                    if (Security.CS_IsSpecialResources(path) == true)
                     {
                         File.Delete(path);
                         Result = input.Trim();
@@ -2081,7 +2081,7 @@ namespace CludeCoreOS
                     {
                         try
                         {
-                            if (Security.CS_is_special_resources(Address + arg[i].Trim() + @"\") == true)
+                            if (Security.CS_IsSpecialResources(Address + arg[i].Trim() + @"\") == true)
                             {
                                 Directory.Delete(Address + arg[i].Trim());
                                 Result = input.Trim();
@@ -2120,7 +2120,7 @@ namespace CludeCoreOS
                 {
                     if (Directory.Exists(Address + arg[i].Trim() + @"\"))
                     {
-                        if (Security.CS_is_special_resources(Address + arg[i].Trim() + @"\") == true)
+                        if (Security.CS_IsSpecialResources(Address + arg[i].Trim() + @"\") == true)
                         {
                             Directory.Delete(Address + arg[i].Trim(), true);
                             Result = input.Trim();
@@ -2467,7 +2467,7 @@ namespace CludeCoreOS
                         }
                         else
                         {
-                            if (Security.CS_is_special_resources(Address + oldname.Trim()) == true)
+                            if (Security.CS_IsSpecialResources(Address + oldname.Trim()) == true)
                             {
                                 newname = Address + newname.Trim();
                                 oldname = Address + oldname.Trim();
@@ -2514,7 +2514,7 @@ namespace CludeCoreOS
                         }
                         else
                         {
-                            if (Security.CS_is_special_resources(Address + oldname.Trim() + @"\") == true)
+                            if (Security.CS_IsSpecialResources(Address + oldname.Trim() + @"\") == true)
                             {
                                 try
                                 {
@@ -3297,7 +3297,7 @@ namespace CludeCoreOS
             file = file.Trim();
             if (File.Exists(Address + file))
             {
-                if (Security.CS_is_special_resources(Address + file) == true)
+                if (Security.CS_IsSpecialResources(Address + file) == true)
                 {
                     Paste = Address + file;
                     Paste_OG_FileName = file;
@@ -3312,7 +3312,7 @@ namespace CludeCoreOS
             {
                 if (Directory.Exists(Address + file + @"\"))
                 {
-                    if (Security.CS_is_special_resources(Address + file + @"\") == true)
+                    if (Security.CS_IsSpecialResources(Address + file + @"\") == true)
                     {
                         Paste = Address + file + @"\";
                         Paste_OG_FileName = file + @"\";

@@ -50,7 +50,41 @@ namespace Torch
                     {
                         List<string> code = new List<string>();
                         code.AddRange(File.ReadAllLines(address));
-                        RunTimeEnvironment.BeforRun(code.Count, code, false, filename.Trim(), false);
+                        if (high_security_switch == "on")
+                        {
+                            string scan = Torch.Security.Torch_SecurityScan(filename,startup);
+                            string[] parts = scan.Split('|');
+                            int securityLevel = Convert.ToInt32(parts[0]);
+                            if (securityLevel == 0)
+                            {
+                                RunTimeEnvironment.BeforRun(code.Count, code, false, filename.Trim(), false);
+                            }
+                            else
+                            {
+                                string result_text = "";
+                                result_text = parts[1].Trim();
+                                int index = result_text.Trim().LastIndexOf(",");
+                                result_text = result_text.Remove(index);
+                                result_text += ".";
+                                switch (ColorCH)
+                                {
+                                    case "red":
+                                        Console.ForegroundColor = ConsoleColor.DarkRed;
+                                        break;
+                                    default:
+                                        Console.ForegroundColor = ConsoleColor.Red;
+                                        break;
+                                }
+                                Console.Write(" CludeCore: Cant Load This Torch File When High Security Mode Is On Because This File Is Dangerous: Can " + result_text);
+                                Console.WriteLine();
+                                Console.WriteLine();
+                                Console.ForegroundColor = ConsoleColor.White;
+                            }
+                        }
+                        else
+                        {
+                            RunTimeEnvironment.BeforRun(code.Count, code, false, filename.Trim(), false);
+                        }                                              
                     }
                     else
                     {
