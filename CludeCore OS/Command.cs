@@ -436,7 +436,16 @@ namespace CludeCoreOS
                     }
                     switch (command)
                     {
-                        #region command arg                        
+                        #region command arg  
+                        case "filetext.add":
+                            filetext_add(currentArg);
+                            break;
+                        case "filetext.write":
+                            filetext_write(currentArg);
+                            break;
+                        case "filetext.clear":
+                            filetext_clear(currentArg);
+                            break;
                         case "torch":
                         case ";":
                             Torch.Core.Start(currentArg,false);
@@ -3295,12 +3304,13 @@ namespace CludeCoreOS
         {
             History.Add("move");
             file = file.Trim();
+
+
             if (File.Exists(Address + file))
             {
                 if (Security.CS_IsSpecialResources(Address + file) == true)
                 {
                     Paste = Address + file;
-                    Paste_OG_FileName = file;
                     Result = Paste;
                 }
                 else
@@ -3315,7 +3325,6 @@ namespace CludeCoreOS
                     if (Security.CS_IsSpecialResources(Address + file + @"\") == true)
                     {
                         Paste = Address + file + @"\";
-                        Paste_OG_FileName = file + @"\";
                         Result = Paste;
                     }
                     else
@@ -3332,44 +3341,51 @@ namespace CludeCoreOS
         public static void paste()
         {
             History.Add("paste");
-            if (Paste_OG_FileName == "" && Paste == "not") { }
+
+            if (Paste == "") { }
             else
             {
                 if (File.Exists(Paste))
                 {
-                    if (File.Exists(Address + Paste_OG_FileName))
+                    FileInfo info = new FileInfo(Paste);
+                    if (File.Exists(Address + info.Name))
                     {
                         Error.FileWithSameName();
                     }
                     else
                     {
-                        File.Move(Paste, Address + Paste_OG_FileName);
-                        Paste = "not";
-                        Result = Paste_OG_FileName;
-                        Paste_OG_FileName = "";
+                        File.Move(Paste, Address + info.Name);
+                        Paste = "";
+                        Result = Address + info.Name;
                     }
                 }
                 else
                 {
                     if (Directory.Exists(Paste))
                     {
-                        if (Directory.Exists(Address + Paste_OG_FileName))
+                        DirectoryInfo info = new DirectoryInfo(Paste);
+                        if (Directory.Exists(Address + info.Name))
                         {
                             Error.FolderWithSameName();
                         }
                         else
                         {
-                            Directory.Move(Paste, Address + Paste_OG_FileName);
-                            Paste = "not";
-                            Result = Paste_OG_FileName;
-                            Paste_OG_FileName = "";
+                            try
+                            {
+                                Directory.Move(Paste, Address + info.Name);
+                                Paste = "";
+                                Result = Address + info.Name;
+                            }
+                            catch (IOException)
+                            {
+                                Error.CantMoveFolderInSameFolder();
+                            }
                         }
                     }
                     else
-                    {
-                        Error.FileNotFound(Paste_OG_FileName);
-                        Paste = "not";
-                        Paste_OG_FileName = "";
+                    {                        
+                        Error.ResourceDeleted();
+                        Paste = "";
                     }
                 }
             }
@@ -4446,9 +4462,60 @@ namespace CludeCoreOS
             }
         }
 
+        public static void filetext_add(string input)
+        {
+            History.Add("filetext");
+            string[] arg = input.Trim().Split(' ');
+            if (arg.Length == 2)
+            {
+                if (File.Exists(Address + arg[0].Trim()))
+                {
+                    File.AppendAllText(Address + arg[0].Trim(), arg[1]);
+                }
+                else
+                {
+                    try
+                    {
+                        File.WriteAllText(Address + arg[0].Trim().Trim(), "");
+                        File.AppendAllText(Address + arg[0].Trim(), arg[1]);
+                    }
+                    catch (Exception)
+                    {
+                        Error.SomethingWrong("filetext");
+                    }
+                }
+            }
+            else
+            {
+                Error.BadUsage("filetext");
+            }
+        }
+        public static void filetext_write(string input)
+        {
+            History.Add("filetext");
+            string[] arg = input.Trim().Split(' ');
+            if (arg.Length == 2)
+            {
 
-
-
+                File.WriteAllText(Address + arg[0].Trim(), arg[1]);
+            }
+            else
+            {
+                Error.BadUsage("filetext");
+            }
+        }
+        public static void filetext_clear(string filename)
+        {
+            History.Add("filetext");
+            if (File.Exists(Address + filename.Trim()))
+            {
+                File.WriteAllText(Address + filename.Trim(), "");
+            }
+            else
+            {
+                Error.FileNotFound(filename.Trim());
+            }           
+        }
 
 
 

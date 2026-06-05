@@ -20,8 +20,7 @@ namespace CludeCoreOS
 
         public static string Result = "";
 
-        public static string Paste = "not";
-        public static string Paste_OG_FileName = "";
+        public static string Paste = "";
 
         public static string Shell_Prompt;
         public static string Shell_Prompt_Color;
@@ -30,6 +29,8 @@ namespace CludeCoreOS
         public static List<string> History = new List<string>();
 
         public static List<string> Comment = new List<string>();
+
+        public static List<string> Shell_Input = new List<string>();
 
         public static string[] Registry_List = new string[] { "prompt", "prompt_color", "start_address", "screen_w", "screen_h", "tag", "color", "cursor_size", "cursor_show", "startup" , "boot_into_clude" , "high_security" };
         public static string[] Registry_Default_Value_List = new string[] { "$pwd-> ", "white", @"D:\CludeCore\Home\", "105", "25", " CludeCore OS", "not", "1", "on", "on" , "off" , "off" };
@@ -74,7 +75,7 @@ namespace CludeCoreOS
             "exit", "time", "date", "echo", "prompt", "color", "cd", "pwd", "clear", "ls", "hello", "version" , "ip", "tag", "beep", "paste", "wget","nslookup",
              "uname", "whoami", "break", "reboot", "history", "cal", "uptime", "cboot", "touch", "copy", "figlet", "remove", "removedir", "chdrive", "dns", "torch",
                "math", "count", "rename", "makedir", "ishere", "read", "random", "space", "spell", "reverse", "timer", "move", "registry", "loop","kill", "devlist",
-               "sleep", "run", "web", "notepad", "ping", "pipe","brix","help","info", "cs", "tput", "snap", "renamedir", "grep", "zip" , "unzip","top","wssv",
+               "sleep", "run", "web", "notepad", "ping", "pipe","brix","help","info", "cs", "tput", "snap", "renamedir", "grep", "zip" , "unzip","top","wssv", "filetext",
         };
 
         //|shell|command list|help main|help|help command|shellbad|version|version command|registry full|pipe|loop|break|runtime|break help|command for break|command for break loop|
@@ -94,11 +95,11 @@ namespace CludeCoreOS
                 Console.ForegroundColor = ConsoleColor.White;
                 History.Clear();
                 Comment.Clear();
-                Paste = "not";
+                Shell_Input.Clear();
+                Paste = "";
                 Result = "";
                 old_cursor_x = 0;
                 old_cursor_y = 0;
-                Paste_OG_FileName = "";
                 isDownloading = false;
                 Console.WriteLine();
                 Security.RealTime_Scan_Repair();
@@ -139,8 +140,7 @@ namespace CludeCoreOS
         public const string ver_version = "1.6";
         public const string ver_ip = "1.0.AI";
         public const string ver_tag = "1.0";
-        public const string ver_beep = "1.0";
-        public const string ver_paste = "1.0";
+        public const string ver_beep = "1.0";       
         public const string ver_uname = "1.0";
         public const string ver_whoami = "1.1";
         public const string ver_reboot= "1.8";
@@ -165,7 +165,8 @@ namespace CludeCoreOS
         public const string ver_spell = "1.1";
         public const string ver_reverse = "1.0";
         public const string ver_timer = "1.0";
-        public const string ver_move = "1.3";
+        public const string ver_move = "1.4";
+        public const string ver_paste = "1.1";
         public const string ver_sleep = "1.0";
         public const string ver_run = "1.1";
         public const string ver_web = "1.0";
@@ -189,6 +190,7 @@ namespace CludeCoreOS
         public const string ver_nslookup = "1.0.AI";
         public const string ver_wssv = "1.0";
         public const string ver_devlist = "1.0.AI";
+        public const string ver_filetext = "1.0";
 
 
         #region Registry 
@@ -1193,6 +1195,15 @@ namespace CludeCoreOS
                 switch (command.Trim().ToLower())
                 {
                     #region command
+                    case "filetext.add":
+                        Command.filetext_add(Result);
+                        break;
+                    case "filetext.write":
+                        Command.filetext_write(Result);
+                        break;
+                    case "filetext.clear":
+                        Command.filetext_clear(Result);
+                        break;
                     case "torch":
                     case ";":
                         Torch.Core.Start(Result,false);
@@ -1552,6 +1563,12 @@ namespace CludeCoreOS
             switch (name.Trim().ToLower())
             {
                 #region command
+                case "filetext":
+                case "filetext.add":
+                case "filetext.write":
+                case "filetext.clear":
+                    text += "v" + ver_filetext;
+                    break;
                 case "torch":
                     text += "v" + Torch_Version;
                     break;

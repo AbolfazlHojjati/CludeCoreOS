@@ -515,6 +515,7 @@ namespace CludeCoreOS
         }
         public static bool CS_IsSpecialResources(string input)
         {
+
             input = input.Trim().ToLower();
             if (input.EndsWith(@"\") == true)
             {
@@ -1291,6 +1292,36 @@ namespace CludeCoreOS
                     break;
             }
             Console.WriteLine(" CludeCore: Not Enough Memory To Do Process!");
+            Console.ForegroundColor = ConsoleColor.White;
+            Console.WriteLine();
+        }
+        public static void ResourceDeleted()
+        {
+            switch (ColorCH)
+            {
+                case "red":
+                    Console.ForegroundColor = ConsoleColor.DarkRed;
+                    break;
+                default:
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    break;
+            }
+            Console.WriteLine(" CludeCore: Resource Is Deleted Cant Move!");
+            Console.ForegroundColor = ConsoleColor.White;
+            Console.WriteLine();
+        }
+        public static void CantMoveFolderInSameFolder()
+        {
+            switch (ColorCH)
+            {
+                case "red":
+                    Console.ForegroundColor = ConsoleColor.DarkRed;
+                    break;
+                default:
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    break;
+            }
+            Console.WriteLine(" CludeCore: Cant Move Folder Into Same Folder!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }

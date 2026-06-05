@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Net;
-using System.Reflection;
 
 namespace CludeCoreOS
 {
@@ -18,6 +17,8 @@ namespace CludeCoreOS
                 {
                     Before_Shell_Run();
                     string input = Console.ReadLine().TrimStart();
+                    if (input.Trim() == "!!" || input.Trim() == "") { }
+                    else { Shell_Input.Add(input); }                   
                     Break(input);
                 }
             }
@@ -83,6 +84,9 @@ namespace CludeCoreOS
                 case "":
                 case ";":
                 case "break":
+                    break;
+                case "!!":
+                    RunLastCommand();
                     break;
                 case "color.clear":
                     Command.color_clear();
@@ -240,6 +244,10 @@ namespace CludeCoreOS
                 case "kill":
                 case "nslookup":
                 case "wssv":
+                case "filetext":
+                case "filetext.add":
+                case "filetext.write":
+                case "filetext.clear":
                     Error.BadUsage(input.ToLower().Trim());
                     break;
                 //// arg need command                
@@ -768,7 +776,24 @@ namespace CludeCoreOS
                         Security.CS_Shortcut(arg);
                         check++;
                     }
-
+                    if (input.ToLower().StartsWith("filetext.add ") == true) // filetext
+                    {
+                        string arg = input.Substring(13);
+                        Command.filetext_add(arg);
+                        check++;
+                    }
+                    if (input.ToLower().StartsWith("filetext.write ") == true) // filetext
+                    {
+                        string arg = input.Substring(15);
+                        Command.filetext_write(arg);
+                        check++;
+                    }
+                    if (input.ToLower().StartsWith("filetext.clear ") == true) // filetext
+                    {
+                        string arg = input.Substring(15);
+                        Command.filetext_clear(arg);
+                        check++;
+                    }
 
 
                     sbyte comment = Convert.ToSByte(input.IndexOf("#")); // comment
@@ -1070,6 +1095,14 @@ namespace CludeCoreOS
             Security.RealTime_Scan_Repair();
         }
         
+        private static void RunLastCommand()
+        {
+            if (Shell_Input.Count <= 0) { }
+            else
+            {
+                Break(Shell_Input[Shell_Input.Count-1]);
+            }
+        }
 
 }
 }

@@ -12,6 +12,12 @@ namespace CludeCoreOS
             switch(command.Trim().ToLower())
             {
                 #region command
+                case "filetext":
+                case "filetext.add":
+                case "filetext.write":
+                case "filetext.clear":
+                    help_filetext();
+                    break;
                 case "torch":
                     help_torch();
                     break;
@@ -285,6 +291,7 @@ dns         Show Dns And Adapter Names
 echo        Type Your Text & Echo Var
 exit        Exit CludeCore OS
 figlet      Show Large Characters Made Up Of Ordinary Screen Characters
+filetext    Edit File Text Content
 grep        Look For Text In File & Show The Matches
 hello       Say Hello World!
 help        Show Information About Command
@@ -345,7 +352,23 @@ zip         Zip A Folder Or File");
 
 
 
+        public static void help_filetext()
+        {
 
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: filetext                             *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage1: filetext.add <filename> <text>     *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage1: filetext.write <filename> <text>   *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage1: filetext.clear <filename>          *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Edit File Text Content               *");          
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_filetext);
+            Console.WriteLine("**********************************************");
+        }
         public static void help_devlist()
         {
             Console.WriteLine("**********************************************");
