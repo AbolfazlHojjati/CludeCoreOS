@@ -16,7 +16,7 @@ namespace CludeCoreOS
         public const string CludeCore_Version = "1.3";
         public const string Torch_Version = "0.9";
         public const string Break_Version = "1.7";
-        public const string Patch_Version = "23";
+        public const string Patch_Version = "24";
 
         public static string Result = "";
 
@@ -1541,19 +1541,10 @@ namespace CludeCoreOS
             Console.WriteLine();
             Console.WriteLine("Version Notes: ");
             Console.WriteLine();
-            Console.WriteLine("-New Torch Programing Language Added, Stronger Than Break, Replace All Break System With Torch.");
-            Console.WriteLine("-Update Break Language, Remove Compeletly All Unnecessary Thing Like String Num Bool, This Is Last Update And No Longer Support.");
-            Console.WriteLine("-Update Clude OS, Remove Compeletly Shortcut System, Bug Fix And Much More See On Patch v6.6 Note.");
-            Console.WriteLine("-Both Clude OS And Break Language Are Now Faster And Low Weight.");
-            Console.WriteLine("-Redesign Security Scan Of Break.");            
-            Console.WriteLine("-Recreated random,cd Command, Fix Bug And Performance.");
-            Console.WriteLine("-Redesign cboot, Now Its Only Command Not Menu.");
-            Console.WriteLine("-Add Git To CludeCore Source Code.");
-            Console.WriteLine("-Add New Brix Command.");
-            Console.WriteLine("-Remove Registry boot_status_show.");
-            Console.WriteLine("-Update Syntax Of Var In Command echo,loop,cd.");
-            Console.WriteLine("-Change etc Foldern Name To Core.");
-            Console.WriteLine("-Update And Fix Bug On Command loop,cs,echo,shell,count.");
+            Console.WriteLine("-.");
+            Console.WriteLine("-.");
+            Console.WriteLine("-.");
+
             Console.WriteLine();
         }
         public static void version(string name)
@@ -2041,6 +2032,21 @@ namespace CludeCoreOS
 -Fix Some Bugs.
 {0}
 1.3 >> Patch 23
+-New Torch Programing Language Added, Stronger Than Break, Replace All Break System With Torch.
+-Update Break Language, Remove Compeletly All Unnecessary Thing Like String Num Bool, This Is Last Update And No Longer Support.
+-Update Clude OS, Remove Compeletly Shortcut System, Bug Fix And Much More See On Patch v6.6 Note.
+-Both Clude OS And Break Language Are Now Faster And Low Weight.
+-Redesign Security Scan Of Break.
+-Recreated random,cd Command, Fix Bug And Performance.
+-Redesign cboot, Now Its Only Command Not Menu.
+-Add Git To CludeCore Source Code.
+-Add New Brix Command.
+-Remove Registry boot_status_show.
+-Update Syntax Of Var In Command echo,loop,cd.
+-Change etc Foldern Name To Core.
+-Update And Fix Bug On Command loop,cs,echo,shell,count.
+{0}
+1.3 >> Patch 24
 -New Torch Programing Language Added, Stronger Than Break, Replace All Break System With Torch.
 -Update Break Language, Remove Compeletly All Unnecessary Thing Like String Num Bool, This Is Last Update And No Longer Support.
 -Update Clude OS, Remove Compeletly Shortcut System, Bug Fix And Much More See On Patch v6.6 Note.
