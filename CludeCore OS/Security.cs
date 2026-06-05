@@ -16,18 +16,19 @@ namespace CludeCoreOS
             Console.WriteLine();
             if (high_security_switch == "on")
             {
-                Console.WriteLine("[1]: Turn Off High Security Mode.");
+                Console.WriteLine("[1]: Turn Off High Security Mode");
             }
             else
             {
-                Console.WriteLine("[1]: Turn On High Security Mode.");
+                Console.WriteLine("[1]: Turn On High Security Mode");
             }
-            Console.WriteLine("[2]: Show Last Error Log.");
-            Console.WriteLine("[3]: Show History Save.");
-            Console.WriteLine("[4]: Scan Security Of Script Files.");
-            Console.WriteLine("[5]: Save Restore Point.");
-            Console.WriteLine("[6]: Load Restore Point.");           
-            Console.WriteLine("[7]: Exit.");
+            Console.WriteLine("[2]: Show Last Error Log");
+            Console.WriteLine("[3]: Show History Save");
+            Console.WriteLine("[4]: Scan Security Of Script Files");
+            Console.WriteLine("[5]: Save Restore Point");
+            Console.WriteLine("[6]: Load Restore Point");
+            Console.WriteLine("[7]: Backup Home Directory");
+            Console.WriteLine("[8]: Exit");
             Console.WriteLine();
             Console.Write("Enter: ");
             string select = Console.ReadLine().Trim().ToLower();
@@ -57,8 +58,11 @@ namespace CludeCoreOS
                     break;
                 case "6":
                     CS_LoadRestorePoint();
-                    break;           
+                    break;
                 case "7":
+                    CS_Backup();
+                    break;
+                case "8":
                 case "!":
                 case "exit":
                     Console.WriteLine();
@@ -98,6 +102,9 @@ namespace CludeCoreOS
                 case "6":
                     CS_LoadRestorePoint();
                     break;
+                case "7":
+                    CS_Backup();
+                    break;
                 case "":
                 default:
                     Error.PleaseSelectOption();
@@ -114,7 +121,26 @@ namespace CludeCoreOS
             else { return false; }
         }
 
-
+        public static void CS_Backup()
+        {
+            string[] files = Directory.GetFiles(Address);
+            int num = 0;
+            if (Directory.Exists(Default_Address + @"Backup\")) { }
+            else { Directory.CreateDirectory(Default_Address + @"Backup\"); }         
+            for (int i = 1; i < files.Length; i++)
+            {
+                if (File.Exists(Default_Address + @"Backup\main(" + i + ").bak")) { }
+                else
+                {
+                    num = i;
+                    i = files.Length;
+                    break;
+                }
+            }
+            ZipFile.CreateFromDirectory(Home_Address, Default_Address + @"Backup\main(" + num + ").bak");
+            Console.WriteLine(@"Backup Compeleted Successfully, Saved On {0}Backup\main({1}).bak Address.",Default_Address,num);
+            Console.WriteLine();
+        }
         public static void CS_ShowScriptSecurity()
         {
             Console.WriteLine();
@@ -414,13 +440,13 @@ namespace CludeCoreOS
             Console.WriteLine();
             Random rnd = new Random();
             int a = rnd.Next(1000, 999999);
-            string address = Address + a.ToString() + @"\";
+            string address = Default_Address + a.ToString() + @"\";
             Console.Write("Enter Restore Point Name: ");
             string name = Console.ReadLine().Trim();
             if (name != "")
             {
                 if (name.EndsWith(".crp")) { name = name.Replace(".crp", ""); }
-                if (File.Exists(Address + name + ".crp"))
+                if (File.Exists(Default_Address + name + ".crp"))
                 {
                     Error.FileWithSameName();
                 }
@@ -443,8 +469,25 @@ namespace CludeCoreOS
                     File.WriteAllText(address + "time", DateTime.Now.ToLongTimeString());
                     File.WriteAllText(address + "ver", Patch_Version);
                     File.Copy(breakrc_Address, address + "breakrc.tch");
+                    Console.Write("Make Backup Of Home Address: ");
+                    string backup = Console.ReadLine().Trim().ToLower();
+                    switch (backup)
+                    {
+                        case "on":
+                        case "1":
+                        case "true":
+                        case "t":
+                        case "y":
+                            ZipFile.CreateFromDirectory(Home_Address, address + "main(rp).bak");
+                            break;
+                        default:
+                            File.WriteAllText(address + "main(rp).bak", "");
+                            break;
+                    }
+
                     ZipFile.CreateFromDirectory(address, Address + name + ".crp");
                     Directory.Delete(address , true);
+                    Console.WriteLine("RestorePoint Create Successfully.");
                     Console.WriteLine();
                 }
             }

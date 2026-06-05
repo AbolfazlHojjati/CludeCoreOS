@@ -36,7 +36,7 @@ namespace CludeCoreOS
         public static string[] Registry_Default_Value_List = new string[] { "$pwd-> ", "white", @"D:\CludeCore\Home\", "105", "25", " CludeCore OS", "not", "1", "on", "on" , "off" , "off" };
         public static string[] Registry_Type_List = new string[] { "str", "str", "str", "int", "int", "str", "str", "int", "swt", "swt", "swt", "swt" };
 
-        public static string[] Restore_Points_Parts = new string[] { "breakrc.tch", "error", "history", "reg", "result", "saved_history", "time", "ver" };
+        public static string[] Restore_Points_Parts = new string[] { "breakrc.tch", "error", "history", "reg", "result", "saved_history", "time", "ver" , "main(rp).bak"};
 
         public static string Address;
         public static string Default_Address = @"D:\CludeCore\";
@@ -125,7 +125,7 @@ namespace CludeCoreOS
                 Security.RealTime_Protection(e.Message);
             }
         }
-        public const string ver_cs = "1.0";
+        public const string ver_cs = "1.1";
         public const string ver_exit = "1.0";
         public const string ver_time = "1.1";
         public const string ver_date = "1.1";
