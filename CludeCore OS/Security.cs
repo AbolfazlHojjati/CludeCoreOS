@@ -28,7 +28,8 @@ namespace CludeCoreOS
             Console.WriteLine("[5]: Save Restore Point");
             Console.WriteLine("[6]: Load Restore Point");
             Console.WriteLine("[7]: Backup Home Directory");
-            Console.WriteLine("[8]: Exit");
+            Console.WriteLine("[8]: Restore Backup");
+            Console.WriteLine("[9]: Exit");
             Console.WriteLine();
             Console.Write("Enter: ");
             string select = Console.ReadLine().Trim().ToLower();
@@ -63,6 +64,9 @@ namespace CludeCoreOS
                     CS_Backup();
                     break;
                 case "8":
+                    CS_RestoreBackup();
+                    break;
+                case "9":
                 case "!":
                 case "exit":
                     Console.WriteLine();
@@ -105,9 +109,12 @@ namespace CludeCoreOS
                 case "7":
                     CS_Backup();
                     break;
+                case "8":
+                    CS_RestoreBackup();
+                    break;
                 case "":
                 default:
-                    Error.PleaseSelectOption();
+                    Error.PleaseEnterOption();
                     break;
             }
         }
@@ -117,29 +124,66 @@ namespace CludeCoreOS
         private static bool CS_RestorePointCompatibilityCheck(string address)
         {
             string ver = File.ReadAllText(address + "ver");
-            if (ver.Trim() == "23") { return true; }
+            if (ver.Trim() == "24") { return true; }
             else { return false; }
         }
 
-        public static void CS_Backup()
+        public static void CS_RestoreBackup()
         {
-            string[] files = Directory.GetFiles(Address);
-            int num = 0;
-            if (Directory.Exists(Default_Address + @"Backup\")) { }
-            else { Directory.CreateDirectory(Default_Address + @"Backup\"); }         
-            for (int i = 1; i < files.Length; i++)
+            string address = Default_Address + @"Backup\";
+            if (File.Exists(address + "main.bak"))
             {
-                if (File.Exists(Default_Address + @"Backup\main(" + i + ").bak")) { }
-                else
+                File.Move(address + "main.bak", address + "main.zip");
+                try
                 {
-                    num = i;
-                    i = files.Length;
-                    break;
+                    string extract = (address + "main.zip").Replace(".zip", "");
+                    ZipFile.ExtractToDirectory(address + "main.zip", extract);
+                    Directory.Delete(Home_Address, true);
+                    Directory.Move(extract, Home_Address);
+                    File.Move(address + "main.zip", address + "main.bak");
+                    Console.WriteLine("Backup Restored Successfully.");
+                    Console.WriteLine();
+                }
+                catch (Exception)
+                {
+                    Error.SomethingWrong("cs");
                 }
             }
-            ZipFile.CreateFromDirectory(Home_Address, Default_Address + @"Backup\main(" + num + ").bak");
-            Console.WriteLine(@"Backup Compeleted Successfully, Saved On {0}Backup\main({1}).bak Address.",Default_Address,num);
-            Console.WriteLine();
+            else
+            {
+                Error.BackupNotFound();
+            }
+        }
+        public static void CS_Backup()
+        {
+            if (Directory.Exists(Default_Address + @"Backup\")) { }
+            else { Directory.CreateDirectory(Default_Address + @"Backup\"); }
+            if (File.Exists(Default_Address + @"Backup\main.bak"))
+            {
+                Console.Write("Backup Already Exist Replace Or Not: ");
+                string backup = Console.ReadLine().Trim().ToLower();
+                switch (backup)
+                {
+                    case "on":
+                    case "1":
+                    case "true":
+                    case "t":
+                    case "y":
+                        File.Delete(Default_Address + @"Backup\main.bak");
+                        ZipFile.CreateFromDirectory(Home_Address, Default_Address + @"Backup\main.bak");
+                        Console.WriteLine(@"Backup Compeleted Successfully, Saved On {0}Backup\main.bak Address.", Default_Address);
+                        Console.WriteLine();
+                        break;
+                    default:
+                        break;
+                }
+            }
+            else
+            {
+                ZipFile.CreateFromDirectory(Home_Address, Default_Address + @"Backup\main.bak");
+                Console.WriteLine(@"Backup Compeleted Successfully, Saved On {0}Backup\main.bak Address.", Default_Address);
+                Console.WriteLine();
+            }
         }
         public static void CS_ShowScriptSecurity()
         {
@@ -319,7 +363,7 @@ namespace CludeCoreOS
                             string work_address = Address + name_without_crp + a.ToString() + @"\";
                             File.Copy(Address + name, work_address1);
                             ZipFile.ExtractToDirectory(work_address1, work_address);
-                            File.Delete(work_address1);                            
+                            File.Delete(work_address1);
                             string[] files_in_work_address = Directory.GetFiles(work_address);
                             string[] files_name_in_work_address = files_in_work_address.Select(Path.GetFileName).ToArray();
                             sbyte count = 0;
@@ -364,6 +408,17 @@ namespace CludeCoreOS
                                                         History.Add(history_in_file[i]);
                                                     }
                                                 }
+
+                                                if (Directory.Exists(Default_Address + @"Backup\")) { }
+                                                else { Directory.CreateDirectory(Default_Address + @"Backup\"); }
+                                                if (File.ReadAllText(work_address + "main.zip") == "no") { }
+                                                else
+                                                {
+                                                    string extract = (work_address + "main.zip").Replace(".zip", "");
+                                                    ZipFile.ExtractToDirectory(work_address + "main.zip", extract);
+                                                    Directory.Move(work_address + @"main\", Default_Address + @"Backup\Home" + a + @"\");
+                                                }
+
                                                 Result = File.ReadAllText(work_address + "result");
                                                 DateTime time = Convert.ToDateTime(File.ReadAllText(work_address + "time"));
                                                 string ver = File.ReadAllText(work_address + "ver");
@@ -374,7 +429,22 @@ namespace CludeCoreOS
                                                     Console.WriteLine("Restore Point Time: " + time);
                                                     Console.WriteLine("Restore Point Patch Version: " + ver);
                                                     Console.WriteLine();
-                                                    Directory.Delete(work_address, true);
+                                                    if (File.ReadAllText(work_address + "main.zip") == "no") { }
+                                                    else
+                                                    {
+                                                        ZipFile.CreateFromDirectory(work_address, Default_Address + @"Backup\Home" + a + @"\" + name);
+                                                    }
+                                                    if (File.ReadAllText(work_address + "main.zip") == "no") { }
+                                                    else
+                                                    {
+                                                        Directory.Delete(Home_Address, true);
+                                                        Directory.Move(Default_Address + @"Backup\Home" + a + @"\", Home_Address);
+                                                    }
+                                                    if (Directory.Exists(work_address))
+                                                    {
+                                                        Directory.Delete(work_address, true);
+                                                    }
+
                                                     Registry_OneTime_Load();
                                                     Registry_Load();
                                                 }
@@ -390,10 +460,13 @@ namespace CludeCoreOS
                                                 Directory.Delete(work_address, true);
                                             }
                                         }
-                                        catch(Exception)
+                                        catch (Exception)
                                         {
                                             Error.RestorePointBroken();
-                                            Directory.Delete(work_address, true);
+                                            if (Directory.Exists(work_address))
+                                            {
+                                                Directory.Delete(work_address, true);
+                                            }
                                         }
                                     }
                                     else
@@ -408,11 +481,11 @@ namespace CludeCoreOS
                                     Directory.Delete(work_address, true);
                                 }
                             }
-                            catch(IndexOutOfRangeException)
+                            catch (IndexOutOfRangeException)
                             {
                                 Error.RestorePointBroken();
                                 Directory.Delete(work_address, true);
-                            }                          
+                            }
                         }
                         else
                         {
@@ -431,7 +504,7 @@ namespace CludeCoreOS
             }
             else
             {
-                Console.WriteLine("No Restore Point File Find In Address: "+Address);
+                Console.WriteLine("No Restore Point File Find In Address: " + Address);
                 Console.WriteLine();
             }
         }
@@ -478,16 +551,16 @@ namespace CludeCoreOS
                         case "true":
                         case "t":
                         case "y":
-                            ZipFile.CreateFromDirectory(Home_Address, address + "main(rp).bak");
+                            ZipFile.CreateFromDirectory(Home_Address, address + "main.zip");
                             break;
                         default:
-                            File.WriteAllText(address + "main(rp).bak", "");
+                            File.WriteAllText(address + "main.zip", "no");
                             break;
                     }
 
                     ZipFile.CreateFromDirectory(address, Address + name + ".crp");
                     Directory.Delete(address , true);
-                    Console.WriteLine("RestorePoint Create Successfully.");
+                    Console.WriteLine("Restore Point Create Successfully.");
                     Console.WriteLine();
                 }
             }
@@ -1365,6 +1438,21 @@ namespace CludeCoreOS
                     break;
             }
             Console.WriteLine(" CludeCore: Cant Move Folder Into Same Folder!");
+            Console.ForegroundColor = ConsoleColor.White;
+            Console.WriteLine();
+        }
+        public static void BackupNotFound()
+        {
+            switch (ColorCH)
+            {
+                case "red":
+                    Console.ForegroundColor = ConsoleColor.DarkRed;
+                    break;
+                default:
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    break;
+            }
+            Console.WriteLine(@" CludeCore: Backup Not Found In {0}Backup\main.bak Address!",Default_Address);
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
