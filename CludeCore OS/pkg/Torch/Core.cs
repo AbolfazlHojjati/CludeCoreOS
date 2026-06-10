@@ -171,8 +171,7 @@ namespace Torch
         {
             if (Is_Value_Empty(address)) { Error.Show(Error.Message.WSLMethodNeedArg); }
             else
-            {
-                address = Replace_Variable_With_Value(address.Trim());
+            {               
                 if (File.Exists(address))
                 {
                     if (address.EndsWith(Extention))
@@ -199,7 +198,7 @@ namespace Torch
                     Error.Show(Error.Message.FileNotFound);
                 }
             }
-        }      
+        }     
         public static void MemoryReset()
         {
             VariableEngine.Variable_Memory = new Dictionary<string, Variable>();
@@ -242,7 +241,7 @@ namespace Torch
                     {
                         value = value.Replace("$" + List_Var[i], var.Value); 
                     }
-                }               
+                }          
             }
             if (value.Contains(@"\n"))
             {

@@ -127,7 +127,7 @@ namespace CludeCoreOS
         }
         public const string ver_cs = "1.1";
         public const string ver_exit = "1.0";
-        public const string ver_time = "1.1";
+        public const string ver_time = "1.2";
         public const string ver_date = "1.1";
         public const string ver_echo = "2.3";
         public const string ver_prompt = "1.7";

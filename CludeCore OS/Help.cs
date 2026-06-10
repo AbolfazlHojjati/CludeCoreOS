@@ -702,7 +702,7 @@ zip         Zip A Folder Or File");
             Console.WriteLine("*                                            *");
             Console.WriteLine("* Usage2: time <var>                         *");
             Console.WriteLine("*                                            *");
-            Console.WriteLine("* Usage3: time break <filename>              *");
+            Console.WriteLine("* Usage3: time torch <filename>              *");
             Console.WriteLine("*                                            *");
             Console.WriteLine("* Var: hour|minute|second                    *");
             Console.WriteLine("*                                            *");

@@ -274,7 +274,7 @@ namespace Torch
                 Group = "Core",
                 Info = "Using Other Torch File For Project",
                 Syntax = "use(value)",
-                Value = "string{address}",
+                Value = "address",
                 Return = ""
             },
             new HelpEntry // typeof

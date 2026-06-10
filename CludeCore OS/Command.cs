@@ -986,12 +986,12 @@ namespace CludeCoreOS
             {
                 switch (arg[0].Trim().ToLower())
                 {
-                    case "break":
+                    case "torch":
                     case ";":
                         if (File.Exists(Address + arg[1].Trim()))
                         {
                             DateTime time1 = DateTime.Now;
-                            Break_Language.Plugins.Break_Language_Load(arg[1].Trim());
+                            Torch.Core.Start(arg[1].Trim(),false);
                             DateTime time2 = DateTime.Now;
                             TimeSpan dif = time2 - time1;
                             double time = dif.TotalSeconds;
