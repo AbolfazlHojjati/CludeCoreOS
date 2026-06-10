@@ -1,0 +1,231 @@
+﻿using System;
+
+namespace CludeCoreOS
+{
+    public partial class Command : Kernel
+    {
+        public static void tput(string input)
+        {
+            History.Add("tput");
+            input = input.Trim();
+            sbyte check = 0;
+            string[] arg = input.Split(' ');
+            switch (arg[0].ToLower().Trim())
+            {
+                case "cup":
+                    #region code 
+                    if (arg.Length == 3)
+                    {
+                        try
+                        {
+                            int x = Convert.ToInt32(arg[1]);
+                            int y = Convert.ToInt32(arg[2]);
+                            check++;
+                            if (check == 1)
+                            {
+                                if (x >= Console.WindowWidth) { check++; }
+                                if (check == 1)
+                                {
+                                    if (x >= 0 && y >= 0)
+                                    {
+                                        old_cursor_x = Console.CursorLeft;
+                                        old_cursor_y = Console.CursorTop;
+                                        Console.SetCursorPosition(x, y);
+                                        Result = x + " " + y;
+                                    }
+                                    else
+                                    {
+                                        Error.NumberNotLimited();
+                                    }
+                                }
+                            }
+                        }
+                        catch (FormatException)
+                        {
+                            Error.EnterNumber();
+                        }
+                        catch (OverflowException)
+                        {
+                            Error.NumberNotLimited();
+                        }
+                    }
+                    else
+                    {
+                        Error.BadUsage("tput");
+                    }
+                    #endregion
+                    break;
+                case "bel":
+                    #region code
+                    if (arg.Length == 1)
+                    {
+                        Console.Beep(800, 500);
+                        Result = "bel";
+                    }
+                    else
+                    {
+                        Error.BadUsage("tput");
+                    }
+                    #endregion
+                    break;
+                case "cuv":
+                    #region code
+                    if (arg.Length == 2)
+                    {
+                        switch (arg[1].Trim().ToLower())
+                        {
+                            case "on":
+                            case "1":
+                            case "true":
+                            case "t":
+                            case "y":
+                            case "":
+                            default:
+                                Registry_Add("cursor_show", "true");
+                                Result = arg[1].Trim();
+                                break;
+                            case "off":
+                            case "0":
+                            case "false":
+                            case "f":
+                            case "n":
+                                Registry_Add("cursor_show", "false");
+                                Result = arg[1].Trim();
+                                break;
+                        }
+                        Registry_Load();
+                    }
+                    else
+                    {
+                        Error.BadUsage("tput");
+                    }
+                    #endregion
+                    break;
+                case "rcup":
+                    #region code
+                    if (arg.Length == 1)
+                    {
+                        if (old_cursor_x >= 0 && old_cursor_y >= 1)
+                        {
+                            Console.SetCursorPosition(old_cursor_x, old_cursor_y - 1);
+                            int old_cursory = old_cursor_y - 1;
+                            Result = old_cursor_x + " " + old_cursory;
+                        }
+                    }
+                    else
+                    {
+                        Error.BadUsage("tput");
+                    }
+                    #endregion                    
+                    break;
+                case "cus":
+                    #region code
+                    if (arg.Length == 2)
+                    {
+                        try
+                        {
+                            int size = Convert.ToInt32(arg[1].Trim());
+                            if (size >= 1 && size <= 100)
+                            {
+                                Registry_Add("cursor_size", size.ToString());
+                                Registry_Load();
+                                Result = size.ToString();
+                            }
+                            else
+                            {
+                                Error.NumberNotLimited();
+                            }
+                        }
+                        catch (FormatException)
+                        {
+                            Error.EnterNumber();
+                        }
+                        catch (OverflowException)
+                        {
+                            Error.NumberNotLimited();
+                        }
+                    }
+                    else
+                    {
+                        Error.BadUsage("tput");
+                    }
+                    #endregion                    
+                    break;
+                case "scr":
+                    #region code
+                    if (arg.Length == 3)
+                    {
+                        try
+                        {
+                            sbyte check_scr = 0;
+                            int w = Convert.ToInt32(arg[1]);
+                            int h = Convert.ToInt32(arg[2]);
+                            check_scr++;
+                            if (check_scr == 1)
+                            {
+                                if (Console.WindowWidth == 211 && Console.WindowHeight == 49) { }
+                                else
+                                {
+                                    if (w >= 1 && w <= Console.LargestWindowWidth && h >= 1 && h <= Console.LargestWindowHeight)
+                                    {
+                                        Registry_Add("screen_w", w.ToString()); Registry_Add("screen_h", h.ToString()); Registry_Load();
+                                    }
+                                    else
+                                    {
+                                        Error.NumberNotLimited();
+                                    }
+                                }
+                                Result = arg[0] + " " + arg[1];
+                            }
+                        }
+                        catch (FormatException)
+                        {
+                            Error.EnterNumber();
+                        }
+                        catch (ArgumentOutOfRangeException)
+                        {
+                            Error.NumberNotLimited();
+                        }
+                        catch (OverflowException)
+                        {
+                            Error.NumberNotLimited();
+                        }
+                    }
+                    else if (arg.Length == 1)
+                    {
+                        reg_def_screen_h();
+                        reg_def_screen_w();
+                        Registry_Load();
+                    }
+                    else
+                    {
+                        Error.BadUsage("tput");
+                    }
+                    #endregion
+                    break;
+                case "flash":
+                    #region code
+                    if (arg.Length == 1)
+                    {
+                        Console.BackgroundColor = ConsoleColor.White;
+                        Console.Clear();
+                        Console.ResetColor();
+                        Console.Clear();
+                        Console.WriteLine();
+                        Result = "flash";
+
+                    }
+                    else
+                    {
+                        Error.BadUsage("tput");
+                    }
+                    #endregion
+                    break;
+                case "":
+                default:
+                    Error.BadUsage("tput");
+                    break;
+            }
+        }
+    }
+}

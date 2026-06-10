@@ -1,0 +1,99 @@
+﻿using System;
+using System.IO;
+
+namespace CludeCoreOS
+{
+    public partial class Command : Kernel
+    {
+        public static void move(string file)
+        {
+            History.Add("move");
+            file = file.Trim();
+
+
+            if (File.Exists(Address + file))
+            {
+                if (Security.CS_IsSpecialResources(Address + file) == true)
+                {
+                    Paste = Address + file;
+                    Result = Paste;
+                }
+                else
+                {
+                    Error.CantMoveThisFile();
+                }
+            }
+            else
+            {
+                if (Directory.Exists(Address + file + @"\"))
+                {
+                    if (Security.CS_IsSpecialResources(Address + file + @"\") == true)
+                    {
+                        Paste = Address + file + @"\";
+                        Result = Paste;
+                    }
+                    else
+                    {
+                        Error.CantMoveThisDirectory();
+                    }
+                }
+                else
+                {
+                    Error.FileNotFound(file);
+                }
+            }
+        }
+        public static void paste()
+        {
+            History.Add("paste");
+
+            if (Paste == "") { }
+            else
+            {
+                if (File.Exists(Paste))
+                {
+                    FileInfo info = new FileInfo(Paste);
+                    if (File.Exists(Address + info.Name))
+                    {
+                        Error.FileWithSameName();
+                    }
+                    else
+                    {
+                        File.Move(Paste, Address + info.Name);
+                        Paste = "";
+                        Result = Address + info.Name;
+                    }
+                }
+                else
+                {
+                    if (Directory.Exists(Paste))
+                    {
+                        DirectoryInfo info = new DirectoryInfo(Paste);
+                        if (Directory.Exists(Address + info.Name))
+                        {
+                            Error.FolderWithSameName();
+                        }
+                        else
+                        {
+                            try
+                            {
+                                Directory.Move(Paste, Address + info.Name);
+                                Paste = "";
+                                Result = Address + info.Name;
+                            }
+                            catch (IOException)
+                            {
+                                Error.CantMoveFolderInSameFolder();
+                            }
+                        }
+                    }
+                    else
+                    {
+                        Error.ResourceDeleted();
+                        Paste = "";
+                    }
+                }
+            }
+        }
+    }
+}
