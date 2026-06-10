@@ -14,7 +14,7 @@ namespace CludeCoreOS
     public class Kernel
     { 
         public const string CludeCore_Version = "1.3";
-        public const string Torch_Version = "0.9";
+        public const string Torch_Version = "0.9.1";
         public const string Break_Version = "1.7";
         public const string Patch_Version = "24";
 

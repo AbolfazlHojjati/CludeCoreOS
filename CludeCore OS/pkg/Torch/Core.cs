@@ -88,12 +88,12 @@ namespace Torch
                     }
                     else
                     {
-                        Error.Show(Error.Message.FormatNotSupported);
+                        CludeCoreOS.Error.FormatNotSupported();
                     }
                 }
                 else
                 {
-                    Error.Show(Error.Message.FileNotFound);
+                    CludeCoreOS.Error.FileNotFound(filename.Trim());
                 }
             }
             else if (args.Length == 2)
@@ -115,29 +115,36 @@ namespace Torch
                 }
                 else if (args[0].Trim().ToLower() == "startup")
                 {
-
-                    if (File.Exists(Kernel.Address + args[1].Trim()))
+                    if (args[1].Trim().ToLower() == "reset")
                     {
-                        if (args[1].Trim().EndsWith(Extention))
-                        {
-                            File.WriteAllText(breakrc_Address, "");
-                            List<string> text = new List<string>();
-                            text.AddRange(File.ReadAllLines(Kernel.Address + args[1].Trim()));
-                            int length = text.Count;
-                            for (int i = 0; i < length; i++)
-                            {
-                                File.AppendAllText(breakrc_Address, text[i] + Environment.NewLine);
-                            }
-                        }
-                        else
-                        {
-                            Error.Show(Error.Message.FormatNotSupported);
-                        }
-
+                        File.Delete(breakrc_Address);
+                        File.WriteAllText(breakrc_Address, "");
                     }
                     else
                     {
-                        Error.Show(Error.Message.FileNotFound);
+                        if (File.Exists(Kernel.Address + args[1].Trim()))
+                        {
+                            if (args[1].Trim().EndsWith(Extention))
+                            {
+                                File.WriteAllText(breakrc_Address, "");
+                                List<string> text = new List<string>();
+                                text.AddRange(File.ReadAllLines(Kernel.Address + args[1].Trim()));
+                                int length = text.Count;
+                                for (int i = 0; i < length; i++)
+                                {
+                                    File.AppendAllText(breakrc_Address, text[i] + Environment.NewLine);
+                                }
+                            }
+                            else
+                            {
+                                CludeCoreOS.Error.FormatNotSupported();
+                            }
+
+                        }
+                        else
+                        {
+                            CludeCoreOS.Error.FileNotFound(args[1].Trim());
+                        }
                     }
                 }
                 else
@@ -190,12 +197,13 @@ namespace Torch
                     }
                     else
                     {
-                        Error.Show(Error.Message.FormatNotSupported);
+                        CludeCoreOS.Error.FormatNotSupported();
                     }
                 }
                 else
                 {
-                    Error.Show(Error.Message.FileNotFound);
+                    FileInfo info = new FileInfo(address);
+                    CludeCoreOS.Error.FileNotFound(info.Name.Trim());
                 }
             }
         }     
