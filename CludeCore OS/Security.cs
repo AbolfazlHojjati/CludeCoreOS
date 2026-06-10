@@ -307,24 +307,7 @@ namespace CludeCoreOS
             }
             Console.WriteLine();
             Registry_Load();
-        }        
-        public static void RealTime_Protection(string error_text)
-        {
-            Console.ResetColor();
-            Console.WriteLine();
-            if (History.Max() == null)
-            {
-                Console.WriteLine(" Error Not Found, Last Command(?), Time: {0}, Info: {1}", DateTime.Now.ToLongTimeString(), error_text);
-                File.AppendAllText(Core_Address + "error.txt", "Error Not Found, Last Command(?), Time: " + DateTime.Now.ToLongTimeString() + ", Info: " + error_text + Environment.NewLine + Environment.NewLine);
-            }
-            else
-            {
-                Console.WriteLine(" Error Not Found, Last Command({0}), Time: {1}, Info: {2}", History.Max(), DateTime.Now.ToLongTimeString(), error_text);
-                File.AppendAllText(Core_Address + "error.txt", "Error Not Found, Last Command(" + History.Max() + "), Time: " + DateTime.Now.ToLongTimeString() + ", Info: " + error_text + Environment.NewLine + Environment.NewLine);
-            }
-            Console.ReadKey();
-            Kernel.Reboot();
-        }
+        }             
         public static void CS_LoadRestorePoint()
         {
             Console.WriteLine();
@@ -614,6 +597,53 @@ namespace CludeCoreOS
                 Console.WriteLine("Saved History Not Found.");
             }
             Console.WriteLine();
+        }
+        public static void RealTime_Protection(string error_text)
+        {
+            Console.ResetColor();
+            Console.WriteLine();
+            switch (ColorCH)
+            {
+                case "red":
+                    Console.ForegroundColor = ConsoleColor.DarkRed;
+                    break;
+                default:
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    break;
+            }
+            if (History.Max() == null)
+            {
+                Console.WriteLine("Error Not Found, Last Command(?), Time: {0}, Info: {1}", DateTime.Now.ToLongTimeString(), error_text);
+                File.AppendAllText(Core_Address + "error.txt", "Error Not Found, Last Command(?), Time: " + DateTime.Now.ToLongTimeString() + ", Info: " + error_text + Environment.NewLine + Environment.NewLine);
+            }
+            else
+            {
+                Console.WriteLine("Error Not Found, Last Command({0}), Time: {1}, Info: {2}", History.Max(), DateTime.Now.ToLongTimeString(), error_text);
+                File.AppendAllText(Core_Address + "error.txt", "Error Not Found, Last Command(" + History.Max() + "), Time: " + DateTime.Now.ToLongTimeString() + ", Info: " + error_text + Environment.NewLine + Environment.NewLine);
+            }
+            Console.ForegroundColor = ConsoleColor.White;
+            Console.WriteLine();
+            Console.WriteLine("Press Any Key To Reboot.");
+            Console.WriteLine("Press '1' To Reset Registry To Default Value And Reboot.");
+            Console.WriteLine("Press '2' To Reset Startup File And Reboot.");
+            Console.WriteLine("Press '3' To Reset Startup File And Registry To Default Value And Reboot.");
+            string input = Console.ReadKey().Key.ToString().Trim();
+            if (input == ConsoleKey.D1.ToString())
+            {
+                Kernel.Registry_All_Default_Tool();
+            }
+            if (input == ConsoleKey.D2.ToString())
+            {
+                File.Delete(breakrc_Address);
+                File.WriteAllText(breakrc_Address, "");
+            }
+            if (input == ConsoleKey.D3.ToString())
+            {
+                Kernel.Registry_All_Default_Tool();
+                File.Delete(breakrc_Address);
+                File.WriteAllText(breakrc_Address, "");
+            }
+            Kernel.Reboot();
         }
         #endregion
         #region Security Scan And Repair

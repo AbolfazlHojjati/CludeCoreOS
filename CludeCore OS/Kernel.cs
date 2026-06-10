@@ -561,7 +561,7 @@ namespace CludeCoreOS
             }
         }
 
-        private static void Registry_All_Default_Tool()
+        public static void Registry_All_Default_Tool()
         {
             for (int i = 0; i < Registry_List.Length; i++)
             {
