@@ -36,7 +36,14 @@ namespace Torch
                 string filename = Replace_Variable_With_Value(value).Trim();
                 if (File.Exists(filename))
                 {
-                    File.Delete(filename);
+                    if (CludeCoreOS.Security.CS_IsSpecialResources(filename) == false)
+                    {
+                        File.Delete(filename);
+                    }
+                    else
+                    {
+                        Error.Show(Error.Message.CSCantRemoveFile);
+                    }
                 }
                 else
                 {
@@ -104,7 +111,14 @@ namespace Torch
                                 {
                                     if (Path.IsPathRooted(new_address))
                                     {
-                                        File.Move(old_address, new_address);
+                                        if (CludeCoreOS.Security.CS_IsSpecialResources(old_address) == false)
+                                        {
+                                            File.Move(old_address, new_address);
+                                        }
+                                        else
+                                        {
+                                            Error.Show(Error.Message.CSCantMoveFile);
+                                        }                                      
                                     }
                                     else
                                     {

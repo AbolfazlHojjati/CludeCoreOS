@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Text;
 using System.IO;
-using System.Collections;
 
 using CludeCoreOS;
 
@@ -13,7 +11,6 @@ namespace Brix
         public static string[] text_list = new string[999999];
         public static int pointer = 1;
         public static int pointer_cache = 1;
-        public static string address = CludeCoreOS.Kernel.Address;
         public static bool loop_on;
         public static string copy { get; set; }
 
@@ -32,17 +29,16 @@ namespace Brix
                 loop_on = true;
                 text_list[0] = "";
                 string input = "";
-                filename = filename.Trim();
-                if (File.Exists(address + filename))
+                if (File.Exists(Address + filename))
                 {
-                    if (Directory.Exists(address + filename + @"\"))
+                    if (Directory.Exists(Address + filename + @"\"))
                     {
                         CludeCoreOS.Error.CantEditDirectory();
                     }
                     else
                     {
                         List<string> text = new List<string>();
-                        text.AddRange(File.ReadAllLines(address + filename));
+                        text.AddRange(File.ReadAllLines(Address + filename));
                         int length = text.Count;
                         for (int i = 0; i < length; i++)
                         {
@@ -56,7 +52,7 @@ namespace Brix
                 }
                 else
                 {
-                    if (Directory.Exists(address + filename + @"\"))
+                    if (Directory.Exists(Address + filename + @"\"))
                     {
                         CludeCoreOS.Error.CantEditDirectory();
                     }
@@ -126,18 +122,18 @@ namespace Brix
                         }
                         break;
                     case ".s":
-                        File.WriteAllText(address + filename, "");
+                        File.WriteAllText(Address + filename, "");
                         for (int i = 1; i <= pointer_cache; i++)
                         {
-                            File.AppendAllText(address + filename, text_list[i] + Environment.NewLine);
+                            File.AppendAllText(Address + filename, text_list[i] + Environment.NewLine);
                         }
                         Console.WriteLine("Text {0} Saved.",filename.Trim());
                         break;
                     case ".se":
-                        File.WriteAllText(address + filename, "");
+                        File.WriteAllText(Address + filename, "");
                         for (int i = 1; i <= pointer_cache; i++)
                         {
-                            File.AppendAllText(address + filename, text_list[i] + Environment.NewLine);
+                            File.AppendAllText(Address + filename, text_list[i] + Environment.NewLine);
                         }
                         Console.WriteLine("Text {0} Saved.", filename.Trim());
                         loop_on = false;
@@ -165,6 +161,9 @@ namespace Brix
                         break;
                     case ".ch":
                         EditorPackage.character_count_cmd();
+                        break;
+                    case ".run":
+                        EditorPackage.run_torch_cmd(filename.Trim());
                         break;
 
 
@@ -196,6 +195,7 @@ namespace Brix
             Console.WriteLine("* .ae <text>            add text to end of line             *");
             Console.WriteLine("* .ll <range> <text>    loop a line of text in range        *");
             Console.WriteLine("* .lw <range> <text>    loop text in range in one line      *");
+            Console.WriteLine("* .run                  run script in torch                 *");
             Console.WriteLine("*************************************************************");
         }
         public static void character_count_cmd()
@@ -259,13 +259,41 @@ namespace Brix
         public static void list_cmd()
         {
             Console.WriteLine();
-            Break_Language.Plugins.Break_Theme(pointer_cache, text_list, "brix");
+            for (int i = 1; i < pointer_cache; i++)
+            {
+                switch (ColorCH)
+                {
+                    case "cyan":
+                        Console.ForegroundColor = ConsoleColor.DarkCyan;
+                        break;
+                    default:
+                        Console.ForegroundColor = ConsoleColor.Cyan;
+                        break;
+                }
+                Console.Write("{0}: ", i);
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine(text_list[i]);
+            }
             Console.WriteLine();
         }
         public static void list_for_textedfile_cmd()
         {
             Console.WriteLine();
-            Break_Language.Plugins.Break_Theme(pointer_cache, text_list, "brix");
+            for (int i = 1; i < pointer_cache; i++)
+            {
+                switch (ColorCH)
+                {
+                    case "cyan":
+                        Console.ForegroundColor = ConsoleColor.DarkCyan;
+                        break;
+                    default:
+                        Console.ForegroundColor = ConsoleColor.Cyan;
+                        break;
+                }
+                Console.Write("{0}: ", i);
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine(text_list[i]);
+            }
         }
         public static void goto_start_cmd()
         {
@@ -385,7 +413,18 @@ namespace Brix
             }
         }
 
-
+        public static void run_torch_cmd(string filename)
+        {
+            Console.ResetColor();
+            Console.WriteLine();
+            File.WriteAllText(Address + filename, "");
+            for (int i = 1; i <= pointer_cache; i++)
+            {
+                File.AppendAllText(Address + filename, text_list[i] + Environment.NewLine);
+            }
+            Torch.Core.Start(filename,false);
+            Console.WriteLine();
+        }
       
 
 

@@ -9,32 +9,30 @@ namespace CludeCoreOS
         {
             History.Add("move");
             file = file.Trim();
-
-
             if (File.Exists(Address + file))
             {
-                if (Security.CS_IsSpecialResources(Address + file) == true)
+                if (Security.CS_IsSpecialResources(Address + file) == false)
                 {
                     Paste = Address + file;
                     Result = Paste;
                 }
                 else
                 {
-                    Error.CantMoveThisFile();
+                    Error.CSCantMoveThisFile();
                 }
             }
             else
             {
                 if (Directory.Exists(Address + file + @"\"))
                 {
-                    if (Security.CS_IsSpecialResources(Address + file + @"\") == true)
+                    if (Security.CS_IsSpecialResources(Address + file + @"\") == false)
                     {
                         Paste = Address + file + @"\";
                         Result = Paste;
                     }
                     else
                     {
-                        Error.CantMoveThisDirectory();
+                        Error.CSCantMoveThisDirectory();
                     }
                 }
                 else
@@ -46,7 +44,6 @@ namespace CludeCoreOS
         public static void paste()
         {
             History.Add("paste");
-
             if (Paste == "") { }
             else
             {

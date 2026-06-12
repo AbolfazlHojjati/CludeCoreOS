@@ -665,7 +665,7 @@ namespace CludeCoreOS
                     if (input.ToLower().StartsWith("snap ") == true) // snap
                     {
                         string arg = input.Substring(5);
-                        Break_Language.Control.Snap(arg);
+                        Break_Language.Plugins.Snap(arg);
                         check++;
                     }
                     if (input.ToLower().StartsWith("grep ") == true) // grep

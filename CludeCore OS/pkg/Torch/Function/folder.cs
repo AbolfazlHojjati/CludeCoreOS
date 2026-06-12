@@ -35,13 +35,27 @@ namespace Torch
                     {
                         if (key == "true")
                         {
-                            Directory.Delete(address, true);
+                            if (CludeCoreOS.Security.CS_IsSpecialResources(address) == false)
+                            {
+                                Directory.Delete(address, true);
+                            }
+                            else
+                            {
+                                Error.Show(Error.Message.CSCantRemoveFolder);
+                            }                            
                         }
                         else if (key == "false")
                         {
                             try
                             {
-                                Directory.Delete(address);
+                                if (CludeCoreOS.Security.CS_IsSpecialResources(address) == false)
+                                {
+                                    Directory.Delete(address);
+                                }
+                                else
+                                {
+                                    Error.Show(Error.Message.CSCantRemoveFolder);
+                                }
                             }
                             catch (Exception)
                             {
@@ -65,7 +79,14 @@ namespace Torch
                     {
                         try
                         {
-                            Directory.Delete(address);
+                            if (CludeCoreOS.Security.CS_IsSpecialResources(address) == false)
+                            {
+                                Directory.Delete(address);
+                            }
+                            else
+                            {
+                                Error.Show(Error.Message.CSCantRemoveFolder);
+                            }
                         }
                         catch (Exception)
                         {
@@ -104,7 +125,14 @@ namespace Torch
                                 {
                                     if (Path.IsPathRooted(new_address))
                                     {
-                                        Directory.Move(old_address, new_address);
+                                        if (CludeCoreOS.Security.CS_IsSpecialResources(old_address) == false)
+                                        {
+                                            Directory.Move(old_address, new_address);
+                                        }
+                                        else
+                                        {
+                                            Error.Show(Error.Message.CSCantMoveFolder);
+                                        }                                       
                                     }
                                     else
                                     {
@@ -115,7 +143,6 @@ namespace Torch
                                 {
                                     Error.Show(Error.Message.ThereIsFileWithSameName);
                                 }
-
                             }
                             else
                             {

@@ -14,14 +14,14 @@ namespace CludeCoreOS
                 string path = Address + arg[i].Trim();
                 if (File.Exists(path))
                 {
-                    if (Security.CS_IsSpecialResources(path) == true)
+                    if (Security.CS_IsSpecialResources(path) == false)
                     {
                         File.Delete(path);
                         Result = input.Trim();
                     }
                     else
                     {
-                        Error.CantRemoveThisFile();
+                        Error.CSCantRemoveThisFile();
                     }
                 }
                 else

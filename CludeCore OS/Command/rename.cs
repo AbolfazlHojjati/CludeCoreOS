@@ -28,7 +28,7 @@ namespace CludeCoreOS
                         }
                         else
                         {
-                            if (Security.CS_IsSpecialResources(Address + oldname.Trim()) == true)
+                            if (Security.CS_IsSpecialResources(Address + oldname.Trim()) == false)
                             {
                                 newname = Address + newname.Trim();
                                 oldname = Address + oldname.Trim();
@@ -37,7 +37,7 @@ namespace CludeCoreOS
                             }
                             else
                             {
-                                Error.CantRenameThisFile();
+                                Error.CSCantRenameThisFile();
                             }
                         }
                     }

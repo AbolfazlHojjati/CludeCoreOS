@@ -61,105 +61,7 @@ namespace Break_Language
        
     }
     public class Control : Code
-    {
-        public static void Snap(string command)
-        {
-            switch(command.Trim())
-            {
-                case ".help.draw.circle":
-                    Help.draw_circle_help();
-                    break;
-                case ".help.command":
-                    Help.snap_command_help();
-                    break;
-                case ".load":
-                    RunTimeEnvironment.Load_In_Break(save);
-                    break;
-                case ".save":
-                    Save.SaveToFile();
-                    break;
-                case ".help":
-                    Help.help_text();
-                    break;
-                case ".version":
-                    Control.version_control();
-                    break;
-                case ".time":
-                    Control.time_control();
-                    break;
-                case ".new":
-                    Control.new_project_control();
-                    break;             
-                case ".change.random.range":
-                    Control.random_number_range_control();
-                    break;
-                case ".change.line.char":
-                    Control.line_char_control();
-                    break;
-                case ".change.draw.char":
-                    Control.draw_char_control();
-                    break;
-                case ".change.random.range.default":
-                    Control.random_number_default_localvar();
-                    break;
-                case ".change.line.char.default":
-                    Control.line_char_default_localvar();
-                    break;
-                case ".change.draw.char.default":
-                    Control.draw_char_default_localvar();
-                    break;
-                case ".source":
-                    Control.source_control();
-                    break;
-                case ".exit":
-                    Error.snap_command_not_work_here();
-                    break;
-                case ".help.draw.line.random":
-                    Help.draw_line_random_help();
-                    break;
-                case ".help.draw.line":
-                    Help.draw_line_help();
-                    break;
-                case ".help.use":
-                    Help.use_help();
-                    break;
-                case ".help.echo":
-                case ".help.echo.line":
-                    Help.echo_line_help();
-                    break;
-                case ".help.echo.write":
-                    Help.echo_write_help();
-                    break;
-                case ".help.echo.empty":
-                    Help.echo_empty_help();
-                    break;              
-                case ".help.sleep":
-                    Help.sleep_help();
-                    break;              
-                case ".help.loop":
-                    Help.loop_help();
-                    break;
-                case ".help.open.link":
-                    Help.open_link_help();
-                    break;
-                case ".help.open.app":
-                    Help.open_app_help();
-                    break;
-                case ".help.color":
-                    Help.color_help();
-                    break;
-                case ".help.color.reset":
-                    Help.color_reset_help();
-                    break;
-                case ".help.end":
-                    Help.end_help();
-                    break;             
-                default:
-                case "":
-                    Error.command_is_not_defind_in_snap();
-                    break;
-            }
-        }
+    {    
        
         public static void version_control()
         {
@@ -312,7 +214,22 @@ namespace Break_Language
             Console.ForegroundColor = ConsoleColor.White;
             Save.Build();
             Console.WriteLine();
-            Break_Language.Plugins.Break_Theme(save.Count,save.ToArray(), "read");
+            string[] text = save.ToArray();
+            for (int i = 0; i < save.Count; i++)
+            {
+                switch (ColorCH)
+                {
+                    case "cyan":
+                        Console.ForegroundColor = ConsoleColor.DarkCyan;
+                        break;
+                    default:
+                        Console.ForegroundColor = ConsoleColor.Cyan;
+                        break;
+                }
+                Console.Write("{0}: ", i+1);
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine(text[i]);
+            }
             Console.WriteLine();
         }
         public static void new_project_control()

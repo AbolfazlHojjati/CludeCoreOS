@@ -173,7 +173,7 @@ namespace CludeCoreOS
         public const string ver_notepad = "1.3";
         public const string ver_ping = "1.0.AI";
         public const string ver_pipe = "1.0";
-        public const string ver_brix = "1.7";
+        public const string ver_brix = "1.8";
         public const string ver_help = "1.4";
         public const string ver_info = "1.0";       
         public const string ver_tput = "1.3";
@@ -1404,7 +1404,7 @@ namespace CludeCoreOS
                         Command.tput(Result);
                         break;
                     case "snap":
-                        Break_Language.Control.Snap(Result);
+                        Break_Language.Plugins.Snap(Result);
                         break;
                     default:
                     case "":

@@ -661,7 +661,6 @@ namespace CludeCoreOS
         }
         public static bool CS_IsSpecialResources(string input)
         {
-
             input = input.Trim().ToLower();
             if (input.EndsWith(@"\") == true)
             {
@@ -683,8 +682,8 @@ namespace CludeCoreOS
             if (string.Equals(input, Core_Address + @"history.txt", StringComparison.OrdinalIgnoreCase)) { check++; }
             if (string.Equals(input, Registry_Address, StringComparison.OrdinalIgnoreCase)) { check++; }
 
-            if (check == 0) { return true; }
-            else { return false; }
+            if (check == 0) { return false; }
+            else { return true; }
         }
         public static void Repair(string path)
         {           
@@ -1182,7 +1181,7 @@ namespace CludeCoreOS
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
-        public static void CantRemoveThisFile()
+        public static void CSCantRemoveThisFile()
         {
             switch (ColorCH)
             {
@@ -1193,11 +1192,11 @@ namespace CludeCoreOS
                     Console.ForegroundColor = ConsoleColor.Red;
                     break;
             }
-            Console.WriteLine(" CludeCore: Cant Remove This File Because Security Problem!");
+            Console.WriteLine(" CludeCore: System Files Are Protected And Cannot Be Remove!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
-        public static void CantRemoveThisDirectory()
+        public static void CSCantRemoveThisDirectory()
         {
             switch (ColorCH)
             {
@@ -1208,11 +1207,11 @@ namespace CludeCoreOS
                     Console.ForegroundColor = ConsoleColor.Red;
                     break;
             }
-            Console.WriteLine(" CludeCore: Cant Remove This Directory Because Security Problem!");
+            Console.WriteLine(" CludeCore: System Folders Are Protected And Cannot Be Remove!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
-        public static void CantRenameThisFile()
+        public static void CSCantRenameThisFile()
         {
             switch (ColorCH)
             {
@@ -1223,11 +1222,11 @@ namespace CludeCoreOS
                     Console.ForegroundColor = ConsoleColor.Red;
                     break;
             }
-            Console.WriteLine(" CludeCore: Cant Rename This File Because Security Problem!");
+            Console.WriteLine(" CludeCore: System Files Are Protected And Cannot Be Rename!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
-        public static void CantRenameThisDirectory()
+        public static void CSCantRenameThisDirectory()
         {
             switch (ColorCH)
             {
@@ -1238,11 +1237,11 @@ namespace CludeCoreOS
                     Console.ForegroundColor = ConsoleColor.Red;
                     break;
             }
-            Console.WriteLine(" CludeCore: Cant Rename This Directory Because Security Problem!");
+            Console.WriteLine(" CludeCore: System Folders Are Protected And Cannot Be Rename!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
-        public static void CantMoveThisFile()
+        public static void CSCantMoveThisFile()
         {
             switch (ColorCH)
             {
@@ -1253,11 +1252,11 @@ namespace CludeCoreOS
                     Console.ForegroundColor = ConsoleColor.Red;
                     break;
             }
-            Console.WriteLine(" CludeCore: Cant Move This File Because Security Problem!");
+            Console.WriteLine(" CludeCore: System Files Are Protected And Cannot Be Move!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
-        public static void CantMoveThisDirectory()
+        public static void CSCantMoveThisDirectory()
         {
             switch (ColorCH)
             {
@@ -1268,7 +1267,7 @@ namespace CludeCoreOS
                     Console.ForegroundColor = ConsoleColor.Red;
                     break;
             }
-            Console.WriteLine(" CludeCore: Cant Move This Directory Because Security Problem!");
+            Console.WriteLine(" CludeCore: System Folders Are Protected And Cannot Be Move!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }

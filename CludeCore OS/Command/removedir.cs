@@ -17,14 +17,14 @@ namespace CludeCoreOS
                     {
                         try
                         {
-                            if (Security.CS_IsSpecialResources(Address + arg[i].Trim() + @"\") == true)
+                            if (Security.CS_IsSpecialResources(Address + arg[i].Trim() + @"\") == false)
                             {
                                 Directory.Delete(Address + arg[i].Trim());
                                 Result = input.Trim();
                             }
                             else
                             {
-                                Error.CantRemoveThisDirectory();
+                                Error.CSCantRemoveThisDirectory();
                             }
                         }
                         catch (Exception)
@@ -56,14 +56,14 @@ namespace CludeCoreOS
                 {
                     if (Directory.Exists(Address + arg[i].Trim() + @"\"))
                     {
-                        if (Security.CS_IsSpecialResources(Address + arg[i].Trim() + @"\") == true)
+                        if (Security.CS_IsSpecialResources(Address + arg[i].Trim() + @"\") == false)
                         {
                             Directory.Delete(Address + arg[i].Trim(), true);
                             Result = input.Trim();
                         }
                         else
                         {
-                            Error.CantRemoveThisDirectory();
+                            Error.CSCantRemoveThisDirectory();
                         }
                     }
                     else

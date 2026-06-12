@@ -46,7 +46,11 @@ namespace Torch
             NothingEntered,
             AppNotFound,
             ExecutionTerminatedInfLoop,
-            EnterKey
+            EnterKey,
+            CSCantRemoveFile,
+            CSCantRemoveFolder,
+            CSCantMoveFile,
+            CSCantMoveFolder
         }
         public static void Show(Message message)
         {
@@ -62,6 +66,18 @@ namespace Torch
             string  text = $"Error[{Core.Line}]: ";
             switch (message)
             {
+                case Message.CSCantMoveFolder:
+                    text += "System Folders Are Protected And Cannot Be Move";
+                    break;
+                case Message.CSCantRemoveFolder:
+                    text += "System Folders Are Protected And Cannot Be Remove";
+                    break;
+                case Message.CSCantMoveFile:
+                    text += "System Files Are Protected And Cannot Be Move";
+                    break;
+                case Message.CSCantRemoveFile:
+                    text += "System Files Are Protected And Cannot Be Remove";
+                    break;
                 case Message.Syntax:
                     text += "Syntax Error";
                     break;

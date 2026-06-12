@@ -28,7 +28,7 @@ namespace CludeCoreOS
                         }
                         else
                         {
-                            if (Security.CS_IsSpecialResources(Address + oldname.Trim() + @"\") == true)
+                            if (Security.CS_IsSpecialResources(Address + oldname.Trim() + @"\") == false)
                             {
                                 try
                                 {
@@ -44,7 +44,7 @@ namespace CludeCoreOS
                             }
                             else
                             {
-                                Error.CantRenameThisDirectory();
+                                Error.CSCantRenameThisDirectory();
                             }
                         }
                     }
