@@ -15,8 +15,9 @@ namespace CludeCoreOS
     { 
         public const string CludeCore_Version = "1.3";
         public const string Torch_Version = "0.9.1";
-        public const string Break_Version = "1.7";
+        public const string Break_Version = "1.7.1";
         public const string Patch_Version = "24";
+        public static string RestorePoint_Compatibility_Version = "24";
 
         public static string Result = "";
 
@@ -72,14 +73,17 @@ namespace CludeCoreOS
 
         public static string[] Command_List = new string[]
         {
-            "exit", "time", "date", "echo", "prompt", "color", "cd", "pwd", "clear", "ls", "hello", "version" , "ip", "tag", "beep", "paste", "wget","nslookup",
+            "exit", "time", "date", "echo", "prompt", "color", "cd", "pwd", "clear", "ls", "hello", "version" , "ip", "tag", "beep", "paste", "wget","nslookup","tree",
              "uname", "whoami", "break", "reboot", "history", "cal", "uptime", "cboot", "touch", "copy", "figlet", "remove", "removedir", "chdrive", "dns", "torch",
                "math", "count", "rename", "makedir", "ishere", "read", "random", "space", "spell", "reverse", "timer", "move", "registry", "loop","kill", "devlist",
                "sleep", "run", "web", "notepad", "ping", "pipe","brix","help","info", "cs", "tput", "snap", "renamedir", "grep", "zip" , "unzip","top","wssv", "filetext",
         };
 
-        //|shell|command list|help main|help|help command|shellbad|version|version command|registry full|pipe|loop|break|runtime|break help|command for break|command for break loop|
-        //|prompt style|read command for break|snap help update|brix help update|security check cs|restore point|boot status text|
+        public static string[] special_not_run_commands = { "prompt", "reboot", "exit", "snap", "cboot", "cs", "reg", "registry", "notepad", "brix", "kill" };
+
+
+
+
 
         private static void Main()
         {
@@ -135,7 +139,7 @@ namespace CludeCoreOS
         public const string ver_cd = "1.2";
         public const string ver_pwd = "1.0";
         public const string ver_clear = "1.0";
-        public const string ver_ls = "1.3";
+        public const string ver_ls = "1.4";
         public const string ver_hello = "1.0";
         public const string ver_version = "1.6";
         public const string ver_ip = "1.0.AI";
@@ -182,7 +186,7 @@ namespace CludeCoreOS
         public const string ver_zip = "1.1";
         public const string ver_unzip = "1.0";
         public const string ver_registry = "1.2";
-        public const string ver_loop = "1.2";
+        public const string ver_loop = "1.3";
         public const string ver_wget = "1.1";
         public const string ver_top = "1.0.AI";
         public const string ver_kill = "1.0.AI";
@@ -191,7 +195,7 @@ namespace CludeCoreOS
         public const string ver_wssv = "1.0";
         public const string ver_devlist = "1.0.AI";
         public const string ver_filetext = "1.0";
-
+        public const string ver_tree = "1.0.AI";
 
         #region Registry 
         public static void Registry_Load()
@@ -1541,10 +1545,20 @@ namespace CludeCoreOS
             Console.WriteLine();
             Console.WriteLine("Version Notes: ");
             Console.WriteLine();
-            Console.WriteLine("-.");
-            Console.WriteLine("-.");
-            Console.WriteLine("-.");
-
+            Console.WriteLine("-Add New Commands filetext,tree.");
+            Console.WriteLine("-Fix All Numberic And Overflow Error In OS.");
+            Console.WriteLine("-Backup System Added To CS And Restore Point.");
+            Console.WriteLine("-Better Error Handeling In RealTime Protection, Now Have 3 Options For Reboot.");
+            Console.WriteLine("-All Error Are Optimized And System File Error Are Now Better.");
+            Console.WriteLine("-Optimized A Lots In Command cs,loop And Break Language Command System.");
+            Console.WriteLine("-New Shell Arg !! To Run Last Command.");
+            Console.WriteLine("-Brix New Command .run Added And Fix .ls Bugs.");
+            Console.WriteLine("-Recreate move,paste Command, Bug Fix And Better Performance.");
+            Console.WriteLine("-New Torch Startup Reset Command.");
+            Console.WriteLine("-Update Torch Now Have More Security Of System File And Bug Fix.");
+            Console.WriteLine("-Command time Now Can Get Time From Torch Files.");                                             
+            Console.WriteLine("-Remove Break Language Color Theme.");           
+            Console.WriteLine("-Update All Commands Source Code.");
             Console.WriteLine();
         }
         public static void version(string name)
@@ -1554,6 +1568,9 @@ namespace CludeCoreOS
             switch (name.Trim().ToLower())
             {
                 #region command
+                case "tree":
+                    text += "v" + ver_tree;
+                    break;
                 case "filetext":
                 case "filetext.add":
                 case "filetext.write":
@@ -2032,21 +2049,6 @@ namespace CludeCoreOS
 -Fix Some Bugs.
 {0}
 1.3 >> Patch 23
--New Torch Programing Language Added, Stronger Than Break, Replace All Break System With Torch.
--Update Break Language, Remove Compeletly All Unnecessary Thing Like String Num Bool, This Is Last Update And No Longer Support.
--Update Clude OS, Remove Compeletly Shortcut System, Bug Fix And Much More See On Patch v6.6 Note.
--Both Clude OS And Break Language Are Now Faster And Low Weight.
--Redesign Security Scan Of Break.
--Recreated random,cd Command, Fix Bug And Performance.
--Redesign cboot, Now Its Only Command Not Menu.
--Add Git To CludeCore Source Code.
--Add New Brix Command.
--Remove Registry boot_status_show.
--Update Syntax Of Var In Command echo,loop,cd.
--Change etc Foldern Name To Core.
--Update And Fix Bug On Command loop,cs,echo,shell,count.
-{0}
-1.3 >> Patch 24
 -New Torch Programing Language Added, Stronger Than Break, Replace All Break System With Torch.
 -Update Break Language, Remove Compeletly All Unnecessary Thing Like String Num Bool, This Is Last Update And No Longer Support.
 -Update Clude OS, Remove Compeletly Shortcut System, Bug Fix And Much More See On Patch v6.6 Note.

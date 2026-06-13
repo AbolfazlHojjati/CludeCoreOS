@@ -39,7 +39,7 @@ namespace CludeCoreOS
                 }
                 foreach (var file in files)
                 {
-                    if (file.EndsWith(".brk"))
+                    if (file.EndsWith(".brk") || file.EndsWith(".tch"))
                     {
                         switch (ColorCH)
                         {
@@ -132,7 +132,7 @@ namespace CludeCoreOS
                     {
                         space2 += " ";
                     }
-                    if (file.EndsWith(".brk"))
+                    if (file.EndsWith(".brk") || file.EndsWith(".tch"))
                     {
                         switch (ColorCH)
                         {

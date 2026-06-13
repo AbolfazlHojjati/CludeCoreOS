@@ -4,6 +4,7 @@ using System.IO;
 using System.Threading;
 using System.Diagnostics;
 using System.Security.Cryptography;
+using System.Linq;
 
 namespace Break_Language
 {
@@ -492,280 +493,30 @@ namespace Break_Language
         }
         private static void cludecore_command_system_for_runtime(string command, string input)
         {
-            string arg = is_localvar(input).ToString();
-            switch(command.Trim())
+            string arg = is_localvar(input).ToString();            
+            if (input.Trim() == "")
             {
-                case "command.dns":
-                    if (high_security_switch == "on") { CludeCoreOS.Error.HighSecurityIsOn(); }
-                    else { CludeCoreOS.Command.dns(); }
-                    break;
-                case "command.devlist":
-                    if (high_security_switch == "on") { CludeCoreOS.Error.HighSecurityIsOn(); }
-                    else { CludeCoreOS.Command.devlist(); }
-                    break;
-                case "command.wssv":
-                    if (high_security_switch == "on") { CludeCoreOS.Error.HighSecurityIsOn(); }
-                    else { CludeCoreOS.Command.wssv(arg); }
-                    break;
-                case "command.nslockup":
-                    if (high_security_switch == "on") { CludeCoreOS.Error.HighSecurityIsOn(); }
-                    else { CludeCoreOS.Command.kill(arg); }
-                    break;              
-                case "command.echo":
-                    CludeCoreOS.Command.echo(arg);
-                    break;
-                case "command.color":
-                    CludeCoreOS.Command.color(arg);
-                    break;
-                case "command.color.clear":
-                    CludeCoreOS.Command.color_clear();
-                    break;
-                case "command.history":
-                    if (high_security_switch == "on") { CludeCoreOS.Error.HighSecurityIsOn(); }
-                    else { CludeCoreOS.Command.history(); }
-                    break;
-                case "command.date":
-                    CludeCoreOS.Command.date();
-                    break;
-                case "command.time":
-                    CludeCoreOS.Command.time();
-                    break;
-                case "command.cd":
-                    CludeCoreOS.Command.cd(arg);
-                    break;
-                case "command.pwd":
-                    CludeCoreOS.Command.pwd();
-                    break;
-                case "command.ls":
-                    CludeCoreOS.Command.ls(CludeCoreOS.Kernel.Address, "noarg");
-                    break;
-                case "command.ls.info":
-                    CludeCoreOS.Command.ls_info(CludeCoreOS.Kernel.Address, "noarg");
-                    break;
-                case "command.touch":
-                    CludeCoreOS.Command.touch(arg);
-                    break;
-                case "command.copy":
-                    CludeCoreOS.Command.copy(arg);
-                    break;
-                case "command.figlet":
-                    CludeCoreOS.Command.figlet(arg);
-                    break;
-                case "command.remove":
-                    if (high_security_switch == "on") { CludeCoreOS.Error.HighSecurityIsOn(); }
-                    else { CludeCoreOS.Command.remove(arg); }
-                    break;
-                case "command.removedir":
-                    if (high_security_switch == "on") { CludeCoreOS.Error.HighSecurityIsOn(); }
-                    else { CludeCoreOS.Command.removedir(arg); }
-                    break;
-                case "command.removedir.all":
-                    if (high_security_switch == "on") { CludeCoreOS.Error.HighSecurityIsOn(); }
-                    else { CludeCoreOS.Command.removedir_all(arg); }
-                    break;
-                case "command.hello":
-                    CludeCoreOS.Command.hello();
-                    break;
-                case "command.version":
-                case "command.ver":
-                    CludeCoreOS.Command.version(arg);
-                    break;
-                case "command.chdrive":
-                    CludeCoreOS.Command.chdrive(arg);
-                    break;
-                case "command.math":
-                    CludeCoreOS.Command.math(arg);
-                    break;
-                case "command.math.avg":
-                    CludeCoreOS.Command.math_avg(arg);
-                    break;
-                case "command.math.bmi":
-                    CludeCoreOS.Command.math_bmi(arg);
-                    break;
-                case "command.math.parity":
-                    CludeCoreOS.Command.math_parity(arg);
-                    break;
-                case "command.math.round":
-                    CludeCoreOS.Command.math_round(arg);
-                    break;
-                case "command.math.sqrt":
-                    CludeCoreOS.Command.math_sqrt(arg);
-                    break;
-                case "command.math.abs":
-                    CludeCoreOS.Command.math_abs(arg);
-                    break;
-                case "command.math.comp":
-                    CludeCoreOS.Command.math_comp(arg);
-                    break;
-                case "command.ip":
-                    if (high_security_switch == "on") { CludeCoreOS.Error.HighSecurityIsOn(); }
-                    else { CludeCoreOS.Command.ip(); }
-                    break;
-                case "command.top":
-                    if (high_security_switch == "on") { CludeCoreOS.Error.HighSecurityIsOn(); }
-                    else { CludeCoreOS.Command.top(); }
-                    break;
-                case "command.count":
-                    CludeCoreOS.Command.count(arg);
-                    break;
-                case "command.rename":
-                    if (high_security_switch == "on") { CludeCoreOS.Error.HighSecurityIsOn(); }
-                    else { CludeCoreOS.Command.rename(arg); }
-                    break;
-                case "command.makedir":
-                    CludeCoreOS.Command.makedir(arg);
-                    break;
-                case "command.ishere":
-                    CludeCoreOS.Command.ishere(arg);
-                    break;
-                case "command.read":
-                    CludeCoreOS.Command.read(arg , "not");
-                    break;
-                case "command.beep":
-                    CludeCoreOS.Command.beep(arg);
-                    break;
-                case "command.random":
-                    CludeCoreOS.Command.random(arg);
-                    break;
-                case "command.random.text":
-                    CludeCoreOS.Command.random_text(arg);
-                    break;
-                case "command.random.number":
-                    CludeCoreOS.Command.random_number(arg);
-                    break;
-                case "command.random.symbol":
-                    CludeCoreOS.Command.random_symbol(arg);
-                    break;
-                case "command.random.text.number":
-                case "command.random.number.text":
-                    CludeCoreOS.Command.random_text_number(arg);
-                    break;
-                case "command.random.number.symbol":
-                case "command.random.symbol.number":
-                    CludeCoreOS.Command.random_number_symbol(arg);
-                    break;
-                case "command.random.text.symbol":
-                case "command.random.symbol.text":
-                    CludeCoreOS.Command.random_text_symbol(arg);
-                    break;
-                case "command.random.text.number.symbol":
-                case "command.random.text.symbol.number":
-                case "command.random.number.text.symbol":
-                case "command.random.number.symbol.text":
-                case "command.random.symbol.text.number":
-                case "command.random.symbol.number.text":
-                    CludeCoreOS.Command.random_text_number_symbol(arg);
-                    break;
-                case "command.space":
-                    CludeCoreOS.Command.space(arg);
-                    break;
-                case "command.spell":
-                    CludeCoreOS.Command.spell(arg);
-                    break;
-                case "command.reverse":
-                    CludeCoreOS.Command.reverse(arg);
-                    break;
-                case "command.timer":
-                    CludeCoreOS.Command.timer(arg);
-                    break;
-                case "command.move":
-                    if (high_security_switch == "on") { CludeCoreOS.Error.HighSecurityIsOn(); }
-                    else { CludeCoreOS.Command.move(arg); }
-                    break;
-                case "command.paste":
-                    if (high_security_switch == "on") { CludeCoreOS.Error.HighSecurityIsOn(); }
-                    else { CludeCoreOS.Command.paste(); }
-                    break;
-                case "command.uname":
-                    if (high_security_switch == "on") { CludeCoreOS.Error.HighSecurityIsOn(); }
-                    else { CludeCoreOS.Command.uname(); }
-                    break;
-                case "command.whoami":
-                    if (high_security_switch == "on") { CludeCoreOS.Error.HighSecurityIsOn(); }
-                    else { CludeCoreOS.Command.whoami(); }
-                    break;
-                case "command.sleep":
-                    CludeCoreOS.Command.sleep(arg);
-                    break;
-                case "command.run":
-                    if (high_security_switch == "on") { CludeCoreOS.Error.HighSecurityIsOn(); }
-                    else { CludeCoreOS.Command.run(arg); }
-                    break;
-                case "command.web":
-                    if (high_security_switch == "on") { CludeCoreOS.Error.HighSecurityIsOn(); }
-                    else { CludeCoreOS.Command.web(arg); }
-                    break;
-                case "command.cal":
-                    CludeCoreOS.Command.cal();
-                    break;
-                case "command.uptime":
-                    if (high_security_switch == "on") { CludeCoreOS.Error.HighSecurityIsOn(); }
-                    else { CludeCoreOS.Command.uptime(); }
-                    break;
-                case "command.ping":
-                    if (high_security_switch == "on") { CludeCoreOS.Error.HighSecurityIsOn(); }
-                    else { CludeCoreOS.Command.ping(arg); }
-                    break;
-                case "command.help":
-                    CludeCoreOS.Help.help(arg);
-                    break;
-                case "command.info":
-                    CludeCoreOS.Command.info();
-                    break;
-                case "command.break.load":
-                    Break_Language.Plugins.Break_Language_Load(arg);
-                    break;
-                case "command.read.end":
-                    CludeCoreOS.Command.read(arg, "end");
-                    break;
-                case "command.read.start":
-                    CludeCoreOS.Command.read(arg , "start");
-                    break;
-                case "command.tput":
-                    CludeCoreOS.Command.tput(arg);
-                    break;
-                case "command.clear":
-                    CludeCoreOS.Command.clear();
-                    break;
-                case "command.version.changelog":
-                case "command.ver.changelog":
-                    CludeCoreOS.Kernel.version_changelog();
-                    break;
-                case "command.pipe":
-                    CludeCoreOS.Kernel.pipe(arg);
-                    break;
-                case "command.renamedir":
-                    if (high_security_switch == "on") { CludeCoreOS.Error.HighSecurityIsOn(); }
-                    else { CludeCoreOS.Command.renamedir(arg); }
-                    break;
-                case "command.read.line":
-                    CludeCoreOS.Command.read_line(arg);
-                    break;
-                case "command.grep":
-                    CludeCoreOS.Command.grep(arg);
-                    break;
-                case "command.grep.outbool":
-                    CludeCoreOS.Command.grep_outbool(arg);
-                    break;
-                case "command.grep.outline":
-                    CludeCoreOS.Command.grep_outline(arg);
-                    break;
-                case "command.grep.outcount":
-                    CludeCoreOS.Command.grep_outcount(arg);
-                    break;
-                case "command.zip":
-                    CludeCoreOS.Command.zip(arg);
-                    break;
-                case "command.unzip":
-                    CludeCoreOS.Command.unzip(arg);
-                    break;
-                case "command.loop":
-                    CludeCoreOS.Command.loop(arg);
-                    break;
-                case "command.wget":
-                    if (high_security_switch == "on") { CludeCoreOS.Error.HighSecurityIsOn(); }
-                    else { CludeCoreOS.Command.wget(arg); }
-                    break;
+                bool found = special_not_run_commands.Any(cmd => command.Trim().ToLower().StartsWith(cmd));
+                if (found)
+                {
+                    Error.command_not_supported();
+                }
+                else
+                {
+                    CludeCoreOS.Shell.Break(command.Replace("command.", ""));
+                }
+            }
+            else
+            {
+                bool found = special_not_run_commands.Any(cmd => command.Trim().ToLower().StartsWith(cmd));
+                if (found)
+                {
+                    Error.command_not_supported();
+                }
+                else
+                {
+                    CludeCoreOS.Shell.Break(command.Replace("command.","") + " " + input);
+                }
             }
         }
 

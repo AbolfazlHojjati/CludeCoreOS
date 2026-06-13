@@ -12,6 +12,9 @@ namespace CludeCoreOS
             switch(command.Trim().ToLower())
             {
                 #region command
+                case "tree":
+                    help_tree();
+                    break;
                 case "filetext":
                 case "filetext.add":
                 case "filetext.write":
@@ -333,6 +336,7 @@ top         Monitoring System Process
 torch       Run Torch Language Project
 touch       Create File
 tput        Does Work According Var
+tree        Display Directorys As A Tree
 uname       Show System Kernel Name
 unzip       Extract Zip File
 uptime      Show System Uptime
@@ -351,7 +355,18 @@ zip         Zip A Folder Or File");
 
 
 
-
+        public static void help_tree()
+        {
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: tree                                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: tree                                *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Display Directorys As A Tree         *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                            *", ver_tree);
+            Console.WriteLine("**********************************************");
+        }
         public static void help_filetext()
         {
 

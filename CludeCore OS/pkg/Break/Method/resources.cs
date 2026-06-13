@@ -443,6 +443,12 @@ namespace Break_Language
             Console.WriteLine(" Command Is Not Defined In Snap!");
             Console.ForegroundColor = ConsoleColor.White;
         }
+        public static void command_not_supported()
+        {
+            Console.ForegroundColor = ConsoleColor.DarkRed;
+            Console.WriteLine(" Command Not Supported In Break!");
+            Console.ForegroundColor = ConsoleColor.White;
+        }
     }
 
 

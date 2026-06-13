@@ -17,26 +17,33 @@ namespace CludeCoreOS
                 {
                     double num1 = Convert.ToDouble(arg[0]);
                     double num2 = Convert.ToDouble(arg[1]);
-                    if ((int)num1 > (int)num2)
+                    if ((int)num1 <= 9999999 && (int)num1 >= -9999999 && (int)num2 <= 9999999 && (int)num2 >= -9999999)
                     {
-                        for (int i = (int)num1; i >= (int)num2; i--)
+                        if ((int)num1 > (int)num2)
                         {
-                            sb.Append(i + Environment.NewLine);
+                            for (int i = (int)num1; i >= (int)num2; i--)
+                            {
+                                sb.Append(i + Environment.NewLine);
+                            }
                         }
-                    }
-                    if ((int)num1 < (int)num2)
-                    {
-                        for (int i = (int)num1; i <= (int)num2; i++)
+                        if ((int)num1 < (int)num2)
                         {
-                            sb.Append(i + Environment.NewLine);
+                            for (int i = (int)num1; i <= (int)num2; i++)
+                            {
+                                sb.Append(i + Environment.NewLine);
+                            }
                         }
+                        if ((int)num1 == (int)num2)
+                        {
+                            sb.Append((int)num1 + Environment.NewLine);
+                        }
+                        Console.WriteLine(sb);
+                        Result = sb.ToString();
                     }
-                    if ((int)num1 == (int)num2)
+                    else
                     {
-                        sb.Append((int)num1 + Environment.NewLine);
+                        Error.NumberNotLimited();
                     }
-                    Console.WriteLine(sb);
-                    Result = sb.ToString();
                 }
                 catch (FormatException)
                 {
@@ -60,32 +67,39 @@ namespace CludeCoreOS
                         double jump = Convert.ToDouble(arg[0]);
                         double num1 = Convert.ToDouble(arg[1]);
                         double num2 = Convert.ToDouble(arg[2]);
-                        if ((int)jump <= 0)
+                        if ((int)num1 <= 9999999 && (int)num1 >= -9999999 && (int)num2 <= 9999999 && (int)num2 >= -9999999)
                         {
-                            Error.NumberNotLimited();
+                            if ((int)jump <= 0)
+                            {
+                                Error.NumberNotLimited();
+                            }
+                            else
+                            {
+                                if ((int)num1 > (int)num2)
+                                {
+                                    for (int i = (int)num1; i >= (int)num2; i = i - (int)jump)
+                                    {
+                                        sb.Append(i + Environment.NewLine);
+                                    }
+                                }
+                                if ((int)num1 < (int)num2)
+                                {
+                                    for (int i = (int)num1; i <= (int)num2; i = i + (int)jump)
+                                    {
+                                        sb.Append(i + Environment.NewLine);
+                                    }
+                                }
+                                if ((int)num1 == (int)num2)
+                                {
+                                    sb.Append((int)num1 + Environment.NewLine);
+                                }
+                                Console.WriteLine(sb);
+                                Result = sb.ToString();
+                            }
                         }
                         else
                         {
-                            if ((int)num1 > (int)num2)
-                            {
-                                for (int i = (int)num1; i >= (int)num2; i = i - (int)jump)
-                                {
-                                    sb.Append(i + Environment.NewLine);
-                                }
-                            }
-                            if ((int)num1 < (int)num2)
-                            {
-                                for (int i = (int)num1; i <= (int)num2; i = i + (int)jump)
-                                {
-                                    sb.Append(i + Environment.NewLine);
-                                }
-                            }
-                            if ((int)num1 == (int)num2)
-                            {
-                                sb.Append((int)num1 + Environment.NewLine);
-                            }
-                            Console.WriteLine(sb);
-                            Result = sb.ToString();
+                            Error.NumberNotLimited();
                         }
                     }
                     catch (FormatException)

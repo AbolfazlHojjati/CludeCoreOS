@@ -78,6 +78,7 @@
     <Compile Include="Command\chdrive.cs" />
     <Compile Include="Command\beep.cs" />
     <Compile Include="Command\cal.cs" />
+    <Compile Include="Command\tree.cs" />
     <Compile Include="Command\filetext.cs" />
     <Compile Include="Command\devlist.cs" />
     <Compile Include="Command\wssv.cs" />

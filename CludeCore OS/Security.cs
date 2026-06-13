@@ -123,67 +123,104 @@ namespace CludeCoreOS
 
         private static bool CS_RestorePointCompatibilityCheck(string address)
         {
+            bool output = false;
             string ver = File.ReadAllText(address + "ver");
-            if (ver.Trim() == "24") { return true; }
-            else { return false; }
+            string[] os_rp_ver = Kernel.RestorePoint_Compatibility_Version.Split('|');
+            if (os_rp_ver.Length == 1)
+            {
+                if (ver.Trim() == Kernel.RestorePoint_Compatibility_Version) { output = true; }
+                else { output = false; }
+            }
+            else
+            {
+                foreach (var item in os_rp_ver)
+                {
+                    if (ver.Trim() == item) { output = true; break; }
+                    else { output = false; }
+                }
+            }
+            return output;
         }
-
         public static void CS_RestoreBackup()
         {
+            if (Directory.Exists(Default_Address + @"Backup\")) { }
+            else { Directory.CreateDirectory(Default_Address + @"Backup\"); }
             string address = Default_Address + @"Backup\";
-            if (File.Exists(address + "main.bak"))
+            string[] files = Directory.GetFiles(address);
+            sbyte check = 0;
+            foreach (var item in files)
             {
-                File.Move(address + "main.bak", address + "main.zip");
-                try
+                if (item.Trim().EndsWith(".bak"))
                 {
-                    string extract = (address + "main.zip").Replace(".zip", "");
-                    ZipFile.ExtractToDirectory(address + "main.zip", extract);
-                    Directory.Delete(Home_Address, true);
-                    Directory.Move(extract, Home_Address);
-                    File.Move(address + "main.zip", address + "main.bak");
-                    Console.WriteLine("Backup Restored Successfully.");
-                    Console.WriteLine();
+                    check++;
                 }
-                catch (Exception)
+            }
+            if (check != 0)
+            {
+                Console.WriteLine("Backups:");
+                foreach (var item in files)
                 {
-                    Error.SomethingWrong("cs");
+                    if (item.Trim().EndsWith(".bak"))
+                    {
+                        Console.WriteLine("-" + Path.GetFileName(item));
+                    }
+                }
+                Console.WriteLine();
+                Console.Write("Enter Backup Name: ");
+                string name = Console.ReadLine().Trim();
+                if (File.Exists(address + name))
+                {
+                    string name_withzip = name.Replace(".bak", ".zip");
+                    File.Move(address + name, address + name_withzip);
+                    try
+                    {
+                        string extract = (address + name_withzip).Replace(".zip", "");
+                        ZipFile.ExtractToDirectory(address + name_withzip, extract);
+                        Directory.Delete(Home_Address, true);
+                        Directory.Move(extract, Home_Address);
+                        File.Move(address + name_withzip, address + name);
+                        Console.WriteLine("Backup Restored Successfully.");
+                        Console.WriteLine();
+                    }
+                    catch (Exception)
+                    {
+                        Error.SomethingWrong("cs");
+                    }
+                }
+                else
+                {
+                    Error.BackupNotFound();
                 }
             }
             else
             {
-                Error.BackupNotFound();
-            }
+                Console.WriteLine("No Backup Find In {0}.",address);
+                Console.WriteLine();
+            }          
         }
         public static void CS_Backup()
         {
             if (Directory.Exists(Default_Address + @"Backup\")) { }
             else { Directory.CreateDirectory(Default_Address + @"Backup\"); }
-            if (File.Exists(Default_Address + @"Backup\main.bak"))
+            Console.Write("Enter Backup Name: ");
+            string name = Console.ReadLine().Trim();
+            if (name != "")
             {
-                Console.Write("Backup Already Exist Replace Or Not: ");
-                string backup = Console.ReadLine().Trim().ToLower();
-                switch (backup)
+                if (File.Exists(Default_Address + @"Backup\"+name+ ".bak"))
                 {
-                    case "on":
-                    case "1":
-                    case "true":
-                    case "t":
-                    case "y":
-                        File.Delete(Default_Address + @"Backup\main.bak");
-                        ZipFile.CreateFromDirectory(Home_Address, Default_Address + @"Backup\main.bak");
-                        Console.WriteLine(@"Backup Compeleted Successfully, Saved On {0}Backup\main.bak Address.", Default_Address);
-                        Console.WriteLine();
-                        break;
-                    default:
-                        break;
+                    Error.FileWithSameName();
+                }
+                else
+                {
+                    ZipFile.CreateFromDirectory(Home_Address, Default_Address + @"Backup\"+name+".bak");
+                    Console.WriteLine(@"Backup Compeleted Successfully, Saved On {0}Backup\{1}.bak Address.", Default_Address, name);
+                    Console.WriteLine();
                 }
             }
             else
             {
-                ZipFile.CreateFromDirectory(Home_Address, Default_Address + @"Backup\main.bak");
-                Console.WriteLine(@"Backup Compeleted Successfully, Saved On {0}Backup\main.bak Address.", Default_Address);
-                Console.WriteLine();
-            }
+                Error.PleaseEnterName();
+            }          
         }
         public static void CS_ShowScriptSecurity()
         {
@@ -722,7 +759,7 @@ namespace CludeCoreOS
     }
     public class Error : Kernel
     {
-        public static void Command_Not_Found(string input)
+        private static void redcolor()
         {
             switch (ColorCH)
             {
@@ -733,21 +770,17 @@ namespace CludeCoreOS
                     Console.ForegroundColor = ConsoleColor.Red;
                     break;
             }
+        }
+        public static void Command_Not_Found(string input)
+        {
+            redcolor();
             Console.WriteLine(" Break: '{0}' Not Found. Please Try 'Help'.", input.Trim());
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void Command_Not_Found_Did_You_Mean(string input)
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" Break: '{0}' Not Found.", input.Trim());
             Console.WriteLine(" Did You Mean: " + string.Join(", ", Shell.suggestions) + " ?");
             Console.ForegroundColor = ConsoleColor.White;
@@ -756,150 +789,70 @@ namespace CludeCoreOS
 
         public static void ColorNotFound()
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: Color Not Found!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void PleaseSelectOption()
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: Please Select An Option!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void PleaseEnterOption()
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: Please Enter An Option!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void BadUsage(string command)
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" Break: '{0}' Command Bad Usage!", command.Trim());
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void DirectoryAccess()
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: Cant Access This Directory!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void DirectoryNotFound(string dir)
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: Directory '{0}' Not Found!", dir.Trim());
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void FileNotFound(string file)
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: File '{0}' Not Found!", file.Trim());
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void DriveNotFound(string drive)
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: Drive '{0}' Not Found!", drive.Trim());
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void FileWithSameName()
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: There Is A File With The Same Name!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void FolderWithSameName()
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: There Is A Folder With The Same Name!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
@@ -907,90 +860,42 @@ namespace CludeCoreOS
         
         public static void CantRemoveDirectory()
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: Cant Remove A Directory!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void CantEditDirectory()
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: Cant Edit A Directory!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void CantRemoveFile()
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: Cant Remove A File!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void DirectoryIsNotEmpty(string dirname)
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: Cant Remove Directory '{0}' Because Is Not Empty!",dirname);
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void CantCopyDirectory()
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: Cant Copy A Directory!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void CantCreateFolder()
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: Cant Create Folder!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
@@ -998,90 +903,42 @@ namespace CludeCoreOS
             
         public static void EnterNumber()
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: Please Enter Number!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void EnterDate()
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: Please Enter Date!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void NumberNotLimited()
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: Number Not Limited!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void SomethingWrong(string command)
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: Something Wrong In '{0}'!", command);
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void CantFindApp(string appname)
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: Cant Find App '{0}' To Run!", appname);
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void FormatNotSupported()
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" Break: Format Not Supported!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
@@ -1093,180 +950,84 @@ namespace CludeCoreOS
         }
         public static void PingError(string sitename)
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: Cant Ping '{0}' Site!", sitename);
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void VersionNotFound(string command)
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: Version For Command '{0}' Not Found!", command);
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void PipeCommandNotFound(string command)
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: Command '{0}' Not Defined In Pipe!", command);
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void HelpNotFound(string command)
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: Command '{0}' Not Found.",command);
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void CantPipeInPipe()
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: Cant Pipe In Pipe!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void AddressNotFound()
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: Address Not Found!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void CSCantRemoveThisFile()
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: System Files Are Protected And Cannot Be Remove!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void CSCantRemoveThisDirectory()
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: System Folders Are Protected And Cannot Be Remove!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void CSCantRenameThisFile()
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: System Files Are Protected And Cannot Be Rename!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void CSCantRenameThisDirectory()
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: System Folders Are Protected And Cannot Be Rename!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void CSCantMoveThisFile()
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: System Files Are Protected And Cannot Be Move!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void CSCantMoveThisDirectory()
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: System Folders Are Protected And Cannot Be Move!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
@@ -1274,30 +1035,14 @@ namespace CludeCoreOS
 
         public static void ZipAlreadyExists()
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: Zip Already Exists!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void RegistryNotFound()
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: Registry Not Found!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
@@ -1305,75 +1050,35 @@ namespace CludeCoreOS
 
         public static void FileIsEmpty(string filename)
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: File '{0}' Is Empty!",filename);
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void ResultIsEmpty()
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: Result Is Empty!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void ProcessNotFound(string pid)
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: No Process Found With PID {0}!",pid);
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void FileIsSoBig()
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: File Size Is So Big!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void PleaseEnterName()
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: Please Enter Name!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
@@ -1382,106 +1087,57 @@ namespace CludeCoreOS
       
         public static void RestorePointNotCompatible()
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: Restore Point Is Not Compatible With Patch {0}!",Patch_Version);
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void RestorePointBroken()
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: Restore Point Is Broken!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void HighSecurityIsOn()
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: This Feature In Not Available Because High Security Mode Is On!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void NotEnoughMemory()
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: Not Enough Memory To Do Process!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void ResourceDeleted()
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
-            Console.WriteLine(" CludeCore: Resource Is Deleted Cant Move!");
+            redcolor();
+            Console.WriteLine(" CludeCore: Resource Is Deleted And Cant Move!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void CantMoveFolderInSameFolder()
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            redcolor();
             Console.WriteLine(" CludeCore: Cant Move Folder Into Same Folder!");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }
         public static void BackupNotFound()
         {
-            switch (ColorCH)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
-            Console.WriteLine(@" CludeCore: Backup Not Found In {0}Backup\main.bak Address!",Default_Address);
+            redcolor();
+            Console.WriteLine(@" CludeCore: Backup Not Found In Address {0}Backup\!",Default_Address);
+            Console.ForegroundColor = ConsoleColor.White;
+            Console.WriteLine();
+        }
+        public static void CommandNotSupportedInLoop(string command)
+        {
+            redcolor();
+            Console.WriteLine(@" CludeCore: Command {0} Not Supported In Loop!", command.Trim());
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
         }

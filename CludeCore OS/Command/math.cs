@@ -15,10 +15,14 @@ namespace CludeCoreOS
                 Console.WriteLine(result);
                 Result = result.ToString();
             }
-            catch (Exception)
+            catch (EvaluateException)
             {
                 Error.EnterNumber();
             }
+            catch(OverflowException)
+            {
+                Error.SomethingWrong("math");
+            }           
         }
         public static void math_avg(string input)
         {
@@ -38,6 +42,10 @@ namespace CludeCoreOS
             catch (FormatException)
             {
                 Error.EnterNumber();
+            }
+            catch (OverflowException)
+            {
+                Error.NumberNotLimited();
             }
         }
         public static void math_bmi(string input)
@@ -68,6 +76,10 @@ namespace CludeCoreOS
             {
                 Error.EnterNumber();
             }
+            catch (OverflowException)
+            {
+                Error.NumberNotLimited();
+            }
         }
         public static void math_parity(string num)
         {
@@ -90,6 +102,10 @@ namespace CludeCoreOS
             {
                 Error.EnterNumber();
             }
+            catch (OverflowException)
+            {
+                Error.NumberNotLimited();
+            }
         }
         public static void math_round(string num)
         {
@@ -104,6 +120,10 @@ namespace CludeCoreOS
             catch (FormatException)
             {
                 Error.EnterNumber();
+            }
+            catch (OverflowException)
+            {
+                Error.NumberNotLimited();
             }
         }
         public static void math_sqrt(string num)
@@ -120,6 +140,10 @@ namespace CludeCoreOS
             {
                 Error.EnterNumber();
             }
+            catch (OverflowException)
+            {
+                Error.NumberNotLimited();
+            }
         }
         public static void math_abs(string num)
         {
@@ -134,6 +158,10 @@ namespace CludeCoreOS
             catch (FormatException)
             {
                 Error.EnterNumber();
+            }
+            catch (OverflowException)
+            {
+                Error.NumberNotLimited();
             }
         }
         public static void math_comp(string input)
@@ -155,6 +183,10 @@ namespace CludeCoreOS
             catch (FormatException)
             {
                 Error.EnterNumber();
+            }
+            catch (OverflowException)
+            {
+                Error.NumberNotLimited();
             }
         }
     }

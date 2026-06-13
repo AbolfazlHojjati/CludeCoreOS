@@ -122,6 +122,9 @@ namespace CludeCoreOS
                 case "prompt.default":
                     Command.prompt_default();
                     break;
+                case "tree":
+                    Command.tree();
+                    break;
 
                 case "ip":
                     if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
