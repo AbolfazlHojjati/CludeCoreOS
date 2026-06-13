@@ -8,9 +8,8 @@ namespace CludeCoreOS
         public static void web(string link)
         {
             History.Add("web");
-            link = link.Trim();
-            Process.Start("chrome.exe", link);
-            Result = link;
+            Process.Start("chrome.exe", link.Trim());
+            Result = link.Trim();
         }
     }
 }

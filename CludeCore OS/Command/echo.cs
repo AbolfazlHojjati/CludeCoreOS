@@ -8,7 +8,6 @@ namespace CludeCoreOS
         public static void echo(string text)
         {
             History.Add("echo");
-            #region code
 
             #region color
             if (text.Trim().ToLower().StartsWith("@darkblue "))
@@ -405,7 +404,6 @@ namespace CludeCoreOS
             Console.WriteLine(text);
             Result = text;
             Console.ForegroundColor = ConsoleColor.White;
-            #endregion
         }
         public static void echo()
         {

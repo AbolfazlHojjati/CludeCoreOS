@@ -11,8 +11,8 @@ namespace CludeCoreOS
             History.Add("kill");
             try
             {
-                int id = Convert.ToInt32(pid.Trim());
-                Process proc = Process.GetProcessById(id);
+                double id = Convert.ToDouble(pid.Trim());
+                Process proc = Process.GetProcessById((int)id);
                 proc.Kill();
             }
             catch (FormatException)

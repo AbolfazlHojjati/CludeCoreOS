@@ -5,11 +5,9 @@ using Home_Clear;  //Home,Clear
 using Security;    //CS Security
 using Version_Info;//Vereion,Version Note
 using Error;       //Errors,Did
-using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading;
-using System.Threading.Tasks;
 using System.Globalization;
 using System.Diagnostics;
 

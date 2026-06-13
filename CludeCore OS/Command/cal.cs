@@ -82,14 +82,14 @@ namespace CludeCoreOS
                 if (arg.Length == 2)
                 {
                     sbyte check = 0;
-                    int year = Convert.ToInt32(arg[0].Trim());
-                    int month = Convert.ToInt32(arg[1].Trim());
+                    double year = Convert.ToDouble(arg[0].Trim());
+                    double month = Convert.ToDouble(arg[1].Trim());
                     check++;
                     if (check == 1)
                     {
                         if (year >= 1980 && year <= 9999 && month >= 1 && month <= 12)
                         {
-                            cal_system(year, month, 0);
+                            cal_system((int)year, (int)month, 0);
                             Result = year + "/" + month;
                         }
                         else

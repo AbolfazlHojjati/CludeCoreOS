@@ -10,12 +10,12 @@ namespace CludeCoreOS
             number = number.Trim();
             try
             {
-                uint range = Convert.ToUInt32(number);
-                for (int i = 1; i <= range; i++)
+                double range = Convert.ToDouble(number);
+                for (int i = 1; i <= (int)range; i++)
                 {
                     Console.WriteLine();
                 }
-                Result = range.ToString();
+                Result = ((int)range).ToString();
             }
             catch (FormatException)
             {

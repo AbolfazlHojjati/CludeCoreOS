@@ -185,9 +185,9 @@ namespace CludeCoreOS
             History.Add("beep");
             try
             {
-                int number = Convert.ToInt32(num);
-                Console.Beep(number, 50);
-                Result = number.ToString();
+                double number = Convert.ToDouble(num);
+                Console.Beep((int)number, 50);
+                Result = ((int)number).ToString();
             }
             catch (FormatException)
             {

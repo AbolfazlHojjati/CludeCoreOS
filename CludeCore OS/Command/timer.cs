@@ -11,15 +11,15 @@ namespace CludeCoreOS
             time = time.Trim();
             try
             {
-                uint second = Convert.ToUInt32(time);
-                for (int i = 1; i <= second; i++)
+                double second = Convert.ToDouble(time);
+                for (int i = 1; i <= (int)second; i++)
                 {
                     string timer = DateTime.Now.Hour + ":" + DateTime.Now.Minute + ":" + DateTime.Now.Second;
                     Console.WriteLine(timer);
                     Thread.Sleep(1000);
                 }
                 Console.WriteLine("Done.");
-                Result = second.ToString();
+                Result = ((int)second).ToString();
             }
             catch (FormatException)
             {

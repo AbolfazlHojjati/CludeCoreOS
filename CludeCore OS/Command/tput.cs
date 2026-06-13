@@ -18,20 +18,20 @@ namespace CludeCoreOS
                     {
                         try
                         {
-                            int x = Convert.ToInt32(arg[1]);
-                            int y = Convert.ToInt32(arg[2]);
+                            double x = Convert.ToDouble(arg[1]);
+                            double y = Convert.ToDouble(arg[2]);
                             check++;
                             if (check == 1)
                             {
-                                if (x >= Console.WindowWidth) { check++; }
+                                if ((int)x >= Console.WindowWidth) { check++; }
                                 if (check == 1)
                                 {
-                                    if (x >= 0 && y >= 0)
+                                    if ((int)x >= 0 && (int)y >= 0)
                                     {
                                         old_cursor_x = Console.CursorLeft;
                                         old_cursor_y = Console.CursorTop;
-                                        Console.SetCursorPosition(x, y);
-                                        Result = x + " " + y;
+                                        Console.SetCursorPosition((int)x, (int)y);
+                                        Result = (int)x + " " + (int)y;
                                     }
                                     else
                                     {
@@ -124,12 +124,12 @@ namespace CludeCoreOS
                     {
                         try
                         {
-                            int size = Convert.ToInt32(arg[1].Trim());
-                            if (size >= 1 && size <= 100)
+                            double size = Convert.ToDouble(arg[1].Trim());
+                            if ((int)size >= 1 && (int)size <= 100)
                             {
-                                Registry_Add("cursor_size", size.ToString());
+                                Registry_Add("cursor_size", ((int)size).ToString());
                                 Registry_Load();
-                                Result = size.ToString();
+                                Result = ((int)size).ToString();
                             }
                             else
                             {
@@ -158,24 +158,26 @@ namespace CludeCoreOS
                         try
                         {
                             sbyte check_scr = 0;
-                            int w = Convert.ToInt32(arg[1]);
-                            int h = Convert.ToInt32(arg[2]);
+                            double w = Convert.ToDouble(arg[1]);
+                            double h = Convert.ToDouble(arg[2]);
                             check_scr++;
                             if (check_scr == 1)
                             {
                                 if (Console.WindowWidth == 211 && Console.WindowHeight == 49) { }
                                 else
                                 {
-                                    if (w >= 1 && w <= Console.LargestWindowWidth && h >= 1 && h <= Console.LargestWindowHeight)
+                                    if ((int)w >= 1 && (int)w <= Console.LargestWindowWidth && (int)h >= 1 && (int)h <= Console.LargestWindowHeight)
                                     {
-                                        Registry_Add("screen_w", w.ToString()); Registry_Add("screen_h", h.ToString()); Registry_Load();
+                                        Registry_Add("screen_w", ((int)w).ToString());
+                                        Registry_Add("screen_h", ((int)h).ToString());
+                                        Registry_Load();
                                     }
                                     else
                                     {
                                         Error.NumberNotLimited();
                                     }
                                 }
-                                Result = arg[0] + " " + arg[1];
+                                Result = (int)w + " " + (int)h;
                             }
                         }
                         catch (FormatException)

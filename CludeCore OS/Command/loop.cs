@@ -4,13 +4,13 @@ namespace CludeCoreOS
 {
     public partial class Command : Kernel
     {
-        private static void loop_engine(int range1, int range2, int jump, string command, string arg)
+        private static void loop_engine(double range1, double range2, double jump, string command, string arg)
         {
             try
             {
                 bool shouldBreak = false;
                 string og_arg = arg;
-                for (int i = range1; i <= range2; i += jump)
+                for (int i = (int)range1; i <= (int)range2; i += (int)jump)
                 {
                     string currentArg = og_arg;
                     if (currentArg.Contains("@count"))
@@ -265,12 +265,12 @@ namespace CludeCoreOS
                 Error.NumberNotLimited();
             }
         }
-        private static void loop_engine(int range1, int range2, int jump, string command)
+        private static void loop_engine(double range1, double range2, double jump, string command)
         {
             try
             {
                 bool shouldBreak = false;
-                for (int i = range1; i <= range2; i = i + jump)
+                for (int i = (int)range1; i <= (int)range2; i = i + (int)jump)
                 {
                     switch (command)
                     {
@@ -408,31 +408,31 @@ namespace CludeCoreOS
                     {
                         try
                         {
-                            int range1 = Convert.ToInt32(range[0]);
-                            int range2 = Convert.ToInt32(range[1]);
-                            int jump = Convert.ToInt32(arg[1].Trim());
-                            if (jump >= 1 && range1 >= 0 && range2 >= 0)
+                            double range1 = Convert.ToDouble(range[0]);
+                            double range2 = Convert.ToDouble(range[1]);
+                            double jump = Convert.ToDouble(arg[1].Trim());
+                            if ((int)jump >= 1 && (int)range1 >= 0 && (int)range2 >= 0)
                             {
                                 if (arg.Length == 3)
                                 {
-                                    if (range1 > range2)
+                                    if ((int)range1 > (int)range2)
                                     {
-                                        loop_engine(range2, range1, jump, arg[2].Trim().ToLower());
+                                        loop_engine((int)range2, (int)range1, (int)jump, arg[2].Trim().ToLower());
                                     }
-                                    else if (range2 >= range1)
+                                    else if ((int)range2 >= (int)range1)
                                     {
-                                        loop_engine(range1, range2, jump, arg[2].Trim().ToLower());
+                                        loop_engine((int)range1, (int)range2, (int)jump, arg[2].Trim().ToLower());
                                     }
                                 }
                                 else
                                 {
-                                    if (range1 > range2)
+                                    if ((int)range1 > (int)range2)
                                     {
-                                        loop_engine(range2, range1, jump, arg[2].Trim().ToLower(), arg[3].Trim());
+                                        loop_engine((int)range2, (int)range1, (int)jump, arg[2].Trim().ToLower(), arg[3].Trim());
                                     }
-                                    else if (range2 >= range1)
+                                    else if ((int)range2 >= (int)range1)
                                     {
-                                        loop_engine(range1, range2, jump, arg[2].Trim().ToLower(), arg[3].Trim());
+                                        loop_engine((int)range1, (int)range2, (int)jump, arg[2].Trim().ToLower(), arg[3].Trim());
                                     }
                                 }
                             }
@@ -469,23 +469,23 @@ namespace CludeCoreOS
                     {
                         try
                         {
-                            int range1 = Convert.ToInt32(range[0]);
-                            int range2 = Convert.ToInt32(range[1]);
-                            int jump = Convert.ToInt32(arg[1].Trim());
-                            if (jump >= 1 && range1 >= 0 && range2 >= 0)
+                            double range1 = Convert.ToDouble(range[0]);
+                            double range2 = Convert.ToDouble(range[1]);
+                            double jump = Convert.ToDouble(arg[1].Trim());
+                            if ((int)jump >= 1 && (int)range1 >= 0 && (int)range2 >= 0)
                             {
                                 string arg_command = "";
                                 for (int i = 3; i < arg.Length; i++)
                                 {
                                     arg_command += arg[i].Trim() + " ";
                                 }
-                                if (range1 > range2)
+                                if ((int)range1 > (int)range2)
                                 {
-                                    loop_engine(range2, range1, jump, arg[2].Trim().ToLower(), arg_command);
+                                    loop_engine((int)range2, (int)range1, (int)jump, arg[2].Trim().ToLower(), arg_command);
                                 }
-                                else if (range2 >= range1)
+                                else if ((int)range2 >= (int)range1)
                                 {
-                                    loop_engine(range1, range2, jump, arg[2].Trim().ToLower(), arg_command);
+                                    loop_engine((int)range1, (int)range2, (int)jump, arg[2].Trim().ToLower(), arg_command);
                                 }
                             }
                             else
