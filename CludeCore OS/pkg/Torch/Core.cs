@@ -43,8 +43,11 @@ namespace Torch
             }
             string[] args = filename.Trim().Split(' ');
             if (args.Length == 1)
-            {
-                if (File.Exists(address))
+            {   if (filename.Trim().ToLower() == "new")
+                {
+                    Torch_Init();
+                }
+                else if (File.Exists(address))
                 {
                     if (filename.Trim().EndsWith(Extention))
                     {
@@ -57,7 +60,7 @@ namespace Torch
                             int securityLevel = Convert.ToInt32(parts[0]);
                             if (securityLevel == 0)
                             {
-                                RunTimeEnvironment.BeforRun(code.Count, code, false, filename.Trim(), false);
+                                RunTimeEnvironment.BeforRun(code.Count, code, false, filename.Trim());
                             }
                             else
                             {
@@ -71,7 +74,7 @@ namespace Torch
                         }
                         else
                         {
-                            RunTimeEnvironment.BeforRun(code.Count, code, false, filename.Trim(), false);
+                            RunTimeEnvironment.BeforRun(code.Count, code, false, filename.Trim());
                         }
                     }
                     else
@@ -162,41 +165,7 @@ namespace Torch
         {
             Console.WriteLine("Torch Programing Language v{0} For CludeCore Release In 2026/6/1.", Kernel.Torch_Version);
         }
-        public static void Use(string address, bool scan)
-        {
-            if (Is_Value_Empty(address)) { Error.Show(Error.Message.WSLMethodNeedArg); }
-            else
-            {
-                if (File.Exists(address))
-                {
-                    if (address.EndsWith(Extention))
-                    {
-                        List<string> code = new List<string>();
-                        code.AddRange(File.ReadAllLines(address));
-                        FileInfo info = new FileInfo(address);
-                        if (scan == true)
-                        {
-                            RunTimeEnvironment.BeforRun(code.Count, code, false, info.Name.Trim(), true);
-                        }
-                        else
-                        {
-                            RunTimeEnvironment.Run(code.Count, code, false, info.Name.Trim());
-                        }
-                    }
-                    else
-                    {
-                        CludeCoreOS.Error.FormatNotSupported();
-                        Core.OffSystem = true;
-                    }
-                }
-                else
-                {
-                    FileInfo info = new FileInfo(address);
-                    CludeCoreOS.Error.FileNotFound(info.Name.Trim());
-                    Core.OffSystem = true;
-                }
-            }
-        }  
+       
         public static void MemoryReset()
         {
             VariableEngine.Variable_Memory = new Dictionary<string, Variable>();
@@ -211,7 +180,16 @@ namespace Torch
             Line = "0";
             Kernel.Registry_Load();
         }        
-        
+        public static void Torch_Init()
+        {
+            OffSystem = false;
+            Line = "0";
+            MemoryReset();
+            color_fg_value = "not";
+            color_bg_value = "not";
+            color_fg_is_random = false;
+            color_bg_is_random = false;
+        }
         public static bool IsNumber(string value)
         {
             try
@@ -245,6 +223,10 @@ namespace Torch
             if (value.Contains(@"\n"))
             {
                 value = value.Replace(@"\n", Environment.NewLine);
+            }
+            if (value.Contains("$result"))
+            {
+                value = value.Replace("$result", CludeCoreOS.Kernel.Result);
             }
             return value;
         }

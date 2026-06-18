@@ -267,16 +267,7 @@ namespace Torch
                 Syntax = "free(value)",
                 Value = "variable",
                 Return = ""
-            },
-            new HelpEntry // use
-            {
-                Name = "use",
-                Group = "Core",
-                Info = "Using Other Torch File For Project",
-                Syntax = "use(value)",
-                Value = "address",
-                Return = ""
-            },
+            },          
             new HelpEntry // typeof
             {
                 Name = "typeof",

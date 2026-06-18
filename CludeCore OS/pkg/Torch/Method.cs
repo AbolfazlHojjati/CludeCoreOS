@@ -183,12 +183,19 @@ namespace Torch
                                     {
                                         codes.Add(method.Args[i] + " = " + args[i]);
                                     }
-                                    codes.AddRange(method.Codes);                                  
+                                    codes.AddRange(method.Codes);
                                     if (MethodRunTime_Stack.Contains(method.Name.Trim())) { Error.Show(Error.Message.ExecutionTerminatedInfLoop); }
                                     else
                                     {
                                         MethodRunTime_Stack.Push(method.Name.Trim());
-                                        RunTimeEnvironment.Run(codes.Count, codes, true, method.Name.Trim());
+                                        if (RunTimeEnvironment.program_name_ == "shell")
+                                        {
+                                            RunTimeEnvironment.Run(codes.Count, codes, true, method.Name.Trim());
+                                        }
+                                        else
+                                        {
+                                            RunTimeEnvironment.Run(codes.Count, codes, true, "shell");
+                                        }
                                     }
                                 }
                                 else
@@ -205,12 +212,19 @@ namespace Torch
                     else
                     {
                         if (Is_Value_Empty(match.Groups[2].Value))
-                        {                            
+                        {
                             if (MethodRunTime_Stack.Contains(method.Name.Trim())) { Error.Show(Error.Message.ExecutionTerminatedInfLoop); }
                             else
                             {
                                 MethodRunTime_Stack.Push(method.Name.Trim());
-                                RunTimeEnvironment.Run(method.Codes.Count, method.Codes, true, method.Name.Trim());
+                                if (RunTimeEnvironment.program_name_ == "shell")
+                                {
+                                    RunTimeEnvironment.Run(method.Codes.Count, method.Codes, true, "shell");
+                                }
+                                else
+                                {
+                                    RunTimeEnvironment.Run(method.Codes.Count, method.Codes, true, method.Name.Trim());
+                                }
                             }
                         }
                         else

@@ -106,6 +106,7 @@ namespace CludeCoreOS
                 old_cursor_y = 0;
                 isDownloading = false;
                 Console.WriteLine();
+                Torch.Core.Torch_Init();
                 Security.RealTime_Scan_Repair();                
                 Registry_Create();
                 Registry_OneTimeLoad();

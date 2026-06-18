@@ -6,6 +6,7 @@ namespace Torch
 { 
     public class RunTimeEnvironment : Core
     {
+        public static string program_name_;
         public static void Run(int max_length, List<string> code, bool inMethod, string program_name)
         {
             for (int i = 0; i < max_length; i++)
@@ -18,6 +19,7 @@ namespace Torch
                         function_class.color_fg_set();
 
                         //loop here/////////////////////////////////////////
+                        program_name_ = program_name;
                         Core.Line = (i + 1).ToString() + "][" + program_name;
                         //loop here/////////////////////////////////////////
 
@@ -37,7 +39,14 @@ namespace Torch
                             case "num":
                             case "bool":
                             case "fn":
-                                Error.Show(Error.Message.Syntax);
+                                if (program_name == "shell")
+                                {
+                                    CludeCoreOS.Error.Command_Not_Found(input);
+                                }
+                                else
+                                {
+                                    Error.Show(Error.Message.Syntax);
+                                }
                                 break;
 
                             case "echo()":
@@ -65,7 +74,7 @@ namespace Torch
                                 }
                                 else if (input.StartsWith(">"))
                                 {
-                                    function_class.shell(input.Remove(0,1));
+                                    function_class.shell(input.Remove(0, 1));
                                 }
                                 else if (input.StartsWith("fn "))
                                 {
@@ -95,7 +104,6 @@ namespace Torch
                                     {
                                         { "echo", arg => function_class.echo(arg) },
                                         { "echow", arg => function_class.echow(arg) },
-                                        { "use", arg => Use(arg,false) },
                                         { "file.make", arg => function_class.file_make(arg) },
                                         { "file.remove", arg => function_class.file_remove(arg) },
                                         { "file.copy", arg => function_class.file_copy(arg) },
@@ -109,7 +117,7 @@ namespace Torch
                                         { "open.app", arg => function_class.open_app(arg) },
                                         { "open.link", arg => function_class.open_link(arg) },
                                         { "color.fg", arg => function_class.color_fg(arg) },
-                                        { "color.bg", arg => function_class.color_bg(arg) },                                      
+                                        { "color.bg", arg => function_class.color_bg(arg) },
                                         { "beep", arg => function_class.beep(arg) },
                                         { "screen.cursor.visible", arg => function_class.screen_cursor_visible(arg) },
                                         { "screen.cursor.size", arg => function_class.screen_cursor_size(arg) },
@@ -129,14 +137,28 @@ namespace Torch
                                         }
                                         else
                                         {
-                                            Error.Show(Error.Message.Syntax);
+                                            if (program_name == "shell")
+                                            {
+                                                CludeCoreOS.Error.Command_Not_Found(input);
+                                            }
+                                            else
+                                            {
+                                                Error.Show(Error.Message.Syntax);
+                                            }
                                             i = max_length;
                                             break;
                                         }
                                     }
                                     else
                                     {
-                                        Error.Show(Error.Message.Syntax);
+                                        if (program_name == "shell")
+                                        {
+                                            CludeCoreOS.Error.Command_Not_Found(input);
+                                        }
+                                        else
+                                        {
+                                            Error.Show(Error.Message.Syntax);
+                                        }
                                         i = max_length;
                                         break;
                                     }
@@ -168,11 +190,15 @@ namespace Torch
             }
             if (inMethod == false)
             {
-                Core.Exit_Protecol();
+                if (program_name == "shell") { }
+                else
+                {
+                    Core.Exit_Protecol();
+                }
             }
         }
 
-        public static void BeforRun(int max_length, List<string> code, bool inMethod, string program_name, bool IsUse)
+        public static void BeforRun(int max_length, List<string> code, bool inMethod, string program_name)
         {
             for (int i = 0; i < max_length; i++)
             {
@@ -180,6 +206,7 @@ namespace Torch
                 {
                     if (!OffSystem)
                     {
+                        program_name_ = program_name;
                         Core.Line = (i + 1).ToString() + "][" + program_name;
                         string input = code[i].TrimStart();
                         switch (input.Trim())
@@ -191,24 +218,6 @@ namespace Torch
                                 {
                                     MethodEngine.MakeMethod(input, code, i, max_length);
                                     i = Core.i_methodline_end;
-                                }
-                                else
-                                {
-                                    var match = Regex.Match(input.Trim(), @"^([a-zA-Z]+(?:\.[a-zA-Z]+)*)\((.*)\)$");
-                                    if (match.Success)
-                                    {
-                                        string function = match.Groups[1].Value;
-                                        string argument = match.Groups[2].Value;
-                                        var methods = new Dictionary<string, Action<string>>
-                                    {
-                                        { "use", arg => Core.Use(arg,true) },
-                                    };
-                                        Action<string> handler;
-                                        if (methods.TryGetValue(function, out handler))
-                                        {
-                                            handler(argument);
-                                        }
-                                    }
                                 }
                                 break;
                         }
@@ -229,10 +238,7 @@ namespace Torch
             if (OffSystem == false)
             {
                 Core.Line = "0";
-                if (!IsUse)
-                {
-                    Run(max_length, code, inMethod, program_name);
-                }
+                Run(max_length, code, inMethod, program_name);                
             }
         }
 

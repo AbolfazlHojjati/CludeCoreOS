@@ -50,18 +50,34 @@ namespace Torch
             CSCantRemoveFile,
             CSCantRemoveFolder,
             CSCantMoveFile,
-            CSCantMoveFolder
+            CSCantMoveFolder,
+            FeatureNotAvailableInShell
         }
         public static void Show(Message message)
         {
-            switch (Core.color_bg_value)
+            if (RunTimeEnvironment.program_name_ == "shell")
             {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
+                switch (CludeCoreOS.Kernel.ColorCH)
+                {
+                    case "red":
+                        Console.ForegroundColor = ConsoleColor.DarkRed;
+                        break;
+                    default:
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        break;
+                }
+            }
+            else
+            {
+                switch (Core.color_bg_value)
+                {
+                    case "red":
+                        Console.ForegroundColor = ConsoleColor.DarkRed;
+                        break;
+                    default:
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        break;
+                }
             }
             string  text = $"Error[{Core.Line}]: ";
             switch (message)
@@ -159,6 +175,9 @@ namespace Torch
                 case Message.FeatureNotAvailable:
                     text += "Feature Is Not Available In This Version";
                     break;
+                case Message.FeatureNotAvailableInShell:
+                    text += "Feature Is Not Available In Shell";
+                    break;
                 case Message.CantConvertNumToBool:
                     text += "Cant Convert Num To Bool";
                     break;
@@ -203,8 +222,12 @@ namespace Torch
                     break;
             }
             Console.WriteLine(text+".");
-            Console.ResetColor();
-            Core.OffSystem = true;
+            Console.ResetColor();           
+            if (RunTimeEnvironment.program_name_ == "shell") { }
+            else
+            {
+                Core.OffSystem = true;
+            }
         }
         public static void NotSupportedError(string message)
         {
