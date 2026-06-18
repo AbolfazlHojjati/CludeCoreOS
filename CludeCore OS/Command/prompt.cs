@@ -8,7 +8,8 @@ namespace CludeCoreOS
         public static void prompt()
         {
             History.Add("prompt");
-            Console.WriteLine("Special Character: $time  $pwd  $date  $drive  $newline  $hostname");
+            Registry_Create();
+            Console.WriteLine("Special Character: @time  @pwd  @date  @drive  @newline  @hostname");
             Console.WriteLine();
             Console.Write("Enter Prompt: ");
             string prompt = Console.ReadLine();
@@ -56,8 +57,9 @@ namespace CludeCoreOS
         public static void prompt_default()
         {
             History.Add("prompt");
-            reg_def_prompt();
-            reg_def_prompt_color();
+            Registry_Create();
+            Registry_SetRegDefault("prompt");
+            Registry_SetRegDefault("prompt_color");
             Registry_Load();
         }
 

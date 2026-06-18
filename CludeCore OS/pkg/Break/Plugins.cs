@@ -7,6 +7,7 @@ namespace Break_Language
     {
         public static void Break_Language_Edit()
         {
+            Break_Language.SetUp.new_program_set();
             Break_Language.Code.Break();
         }
         public static void Break_Language_Load(string filename)
@@ -32,19 +33,7 @@ namespace Break_Language
                             int index = result_text.Trim().LastIndexOf(",");
                             result_text = result_text.Remove(index);
                             result_text += ".";
-                            switch (ColorCH)
-                            {
-                                case "red":
-                                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                                    break;
-                                default:
-                                    Console.ForegroundColor = ConsoleColor.Red;
-                                    break;
-                            }
-                            Console.Write(" CludeCore: Cant Load This Break File When High Security Mode Is On Because This File Is Dangerous: Can " + result_text);
-                            Console.WriteLine();
-                            Console.WriteLine();
-                            Console.ForegroundColor = ConsoleColor.White;
+                            CludeCoreOS.Error.ScriptHighSecurityError("Break", result_text);
                         }
                     }
                     else
@@ -56,7 +45,6 @@ namespace Break_Language
                 {
                     CludeCoreOS.Error.FormatNotSupported();
                 }
-
             }
             else
             {

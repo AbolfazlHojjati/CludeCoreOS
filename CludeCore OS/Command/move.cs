@@ -44,53 +44,71 @@ namespace CludeCoreOS
         public static void paste()
         {
             History.Add("paste");
-            if (Paste == "") { }
-            else
+            if (Directory.Exists(Address))
             {
-                if (File.Exists(Paste))
-                {
-                    FileInfo info = new FileInfo(Paste);
-                    if (File.Exists(Address + info.Name))
-                    {
-                        Error.FileWithSameName();
-                    }
-                    else
-                    {
-                        File.Move(Paste, Address + info.Name);
-                        Paste = "";
-                        Result = Address + info.Name;
-                    }
-                }
+                if (Paste == "") { }
                 else
                 {
-                    if (Directory.Exists(Paste))
+                    if (File.Exists(Paste))
                     {
-                        DirectoryInfo info = new DirectoryInfo(Paste);
-                        if (Directory.Exists(Address + info.Name))
+                        FileInfo info = new FileInfo(Paste);
+                        if (File.Exists(Address + info.Name))
                         {
-                            Error.FolderWithSameName();
+                            Error.FileWithSameName();
                         }
                         else
                         {
-                            try
-                            {
-                                Directory.Move(Paste, Address + info.Name);
-                                Paste = "";
-                                Result = Address + info.Name;
-                            }
-                            catch (IOException)
-                            {
-                                Error.CantMoveFolderInSameFolder();
-                            }
+                            File.Move(Paste, Address + info.Name);
+                            Paste = "";
+                            Result = Address + info.Name;
                         }
                     }
                     else
                     {
-                        Error.ResourceDeleted();
-                        Paste = "";
+                        if (Directory.Exists(Paste))
+                        {
+                            DirectoryInfo info = new DirectoryInfo(Paste);
+                            if (Directory.Exists(Address + info.Name))
+                            {
+                                Error.FolderWithSameName();
+                            }
+                            else
+                            {
+                                try
+                                {
+                                    Directory.Move(Paste, Address + info.Name);
+                                    Paste = "";
+                                    Result = Address + info.Name;
+                                }
+                                catch (IOException)
+                                {
+                                    Error.CantMoveFolderInSameFolder();
+                                }
+                            }
+                        }
+                        else
+                        {
+                            Error.ResourceDeleted();
+                            Paste = "";
+                        }
                     }
                 }
             }
+            else
+            {
+                Error.AddressNotFound();
+            }
         }
+
+
+
+
+
+
+
+
+
+
+
     }
 }

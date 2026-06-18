@@ -63,6 +63,10 @@ namespace Torch
                                 {
                                     MethodEngine.UseMethod_RunTime(input);
                                 }
+                                else if (input.StartsWith(">"))
+                                {
+                                    function_class.shell(input.Remove(0,1));
+                                }
                                 else if (input.StartsWith("fn "))
                                 {
                                     MethodEngine.ForPassMethod(code, i, max_length);
@@ -105,8 +109,7 @@ namespace Torch
                                         { "open.app", arg => function_class.open_app(arg) },
                                         { "open.link", arg => function_class.open_link(arg) },
                                         { "color.fg", arg => function_class.color_fg(arg) },
-                                        { "color.bg", arg => function_class.color_bg(arg) },
-                                        { "shell", arg => function_class.shell(arg) },
+                                        { "color.bg", arg => function_class.color_bg(arg) },                                      
                                         { "beep", arg => function_class.beep(arg) },
                                         { "screen.cursor.visible", arg => function_class.screen_cursor_visible(arg) },
                                         { "screen.cursor.size", arg => function_class.screen_cursor_size(arg) },

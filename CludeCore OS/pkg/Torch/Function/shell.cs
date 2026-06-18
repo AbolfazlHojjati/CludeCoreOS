@@ -7,24 +7,8 @@ namespace Torch
     {
         public static void shell(string input)
         {
-            input = Replace_Variable_With_Value(input);
-            string[] not_run_commands =
-            {
-                "snap",
-                "cboot",
-                "cs",
-                "brix",
-                "reg",
-                "registry",
-                "notepad",
-                "pipe",
-                "kill",
-                "reboot",
-                "torch",
-                ";",
-                "exit"
-            };
-            bool found = not_run_commands.Any(cmd => input.Trim().ToLower().StartsWith(cmd));
+            input = Replace_Variable_With_Value(input);           
+            bool found = CludeCoreOS.Kernel.torch_shell_not_run_commands.Any(cmd => input.Trim().ToLower().StartsWith(cmd));
             if (found)
             {
                 Error.Show(Error.Message.CommandNotSupported);

@@ -52,7 +52,7 @@ namespace Torch
                         code.AddRange(File.ReadAllLines(address));
                         if (high_security_switch == "on")
                         {
-                            string scan = Torch.Security.Torch_SecurityScan(filename,startup);
+                            string scan = Torch.Security.Torch_SecurityScan(filename, startup);
                             string[] parts = scan.Split('|');
                             int securityLevel = Convert.ToInt32(parts[0]);
                             if (securityLevel == 0)
@@ -66,25 +66,13 @@ namespace Torch
                                 int index = result_text.Trim().LastIndexOf(",");
                                 result_text = result_text.Remove(index);
                                 result_text += ".";
-                                switch (ColorCH)
-                                {
-                                    case "red":
-                                        Console.ForegroundColor = ConsoleColor.DarkRed;
-                                        break;
-                                    default:
-                                        Console.ForegroundColor = ConsoleColor.Red;
-                                        break;
-                                }
-                                Console.Write(" CludeCore: Cant Load This Torch File When High Security Mode Is On Because This File Is Dangerous: Can " + result_text);
-                                Console.WriteLine();
-                                Console.WriteLine();
-                                Console.ForegroundColor = ConsoleColor.White;
+                                CludeCoreOS.Error.ScriptHighSecurityError("Torch", result_text);
                             }
                         }
                         else
                         {
                             RunTimeEnvironment.BeforRun(code.Count, code, false, filename.Trim(), false);
-                        }                                              
+                        }
                     }
                     else
                     {
@@ -150,7 +138,7 @@ namespace Torch
                 else
                 {
                     CludeCoreOS.Error.BadUsage("Torch");
-                }               
+                }
             }
             else
             {
@@ -178,7 +166,7 @@ namespace Torch
         {
             if (Is_Value_Empty(address)) { Error.Show(Error.Message.WSLMethodNeedArg); }
             else
-            {               
+            {
                 if (File.Exists(address))
                 {
                     if (address.EndsWith(Extention))
@@ -198,15 +186,17 @@ namespace Torch
                     else
                     {
                         CludeCoreOS.Error.FormatNotSupported();
+                        Core.OffSystem = true;
                     }
                 }
                 else
                 {
                     FileInfo info = new FileInfo(address);
                     CludeCoreOS.Error.FileNotFound(info.Name.Trim());
+                    Core.OffSystem = true;
                 }
             }
-        }     
+        }  
         public static void MemoryReset()
         {
             VariableEngine.Variable_Memory = new Dictionary<string, Variable>();
@@ -219,6 +209,7 @@ namespace Torch
             MemoryReset();
             OffSystem = false;
             Line = "0";
+            Kernel.Registry_Load();
         }        
         
         public static bool IsNumber(string value)

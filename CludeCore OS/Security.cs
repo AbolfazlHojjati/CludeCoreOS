@@ -168,28 +168,38 @@ namespace CludeCoreOS
                 Console.WriteLine();
                 Console.Write("Enter Backup Name: ");
                 string name = Console.ReadLine().Trim();
-                if (File.Exists(address + name))
+                if (name != "")
                 {
-                    string name_withzip = name.Replace(".bak", ".zip");
-                    File.Move(address + name, address + name_withzip);
-                    try
+                    if (Directory.Exists(Default_Address + @"Backup\")) { }
+                    else { Directory.CreateDirectory(Default_Address + @"Backup\"); }
+                    if (File.Exists(address + name))
                     {
-                        string extract = (address + name_withzip).Replace(".zip", "");
-                        ZipFile.ExtractToDirectory(address + name_withzip, extract);
-                        Directory.Delete(Home_Address, true);
-                        Directory.Move(extract, Home_Address);
-                        File.Move(address + name_withzip, address + name);
-                        Console.WriteLine("Backup Restored Successfully.");
-                        Console.WriteLine();
+                        string name_withzip = name.Replace(".bak", ".zip");
+                        File.Move(address + name, address + name_withzip);
+                        try
+                        {
+                            string extract = (address + name_withzip).Replace(".zip", "");
+                            ZipFile.ExtractToDirectory(address + name_withzip, extract);
+                            Directory.Delete(Home_Address, true);
+                            Directory.Move(extract, Home_Address);
+                            File.Move(address + name_withzip, address + name);
+                            Console.WriteLine("Backup Restored Successfully.");
+                            Console.WriteLine();
+                        }
+                        catch (Exception)
+                        {
+                            Error.SomethingWrong("cs");
+                        }
                     }
-                    catch (Exception)
+                    else
                     {
-                        Error.SomethingWrong("cs");
+                        Error.BackupNotFound();
                     }
                 }
                 else
                 {
-                    Error.BackupNotFound();
+                    Error.PleaseEnterName();
+                    Console.WriteLine();
                 }
             }
             else
@@ -206,6 +216,8 @@ namespace CludeCoreOS
             string name = Console.ReadLine().Trim();
             if (name != "")
             {
+                if (Directory.Exists(Default_Address + @"Backup\")) { }
+                else { Directory.CreateDirectory(Default_Address + @"Backup\"); }
                 if (File.Exists(Default_Address + @"Backup\"+name+ ".bak"))
                 {
                     Error.FileWithSameName();
@@ -224,109 +236,116 @@ namespace CludeCoreOS
         }
         public static void CS_ShowScriptSecurity()
         {
-            Console.WriteLine();
-            Console.WriteLine("Path: " + CludeCoreOS.Kernel.Address);
-            Console.WriteLine();
-            string[] files = Directory.GetFiles(CludeCoreOS.Kernel.Address);
-            if (files.Length == 0)
+            if (Directory.Exists(Address))
             {
-                Console.WriteLine("No Script File Find In Address: " + Address);
-            }
-            else
-            {
-                string output = "";
-                foreach (var file in files)
+                Console.WriteLine();
+                Console.WriteLine("Path: " + CludeCoreOS.Kernel.Address);
+                Console.WriteLine();
+                string[] files = Directory.GetFiles(CludeCoreOS.Kernel.Address);
+                if (files.Length == 0)
                 {
-                    if (file.EndsWith(".tch") == false && file.EndsWith(".brk") == false) { }
-                    else
+                    Console.WriteLine("No Script File Find In Address: " + Address);
+                }
+                else
+                {
+                    string output = "";
+                    foreach (var file in files)
                     {
-                        if (file.EndsWith(".tch"))
-                        {
-                            output = Torch.Security.Torch_SecurityScan(file,false);
-                        }
-                        if (file.EndsWith(".brk"))
-                        {
-                            output = Break_Language.Security.Break_SecurityScan(file);
-                        }
-                        string[] arg = output.Split('|');
-                        int securityLevel = Convert.ToInt32(arg[0]);
-                        string result_text = " This File Can Be Dangerous Because: Can " + arg[1];
-                        if (securityLevel >= 1)
-                        {
-                            if (securityLevel == 1)
-                            {
-                                switch (ColorCH)
-                                {
-                                    case "yellow":
-                                        Console.ForegroundColor = ConsoleColor.DarkYellow;
-                                        break;
-                                    default:
-                                        Console.ForegroundColor = ConsoleColor.Yellow;
-                                        break;
-                                }
-                            }
-                            if (securityLevel == 2 || securityLevel == 3)
-                            {
-                                switch (ColorCH)
-                                {
-                                    case "red":
-                                        Console.ForegroundColor = ConsoleColor.DarkRed;
-                                        break;
-                                    default:
-                                        Console.ForegroundColor = ConsoleColor.Red;
-                                        break;
-                                }
-                            }
-                            if (securityLevel >= 4)
-                            {
-                                switch (ColorCH)
-                                {
-                                    case "darkred":
-                                        Console.ForegroundColor = ConsoleColor.Red;
-                                        break;
-                                    default:
-                                        Console.ForegroundColor = ConsoleColor.DarkRed;
-                                        break;
-                                }
-                            }
-                            Console.Write(Path.GetFileName(file));
-                            Console.ForegroundColor = ConsoleColor.White;
-                            int index = result_text.Trim().LastIndexOf(",");
-                            result_text = result_text.Remove(index + 1);
-                            result_text += ".";
-                            string space = "";
-                            for (int i = 0; i < 10 - Path.GetFileName(file).Length; i++)
-                            {
-                                space += " ";
-                            }
-                            Console.Write("{0}|{1}", space, result_text);
-                            Console.WriteLine();
-                        }
+                        if (file.EndsWith(".tch") == false && file.EndsWith(".brk") == false) { }
                         else
                         {
-                            switch (ColorCH)
+                            if (file.EndsWith(".tch"))
                             {
-                                case "green":
-                                    Console.ForegroundColor = ConsoleColor.DarkGreen;
-                                    break;
-                                default:
-                                    Console.ForegroundColor = ConsoleColor.Green;
-                                    break;
+                                output = Torch.Security.Torch_SecurityScan(file, false);
                             }
-                            Console.Write(Path.GetFileName(file));
-                            string space = "";
-                            for (int i = 0; i < 10 - Path.GetFileName(file).Length; i++)
+                            if (file.EndsWith(".brk"))
                             {
-                                space += " ";
+                                output = Break_Language.Security.Break_SecurityScan(file);
                             }
-                            Console.ForegroundColor = ConsoleColor.White;
-                            Console.Write("{0}| This File Is Safe.", space);
-                            Console.WriteLine();
+                            string[] arg = output.Split('|');
+                            int securityLevel = Convert.ToInt32(arg[0]);
+                            string result_text = " This File Can Be Dangerous Because: Can " + arg[1];
+                            if (securityLevel >= 1)
+                            {
+                                if (securityLevel == 1)
+                                {
+                                    switch (ColorCH)
+                                    {
+                                        case "yellow":
+                                            Console.ForegroundColor = ConsoleColor.DarkYellow;
+                                            break;
+                                        default:
+                                            Console.ForegroundColor = ConsoleColor.Yellow;
+                                            break;
+                                    }
+                                }
+                                if (securityLevel == 2 || securityLevel == 3)
+                                {
+                                    switch (ColorCH)
+                                    {
+                                        case "red":
+                                            Console.ForegroundColor = ConsoleColor.DarkRed;
+                                            break;
+                                        default:
+                                            Console.ForegroundColor = ConsoleColor.Red;
+                                            break;
+                                    }
+                                }
+                                if (securityLevel >= 4)
+                                {
+                                    switch (ColorCH)
+                                    {
+                                        case "darkred":
+                                            Console.ForegroundColor = ConsoleColor.Red;
+                                            break;
+                                        default:
+                                            Console.ForegroundColor = ConsoleColor.DarkRed;
+                                            break;
+                                    }
+                                }
+                                Console.Write(Path.GetFileName(file));
+                                Console.ForegroundColor = ConsoleColor.White;
+                                int index = result_text.Trim().LastIndexOf(",");
+                                result_text = result_text.Remove(index + 1);
+                                result_text += ".";
+                                string space = "";
+                                for (int i = 0; i < 10 - Path.GetFileName(file).Length; i++)
+                                {
+                                    space += " ";
+                                }
+                                Console.Write("{0}|{1}", space, result_text);
+                                Console.WriteLine();
+                            }
+                            else
+                            {
+                                switch (ColorCH)
+                                {
+                                    case "green":
+                                        Console.ForegroundColor = ConsoleColor.DarkGreen;
+                                        break;
+                                    default:
+                                        Console.ForegroundColor = ConsoleColor.Green;
+                                        break;
+                                }
+                                Console.Write(Path.GetFileName(file));
+                                string space = "";
+                                for (int i = 0; i < 10 - Path.GetFileName(file).Length; i++)
+                                {
+                                    space += " ";
+                                }
+                                Console.ForegroundColor = ConsoleColor.White;
+                                Console.Write("{0}| This File Is Safe.", space);
+                                Console.WriteLine();
+                            }
                         }
                     }
                 }
+                Console.WriteLine();
             }
-            Console.WriteLine();
+            else
+            {
+                Error.AddressNotFound();
+            }
         }
         private static void CS_Switch_HSM(string mode)
         {
@@ -347,126 +366,134 @@ namespace CludeCoreOS
         }             
         public static void CS_LoadRestorePoint()
         {
-            Console.WriteLine();
-            string[] files = Directory.GetFiles(Address);
-            sbyte check = 0;
-            foreach (var item in files)
+            if (Directory.Exists(Address))
             {
-                if (item.Trim().EndsWith(".crp"))
-                {
-                    check++;
-                }
-            }
-            if (check != 0)
-            {
-                Console.WriteLine("Files:");
+                Console.WriteLine();
+                string[] files = Directory.GetFiles(Address);
+                sbyte check = 0;
                 foreach (var item in files)
                 {
                     if (item.Trim().EndsWith(".crp"))
                     {
-                        Console.WriteLine("-" + Path.GetFileName(item));
+                        check++;
                     }
                 }
-                Console.WriteLine();
-                Console.Write("Enter Name: ");
-                string name = Console.ReadLine().Trim();
-                if (name != "")
+                if (check != 0)
                 {
-                    if (File.Exists(Address + name))
+                    Console.WriteLine("Files:");
+                    foreach (var item in files)
                     {
-                        if (name.EndsWith(".crp"))
+                        if (item.Trim().EndsWith(".crp"))
                         {
-                            Random rnd = new Random();
-                            int a = rnd.Next(1000, 999999);
-                            string name_without_crp = name.Replace(".crp", "");
-                            string work_address1 = Address + name_without_crp + a.ToString() + ".zip";
-                            string work_address = Address + name_without_crp + a.ToString() + @"\";
-                            File.Copy(Address + name, work_address1);
-                            ZipFile.ExtractToDirectory(work_address1, work_address);
-                            File.Delete(work_address1);
-                            string[] files_in_work_address = Directory.GetFiles(work_address);
-                            string[] files_name_in_work_address = files_in_work_address.Select(Path.GetFileName).ToArray();
-                            sbyte count = 0;
-                            try
+                            Console.WriteLine("-" + Path.GetFileName(item));
+                        }
+                    }
+                    Console.WriteLine();
+                    Console.Write("Enter Name: ");
+                    string name = Console.ReadLine().Trim();
+                    if (name != "")
+                    {
+                        if (File.Exists(Address + name))
+                        {
+                            if (name.EndsWith(".crp"))
                             {
-                                foreach (var item in Restore_Points_Parts)
+                                Random rnd = new Random();
+                                int a = rnd.Next(1000, 999999);
+                                string name_without_crp = name.Replace(".crp", "");
+                                string work_address1 = Address + name_without_crp + a.ToString() + ".zip";
+                                string work_address = Address + name_without_crp + a.ToString() + @"\";
+                                File.Copy(Address + name, work_address1);
+                                ZipFile.ExtractToDirectory(work_address1, work_address);
+                                File.Delete(work_address1);
+                                string[] files_in_work_address = Directory.GetFiles(work_address);
+                                string[] files_name_in_work_address = files_in_work_address.Select(Path.GetFileName).ToArray();
+                                sbyte count = 0;
+                                try
                                 {
-                                    if (item == files_name_in_work_address[count])
+                                    foreach (var item in Restore_Points_Parts)
                                     {
-                                        count++;
-                                    }
-                                }
-                                if (count == Restore_Points_Parts.Length)
-                                {
-                                    if (CS_RestorePointCompatibilityCheck(work_address) == true)
-                                    {
-                                        try
+                                        if (item == files_name_in_work_address[count])
                                         {
-                                            List<string> reg_in_file = new List<string>();
-                                            reg_in_file.AddRange(File.ReadAllLines(work_address + "reg"));
-                                            if (reg_in_file.Count == Registry_List.Length)
+                                            count++;
+                                        }
+                                    }
+                                    if (count == Restore_Points_Parts.Length)
+                                    {
+                                        if (CS_RestorePointCompatibilityCheck(work_address) == true)
+                                        {
+                                            try
                                             {
-                                                Registry_Create();
-                                                for (int i = 0; i < reg_in_file.Count; i++)
+                                                List<string> reg_in_file = new List<string>();
+                                                reg_in_file.AddRange(File.ReadAllLines(work_address + "reg"));
+                                                if (reg_in_file.Count == Registry_List.Length)
                                                 {
-                                                    Registry_Add(Registry_List[i], reg_in_file[i]);
-                                                }
-                                                File.Delete(breakrc_Address);
-                                                File.Copy(work_address + "breakrc.tch", breakrc_Address);
-                                                File.Delete(Core_Address + "error.txt");
-                                                File.Copy(work_address + "error", Core_Address + "error.txt");
-                                                File.Delete(Core_Address + "history.txt");
-                                                File.Copy(work_address + "saved_history", Core_Address + "history.txt");
-                                                History.Clear();
-                                                List<string> history_in_file = new List<string>();
-                                                history_in_file.AddRange(File.ReadAllLines(work_address + "history"));
-                                                if (history_in_file.Count == 0) { }
-                                                else
-                                                {
-                                                    for (int i = 0; i < history_in_file.Count; i++)
+                                                    Registry_Create();
+                                                    for (int i = 0; i < reg_in_file.Count; i++)
                                                     {
-                                                        History.Add(history_in_file[i]);
+                                                        Registry_Add(Registry_List[i], reg_in_file[i]);
                                                     }
-                                                }
+                                                    File.Delete(breakrc_Address);
+                                                    File.Copy(work_address + "breakrc.tch", breakrc_Address);
+                                                    File.Delete(Core_Address + "error.txt");
+                                                    File.Copy(work_address + "error", Core_Address + "error.txt");
+                                                    File.Delete(Core_Address + "history.txt");
+                                                    File.Copy(work_address + "saved_history", Core_Address + "history.txt");
+                                                    History.Clear();
+                                                    List<string> history_in_file = new List<string>();
+                                                    history_in_file.AddRange(File.ReadAllLines(work_address + "history"));
+                                                    if (history_in_file.Count == 0) { }
+                                                    else
+                                                    {
+                                                        for (int i = 0; i < history_in_file.Count; i++)
+                                                        {
+                                                            History.Add(history_in_file[i]);
+                                                        }
+                                                    }
 
-                                                if (Directory.Exists(Default_Address + @"Backup\")) { }
-                                                else { Directory.CreateDirectory(Default_Address + @"Backup\"); }
-                                                if (File.ReadAllText(work_address + "main.zip") == "no") { }
-                                                else
-                                                {
-                                                    string extract = (work_address + "main.zip").Replace(".zip", "");
-                                                    ZipFile.ExtractToDirectory(work_address + "main.zip", extract);
-                                                    Directory.Move(work_address + @"main\", Default_Address + @"Backup\Home" + a + @"\");
-                                                }
-
-                                                Result = File.ReadAllText(work_address + "result");
-                                                DateTime time = Convert.ToDateTime(File.ReadAllText(work_address + "time"));
-                                                string ver = File.ReadAllText(work_address + "ver");
-                                                if (ver.Length == 2)
-                                                {
-                                                    Console.WriteLine();
-                                                    Console.WriteLine("Your Restore Point Is Loaded.");
-                                                    Console.WriteLine("Restore Point Time: " + time);
-                                                    Console.WriteLine("Restore Point Patch Version: " + ver);
-                                                    Console.WriteLine();
+                                                    if (Directory.Exists(Default_Address + @"Backup\")) { }
+                                                    else { Directory.CreateDirectory(Default_Address + @"Backup\"); }
                                                     if (File.ReadAllText(work_address + "main.zip") == "no") { }
                                                     else
                                                     {
-                                                        ZipFile.CreateFromDirectory(work_address, Default_Address + @"Backup\Home" + a + @"\" + name);
+                                                        string extract = (work_address + "main.zip").Replace(".zip", "");
+                                                        ZipFile.ExtractToDirectory(work_address + "main.zip", extract);
+                                                        Directory.Move(work_address + @"main\", Default_Address + @"Backup\Home" + a + @"\");
                                                     }
-                                                    if (File.ReadAllText(work_address + "main.zip") == "no") { }
+
+                                                    Result = File.ReadAllText(work_address + "result");
+                                                    DateTime time = Convert.ToDateTime(File.ReadAllText(work_address + "time"));
+                                                    string ver = File.ReadAllText(work_address + "ver");
+                                                    if (ver.Length == 2)
+                                                    {
+                                                        Console.WriteLine();
+                                                        Console.WriteLine("Your Restore Point Is Loaded.");
+                                                        Console.WriteLine("Restore Point Time: " + time);
+                                                        Console.WriteLine("Restore Point Patch Version: " + ver);
+                                                        Console.WriteLine();
+                                                        if (File.ReadAllText(work_address + "main.zip") == "no") { }
+                                                        else
+                                                        {
+                                                            ZipFile.CreateFromDirectory(work_address, Default_Address + @"Backup\Home" + a + @"\" + name);
+                                                        }
+                                                        if (File.ReadAllText(work_address + "main.zip") == "no") { }
+                                                        else
+                                                        {
+                                                            Directory.Delete(Home_Address, true);
+                                                            Directory.Move(Default_Address + @"Backup\Home" + a + @"\", Home_Address);
+                                                        }
+                                                        if (Directory.Exists(work_address))
+                                                        {
+                                                            Directory.Delete(work_address, true);
+                                                        }
+
+                                                        Registry_OneTimeLoad();
+                                                        Registry_Load();
+                                                    }
                                                     else
                                                     {
-                                                        Directory.Delete(Home_Address, true);
-                                                        Directory.Move(Default_Address + @"Backup\Home" + a + @"\", Home_Address);
-                                                    }
-                                                    if (Directory.Exists(work_address))
-                                                    {
+                                                        Error.RestorePointBroken();
                                                         Directory.Delete(work_address, true);
                                                     }
-
-                                                    Registry_OneTime_Load();
-                                                    Registry_Load();
                                                 }
                                                 else
                                                 {
@@ -474,47 +501,115 @@ namespace CludeCoreOS
                                                     Directory.Delete(work_address, true);
                                                 }
                                             }
-                                            else
+                                            catch (Exception)
                                             {
                                                 Error.RestorePointBroken();
-                                                Directory.Delete(work_address, true);
+                                                if (Directory.Exists(work_address))
+                                                {
+                                                    Directory.Delete(work_address, true);
+                                                }
                                             }
                                         }
-                                        catch (Exception)
+                                        else
                                         {
-                                            Error.RestorePointBroken();
-                                            if (Directory.Exists(work_address))
-                                            {
-                                                Directory.Delete(work_address, true);
-                                            }
+                                            Error.RestorePointNotCompatible();
+                                            Directory.Delete(work_address, true);
                                         }
                                     }
                                     else
                                     {
-                                        Error.RestorePointNotCompatible();
+                                        Error.RestorePointBroken();
                                         Directory.Delete(work_address, true);
                                     }
                                 }
-                                else
+                                catch (IndexOutOfRangeException)
                                 {
                                     Error.RestorePointBroken();
                                     Directory.Delete(work_address, true);
                                 }
                             }
-                            catch (IndexOutOfRangeException)
+                            else
                             {
-                                Error.RestorePointBroken();
-                                Directory.Delete(work_address, true);
+                                Error.FormatNotSupported();
                             }
                         }
                         else
                         {
-                            Error.FormatNotSupported();
+                            Error.FileNotFound(name);
                         }
                     }
                     else
                     {
-                        Error.FileNotFound(name);
+                        Error.PleaseEnterName();
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("No Restore Point File Find In Address: " + Address);
+                    Console.WriteLine();
+                }
+            }
+            else
+            {
+                Error.AddressNotFound();
+            }
+        }
+        public static void CS_SaveRestorePoint()
+        {
+            if (Directory.Exists(Address))
+            {
+                Console.WriteLine();
+                Random rnd = new Random();
+                int a = rnd.Next(1000, 999999);
+                string address = Default_Address + a.ToString() + @"\";
+                Console.Write("Enter Restore Point Name: ");
+                string name = Console.ReadLine().Trim();
+                if (name != "")
+                {
+                    if (name.EndsWith(".crp")) { name = name.Replace(".crp", ""); }
+                    if (File.Exists(Default_Address + name + ".crp"))
+                    {
+                        Error.FileWithSameName();
+                    }
+                    else
+                    {
+                        Directory.CreateDirectory(address);
+                        File.WriteAllText(address + "reg", "");
+                        foreach (var item in Registry_List)
+                        {
+                            File.AppendAllText(address + "reg", File.ReadAllText(Registry_Address + item) + Environment.NewLine);
+                        }
+                        File.WriteAllText(address + "history", "");
+                        foreach (var item in History)
+                        {
+                            File.AppendAllText(address + "history", item + Environment.NewLine);
+                        }
+                        File.WriteAllText(address + "result", Result);
+                        File.Copy(Core_Address + "error.txt", address + "error");
+                        File.Copy(Core_Address + "history.txt", address + "saved_history");
+                        File.WriteAllText(address + "time", DateTime.Now.ToLongTimeString());
+                        File.WriteAllText(address + "ver", Patch_Version);
+                        File.Copy(breakrc_Address, address + "breakrc.tch");
+                        Console.Write("Make Backup Of Home Address: ");
+                        string backup = Console.ReadLine().Trim().ToLower();
+                        switch (backup)
+                        {
+                            case "on":
+                            case "1":
+                            case "true":
+                            case "t":
+                            case "y":
+                                ZipFile.CreateFromDirectory(Home_Address, address + "main.zip");
+                                break;
+                            default:
+                                File.WriteAllText(address + "main.zip", "no");
+                                break;
+                        }
+
+                        ZipFile.CreateFromDirectory(address, Address + name + ".crp");
+                        Directory.Delete(address, true);
+                        Console.WriteLine("Restore Point Create Successfully.");
+                        Console.WriteLine();
                     }
                 }
                 else
@@ -524,69 +619,7 @@ namespace CludeCoreOS
             }
             else
             {
-                Console.WriteLine("No Restore Point File Find In Address: " + Address);
-                Console.WriteLine();
-            }
-        }
-        public static void CS_SaveRestorePoint()
-        {
-            Console.WriteLine();
-            Random rnd = new Random();
-            int a = rnd.Next(1000, 999999);
-            string address = Default_Address + a.ToString() + @"\";
-            Console.Write("Enter Restore Point Name: ");
-            string name = Console.ReadLine().Trim();
-            if (name != "")
-            {
-                if (name.EndsWith(".crp")) { name = name.Replace(".crp", ""); }
-                if (File.Exists(Default_Address + name + ".crp"))
-                {
-                    Error.FileWithSameName();
-                }
-                else
-                {                    
-                    Directory.CreateDirectory(address);
-                    File.WriteAllText(address + "reg", "");
-                    foreach (var item in Registry_Default_Value_List)
-                    {
-                        File.AppendAllText(address + "reg", item + Environment.NewLine);
-                    }
-                    File.WriteAllText(address + "history", "");
-                    foreach (var item in History)
-                    {
-                        File.AppendAllText(address + "history", item + Environment.NewLine);
-                    }
-                    File.WriteAllText(address + "result", Result);
-                    File.Copy(Core_Address + "error.txt", address + "error");
-                    File.Copy(Core_Address + "history.txt", address + "saved_history");
-                    File.WriteAllText(address + "time", DateTime.Now.ToLongTimeString());
-                    File.WriteAllText(address + "ver", Patch_Version);
-                    File.Copy(breakrc_Address, address + "breakrc.tch");
-                    Console.Write("Make Backup Of Home Address: ");
-                    string backup = Console.ReadLine().Trim().ToLower();
-                    switch (backup)
-                    {
-                        case "on":
-                        case "1":
-                        case "true":
-                        case "t":
-                        case "y":
-                            ZipFile.CreateFromDirectory(Home_Address, address + "main.zip");
-                            break;
-                        default:
-                            File.WriteAllText(address + "main.zip", "no");
-                            break;
-                    }
-
-                    ZipFile.CreateFromDirectory(address, Address + name + ".crp");
-                    Directory.Delete(address , true);
-                    Console.WriteLine("Restore Point Create Successfully.");
-                    Console.WriteLine();
-                }
-            }
-            else
-            {
-                Error.PleaseEnterName();
+                Error.AddressNotFound();
             }
         }                                    
         public static void CS_ShowError()
@@ -667,7 +700,7 @@ namespace CludeCoreOS
             string input = Console.ReadKey().Key.ToString().Trim();
             if (input == ConsoleKey.D1.ToString())
             {
-                Kernel.Registry_All_Default_Tool();
+                Kernel.Registry_AllDefaultTool();
             }
             if (input == ConsoleKey.D2.ToString())
             {
@@ -676,7 +709,7 @@ namespace CludeCoreOS
             }
             if (input == ConsoleKey.D3.ToString())
             {
-                Kernel.Registry_All_Default_Tool();
+                Kernel.Registry_AllDefaultTool();
                 File.Delete(breakrc_Address);
                 File.WriteAllText(breakrc_Address, "");
             }
@@ -692,9 +725,7 @@ namespace CludeCoreOS
             if (File.Exists(breakrc_Address) == false) { Security.Repair(breakrc_Address); }
             if (File.Exists(Core_Address + "error.txt") == false) { Security.Repair(Core_Address + "error.txt"); }
             if (File.Exists(Core_Address + "history.txt") == false) { Security.Repair(Core_Address + "history.txt"); }
-            if (Directory.Exists(Registry_Address) == false) { Security.Repair(Registry_Address); }
             Registry_Create();
-            Registry_Load();
         }
         public static bool CS_IsSpecialResources(string input)
         {
@@ -757,11 +788,11 @@ namespace CludeCoreOS
 
         #endregion
     }
-    public class Error : Kernel
+    public class Error 
     {
         private static void redcolor()
         {
-            switch (ColorCH)
+            switch (Kernel.ColorCH)
             {
                 case "red":
                     Console.ForegroundColor = ConsoleColor.DarkRed;
@@ -773,373 +804,560 @@ namespace CludeCoreOS
         }
         public static void Command_Not_Found(string input)
         {
-            redcolor();
-            Console.WriteLine(" Break: '{0}' Not Found. Please Try 'Help'.", input.Trim());
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" Break: '{0}' Not Found. Please Try 'Help'.", input.Trim());
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void Command_Not_Found_Did_You_Mean(string input)
         {
-            redcolor();
-            Console.WriteLine(" Break: '{0}' Not Found.", input.Trim());
-            Console.WriteLine(" Did You Mean: " + string.Join(", ", Shell.suggestions) + " ?");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" Break: '{0}' Not Found.", input.Trim());
+                Console.WriteLine(" Did You Mean: " + string.Join(", ", Shell.suggestions) + " ?");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
 
         public static void ColorNotFound()
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: Color Not Found!");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Color Not Found!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void PleaseSelectOption()
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: Please Select An Option!");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Please Select An Option!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void PleaseEnterOption()
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: Please Enter An Option!");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Please Enter An Option!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void BadUsage(string command)
         {
-            redcolor();
-            Console.WriteLine(" Break: '{0}' Command Bad Usage!", command.Trim());
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" Break: '{0}' Command Bad Usage!", command.Trim());
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void DirectoryAccess()
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: Cant Access This Directory!");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Cant Access This Directory!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void DirectoryNotFound(string dir)
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: Directory '{0}' Not Found!", dir.Trim());
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Directory '{0}' Not Found!", dir.Trim());
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void FileNotFound(string file)
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: File '{0}' Not Found!", file.Trim());
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: File '{0}' Not Found!", file.Trim());
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void DriveNotFound(string drive)
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: Drive '{0}' Not Found!", drive.Trim());
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Drive '{0}' Not Found!", drive.Trim());
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void FileWithSameName()
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: There Is A File With The Same Name!");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: There Is A File With The Same Name!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void FolderWithSameName()
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: There Is A Folder With The Same Name!");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: There Is A Folder With The Same Name!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         
         public static void CantRemoveDirectory()
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: Cant Remove A Directory!");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Cant Remove A Directory!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void CantEditDirectory()
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: Cant Edit A Directory!");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Cant Edit A Directory!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void CantRemoveFile()
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: Cant Remove A File!");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Cant Remove A File!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void DirectoryIsNotEmpty(string dirname)
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: Cant Remove Directory '{0}' Because Is Not Empty!",dirname);
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Cant Remove Directory '{0}' Because Is Not Empty!", dirname);
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void CantCopyDirectory()
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: Cant Copy A Directory!");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Cant Copy A Directory!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void CantCreateFolder()
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: Cant Create Folder!");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Cant Create Folder!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
             
         public static void EnterNumber()
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: Please Enter Number!");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Please Enter Number!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void EnterDate()
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: Please Enter Date!");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Please Enter Date!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void NumberNotLimited()
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: Number Not Limited!");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Number Not Limited!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void SomethingWrong(string command)
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: Something Wrong In '{0}'!", command);
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Something Wrong In '{0}'!", command);
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void CantFindApp(string appname)
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: Cant Find App '{0}' To Run!", appname);
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Cant Find App '{0}' To Run!", appname);
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void FormatNotSupported()
         {
-            redcolor();
-            Console.WriteLine(" Break: Format Not Supported!");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" Break: Format Not Supported!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
 
         public static void BreakFileError()
         {
-            Console.WriteLine(" Break: Somethings Wrong In This Script!");
+            if (Kernel.error_show_switch == "on")
+            {
+                Console.WriteLine(" Break: Somethings Wrong In This Script!");
+            }
         }
         public static void PingError(string sitename)
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: Cant Ping '{0}' Site!", sitename);
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Cant Ping '{0}' Site!", sitename);
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void VersionNotFound(string command)
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: Version For Command '{0}' Not Found!", command);
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Version For Command '{0}' Not Found!", command);
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void PipeCommandNotFound(string command)
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: Command '{0}' Not Defined In Pipe!", command);
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Command '{0}' Not Defined In Pipe!", command);
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void HelpNotFound(string command)
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: Command '{0}' Not Found.",command);
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Command '{0}' Not Found.", command);
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void CantPipeInPipe()
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: Cant Pipe In Pipe!");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Cant Pipe In Pipe!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void AddressNotFound()
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: Address Not Found!");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Address Not Found!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void CSCantRemoveThisFile()
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: System Files Are Protected And Cannot Be Remove!");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: System Files Are Protected And Cannot Be Remove!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void CSCantRemoveThisDirectory()
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: System Folders Are Protected And Cannot Be Remove!");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: System Folders Are Protected And Cannot Be Remove!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void CSCantRenameThisFile()
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: System Files Are Protected And Cannot Be Rename!");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: System Files Are Protected And Cannot Be Rename!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void CSCantRenameThisDirectory()
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: System Folders Are Protected And Cannot Be Rename!");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: System Folders Are Protected And Cannot Be Rename!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void CSCantMoveThisFile()
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: System Files Are Protected And Cannot Be Move!");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: System Files Are Protected And Cannot Be Move!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void CSCantMoveThisDirectory()
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: System Folders Are Protected And Cannot Be Move!");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: System Folders Are Protected And Cannot Be Move!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
 
         public static void ZipAlreadyExists()
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: Zip Already Exists!");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Zip Already Exists!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void RegistryNotFound()
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: Registry Not Found!");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Registry Not Found!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
 
         public static void FileIsEmpty(string filename)
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: File '{0}' Is Empty!",filename);
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: File '{0}' Is Empty!", filename);
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void ResultIsEmpty()
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: Result Is Empty!");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Result Is Empty!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void ProcessNotFound(string pid)
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: No Process Found With PID {0}!",pid);
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: No Process Found With PID {0}!", pid);
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void FileIsSoBig()
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: File Size Is So Big!");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: File Size Is So Big!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void PleaseEnterName()
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: Please Enter Name!");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Please Enter Name!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
        
       
         public static void RestorePointNotCompatible()
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: Restore Point Is Not Compatible With Patch {0}!",Patch_Version);
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Restore Point Is Not Compatible With Patch {0}!", Kernel.Patch_Version);
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void RestorePointBroken()
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: Restore Point Is Broken!");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Restore Point Is Broken!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void HighSecurityIsOn()
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: This Feature In Not Available Because High Security Mode Is On!");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: This Feature In Not Available Because High Security Mode Is On!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void NotEnoughMemory()
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: Not Enough Memory To Do Process!");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Not Enough Memory To Do Process!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void ResourceDeleted()
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: Resource Is Deleted And Cant Move!");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Resource Is Deleted And Cant Move!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void CantMoveFolderInSameFolder()
         {
-            redcolor();
-            Console.WriteLine(" CludeCore: Cant Move Folder Into Same Folder!");
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Cant Move Folder Into Same Folder!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void BackupNotFound()
         {
-            redcolor();
-            Console.WriteLine(@" CludeCore: Backup Not Found In Address {0}Backup\!",Default_Address);
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(@" CludeCore: Backup Not Found In Address {0}Backup\!", Kernel.Default_Address);
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
         }
         public static void CommandNotSupportedInLoop(string command)
         {
-            redcolor();
-            Console.WriteLine(@" CludeCore: Command {0} Not Supported In Loop!", command.Trim());
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine();
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(@" CludeCore: Command {0} Not Supported In Loop!", command.Trim());
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
+        }
+        public static void RegistryIsBroken()
+        {
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(@" CludeCore: Registry File Is Broken!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
+        }
+        public static void NoExportedFileFound(string address)
+        {           
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(@" CludeCore: No Exported File Found In Address {0}!", address.Trim());
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
+        }
+        public static void ScriptHighSecurityError(string language, string result_text)
+        {           
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.Write(" CludeCore: Cant Load This {0} File When High Security Mode Is On Because This File Is Dangerous: Can {1}",language,result_text);
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+                Console.WriteLine();
+            }
         }
     }
 }

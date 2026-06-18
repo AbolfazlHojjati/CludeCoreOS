@@ -11,20 +11,27 @@ namespace Torch
             else
             {
                 string filename = Replace_Variable_With_Value(value).Trim();
-                if (File.Exists(filename))
+                if (Directory.Exists(filename))
                 {
-                    Error.Show(Error.Message.FileAlreadyExist);
+                    if (File.Exists(filename))
+                    {
+                        Error.Show(Error.Message.FileAlreadyExist);
+                    }
+                    else
+                    {
+                        try
+                        {
+                            File.WriteAllText(filename, "");
+                        }
+                        catch (Exception)
+                        {
+                            Error.Show(Error.Message.SomethingWrong);
+                        }
+                    }
                 }
                 else
                 {
-                    try
-                    {
-                        File.WriteAllText(filename, "");
-                    }
-                    catch (Exception)
-                    {
-                        Error.Show(Error.Message.SomethingWrong);
-                    }
+                    Error.Show(Error.Message.AddressNotFound);
                 }
             }
         }

@@ -122,21 +122,35 @@ namespace Brix
                         }
                         break;
                     case ".s":
-                        File.WriteAllText(Address + filename, "");
-                        for (int i = 1; i <= pointer_cache; i++)
+                        if (Directory.Exists(Kernel.Address))
                         {
-                            File.AppendAllText(Address + filename, text_list[i] + Environment.NewLine);
+                            File.WriteAllText(Address + filename, "");
+                            for (int i = 1; i <= pointer_cache; i++)
+                            {
+                                File.AppendAllText(Address + filename, text_list[i] + Environment.NewLine);
+                            }
+                            Console.WriteLine("Text {0} Saved.", filename.Trim());
                         }
-                        Console.WriteLine("Text {0} Saved.",filename.Trim());
+                        else
+                        {
+                            CludeCoreOS.Error.AddressNotFound();
+                        }
                         break;
                     case ".se":
-                        File.WriteAllText(Address + filename, "");
-                        for (int i = 1; i <= pointer_cache; i++)
+                        if (Directory.Exists(Kernel.Address))
                         {
-                            File.AppendAllText(Address + filename, text_list[i] + Environment.NewLine);
+                            File.WriteAllText(Address + filename, "");
+                            for (int i = 1; i <= pointer_cache; i++)
+                            {
+                                File.AppendAllText(Address + filename, text_list[i] + Environment.NewLine);
+                            }
+                            Console.WriteLine("Text {0} Saved.", filename.Trim());
+                            loop_on = false;
                         }
-                        Console.WriteLine("Text {0} Saved.", filename.Trim());
-                        loop_on = false;
+                        else
+                        {
+                            CludeCoreOS.Error.AddressNotFound();
+                        }
                         break;
                     case ";end":
                         EditorPackage.goto_end_cmd();

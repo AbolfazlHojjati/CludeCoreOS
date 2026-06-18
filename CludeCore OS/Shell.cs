@@ -17,8 +17,8 @@ namespace CludeCoreOS
                 {
                     Before_Shell_Run();
                     string input = Console.ReadLine().TrimStart();
-                    if (input.Trim() == "!!" || input.Trim() == "") { }
-                    else { Shell_Input.Add(input); }                   
+                    if (input.Trim() == "!!" || input.Trim() == "" || input.Trim().StartsWith("#")) { }
+                    else { Shell_Input.Add(input); }
                     Break(input);
                 }
             }
@@ -125,6 +125,10 @@ namespace CludeCoreOS
                 case "tree":
                     Command.tree();
                     break;
+                case "reg.load":
+                case "registry.load":
+                    Kernel.Registry_Load();
+                    break;
 
                 case "ip":
                     if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
@@ -178,7 +182,7 @@ namespace CludeCoreOS
                 case "registry.default":
                 case "reg.default":
                     if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
-                    else { Kernel.Registry_Editor_Default_All(); }
+                    else { Kernel.Registry_EditorDefaultAll(); }
                     break;
 
                 //// bad usage error command
@@ -832,33 +836,33 @@ namespace CludeCoreOS
         private static void Prompt_Creator()
         {
             string prompt = Shell_Prompt;
-            if (Shell_Prompt.Contains("$time"))
+            if (Shell_Prompt.Contains("@time"))
             {
                 string time = DateTime.Now.Hour + ":" + DateTime.Now.Minute + ":" + DateTime.Now.Second;
-                prompt = prompt.Replace("$time", time);
+                prompt = prompt.Replace("@time", time);
             }
-            if (Shell_Prompt.Contains("$date"))
+            if (Shell_Prompt.Contains("@date"))
             {
                 string date = DateTime.Now.ToLongDateString() + "/" + DateTime.Now.Month + "/" + DateTime.Now.Day;
-                prompt = prompt.Replace("$date", date);
+                prompt = prompt.Replace("@date", date);
             }
-            if (Shell_Prompt.Contains("$pwd"))
+            if (Shell_Prompt.Contains("@pwd"))
             {
-                prompt = prompt.Replace("$pwd", Address);
+                prompt = prompt.Replace("@pwd", Address);
             }
-            if (Shell_Prompt.Contains("$drive"))
+            if (Shell_Prompt.Contains("@drive"))
             {
                 string drive = Address.Remove(3);
-                prompt = prompt.Replace("$drive", drive);
+                prompt = prompt.Replace("@drive", drive);
             }
-            if (Shell_Prompt.Contains("$newline"))
+            if (Shell_Prompt.Contains("@newline"))
             {
-                prompt = prompt.Replace("$newline", Environment.NewLine);
+                prompt = prompt.Replace("@newline", Environment.NewLine);
             }
-            if (Shell_Prompt.Contains("$hostname"))
+            if (Shell_Prompt.Contains("@hostname"))
             {
                 var hostname = Dns.GetHostName();
-                prompt = prompt.Replace("$hostname", hostname);
+                prompt = prompt.Replace("@hostname", hostname);
             }
             
             if (Shell_Prompt_Color_Is_Random == true) { Command.prompt_color_random_system(); }
@@ -1035,8 +1039,7 @@ namespace CludeCoreOS
             Console.ForegroundColor = ConsoleColor.White;
         }
         private static void Before_Shell_Run()
-        {
-            Prompt_Creator();
+        {           
             if (Color_Is_Random == true) { Command.color_random_system(); }
             else
             {
@@ -1095,6 +1098,7 @@ namespace CludeCoreOS
 #endregion
                 }
             }
+            Prompt_Creator();            
             Security.RealTime_Scan_Repair();
         }
         

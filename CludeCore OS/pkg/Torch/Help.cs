@@ -253,7 +253,7 @@ namespace Torch
             new HelpEntry // end
             {
                 Name = "end",
-                Group = "core",
+                Group = "Core",
                 Info = "Force To Stop Program",
                 Syntax = "end",
                 Value = "",
@@ -992,8 +992,8 @@ string{address}",
                 Name = "shell",
                 Group = "Core",
                 Info = "Use Break Shell Of CludeCore To Run Command",
-                Syntax = "shell(value)",
-                Value = "object",
+                Syntax = "> value",
+                Value = "object{command}",
                 Return = ""
             },
             new HelpEntry // beep

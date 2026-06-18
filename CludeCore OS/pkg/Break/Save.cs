@@ -188,16 +188,23 @@ namespace Break_Language
                 else
                 {
                     Build();
-                    File.WriteAllText(CludeCoreOS.Kernel.Address + name, "");
-                    int num = save.Count();
-                    for (int i = 0; i < num; i++)
+                    if (Directory.Exists(Address))
                     {
-                        File.AppendAllText(CludeCoreOS.Kernel.Address + name, save[i] + Environment.NewLine);
+                        File.WriteAllText(CludeCoreOS.Kernel.Address + name, "");
+                        int num = save.Count();
+                        for (int i = 0; i < num; i++)
+                        {
+                            File.AppendAllText(CludeCoreOS.Kernel.Address + name, save[i] + Environment.NewLine);
+                        }
+                        SetUp.new_program_set();
+                        input = "";
+                        Console.WriteLine();
+                        CludeCoreOS.Shell.Shell_Loop();
                     }
-                    SetUp.new_program_set();
-                    input = "";
-                    Console.WriteLine();
-                    CludeCoreOS.Shell.Shell_Loop();
+                    else
+                    {
+                        CludeCoreOS.Error.AddressNotFound();
+                    }
                 }
             }
             else

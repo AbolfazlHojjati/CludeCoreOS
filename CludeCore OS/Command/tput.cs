@@ -72,6 +72,7 @@ namespace CludeCoreOS
                     #region code
                     if (arg.Length == 2)
                     {
+                        Registry_Create();
                         switch (arg[1].Trim().ToLower())
                         {
                             case "on":
@@ -127,6 +128,7 @@ namespace CludeCoreOS
                             double size = Convert.ToDouble(arg[1].Trim());
                             if ((int)size >= 1 && (int)size <= 100)
                             {
+                                Registry_Create();
                                 Registry_Add("cursor_size", ((int)size).ToString());
                                 Registry_Load();
                                 Result = ((int)size).ToString();
@@ -168,6 +170,7 @@ namespace CludeCoreOS
                                 {
                                     if ((int)w >= 1 && (int)w <= Console.LargestWindowWidth && (int)h >= 1 && (int)h <= Console.LargestWindowHeight)
                                     {
+                                        Registry_Create();
                                         Registry_Add("screen_w", ((int)w).ToString());
                                         Registry_Add("screen_h", ((int)h).ToString());
                                         Registry_Load();
@@ -195,8 +198,9 @@ namespace CludeCoreOS
                     }
                     else if (arg.Length == 1)
                     {
-                        reg_def_screen_h();
-                        reg_def_screen_w();
+                        Registry_Create();
+                        Registry_SetRegDefault("screen_w");
+                        Registry_SetRegDefault("screen_h");
                         Registry_Load();
                     }
                     else

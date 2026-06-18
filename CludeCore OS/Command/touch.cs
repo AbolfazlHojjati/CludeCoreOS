@@ -8,28 +8,35 @@ namespace CludeCoreOS
         public static void touch(string input)
         {
             History.Add("touch");
-            string[] arg = input.Trim().Split(' ');
-            for (int i = 0; i < arg.Length; i++)
+            if (Directory.Exists(Address))
             {
-                if (arg[i].Trim() != "")
+                string[] arg = input.Trim().Split(' ');
+                for (int i = 0; i < arg.Length; i++)
                 {
-                    if (File.Exists(Address + arg[i].Trim()))
+                    if (arg[i].Trim() != "")
                     {
-                        Error.FileWithSameName();
-                    }
-                    else
-                    {
-                        try
+                        if (File.Exists(Address + arg[i].Trim()))
                         {
-                            File.WriteAllText(Address + arg[i].Trim(), "");
-                            Result = input.Trim();
+                            Error.FileWithSameName();
                         }
-                        catch (Exception)
+                        else
                         {
-                            Error.SomethingWrong("touch");
+                            try
+                            {
+                                File.WriteAllText(Address + arg[i].Trim(), "");
+                                Result = input.Trim();
+                            }
+                            catch (Exception)
+                            {
+                                Error.SomethingWrong("touch");
+                            }
                         }
                     }
                 }
+            }
+            else
+            {
+                Error.AddressNotFound();
             }
         }
     }
