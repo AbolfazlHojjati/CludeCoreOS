@@ -164,6 +164,20 @@ namespace CludeCoreOS
                 int n = text.Trim().ToLower().IndexOf("@green");
                 text = text.ToLower().Trim().Remove(n, n + 7);
             }
+            else if (text.Trim().ToLower().StartsWith("@white "))
+            {
+                switch (ColorCH)
+                {
+                    case "white":
+                        Console.ForegroundColor = ConsoleColor.Gray;
+                        break;
+                    default:
+                        Console.ForegroundColor = ConsoleColor.White;
+                        break;
+                }
+                int n = text.Trim().ToLower().IndexOf("@white");
+                text = text.ToLower().Trim().Remove(n, n + 7);
+            }
             else if (text.Trim().ToLower().StartsWith("@magenta "))
             {
                 switch (ColorCH)
@@ -222,7 +236,7 @@ namespace CludeCoreOS
             }
             else if (text.Trim().ToLower().StartsWith("@random "))
             {
-                Kernel.text_color_random_system();
+                Kernel.echo_color_random_system();
                 int n = text.Trim().ToLower().IndexOf("@random");
                 text = text.ToLower().Trim().Remove(n, n + 8);
             }
@@ -401,10 +415,22 @@ namespace CludeCoreOS
             {
                 text = text.Replace("@screen.max", Console.LargestWindowWidth + "," + Console.LargestWindowHeight);
             }
-            Console.WriteLine(text);
-            Result = text;
+            if (text.Trim() == "") { Result = ""; }
+            else
+            {
+                Console.WriteLine(text);
+                Result = text;
+            }
             Console.ForegroundColor = ConsoleColor.White;
         }
+
+
+
+
+
+
+
+
         public static void echo()
         {
             History.Add("echo");

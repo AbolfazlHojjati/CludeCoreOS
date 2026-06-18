@@ -2,6 +2,7 @@
 using System.IO;
 using System.Linq;
 using System.Collections.Generic;
+using System.Security.Cryptography;
 
 //pkg
 using CludeOS_Alpha;
@@ -941,255 +942,58 @@ namespace CludeCoreOS
         }
         #endregion
         #region Random Colors System
-        public static void prompt_color_random_system()
+        public static string color_random_system()
         {
             Random rnd = new Random();
-            sbyte n = Convert.ToSByte(rnd.Next(14));
-            switch (n)
+            int num = 0;
+            byte[] randombyte = new byte[4];
+            RandomNumberGenerator.Create().GetBytes(randombyte);
+            int randomvalue = BitConverter.ToInt32(randombyte, 0) & int.MaxValue;
+            num = 0 + (randomvalue % (13 + 1 - 0));
+            switch (num)
             {
-                #region colors
                 case 0:
-                    Shell_Prompt_Color = "blue";
-                    switch (ColorCH)
-                    {
-                        case "blue":
-                            Console.ForegroundColor = ConsoleColor.DarkBlue;
-                            break;
-                        default:
-                            Console.ForegroundColor = ConsoleColor.Blue;
-                            break;
-                    }
-                    break;
+                    return "blue";
                 case 1:
-                    Shell_Prompt_Color = "cyan";
-                    switch (ColorCH)
-                    {
-                        case "cyan":
-                            Console.ForegroundColor = ConsoleColor.DarkCyan;
-                            break;
-                        default:
-                            Console.ForegroundColor = ConsoleColor.Cyan;
-                            break;
-                    }
-                    break;
+                    return "cyan";
                 case 2:
-                    Shell_Prompt_Color = "darkblue";
-                    switch (ColorCH)
-                    {
-                        case "darkblue":
-                            Console.ForegroundColor = ConsoleColor.Blue;
-                            break;
-                        default:
-                            Console.ForegroundColor = ConsoleColor.DarkBlue;
-                            break;
-                    }
-                    break;
+                    return "darkblue";
                 case 3:
-                    Shell_Prompt_Color = "darkcyan";
-                    switch (ColorCH)
-                    {
-                        case "darkcyan":
-                            Console.ForegroundColor = ConsoleColor.Cyan;
-                            break;
-                        default:
-                            Console.ForegroundColor = ConsoleColor.DarkCyan;
-                            break;
-                    }
-                    break;
+                    return "darkcyan";
                 case 4:
-                    Shell_Prompt_Color = "darkgray";
-                    switch (ColorCH)
-                    {
-                        case "darkgray":
-                            Console.ForegroundColor = ConsoleColor.Gray;
-                            break;
-                        default:
-                            Console.ForegroundColor = ConsoleColor.DarkGray;
-                            break;
-                    }
-                    break;
+                    return "darkgray";
                 case 5:
-                    Shell_Prompt_Color = "darkgreen";
-                    switch (ColorCH)
-                    {
-                        case "darkgreen":
-                            Console.ForegroundColor = ConsoleColor.Green;
-                            break;
-                        default:
-                            Console.ForegroundColor = ConsoleColor.DarkGreen;
-                            break;
-                    }
-                    break;
+                    return "darkgreen";
                 case 6:
-                    Shell_Prompt_Color = "darkmagenta";
-                    switch (ColorCH)
-                    {
-                        case "darkmagenta":
-                            Console.ForegroundColor = ConsoleColor.Magenta;
-                            break;
-                        default:
-                            Console.ForegroundColor = ConsoleColor.DarkMagenta;
-                            break;
-                    }
-                    break;
+                    return "darkmagenta";
                 case 7:
-                    Shell_Prompt_Color = "darkred";
-                    switch (ColorCH)
-                    {
-                        case "darkred":
-                            Console.ForegroundColor = ConsoleColor.Red;
-                            break;
-                        default:
-                            Console.ForegroundColor = ConsoleColor.DarkRed;
-                            break;
-                    }
-                    break;
+                    return "darkred";
                 case 8:
-                    Shell_Prompt_Color = "darkyellow";
-                    switch (ColorCH)
-                    {
-                        case "darkyellow":
-                            Console.ForegroundColor = ConsoleColor.Yellow;
-                            break;
-                        default:
-                            Console.ForegroundColor = ConsoleColor.DarkYellow;
-                            break;
-                    }
-                    break;
+                    return "darkyellow";
                 case 9:
-                    Shell_Prompt_Color = "gray";
-                    switch (ColorCH)
-                    {
-                        case "gray":
-                            Console.ForegroundColor = ConsoleColor.DarkGray;
-                            break;
-                        default:
-                            Console.ForegroundColor = ConsoleColor.Gray;
-                            break;
-                    }
-                    break;
+                    return "gray";
                 case 10:
-                    Shell_Prompt_Color = "green";
-                    switch (ColorCH)
-                    {
-                        case "green":
-                            Console.ForegroundColor = ConsoleColor.DarkGreen;
-                            break;
-                        default:
-                            Console.ForegroundColor = ConsoleColor.Green;
-                            break;
-                    }
-                    break;
+                    return "green";
                 case 11:
-                    Shell_Prompt_Color = "magenta";
-                    switch (ColorCH)
-                    {
-                        case "magenta":
-                            Console.ForegroundColor = ConsoleColor.DarkMagenta;
-                            break;
-                        default:
-                            Console.ForegroundColor = ConsoleColor.Magenta;
-                            break;
-                    }
-                    break;
+                    return "magenta";
                 case 12:
-                    Shell_Prompt_Color = "red";
-                    switch (ColorCH)
-                    {
-                        case "red":
-                            Console.ForegroundColor = ConsoleColor.DarkRed;
-                            break;
-                        default:
-                            Console.ForegroundColor = ConsoleColor.Red;
-                            break;
-                    }
-                    break;
+                    return "red";
                 case 13:
-                    Shell_Prompt_Color = "yellow";
-                    switch (ColorCH)
-                    {
-                        case "yellow":
-                            Console.ForegroundColor = ConsoleColor.DarkYellow;
-                            break;
-                        default:
-                            Console.ForegroundColor = ConsoleColor.Yellow;
-                            break;
-                    }
-                    break;
-                    #endregion
+                    return "yellow";
+                default:
+                    return "not";
             }
+
         }
-        public static void color_random_system()
+        public static void echo_color_random_system()
         {
             Random rnd = new Random();
-            sbyte n = Convert.ToSByte(rnd.Next(14));
-            switch (n)
-            {
-                #region colors
-                case 0:
-                    ColorCH = "blue";
-                    Console.BackgroundColor = ConsoleColor.Blue;
-                    break;
-                case 1:
-                    ColorCH = "cyan";
-                    Console.BackgroundColor = ConsoleColor.Cyan;
-                    break;
-                case 2:
-                    ColorCH = "darkblue";
-                    Console.BackgroundColor = ConsoleColor.DarkBlue;
-                    break;
-                case 3:
-                    ColorCH = "darkcyan";
-                    Console.BackgroundColor = ConsoleColor.DarkCyan;
-                    break;
-                case 4:
-                    ColorCH = "darkgray";
-                    Console.BackgroundColor = ConsoleColor.DarkGray;
-                    break;
-                case 5:
-                    ColorCH = "darkgreen";
-                    Console.BackgroundColor = ConsoleColor.DarkGreen;
-                    break;
-                case 6:
-                    ColorCH = "darkmagenta";
-                    Console.BackgroundColor = ConsoleColor.DarkMagenta;
-                    break;
-                case 7:
-                    ColorCH = "darkred";
-                    Console.BackgroundColor = ConsoleColor.DarkRed;
-                    break;
-                case 8:
-                    ColorCH = "darkyellow";
-                    Console.BackgroundColor = ConsoleColor.DarkYellow;
-                    break;
-                case 9:
-                    ColorCH = "gray";
-                    Console.BackgroundColor = ConsoleColor.Gray;
-                    break;
-                case 10:
-                    ColorCH = "green";
-                    Console.BackgroundColor = ConsoleColor.Green;
-                    break;
-                case 11:
-                    ColorCH = "magenta";
-                    Console.BackgroundColor = ConsoleColor.Magenta;
-                    break;
-                case 12:
-                    ColorCH = "red";
-                    Console.BackgroundColor = ConsoleColor.Red;
-                    break;
-                case 13:
-                    ColorCH = "yellow";
-                    Console.BackgroundColor = ConsoleColor.Yellow;
-                    break;
-                    #endregion
-            }
-        }
-        public static void text_color_random_system()
-        {
-            Random rnd = new Random();
-            sbyte n = Convert.ToSByte(rnd.Next(14));
-            switch (n)
+            int num = 0;
+            byte[] randombyte = new byte[4];
+            RandomNumberGenerator.Create().GetBytes(randombyte);
+            int randomvalue = BitConverter.ToInt32(randombyte, 0) & int.MaxValue;
+            num = 0 + (randomvalue % (13 + 1 - 0));
+            switch (num)
             {
                 #region colors
                 case 0:

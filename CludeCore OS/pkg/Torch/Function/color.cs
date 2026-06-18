@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Security.Cryptography;
 
 
 namespace Torch
@@ -11,7 +10,7 @@ namespace Torch
         {
             if (color_bg_is_random == true)
             {
-                color_bg_value = color_random();
+                color_bg_value = CludeCoreOS.Kernel.color_random_system();
             }
             switch (color_bg_value.Trim())
             {
@@ -69,7 +68,7 @@ namespace Torch
         {
             if (color_fg_is_random == true)
             {
-                color_fg_value = color_random();
+                color_fg_value = CludeCoreOS.Kernel.color_random_system();
             }
             switch (color_fg_value.Trim())
             {
@@ -234,49 +233,7 @@ namespace Torch
                     break;
             }
         }
-        public static string color_random()
-        {
-            Random rnd = new Random();
-            int num = 0;
-            byte[] randombyte = new byte[4];
-            RandomNumberGenerator.Create().GetBytes(randombyte);
-            int randomvalue = BitConverter.ToInt32(randombyte, 0) & int.MaxValue;
-            num = 0 + (randomvalue % (13 + 1 - 0));
-            switch (num)
-            {
-                case 0:
-                    return "blue";
-                case 1:
-                    return "cyan";
-                case 2:
-                    return "darkblue";
-                case 3:
-                    return "darkcyan";
-                case 4:
-                    return "darkgray";
-                case 5:
-                    return "darkgreen";
-                case 6:
-                    return "darkmagenta";
-                case 7:
-                    return "darkred";
-                case 8:
-                    return "darkyellow";
-                case 9:
-                    return "gray";
-                case 10:
-                    return "green";
-                case 11:
-                    return "magenta";
-                case 12:
-                    return "red";
-                case 13:
-                    return "yellow";
-                default:
-                    return "not";
-            }
-
-        }
+        
 
         public static void color_fg(string color_name)
         {
