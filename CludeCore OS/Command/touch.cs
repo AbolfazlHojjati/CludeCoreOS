@@ -26,9 +26,13 @@ namespace CludeCoreOS
                                 File.WriteAllText(Address + arg[i].Trim(), "");
                                 Result = input.Trim();
                             }
-                            catch (Exception)
+                            catch (IOException)
                             {
-                                Error.SomethingWrong("touch");
+                                Error.EnterFilenameNotDirectory();
+                            }
+                            catch(UnauthorizedAccessException)
+                            {
+                                Error.FolderWithSameName();
                             }
                         }
                     }

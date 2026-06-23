@@ -381,9 +381,8 @@ namespace Torch
                 value = Replace_Variable_With_Value(value);
                 if (value.Trim() != "")
                 {
-                    StringBuilder sb = new StringBuilder();
-                    sb.Append(value[0]);
-                    return sb.ToString();
+                    char first = value[0];
+                    return first.ToString();
                 }
                 else
                 {
@@ -400,9 +399,8 @@ namespace Torch
                 value = Replace_Variable_With_Value(value);
                 if (value.Trim() != "")
                 {
-                    StringBuilder sb = new StringBuilder();
-                    sb.Append(value[value.Length-1]);
-                    return sb.ToString();
+                    char last = value[value.Length - 1];
+                    return last.ToString();
                 }
                 else
                 {

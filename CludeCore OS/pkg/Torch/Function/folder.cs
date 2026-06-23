@@ -1,6 +1,8 @@
 ﻿using System;
 using System.IO;
 
+using CludeCoreOS;
+
 namespace Torch
 {
     public partial class function_class : RunTimeEnvironment
@@ -10,7 +12,7 @@ namespace Torch
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); }
             else
             {
-                string foldername = Replace_Variable_With_Value(value).Trim() + @"\";
+                string foldername = Kernel.Address + Replace_Variable_With_Value(value).Trim() + @"\";
                 if (Directory.Exists(foldername))
                 {
                     Error.Show(Error.Message.FolderAlreadyExist);
@@ -29,7 +31,7 @@ namespace Torch
                 string[] parts = value.Split(',');
                 if (parts.Length == 2)
                 {
-                    string address = Replace_Variable_With_Value(parts[0]).Trim() + @"\";
+                    string address = Kernel.Address + Replace_Variable_With_Value(parts[0]).Trim() + @"\";
                     string key = Replace_Variable_With_Value(parts[1]).Trim();
                     if (Directory.Exists(address))
                     {
@@ -74,7 +76,7 @@ namespace Torch
                 }
                 else if (parts.Length == 1)
                 {
-                    string address = Replace_Variable_With_Value(parts[0]).Trim() + @"\";
+                    string address = Kernel.Address + Replace_Variable_With_Value(parts[0]).Trim() + @"\";
                     if (Directory.Exists(address))
                     {
                         try
@@ -113,45 +115,52 @@ namespace Torch
                 string[] parts = value.Split(',');
                 if (parts.Length == 2)
                 {
-                    string old_address = Replace_Variable_With_Value(parts[0]).Trim() + @"\";
+                    string old_address = Kernel.Address + Replace_Variable_With_Value(parts[0]).Trim() + @"\";
                     string new_address = Replace_Variable_With_Value(parts[1]).Trim() + @"\";
                     if (old_address != "" && new_address != "")
                     {
-                        if (Directory.Exists(old_address))
+                        try
                         {
-                            if (!Directory.Exists(new_address))
+                            if (Directory.Exists(old_address))
                             {
-                                if (!File.Exists(new_address))
+                                if (!Directory.Exists(new_address))
                                 {
-                                    if (Path.IsPathRooted(new_address))
+                                    if (!File.Exists(new_address))
                                     {
-                                        if (CludeCoreOS.Security.CS_IsSpecialResources(old_address) == false)
+                                        if (Path.IsPathRooted(new_address))
                                         {
-                                            Directory.Move(old_address, new_address);
+                                            if (CludeCoreOS.Security.CS_IsSpecialResources(old_address) == false)
+                                            {
+                                                Directory.Move(old_address, new_address);
+                                            }
+                                            else
+                                            {
+                                                Error.Show(Error.Message.CSCantMoveFolder);
+                                            }
                                         }
                                         else
                                         {
-                                            Error.Show(Error.Message.CSCantMoveFolder);
-                                        }                                       
+                                            Error.Show(Error.Message.AddressNotFound);
+                                        }
                                     }
                                     else
                                     {
-                                        Error.Show(Error.Message.AddressNotFound);
+                                        Error.Show(Error.Message.ThereIsFileWithSameName);
                                     }
                                 }
                                 else
                                 {
-                                    Error.Show(Error.Message.ThereIsFileWithSameName);
+                                    Error.Show(Error.Message.ThereIsFolderWithSameName);
                                 }
                             }
                             else
                             {
-                                Error.Show(Error.Message.ThereIsFolderWithSameName);
+                                Error.Show(Error.Message.FolderNotFound);
                             }
                         }
-                        else
+                        catch(IOException)
                         {
-                            Error.Show(Error.Message.FolderNotFound);
+                            Error.Show(Error.Message.ThereIsFileWithSameName);
                         }
                     }
                     else
@@ -170,7 +179,7 @@ namespace Torch
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "false"; }
             else
             {
-                if (Directory.Exists(Replace_Variable_With_Value(value).Trim() + @"\"))
+                if (Directory.Exists(Kernel.Address + Replace_Variable_With_Value(value).Trim() + @"\"))
                 {
                     return "true";
                 }
@@ -185,7 +194,7 @@ namespace Torch
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "0"; }
             else
             {
-                string address = Replace_Variable_With_Value(value).Trim() + @"\";
+                string address = Kernel.Address + Replace_Variable_With_Value(value).Trim() + @"\";
                 if (Directory.Exists(address))
                 {
                     DirectoryInfo info = new DirectoryInfo(address);
@@ -203,7 +212,7 @@ namespace Torch
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
-                string address = Replace_Variable_With_Value(value).Trim() + @"\";
+                string address = Kernel.Address + Replace_Variable_With_Value(value).Trim() + @"\";
                 if (Directory.Exists(address))
                 {
                     DirectoryInfo info = new DirectoryInfo(address);
@@ -221,7 +230,7 @@ namespace Torch
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
-                string address = Replace_Variable_With_Value(value).Trim() + @"\";
+                string address = Kernel.Address + Replace_Variable_With_Value(value).Trim() + @"\";
                 if (Directory.Exists(address))
                 {
                     DirectoryInfo info = new DirectoryInfo(address);
@@ -239,7 +248,7 @@ namespace Torch
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
-                string address = Replace_Variable_With_Value(value).Trim() + @"\";
+                string address = Kernel.Address + Replace_Variable_With_Value(value).Trim() + @"\";
                 if (Directory.Exists(address))
                 {
                     DirectoryInfo info = new DirectoryInfo(address);

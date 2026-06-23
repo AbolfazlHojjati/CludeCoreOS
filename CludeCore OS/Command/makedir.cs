@@ -19,14 +19,21 @@ namespace CludeCoreOS
                     }
                     else
                     {
-                        try
+                        if (File.Exists(Address + arg[i].Trim()))
                         {
-                            Directory.CreateDirectory(Address + arg[i].Trim() + @"\");
-                            Result = input.Trim();
+                            Error.FileWithSameName();
                         }
-                        catch (Exception)
+                        else
                         {
-                            Error.CantCreateFolder();
+                            try
+                            {
+                                Directory.CreateDirectory(Address + arg[i].Trim() + @"\");
+                                Result = input.Trim();
+                            }
+                            catch (Exception)
+                            {
+                                Error.CantCreateFolder();
+                            }
                         }
                     }
                 }

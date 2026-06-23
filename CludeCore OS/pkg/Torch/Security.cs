@@ -11,11 +11,11 @@ namespace Torch
         {
             Dictionary<string, string> rules = new Dictionary<string, string>()
             {
-                {"use", "Using An Other Torch File, " },
-                {"shell", "Use CludeCore Shell And Run Commands, "},
+                {">", "Use CludeCore Shell And Run Commands, "},
                 {"open.app", "Open System App, " },
                 {"open.link", "Open Website Link, " },
                 {"file.addtext","Add Text To File, " },
+                {"file.writetext","Write Text To File, " },
                 {"file.cleartext","Clear Text From File, " },
                 {"file.move","Move A File, " },
                 {"file.remove","Remove A File, " },

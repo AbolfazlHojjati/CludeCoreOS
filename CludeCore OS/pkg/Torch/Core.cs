@@ -24,13 +24,6 @@ namespace Torch
 
         public static void Start(string filename, bool startup)
         {
-            OffSystem = false;
-            Line = "0";
-            MemoryReset();
-            color_fg_value = "not";
-            color_bg_value = "not";
-            color_fg_is_random = false;
-            color_bg_is_random = false;
             string address = "";
             if (startup == true)
             {
@@ -45,7 +38,7 @@ namespace Torch
             if (args.Length == 1)
             {   if (filename.Trim().ToLower() == "new")
                 {
-                    Torch_Init();
+                    Torch_init();
                 }
                 else if (File.Exists(address))
                 {
@@ -60,7 +53,8 @@ namespace Torch
                             int securityLevel = Convert.ToInt32(parts[0]);
                             if (securityLevel == 0)
                             {
-                                RunTimeEnvironment.BeforRun(code.Count, code, false, filename.Trim());
+                                Torch_init();
+                                RunTimeEnvironment.BeforRun(code.Count, code, false, filename.Trim(),address);
                             }
                             else
                             {
@@ -69,12 +63,13 @@ namespace Torch
                                 int index = result_text.Trim().LastIndexOf(",");
                                 result_text = result_text.Remove(index);
                                 result_text += ".";
-                                CludeCoreOS.Error.ScriptHighSecurityError("Torch", result_text);
+                                CludeCoreOS.Error.ScriptHighSecurityError(result_text);
                             }
                         }
                         else
                         {
-                            RunTimeEnvironment.BeforRun(code.Count, code, false, filename.Trim());
+                            Torch_init();
+                            RunTimeEnvironment.BeforRun(code.Count, code, false, filename.Trim(),address);
                         }
                     }
                     else
@@ -180,7 +175,7 @@ namespace Torch
             Line = "0";
             Kernel.Registry_Load();
         }        
-        public static void Torch_Init()
+        public static void Torch_init()
         {
             OffSystem = false;
             Line = "0";
@@ -198,6 +193,10 @@ namespace Torch
                 return true;
             }
             catch(FormatException)
+            {
+                return false;
+            }
+            catch(ArgumentNullException)
             {
                 return false;
             }
@@ -224,9 +223,9 @@ namespace Torch
             {
                 value = value.Replace(@"\n", Environment.NewLine);
             }
-            if (value.Contains("$result"))
+            if (value.Contains(@"\address"))
             {
-                value = value.Replace("$result", CludeCoreOS.Kernel.Result);
+                value = value.Replace(@"\address", Kernel.Address);
             }
             return value;
         }
@@ -258,10 +257,7 @@ namespace Torch
             if (flag == true) { check++; }
             if (check == 0) { return false; } else { return true; }
         }
-        public static void Debug()
-        {
-            Error.Show(Error.Message.FeatureNotAvailable);
-        }
+      
 
     }
 }

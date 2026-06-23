@@ -9,11 +9,11 @@ namespace CludeCoreOS
         public static void grep(string input)
         {
             History.Add("grep");
-            string[] arg = input.Trim().Split(' ');
-            if (arg.Length == 2 && arg[0].Trim() != "")
+            string[] arg = input.Trim().Split(new[] { ' ' },2);
+            if (arg.Length == 2 && arg[0].Trim() != "" && arg[1].Trim() != "")
             {
-                string key = arg[0].Trim();
-                string filename = arg[1].Trim();
+                string key = arg[1].Trim();
+                string filename = arg[0].Trim();
                 if (File.Exists(Address + filename))
                 {
                     Result = key;
@@ -59,11 +59,11 @@ namespace CludeCoreOS
         public static void grep_outbool(string input)
         {
             History.Add("grep");
-            string[] arg = input.Trim().Split(' ');
-            if (arg.Length == 2 && arg[0].Trim() != "")
+            string[] arg = input.Trim().Split(new[] { ' ' },2);
+            if (arg.Length == 2 && arg[0].Trim() != "" && arg[1].Trim() != "")
             {
-                string key = arg[0].Trim();
-                string filename = arg[1].Trim();
+                string key = arg[1].Trim();
+                string filename = arg[0].Trim();
                 if (File.Exists(Address + filename))
                 {
                     string text = File.ReadAllText(Address + filename);
@@ -92,11 +92,11 @@ namespace CludeCoreOS
         public static void grep_outline(string input)
         {
             History.Add("grep");
-            string[] arg = input.Trim().Split(' ');
-            if (arg.Length == 2 && arg[0].Trim() != "")
+            string[] arg = input.Trim().Split(new[] { ' ' },2);
+            if (arg.Length == 2 && arg[0].Trim() != "" && arg[1].Trim() != "")
             {
-                string key = arg[0].Trim();
-                string filename = arg[1].Trim();
+                string key = arg[1].Trim();
+                string filename = arg[0].Trim();
                 if (File.Exists(Address + filename))
                 {
                     Result = key;
@@ -150,11 +150,11 @@ namespace CludeCoreOS
         public static void grep_outcount(string input)
         {
             History.Add("grep");
-            string[] arg = input.Trim().Split(' ');
-            if (arg.Length == 2 && arg[0].Trim() != "")
+            string[] arg = input.Trim().Split(new[] { ' ' },2);
+            if (arg.Length == 2 && arg[0].Trim() != "" && arg[1].Trim() != "")
             {
-                string key = arg[0].Trim();
-                string filename = arg[1].Trim();
+                string key = arg[1].Trim();
+                string filename = arg[0].Trim();
                 if (File.Exists(Address + filename))
                 {
                     string text = File.ReadAllText(Address + filename);

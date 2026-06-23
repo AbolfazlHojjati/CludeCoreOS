@@ -18,7 +18,7 @@ namespace CludeCoreOS
                     {
                         currentArg = currentArg.Replace("@count", i.ToString());
                     }
-                    bool found = special_not_run_commands.Any(cmd => command.Trim().ToLower().StartsWith(cmd));
+                    bool found = loop_not_run_commands.Any(cmd => command.Trim().ToLower().StartsWith(cmd));
                     if (found)
                     {
                         Error.CommandNotSupportedInLoop(command);
@@ -41,7 +41,7 @@ namespace CludeCoreOS
             {
                 for (int i = (int)range1; i <= (int)range2; i = i + (int)jump)
                 {
-                    bool found = special_not_run_commands.Any(cmd => command.Trim().ToLower().StartsWith(cmd));
+                    bool found = loop_not_run_commands.Any(cmd => command.Trim().ToLower().StartsWith(cmd));
                     if (found)
                     {
                         Error.CommandNotSupportedInLoop(command);

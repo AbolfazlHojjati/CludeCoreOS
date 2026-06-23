@@ -39,7 +39,7 @@ namespace CludeCoreOS
                 }
                 foreach (var file in files)
                 {
-                    if (file.EndsWith(".brk") || file.EndsWith(".tch"))
+                    if (file.EndsWith(".tch"))
                     {
                         switch (ColorCH)
                         {
@@ -82,7 +82,7 @@ namespace CludeCoreOS
             {
                 History.Add("ls");
                 string text = "";
-                sbyte size_of_space = 24;
+                int size_of_space = 24;
                 string[] files = Directory.GetFiles(address);
                 string[] folders = Directory.GetDirectories(address);
                 foreach (var folder in folders)
@@ -132,8 +132,8 @@ namespace CludeCoreOS
                     {
                         space2 += " ";
                     }
-                    if (file.EndsWith(".brk") || file.EndsWith(".tch"))
-                    {
+                    if (file.EndsWith(".tch"))
+                    { 
                         switch (ColorCH)
                         {
                             case "darkyellow":

@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Data;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 
@@ -7,15 +6,9 @@ namespace Torch
 {
     public class VariableRunTime : RunTimeEnvironment
     {
-        public static void variable_set_value(string name, string value, bool add, string type)
-        {
-            var match = Regex.Match(value.Trim(), @"^([a-zA-Z]+(?:\.[a-zA-Z]+)*)\((.*)\)$");
-            if (match.Success)
-            {
-                string function = match.Groups[1].Value;
-                string arg = match.Groups[2].Value;
-                var handlers = new Dictionary<string, Func<string, string>> 
-                {
+
+       public static Dictionary<string,Func<string, string>> VariableMethods = new Dictionary<string, Func<string, string>>
+       {
                     { "string.lower", function_class.string_lower },
                     { "string.upper", function_class.string_upper },
                     { "string.trim", function_class.string_trim },
@@ -100,9 +93,18 @@ namespace Torch
                     { "random.stringbuilder", function_class.random_stringbuilder },
                     { "random.take", function_class.random_take },
                     { "random.number", function_class.random_number }
-                };
+       };
+
+
+        public static void variable_set_value(string name, string value, bool add, string type)
+        {
+            var match = Regex.Match(value.Trim(), @"^([a-zA-Z]+(?:\.[a-zA-Z]+)*)\((.*)\)$");
+            if (match.Success)
+            {
+                string function = match.Groups[1].Value;
+                string arg = match.Groups[2].Value;              
                 Func<string, string> handler;
-                if (handlers.TryGetValue(function, out handler))
+                if (VariableMethods.TryGetValue(function, out handler))
                 {
                     value = handler(arg);
                     value = Replace_Variable_With_Value(value);

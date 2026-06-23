@@ -6,6 +6,11 @@ namespace CludeCoreOS
     public partial class Command : Kernel
     {
         public static void count(string input)
+        {          
+            count_engine(input);          
+            Kernel.RunGC();
+        }
+        public static void count_engine(string input)
         {
             History.Add("count");
             StringBuilder sb = new StringBuilder();
@@ -38,7 +43,8 @@ namespace CludeCoreOS
                             sb.Append((int)num1 + Environment.NewLine);
                         }
                         Console.WriteLine(sb);
-                        Result = sb.ToString();
+                        sb.Clear();
+                        sb = null;
                     }
                     else
                     {
@@ -94,7 +100,8 @@ namespace CludeCoreOS
                                     sb.Append((int)num1 + Environment.NewLine);
                                 }
                                 Console.WriteLine(sb);
-                                Result = sb.ToString();
+                                sb.Clear();
+                                sb = null;
                             }
                         }
                         else

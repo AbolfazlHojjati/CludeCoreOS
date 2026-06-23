@@ -51,10 +51,12 @@ namespace Torch
             CSCantRemoveFolder,
             CSCantMoveFile,
             CSCantMoveFolder,
-            FeatureNotAvailableInShell
+            FeatureNotAvailableInShell,
+            EnterFilenameNotFoldername,
+            DebugNotAvailable
         }
         public static void Show(Message message)
-        {
+        {           
             if (RunTimeEnvironment.program_name_ == "shell")
             {
                 switch (CludeCoreOS.Kernel.ColorCH)
@@ -178,6 +180,9 @@ namespace Torch
                 case Message.FeatureNotAvailableInShell:
                     text += "Feature Is Not Available In Shell";
                     break;
+                case Message.DebugNotAvailable:
+                    text += "Debug Is Not Available In Startup";
+                    break;
                 case Message.CantConvertNumToBool:
                     text += "Cant Convert Num To Bool";
                     break;
@@ -220,8 +225,15 @@ namespace Torch
                 case Message.EnterKey:
                     text += "Enter Character Key";
                     break;
+                case Message.EnterFilenameNotFoldername:
+                    text += "Enter Filename Not Foldername";
+                    break;
             }
-            Console.WriteLine(text+".");
+            if (CludeCoreOS.Kernel.error_show_switch == "off") { }
+            else
+            {
+                Console.WriteLine(text + ".");
+            }
             Console.ResetColor();           
             if (RunTimeEnvironment.program_name_ == "shell") { }
             else

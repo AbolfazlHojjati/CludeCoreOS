@@ -59,13 +59,14 @@ namespace CludeCoreOS
                     double height = Convert.ToDouble(arg[0].Trim()) / 100;
                     double weight = Convert.ToDouble(arg[1].Trim());
                     double bmi = weight / (height * height);
+                    bmi = Math.Round(bmi, 1);
                     Console.WriteLine(bmi);
                     Result = bmi.ToString();
-                    if (bmi < 18.5) { Console.WriteLine("Low Weight"); }
-                    if (bmi > 18.5 && bmi < 24.9) { Console.WriteLine("Normal Weight"); }
-                    if (bmi > 25 && bmi < 29.9) { Console.WriteLine("High Weight"); }
-                    if (bmi > 30 && bmi < 34.9) { Console.WriteLine("Fat"); }
-                    if (bmi > 35) { Console.WriteLine("Very Fat"); }
+                    if (bmi <= 18.4 ) { Console.WriteLine("Low Weight"); }
+                    if (bmi >= 18.5 && bmi <= 24.9 ){ Console.WriteLine("Normal Weight"); }
+                    if (bmi >= 25.0 && bmi <= 29.9 ){ Console.WriteLine("High Weight"); }
+                    if (bmi >= 30.0 && bmi <= 34.9 ){ Console.WriteLine("Fat"); }
+                    if (bmi >= 35.0) { Console.WriteLine("Very Fat"); }
                 }
                 else
                 {

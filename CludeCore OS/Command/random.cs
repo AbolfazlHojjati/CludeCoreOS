@@ -34,6 +34,11 @@ namespace CludeCoreOS
                     }
                     Console.WriteLine(sb.ToString());
                     Result = sb.ToString();
+                    sb.Clear();
+                    sb = null;
+                    GC.Collect();
+                    GC.WaitForPendingFinalizers();
+                    GC.Collect();
                 }
                 else
                 {
@@ -75,6 +80,11 @@ namespace CludeCoreOS
                         }
                         Console.WriteLine(sb.ToString());
                         Result = sb.ToString();
+                        sb.Clear();
+                        sb = null;
+                        GC.Collect();
+                        GC.WaitForPendingFinalizers();
+                        GC.Collect();
                     }
                     else
                     {
@@ -143,6 +153,11 @@ namespace CludeCoreOS
                     }
                     Console.WriteLine(sb.ToString());
                     Result = sb.ToString();
+                    sb.Clear();
+                    sb = null;
+                    GC.Collect();
+                    GC.WaitForPendingFinalizers();
+                    GC.Collect();
                 }
                 else
                 {
@@ -178,6 +193,11 @@ namespace CludeCoreOS
                     }
                     Console.WriteLine(sb.ToString());
                     Result = sb.ToString();
+                    sb.Clear();
+                    sb = null;
+                    GC.Collect();
+                    GC.WaitForPendingFinalizers();
+                    GC.Collect();
                 }
                 else
                 {
@@ -213,6 +233,11 @@ namespace CludeCoreOS
                     }
                     Console.WriteLine(sb.ToString());
                     Result = sb.ToString();
+                    sb.Clear();
+                    sb = null;
+                    GC.Collect();
+                    GC.WaitForPendingFinalizers();
+                    GC.Collect();
                 }
                 else
                 {
@@ -248,6 +273,11 @@ namespace CludeCoreOS
                     }
                     Console.WriteLine(sb.ToString());
                     Result = sb.ToString();
+                    sb.Clear();
+                    sb = null;
+                    GC.Collect();
+                    GC.WaitForPendingFinalizers();
+                    GC.Collect();
                 }
                 else
                 {
@@ -283,6 +313,11 @@ namespace CludeCoreOS
                     }
                     Console.WriteLine(sb.ToString());
                     Result = sb.ToString();
+                    sb.Clear();
+                    sb = null;
+                    GC.Collect();
+                    GC.WaitForPendingFinalizers();
+                    GC.Collect();
                 }
                 else
                 {

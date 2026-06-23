@@ -44,7 +44,7 @@ namespace Torch
                     else
                     {
                         int method_start = i;
-                        sbyte check = 0;
+                        int check = 0;
                         for (int j = i; j < max_length; j++)
                         {
                             if (code[j].Trim() == "end.fn")
@@ -80,7 +80,7 @@ namespace Torch
                             {
                                 if (is_get_arg == true)
                                 {
-                                    sbyte ok_args = 0;
+                                    int ok_args = 0;
                                     foreach (var item in args)
                                     {
                                         if (item.StartsWith("$"))
@@ -166,7 +166,7 @@ namespace Torch
                             args = match.Groups[2].Value.Split(',');
                             if (args.Length == method.ArgsCount)
                             {
-                                sbyte check = 0;
+                                int check = 0;
                                 for (int i = 0; i < args.Length; i++)
                                 {
                                     args[i] = Replace_Variable_With_Value(args[i]);
@@ -190,11 +190,11 @@ namespace Torch
                                         MethodRunTime_Stack.Push(method.Name.Trim());
                                         if (RunTimeEnvironment.program_name_ == "shell")
                                         {
-                                            RunTimeEnvironment.Run(codes.Count, codes, true, method.Name.Trim());
+                                            RunTimeEnvironment.Run(codes.Count, codes, true, "shell");
                                         }
                                         else
                                         {
-                                            RunTimeEnvironment.Run(codes.Count, codes, true, "shell");
+                                            RunTimeEnvironment.Run(codes.Count, codes, true, method.Name.Trim());
                                         }
                                     }
                                 }

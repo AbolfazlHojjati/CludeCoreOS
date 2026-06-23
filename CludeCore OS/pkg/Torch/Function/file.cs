@@ -1,6 +1,8 @@
 ﻿using System;
 using System.IO;
 
+using CludeCoreOS;
+
 namespace Torch
 {
     public partial class function_class : RunTimeEnvironment
@@ -10,7 +12,7 @@ namespace Torch
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); }
             else
             {
-                string filename = Replace_Variable_With_Value(value).Trim();
+                string filename =  Kernel.Address + Replace_Variable_With_Value(value).Trim();
 
                 if (File.Exists(filename))
                 {
@@ -22,9 +24,13 @@ namespace Torch
                     {
                         File.WriteAllText(filename, "");
                     }
-                    catch (Exception)
+                    catch (IOException)
                     {
                         Error.Show(Error.Message.AddressNotFound);
+                    }
+                    catch (UnauthorizedAccessException)
+                    {
+                        Error.Show(Error.Message.ThereIsFolderWithSameName);
                     }
                 }
             }
@@ -34,7 +40,7 @@ namespace Torch
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg);  }
             else
             {
-                string filename = Replace_Variable_With_Value(value).Trim();
+                string filename = Kernel.Address + Replace_Variable_With_Value(value).Trim();
                 if (File.Exists(filename))
                 {
                     if (CludeCoreOS.Security.CS_IsSpecialResources(filename) == false)
@@ -57,7 +63,7 @@ namespace Torch
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); }
             else
             {
-                string old_address = Replace_Variable_With_Value(value).Trim();
+                string old_address = Kernel.Address + Replace_Variable_With_Value(value).Trim();
                 if (File.Exists(old_address) && !old_address.EndsWith(@"\"))
                 {
                     FileInfo info = new FileInfo(old_address);
@@ -67,7 +73,7 @@ namespace Torch
                     string[] folders = Directory.GetDirectories(address);
                     int length = folders.Length + files.Length;
                     int num = 0;
-                    for (int i = 1; i < length; i++)
+                    for (int i = 1; i < length+1; i++)
                     {
                         if (File.Exists(address + "(" + i + ")" + name)) { }
                         else
@@ -100,7 +106,7 @@ namespace Torch
                 string[] parts = value.Split(',');
                 if (parts.Length == 2)
                 {
-                    string old_address = Replace_Variable_With_Value(parts[0]).Trim();
+                    string old_address = Kernel.Address + Replace_Variable_With_Value(parts[0]).Trim();
                     string new_address = Replace_Variable_With_Value(parts[1]).Trim();
                     if (old_address != "" && new_address != "")
                     {
@@ -158,7 +164,7 @@ namespace Torch
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "false"; }
             else
             {
-                if (File.Exists(Replace_Variable_With_Value(value).Trim()))
+                if (File.Exists(Kernel.Address + Replace_Variable_With_Value(value).Trim()))
                 {
                     return "true";
                 }
@@ -173,7 +179,7 @@ namespace Torch
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "0"; }
             else
             {
-                string address = Replace_Variable_With_Value(value).Trim();
+                string address = Kernel.Address + Replace_Variable_With_Value(value).Trim();
                 if (File.Exists(address))
                 {
                     FileInfo info = new FileInfo(address);
@@ -191,7 +197,7 @@ namespace Torch
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "0"; }
             else
             {
-                string address = Replace_Variable_With_Value(value).Trim();
+                string address = Kernel.Address + Replace_Variable_With_Value(value).Trim();
                 if (File.Exists(address))
                 {
                     FileInfo info = new FileInfo(address);
@@ -209,7 +215,7 @@ namespace Torch
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
-                string address = Replace_Variable_With_Value(value).Trim();
+                string address = Kernel.Address + Replace_Variable_With_Value(value).Trim();
                 if (File.Exists(address))
                 {
                     FileInfo info = new FileInfo(address);
@@ -228,7 +234,7 @@ namespace Torch
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "."; }
             else
             {
-                string address = Replace_Variable_With_Value(value).Trim();
+                string address = Kernel.Address + Replace_Variable_With_Value(value).Trim();
                 if (File.Exists(address))
                 {
                     FileInfo info = new FileInfo(address);
@@ -246,7 +252,7 @@ namespace Torch
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
-                string address = Replace_Variable_With_Value(value).Trim();
+                string address = Kernel.Address + Replace_Variable_With_Value(value).Trim();
                 if (File.Exists(address))
                 {
                     FileInfo info = new FileInfo(address);
@@ -264,7 +270,7 @@ namespace Torch
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
-                string address = Replace_Variable_With_Value(value).Trim();
+                string address = Kernel.Address + Replace_Variable_With_Value(value).Trim();
                 if (File.Exists(address))
                 {
                     return File.ReadAllText(address);
@@ -287,7 +293,7 @@ namespace Torch
                     try
                     {
                         double line = Convert.ToDouble(Replace_Variable_With_Value(parts[0]));
-                        string address = Replace_Variable_With_Value(parts[1]).Trim();
+                        string address = Kernel.Address + Replace_Variable_With_Value(parts[1]).Trim();
                         if (line.ToString().Trim() != "" && address != "")
                         {
                             if (File.Exists(address))
@@ -337,7 +343,7 @@ namespace Torch
                 string[] arg = value.Trim().Split(',');
                 if (arg.Length == 2)
                 {
-                    string address = Replace_Variable_With_Value(arg[0].Trim());
+                    string address = Kernel.Address + Replace_Variable_With_Value(arg[0].Trim());
                     arg[1] = Replace_Variable_With_Value(arg[1].Trim());
                     if (!Is_Value_Empty(address) && !Is_Value_Empty(arg[1]))
                     {
@@ -369,7 +375,7 @@ namespace Torch
                 string[] arg = value.Trim().Split(',');
                 if (arg.Length == 2)
                 {
-                    string address = Replace_Variable_With_Value(arg[0].Trim());
+                    string address = Kernel.Address + Replace_Variable_With_Value(arg[0].Trim());
                     arg[1] = Replace_Variable_With_Value(arg[1].Trim());
                     if (!Is_Value_Empty(address) && !Is_Value_Empty(arg[1]))
                     {
@@ -399,7 +405,7 @@ namespace Torch
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); }
             else
             {
-                value = Replace_Variable_With_Value(value.Trim());
+                value = Kernel.Address + Replace_Variable_With_Value(value.Trim());
                 if (!Is_Value_Empty(value))
                 {
                     if (File.Exists(value))

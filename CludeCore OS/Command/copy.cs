@@ -17,7 +17,7 @@ namespace CludeCoreOS
                     string[] folders = Directory.GetDirectories(Address);
                     int length = folders.Length + files.Length;
                     int num = 0;
-                    for (int i = 1; i < length; i++)
+                    for (int i = 1; i < length+1; i++)
                     {
                         if (File.Exists(Address + "(" + i + ")" + arg[j].Trim())) { }
                         else

@@ -24,6 +24,9 @@ namespace Torch
                             sb.Append(CludeCoreOS.Kernel.char_word[num]);
                         }
                         return sb.ToString();
+                        sb.Clear();
+                        sb = null;
+                        CludeCoreOS.Kernel.RunGC();
                     }
                     else
                     {
@@ -85,7 +88,7 @@ namespace Torch
             if (Is_Value_Empty(input)) { Error.Show(Error.Message.WSLMethodNeedArg); return input; }
             else
             {
-                sbyte check = 0;
+                int check = 0;
                 input = Replace_Variable_With_Value(input);
                 string[] parts = input.Trim().Split(',');
                 foreach (var item in parts)

@@ -10,7 +10,7 @@ namespace CludeCoreOS
             History.Add("filetext");
             if (Directory.Exists(Address))
             {
-                string[] arg = input.Trim().Split(' ');
+                string[] arg = input.Trim().Split(new[] { ' ' },2);
                 if (arg.Length == 2)
                 {
                     if (File.Exists(Address + arg[0].Trim()))
@@ -24,9 +24,13 @@ namespace CludeCoreOS
                             File.WriteAllText(Address + arg[0].Trim().Trim(), "");
                             File.AppendAllText(Address + arg[0].Trim(), arg[1]);
                         }
-                        catch (Exception)
+                        catch (IOException)
                         {
-                            Error.SomethingWrong("filetext");
+                            Error.EnterFilenameNotDirectory();
+                        }
+                        catch (UnauthorizedAccessException)
+                        {
+                            Error.CantEditDirectory();
                         }
                     }
                 }
@@ -45,11 +49,21 @@ namespace CludeCoreOS
             History.Add("filetext");
             if (Directory.Exists(Address))
             {
-                string[] arg = input.Trim().Split(' ');
+                string[] arg = input.Trim().Split(new[] { ' ' },2);
                 if (arg.Length == 2)
                 {
-
-                    File.WriteAllText(Address + arg[0].Trim(), arg[1]);
+                    try
+                    {
+                        File.WriteAllText(Address + arg[0].Trim(), arg[1]);
+                    }
+                    catch (IOException)
+                    {
+                        Error.EnterFilenameNotDirectory();
+                    }
+                    catch (UnauthorizedAccessException)
+                    {
+                        Error.CantEditDirectory();
+                    }
                 }
                 else
                 {
@@ -68,7 +82,18 @@ namespace CludeCoreOS
             {
                 if (File.Exists(Address + filename.Trim()))
                 {
-                    File.WriteAllText(Address + filename.Trim(), "");
+                    try
+                    {
+                        File.WriteAllText(Address + filename.Trim(), "");
+                    }
+                    catch (IOException)
+                    {
+                        Error.EnterFilenameNotDirectory();
+                    }
+                    catch (UnauthorizedAccessException)
+                    {
+                        Error.CantEditDirectory();
+                    }
                 }
                 else
                 {

@@ -122,34 +122,48 @@ namespace Brix
                         }
                         break;
                     case ".s":
-                        if (Directory.Exists(Kernel.Address))
-                        {
-                            File.WriteAllText(Address + filename, "");
-                            for (int i = 1; i <= pointer_cache; i++)
+                        try {
+                            if (Directory.Exists(Kernel.Address))
                             {
-                                File.AppendAllText(Address + filename, text_list[i] + Environment.NewLine);
+                                File.WriteAllText(Address + filename, "");
+                                for (int i = 1; i <= pointer_cache; i++)
+                                {
+                                    File.AppendAllText(Address + filename, text_list[i] + Environment.NewLine);
+                                }
+                                Console.WriteLine("Text {0} Saved.", filename.Trim());
                             }
-                            Console.WriteLine("Text {0} Saved.", filename.Trim());
+                            else
+                            {
+                                CludeCoreOS.Error.AddressNotFound();
+                            }
                         }
-                        else
+                        catch(IOException)
                         {
-                            CludeCoreOS.Error.AddressNotFound();
+                            CludeCoreOS.Error.EnterFilenameNotDirectory();
                         }
                         break;
                     case ".se":
-                        if (Directory.Exists(Kernel.Address))
+                        try
                         {
-                            File.WriteAllText(Address + filename, "");
-                            for (int i = 1; i <= pointer_cache; i++)
+                            if (Directory.Exists(Kernel.Address))
                             {
-                                File.AppendAllText(Address + filename, text_list[i] + Environment.NewLine);
+                                File.WriteAllText(Address + filename, "");
+                                for (int i = 1; i <= pointer_cache; i++)
+                                {
+                                    File.AppendAllText(Address + filename, text_list[i] + Environment.NewLine);
+                                }
+                                Console.WriteLine("Text {0} Saved.", filename.Trim());
+                                loop_on = false;
                             }
-                            Console.WriteLine("Text {0} Saved.", filename.Trim());
-                            loop_on = false;
+                            else
+                            {
+                                CludeCoreOS.Error.AddressNotFound();
+                            }
                         }
-                        else
+                        catch (IOException)
                         {
-                            CludeCoreOS.Error.AddressNotFound();
+                            CludeCoreOS.Error.EnterFilenameNotDirectory();
+                            loop_on = false;
                         }
                         break;
                     case ";end":

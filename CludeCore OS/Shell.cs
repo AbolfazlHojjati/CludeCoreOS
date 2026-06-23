@@ -1,13 +1,15 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Net;
+using System.Text.RegularExpressions;
 
 namespace CludeCoreOS
 {
     public class Shell : Kernel
     {
-        private static sbyte check = 0;
+        private static int check = 0;
         public static List<string> suggestions = new List<string>();
+        public static List<string> buffer = new List<string>();
 
         public static void Shell_Loop()
         {
@@ -16,7 +18,7 @@ namespace CludeCoreOS
                 if (isDownloading == false)
                 {
                     Before_Shell_Run();
-                    string input = Console.ReadLine().TrimStart();
+                    string input = (Console.ReadLine() ?? "").TrimStart();
                     if (input.Trim() == "!!" || input.Trim() == "" || input.Trim().StartsWith("#")) { }
                     else { Shell_Input.Add(input); }
                     Break(input);
@@ -82,7 +84,6 @@ namespace CludeCoreOS
                     Command.cd();
                     break;
                 case "":
-                case ";":
                 case "break":
                     break;
                 case "!!":
@@ -100,9 +101,6 @@ namespace CludeCoreOS
                 case "tag":
                     Command.tag_default();
                     break;
-                case "snap":
-                    Break_Language.Plugins.Break_Language_Edit();
-                    break;
                 case "cboot":
                     Kernel.cboot("CludeCoreOS");
                     break;
@@ -116,9 +114,6 @@ namespace CludeCoreOS
                 case "brix.help":
                     Brix.EditorPackage.help();
                     break;
-                case "snap.help.command":
-                    Break_Language.Help.snap_command_help();
-                    break;
                 case "prompt.default":
                     Command.prompt_default();
                     break;
@@ -128,6 +123,15 @@ namespace CludeCoreOS
                 case "reg.load":
                 case "registry.load":
                     Kernel.Registry_Load();
+                    break;
+                case "mem":
+                    Command.mem();
+                    break;
+                case "notepad":
+                    Command.notepad();
+                    break;
+                case "gc":
+                    Kernel.RunGC();
                     break;
 
                 case "ip":
@@ -231,7 +235,6 @@ namespace CludeCoreOS
                 case "sleep":
                 case "run":
                 case "web":
-                case "notepad":
                 case "ping":
                 case "pipe":
                 case "brix":
@@ -265,12 +268,6 @@ namespace CludeCoreOS
                     }
                     else
                     {
-                        if (input.ToLower().StartsWith("break ") == true) // break
-                        {
-                            string arg = input.Substring(6);
-                            Break_Language.Plugins.Break_Language_Load(arg);
-                            check++;
-                        }
                         if (input.ToLower().StartsWith("torch ") == true) // torch
                         {
                             string arg = input.Substring(6);
@@ -675,12 +672,6 @@ namespace CludeCoreOS
                             Command.cal(arg);
                             check++;
                         }
-                        if (input.ToLower().StartsWith("snap ") == true) // snap
-                        {
-                            string arg = input.Substring(5);
-                            Break_Language.Plugins.Snap(arg);
-                            check++;
-                        }
                         if (input.ToLower().StartsWith("grep ") == true) // grep
                         {
                             string arg = input.Substring(5);
@@ -827,24 +818,47 @@ namespace CludeCoreOS
                                 }
                                 else
                                 {
-                                    List<string> code = new List<string>();
-                                    code.Add(input);
-                                    if (input.Trim().StartsWith("fn"))
+                                    buffer.Clear();                                   
+                                    if (input.Trim().ToLower() == "buffer")
                                     {
-                                        List<string> buffer = new List<string>();
-                                        buffer.Add(input.Trim());
+                                        #region buffer system
                                         string tInput = "";
-                                        while (tInput != "end.fn")
+                                        while (tInput.ToLower() != ".exit;")
                                         {
                                             tInput = Console.ReadLine().Trim();
-                                            buffer.Add(tInput);
+                                            if (tInput.ToLower() == ".run;")
+                                            {
+                                                Torch.RunTimeEnvironment.BeforRun(buffer.Count, buffer, false, "shell","");
+                                                break;
+                                            }
+                                            else if (tInput.ToLower() == ".clear;")
+                                            {
+                                                buffer.Clear();
+                                            }
+                                            else if (tInput.ToLower() == ".exit;")
+                                            {
+                                                break;
+                                            }
+                                            else if (tInput.ToLower() == ".list;")
+                                            {
+                                                for (int i = 1; i <= buffer.Count; i++)
+                                                {
+                                                    Console.WriteLine(i + ": " + buffer[i-1]);
+                                                }
+                                            }
+                                            else
+                                            {
+                                                buffer.Add(tInput);
+                                            }
                                         }
-                                        Torch.RunTimeEnvironment.BeforRun(buffer.Count,buffer,false,"shell");
+                                        #endregion
                                         suggestions.Clear();
                                     }
+                                    else if (input.Trim().StartsWith("fn")) { Error.Command_Not_Found(input.Trim()); }
                                     else
                                     {
-                                        Torch.RunTimeEnvironment.Run(1, code, false, "shell");
+                                        buffer.Add(input);
+                                        Torch.RunTimeEnvironment.Run(1, buffer, false, "shell");
                                         suggestions.Clear();
                                     }
                                 }
@@ -861,12 +875,12 @@ namespace CludeCoreOS
             string prompt = Shell_Prompt;
             if (Shell_Prompt.Contains("@time"))
             {
-                string time = DateTime.Now.Hour + ":" + DateTime.Now.Minute + ":" + DateTime.Now.Second;
+                string time = DateTime.Now.ToString("HH:mm:ss");
                 prompt = prompt.Replace("@time", time);
             }
             if (Shell_Prompt.Contains("@date"))
             {
-                string date = DateTime.Now.ToLongDateString() + "/" + DateTime.Now.Month + "/" + DateTime.Now.Day;
+                string date = DateTime.Now.Year.ToString() + "/"+ DateTime.Now.Month.ToString() +"/"+ DateTime.Now.Day.ToString();
                 prompt = prompt.Replace("@date", date);
             }
             if (Shell_Prompt.Contains("@pwd"))
@@ -1041,6 +1055,9 @@ namespace CludeCoreOS
                 case "white":
                     switch (ColorCH)
                     {
+                        case "yellow":
+                            Console.ForegroundColor = ConsoleColor.DarkYellow;
+                            break;
                         case "white":
                             Console.ForegroundColor = ConsoleColor.Gray;
                             break;
@@ -1055,6 +1072,9 @@ namespace CludeCoreOS
                         case "yellow":
                             Console.ForegroundColor = ConsoleColor.DarkYellow;
                             break;
+                        case "white":
+                            Console.ForegroundColor = ConsoleColor.Gray;
+                            break;
                         default:
                             Console.ForegroundColor = ConsoleColor.Yellow;
                             break;
@@ -1066,6 +1086,7 @@ namespace CludeCoreOS
                     break;
                     #endregion
             }
+ 
             Console.Write(prompt);
             Console.ForegroundColor = ConsoleColor.White;
         }
@@ -1133,6 +1154,9 @@ namespace CludeCoreOS
             Security.RealTime_Scan_Repair();
             switch (ColorCH)
             {
+                case "yellow":
+                    Console.ForegroundColor = ConsoleColor.DarkYellow;
+                    break;
                 case "white":
                     Console.ForegroundColor = ConsoleColor.Gray;
                     break;

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 using System.IO;
 
 namespace CludeCoreOS
@@ -8,7 +9,7 @@ namespace CludeCoreOS
         public static void time()
         {
             History.Add("time");
-            string time = DateTime.Now.Hour + ":" + DateTime.Now.Minute + ":" + DateTime.Now.Second;
+            string time = DateTime.Now.ToString("HH:mm:ss");
             Console.WriteLine(time);
             Result = time;
         }
@@ -52,15 +53,13 @@ namespace CludeCoreOS
                     case ";":
                         if (File.Exists(Address + arg[1].Trim()))
                         {
-                            DateTime time1 = DateTime.Now;
+                            Stopwatch sw = Stopwatch.StartNew();
                             Torch.Core.Start(arg[1].Trim(), false);
-                            DateTime time2 = DateTime.Now;
-                            TimeSpan dif = time2 - time1;
-                            double time = dif.TotalSeconds;
+                            sw.Stop();
                             Console.WriteLine();
                             Console.ForegroundColor = ConsoleColor.White;
-                            Console.WriteLine($"time: {time:F3}s");
-                            Result = $"{time:F3}";
+                            Console.WriteLine("time: "+(sw.ElapsedMilliseconds/1000.0)+"s");
+                            Result = (sw.ElapsedMilliseconds / 1000.0).ToString();                           
                         }
                         else
                         {

@@ -12,6 +12,12 @@ namespace CludeCoreOS
             switch(command.Trim().ToLower())
             {
                 #region command
+                case "gc":
+                    help_gc();
+                    break;
+                case "mem":
+                    help_mem();
+                    break;
                 case "tree":
                     help_tree();
                     break;
@@ -68,10 +74,7 @@ namespace CludeCoreOS
                     break;
                 case "renamedir":
                     help_renamedir();
-                    break;
-                case "snap":
-                    help_snap();
-                    break;
+                    break;               
                 case "tput":
                     help_tput();
                     break; 
@@ -83,10 +86,7 @@ namespace CludeCoreOS
                     break;
                 case "help":
                     help_help();
-                    break;
-                case "break":
-                    help_break();
-                    break;                
+                    break;                       
                 case "exit":
                     help_exit();
                     break;
@@ -277,7 +277,6 @@ namespace CludeCoreOS
             History.Add("help");
             Result = "help";
             Console.WriteLine(@"beep        Make A Sound
-break       Run Break Language Project
 brix        Create New File For Edit
 cal         Show Today Calender
 cboot       Boot To Clude OS
@@ -295,6 +294,7 @@ echo        Type Your Text & Echo Var
 exit        Exit CludeCore OS
 figlet      Show Large Characters Made Up Of Ordinary Screen Characters
 filetext    Edit File Text Content
+gc          Trigger Garbage Collector And Free Memory
 grep        Look For Text In File & Show The Matches
 hello       Say Hello World!
 help        Show Information About Command
@@ -307,6 +307,7 @@ loop        Loop From Range
 ls          List Address Contents
 makedir     Create Folder In Address
 math        Powerful Calculator
+mem         Show System Memory Usage
 move        Move A File
 notepad     Basic Text Editor
 nslookup    Resolve HostName And IP Addresse To Each Others
@@ -328,7 +329,6 @@ run         Run System Apps
 sleep       Sleep System By Second
 space       Print Empty Line
 spell       Spelling Text & Show Text Length
-snap        Project Manager For Break Language
 tag         Change CludeCore Windows Tag
 time        Show System Time
 timer       Timer By Second
@@ -355,6 +355,34 @@ zip         Zip A Folder Or File");
 
 
 
+
+        public static void help_gc()
+        {
+
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: gc                                   *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: gc                                  *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Trigger Garbage Collector And Free   *");
+            Console.WriteLine("*       Memory                               *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_gc);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_mem()
+        {
+
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: mem                                  *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: mem                                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Show System Memory Usage             *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_mem);
+            Console.WriteLine("**********************************************");
+        }
         public static void help_tree()
         {
             Console.WriteLine("**********************************************");
@@ -375,9 +403,9 @@ zip         Zip A Folder Or File");
             Console.WriteLine("*                                            *");
             Console.WriteLine("* Usage1: filetext.add <filename> <text>     *");
             Console.WriteLine("*                                            *");
-            Console.WriteLine("* Usage1: filetext.write <filename> <text>   *");
+            Console.WriteLine("* Usage2: filetext.write <filename> <text>   *");
             Console.WriteLine("*                                            *");
-            Console.WriteLine("* Usage1: filetext.clear <filename>          *");
+            Console.WriteLine("* Usage3: filetext.clear <filename>          *");
             Console.WriteLine("*                                            *");
             Console.WriteLine("* Work: Edit File Text Content               *");          
             Console.WriteLine("*                                            *");
@@ -553,7 +581,7 @@ zip         Zip A Folder Or File");
             Console.WriteLine("**********************************************");
             Console.WriteLine("* Name: grep                                 *");
             Console.WriteLine("*                                            *");
-            Console.WriteLine("* Usage: grep <keyword> <filename>           *");
+            Console.WriteLine("* Usage: grep <filename> <key>               *");
             Console.WriteLine("*                                            *");
             Console.WriteLine("* Work: Look For Text In File & Show The     *");
             Console.WriteLine("*       Matches                              *");
@@ -989,7 +1017,9 @@ zip         Zip A Folder Or File");
             Console.WriteLine("**********************************************");
             Console.WriteLine("* Name: notepad                              *");
             Console.WriteLine("*                                            *");
-            Console.WriteLine("* Usage: notepad <filename>                  *");
+            Console.WriteLine("* Usage1: notepad                            *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage2: notepad <filename>                 *");
             Console.WriteLine("*                                            *");
             Console.WriteLine("* Work: Basic Text Editor                    *");
             Console.WriteLine("*                                            *");
@@ -1374,61 +1404,7 @@ zip         Zip A Folder Or File");
             Console.WriteLine("* Version: {0}                               *", ver_brix);
             Console.WriteLine("**********************************************");
         }
-        public static void help_snap()
-        {
-           
-            Console.WriteLine("**********************************************");
-            Console.WriteLine("* Name: snap                                 *");
-            Console.WriteLine("*                                            *");
-            Console.WriteLine("* Usage1: snap                               *");
-            Console.WriteLine("*                                            *");
-            Console.WriteLine("* Usage2: snap <command>                     *");
-            Console.WriteLine("*                                            *");
-            Console.WriteLine("* Command: .load|.save|.new|.exit|.help      *");
-            Console.WriteLine("*          .version|.time|.value.bool        *");
-            Console.WriteLine("*          .value.string|.value.number       *");
-            Console.WriteLine("*          .where|.change.random.range       *");
-            Console.WriteLine("*          .change.line.char                 *");
-            Console.WriteLine("*          .change.draw.char                 *");
-            Console.WriteLine("*          .change.line.char.default         *");
-            Console.WriteLine("*          .change.draw.char.default         *");
-            Console.WriteLine("*          .change.random.range.default      *");
-            Console.WriteLine("*                                            *");
-            Console.WriteLine("* Option: .help.command                      *");
-            Console.WriteLine("*                                            *");
-            Console.WriteLine("* Work: Project Manager For Break Language   *");
-            Console.WriteLine("*                                            *");
-            string space = "";
-            for (int i = 1; i <= 34 - Break_Version.Length; i++)
-            {
-                space += " ";
-            }
-            Console.WriteLine("* Version: {0}{1}*", Break_Version, space);
-            Console.WriteLine("**********************************************");
-        }
-        public static void help_break()
-        {
-           
-            Console.WriteLine("**********************************************");
-            Console.WriteLine("* Name: break                                *");
-            Console.WriteLine("*                                            *");
-            Console.WriteLine("* Usage1: break <filename>                   *");
-            Console.WriteLine("*                                            *");
-            Console.WriteLine("* Usage2: ;<filename>                        *");
-            Console.WriteLine("*                                            *");
-            Console.WriteLine("* Info: Break Is A Shell And Programing      *");
-            Console.WriteLine("*       Language On CludeCore                *");
-            Console.WriteLine("*                                            *");
-            Console.WriteLine("* Work: Run Break Language Project           *");
-            Console.WriteLine("*                                            *");
-            string space = "";
-            for (int i = 1; i <= 34 - Break_Version.Length; i++)
-            {
-                space += " ";
-            }
-            Console.WriteLine("* Version: {0}{1}*", Break_Version,space);
-            Console.WriteLine("**********************************************");
-        }
+       
 
         public static void help_torch()
         {
@@ -1450,11 +1426,18 @@ zip         Zip A Folder Or File");
             Console.WriteLine("*                                            *");
             Console.WriteLine("* Usage7: torch help bygroup                 *");
             Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage8: torch new                          *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage9: buffer                             *");
+            Console.WriteLine("*                                            *");
             Console.WriteLine("* Info: Torch Is Programing Language On      *");
             Console.WriteLine("*       CludeCore                            *");
             Console.WriteLine("*                                            *");
             Console.WriteLine("* Startup: Run Torch Script Before System    *");
             Console.WriteLine("*          Boot                              *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Buffer Commands: .run;|.exit;|.clear;      *");
+            Console.WriteLine("*                  .list;                    *");
             Console.WriteLine("*                                            *");
             Console.WriteLine("* Work: Run Torch Language Project           *");
             Console.WriteLine("*                                            *");

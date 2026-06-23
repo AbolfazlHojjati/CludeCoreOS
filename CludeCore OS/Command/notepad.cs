@@ -1,10 +1,67 @@
 ﻿using System;
 using System.IO;
+using System.Collections.Generic;
 
 namespace CludeCoreOS
 {
     public partial class Command : Kernel
     {
+        public static void notepad()
+        {
+            History.Add("notepad");
+            List<string> text = new List<string>();
+            bool exit = false;
+            Console.WriteLine("Enter '.exit' To End Or Enter '.save' For Save To File.");
+            Console.WriteLine();
+            while (!exit)
+            {
+                text.Add(Console.ReadLine());
+                if (text[text.Count-1].ToLower().Trim() == ".save")
+                {
+                    text.Remove(text[text.Count - 1]);
+                    Console.Write("Enter Filename: ");
+                    string filename = Console.ReadLine().Trim();
+                    if (filename != "")
+                    {
+                        try
+                        {
+                            if (File.Exists(Address + filename)) { }
+                            else { File.WriteAllText(Address + filename, ""); }
+                            for (int i = 0; i < text.Count; i++)
+                            {
+                                File.AppendAllText(Address + filename, text[i] + Environment.NewLine);
+                            }
+                            exit = true;
+                            break;
+                        }
+                        catch (IOException)
+                        {
+                            Error.EnterFilenameNotDirectory();
+                            exit = true;
+                            break;
+                        }
+                        catch (UnauthorizedAccessException)
+                        {
+                            Error.CantEditDirectory();
+                            exit = true;
+                            break;
+                        }
+                    }
+                    else
+                    {
+                        Error.PleaseEnterName();
+                        exit = true;
+                        break;
+                    }
+                }
+                if (text[text.Count - 1].ToLower().Trim() == ".exit")
+                {
+                    exit = true;
+                    break;
+                }
+            }
+            text.Clear();
+        }
         public static void notepad(string filename)
         {
             History.Add("notepad");
@@ -12,18 +69,18 @@ namespace CludeCoreOS
             {
                 try
                 {
-                    filename = filename.Trim();
-                    Console.WriteLine("Enter '$exit' To End.");
-                    Console.WriteLine();
+                    filename = filename.Trim();                   
                     if (File.Exists(Address + filename)) { }
                     else { File.WriteAllText(Address + filename, ""); }
+                    Console.WriteLine("Enter '.exit' To End.");
+                    Console.WriteLine();
                     string old_text = File.ReadAllText(Address + filename);
                     if (old_text.Trim() == "") { }
                     else { Console.WriteLine(old_text); }
                     string textforresult = "";
                     string text = "";
                     uint i = 0;
-                    while (text.ToLower().Trim() != "$exit")
+                    while (text.ToLower().Trim() != ".exit")
                     {
                         if (i >= 1)
                         {
@@ -31,16 +88,20 @@ namespace CludeCoreOS
                         }
                         text = Console.ReadLine();
                         i++;
-                        if (text.ToLower().Trim() != "$exit")
+                        if (text.ToLower().Trim() != ".exit")
                         {
                             textforresult += text + Environment.NewLine;
                         }
                     }
                     Result = textforresult;
                 }
-                catch (Exception)
+                catch (IOException)
                 {
-                    Error.SomethingWrong("notepad");
+                    Error.EnterFilenameNotDirectory();
+                }
+                catch (UnauthorizedAccessException)
+                {
+                    Error.CantEditDirectory();
                 }
             }
             else

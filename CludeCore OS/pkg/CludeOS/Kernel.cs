@@ -35,7 +35,7 @@ public class Commands
     public static List<string> history = new List<string>();
     public static List<string> note = new List<string>();
     public static ushort count = 0;
-    public static sbyte botCheck = 0;
+    public static int botCheck = 0;
     public static string storage_address = CludeCoreOS.Kernel.CludeOS_Address;
     public static string Shell_Prompt { get; set; } = "  > ";
     public static string tag_text;
@@ -864,7 +864,7 @@ public class Commands
         Console.ForegroundColor = ConsoleColor.White;
         Console.WriteLine();
         Random rnd = new Random();
-        sbyte coin = Convert.ToSByte(rnd.Next(2));
+        int coin = rnd.Next(2);
         switch (coin)
         {
             case 0:
@@ -6619,7 +6619,7 @@ public class Commands
     public static void Random_Color_Sys()
     {
         Random rnd = new Random();
-        sbyte n = Convert.ToSByte(rnd.Next(14));
+        int n = rnd.Next(14);
         switch (n)
         {
             case 0:

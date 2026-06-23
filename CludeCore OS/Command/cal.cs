@@ -81,7 +81,7 @@ namespace CludeCoreOS
             {
                 if (arg.Length == 2)
                 {
-                    sbyte check = 0;
+                    int check = 0;
                     double year = Convert.ToDouble(arg[0].Trim());
                     double month = Convert.ToDouble(arg[1].Trim());
                     check++;

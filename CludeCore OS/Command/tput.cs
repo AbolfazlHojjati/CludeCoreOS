@@ -8,8 +8,8 @@ namespace CludeCoreOS
         {
             History.Add("tput");
             input = input.Trim();
-            sbyte check = 0;
-            string[] arg = input.Split(' ');
+            int check = 0;
+            string[] arg = input.Split(new[] { ' ' },3);
             switch (arg[0].ToLower().Trim())
             {
                 case "cup":
@@ -159,7 +159,7 @@ namespace CludeCoreOS
                     {
                         try
                         {
-                            sbyte check_scr = 0;
+                            int check_scr = 0;
                             double w = Convert.ToDouble(arg[1]);
                             double h = Convert.ToDouble(arg[2]);
                             check_scr++;

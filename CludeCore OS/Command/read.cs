@@ -45,8 +45,12 @@ namespace CludeCoreOS
                     else
                     {
                         string text = File.ReadAllText(Address + filename.ToLower());
-                        Console.WriteLine(text);
-                        Result = text;
+                        if (text.Trim() == "") { }
+                        else
+                        {
+                            Console.WriteLine(text);
+                            Result = text;
+                        }
                     }
                 }
                 catch (IndexOutOfRangeException) { }
@@ -66,7 +70,7 @@ namespace CludeCoreOS
                 {
                     int counter = 0;
                     List<string> text = new List<string>();
-                    text.AddRange(File.ReadAllLines(Address + filename));
+                    text.AddRange(File.ReadAllLines(Address + filename.ToLower()));
                     for (int i = 0; i < text.Count; i++) { counter++; }
                     Console.WriteLine(filename.Trim() + " Have " + counter + " Line.");
                     Result = counter.ToString();
