@@ -13,7 +13,15 @@ namespace Torch
                 try
                 {
                     value = Replace_Variable_With_Value(value).Trim();
-                    return Math.Sqrt(Convert.ToDouble(value)).ToString();
+                    if (Convert.ToInt32(value) < 0)
+                    {
+                        Error.Show(Error.Message.NumberLimit);
+                        return value;
+                    }
+                    else
+                    {
+                        return Math.Sqrt(Convert.ToDouble(value)).ToString();
+                    }
                 }
                 catch (FormatException)
                 {
@@ -228,6 +236,11 @@ namespace Torch
                         operator1 = "==";
                         arg = Regex.Split(value, Regex.Escape("=="));
                     }
+                    else if (value.Contains("!="))
+                    {
+                        operator1 = "!=";
+                        arg = Regex.Split(value, Regex.Escape("!="));
+                    }
                     else if (value.Contains(">"))
                     {
                         operator1 = ">";
@@ -244,7 +257,7 @@ namespace Torch
                         {
                             arg[0] = Replace_Variable_With_Value(arg[0]);
                             arg[1] = Replace_Variable_With_Value(arg[1]);
-                            if (operator1 == ">=" || operator1 == "<=" || operator1 == "==")
+                            if (operator1 == ">=" || operator1 == "<=" || operator1 == "==" || operator1 == "!=")
                             {
                                 arg[1] = arg[1].Trim().Replace("=", "");
                             }
@@ -286,6 +299,17 @@ namespace Torch
                             else if (operator1 == ">=")
                             {
                                 if (num1 >= num2)
+                                {
+                                    return "true";
+                                }
+                                else
+                                {
+                                    return "false";
+                                }
+                            }
+                            else if (operator1 == "!=")
+                            {
+                                if (num1 != num2)
                                 {
                                     return "true";
                                 }
@@ -367,7 +391,17 @@ namespace Torch
                 try
                 {
                     value = Replace_Variable_With_Value(value).Trim();
-                    return Math.Tan(Convert.ToDouble(value) * Math.PI / 180).ToString();
+                    double deg = Convert.ToDouble(value);
+                    double d = deg % 180;
+                    if (Math.Abs(d - 90) < 1e-10 || Math.Abs(d + 90) < 1e-10)
+                    {
+                        Error.Show(Error.Message.NumberLimit);
+                        return value;
+                    }
+                    else
+                    {
+                        return Math.Tan(deg * Math.PI / 180).ToString();
+                    }
                 }
                 catch (FormatException)
                 {
@@ -384,7 +418,16 @@ namespace Torch
                 try
                 {
                     value = Replace_Variable_With_Value(value).Trim();
-                    return (1 / (Math.Tan(Convert.ToDouble(value) * Math.PI / 180))).ToString();
+                    double deg = Convert.ToDouble(value);
+                    if (Math.Abs(deg % 180) < 1e-10)
+                    {
+                        Error.Show(Error.Message.NumberLimit);
+                        return value;
+                    }
+                    else
+                    {
+                        return (1 / (Math.Tan(deg * Math.PI / 180))).ToString();
+                    }
                 }
                 catch (FormatException)
                 {

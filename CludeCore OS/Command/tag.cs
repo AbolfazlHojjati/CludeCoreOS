@@ -10,9 +10,9 @@ namespace CludeCoreOS
             text = text.Trim();
             try
             {
-                Registry_Create();
-                Registry_Add("tag", text);
-                Registry_Load();
+                Registry.Registry_Create();
+                Registry.Registry_Add("tag", text);
+                Registry.Registry_Load();
                 Result = text;
             }
             catch (Exception)
@@ -23,9 +23,9 @@ namespace CludeCoreOS
         public static void tag_default()
         {
             History.Add("tag");
-            Registry_Create();
-            Registry_SetRegDefault("tag");
-            Registry_Load();
+            Registry.Registry_Create();
+            Registry.Registry_SetRegDefault("tag");
+            Registry.Registry_Load();
         }
     }
 }

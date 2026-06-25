@@ -74,7 +74,7 @@ namespace CludeCoreOS
                         {
                             double range1 = Convert.ToDouble(range[0]);
                             double range2 = Convert.ToDouble(range[1]);
-                            double jump = Convert.ToDouble(arg[1].Trim());
+                            double jump = Convert.ToDouble(arg[1].Trim());      
                             if ((int)jump >= 1 && (int)range1 >= 0 && (int)range2 >= 0)
                             {
                                 if (arg.Length == 3)

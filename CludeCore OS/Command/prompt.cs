@@ -8,15 +8,15 @@ namespace CludeCoreOS
         public static void prompt()
         {
             History.Add("prompt");
-            Registry_Create();
+            Registry.Registry_Create();
             Console.WriteLine("Special Character: @time  @pwd  @date  @drive  @newline  @hostname");
             Console.WriteLine();
             Console.Write("Enter Prompt: ");
             string prompt = Console.ReadLine();
-            Registry_Add("prompt", prompt);
+            Registry.Registry_Add("prompt", prompt);
             if (prompt.Trim() == "")
             {
-                Registry_Add("prompt_color", "not");
+                Registry.Registry_Add("prompt_color", "not");
             }
             else
             {
@@ -40,11 +40,11 @@ namespace CludeCoreOS
                     case "red":
                     case "yellow":
                     case "random":
-                        Registry_Add("prompt_color", color);
+                        Registry.Registry_Add("prompt_color", color);
                         break;
                     case "white":
                     case "":
-                        Registry_Add("prompt_color", "white");
+                        Registry.Registry_Add("prompt_color", "white");
                         break;
                     default:
                         Error.ColorNotFound();
@@ -52,15 +52,15 @@ namespace CludeCoreOS
                         #endregion
                 }
             }
-            Registry_Load();
+            Registry.Registry_Load();
         }
         public static void prompt_default()
         {
             History.Add("prompt");
-            Registry_Create();
-            Registry_SetRegDefault("prompt");
-            Registry_SetRegDefault("prompt_color");
-            Registry_Load();
+            Registry.Registry_Create();
+            Registry.Registry_SetRegDefault("prompt");
+            Registry.Registry_SetRegDefault("prompt_color");
+            Registry.Registry_Load();
         }
 
 

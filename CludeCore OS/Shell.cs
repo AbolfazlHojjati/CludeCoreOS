@@ -87,7 +87,7 @@ namespace CludeCoreOS
                 case "break":
                     break;
                 case "!!":
-                    RunLastCommand();
+                    Kernel. RunLastCommand();
                     break;
                 case "color.clear":
                     Command.color_clear();
@@ -122,7 +122,7 @@ namespace CludeCoreOS
                     break;
                 case "reg.load":
                 case "registry.load":
-                    Kernel.Registry_Load();
+                    Registry.Registry_Load();
                     break;
                 case "mem":
                     Command.mem();
@@ -181,12 +181,12 @@ namespace CludeCoreOS
                 case "registry":
                 case "reg":
                     if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
-                    else { Kernel.Registry_Editor(0); }
+                    else { Registry.Registry_Editor(0); }
                     break;
                 case "registry.default":
                 case "reg.default":
                     if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
-                    else { Kernel.Registry_EditorDefaultAll(); }
+                    else { Registry.Registry_EditorDefaultAll(); }
                     break;
 
                 //// bad usage error command
@@ -205,7 +205,7 @@ namespace CludeCoreOS
                 case "math.round":
                 case "math.sqrt":
                 case "math.abs":
-                case "math.comp":
+                case "math.sort":
                 case "count":
                 case "rename":
                 case "makedir":
@@ -394,10 +394,10 @@ namespace CludeCoreOS
                             Command.math_abs(arg);
                             check++;
                         }
-                        if (input.ToLower().StartsWith("math.comp ") == true) // math.comp 
+                        if (input.ToLower().StartsWith("math.sort ") == true) // math.sort 
                         {
                             string arg = input.Substring(10);
-                            Command.math_comp(arg);
+                            Command.math_sort(arg);
                             check++;
                         }
                         if (input.ToLower().StartsWith("count ") == true) // count 
@@ -714,7 +714,7 @@ namespace CludeCoreOS
                             else
                             {
                                 string arg = input.Substring(9);
-                                Kernel.Registry_Editor(arg);
+                                Registry.Registry_Editor(arg);
                                 check++;
                             }
                         }
@@ -724,7 +724,7 @@ namespace CludeCoreOS
                             else
                             {
                                 string arg = input.Substring(4);
-                                Kernel.Registry_Editor(arg);
+                                Registry.Registry_Editor(arg);
                                 check++;
                             }
                         }
@@ -1166,14 +1166,7 @@ namespace CludeCoreOS
             }
         }
         
-        private static void RunLastCommand()
-        {
-            if (Shell_Input.Count <= 0) { }
-            else
-            {
-                Break(Shell_Input[Shell_Input.Count-1]);
-            }
-        }
+        
 
 }
 }

@@ -13,15 +13,16 @@ using Torch;
 namespace CludeCoreOS
 {
     public class Kernel
-    { 
+    {
         public const string CludeCore_Version = "2.0";
         public const string Torch_Version = "0.9.1";
         public const string Break_Version = "1.7.1";
         public const string Patch_Version = "25";
+        //compatibility check for restorepoint, for multipe version use >> "ver1|ver2|ver3"
         public static string RestorePoint_Compatibility_Version = "25";
-
+        //output of command save in this
         public static string Result = "";
-
+        //moving file address save in this
         public static string Paste = "";
 
         public static string Shell_Prompt;
@@ -31,14 +32,14 @@ namespace CludeCoreOS
         public static List<string> History = new List<string>();
 
         public static List<string> Comment = new List<string>();
-
+        //used only for !! system in shell
         public static List<string> Shell_Input = new List<string>();
+        //every registry need to add in this lists and load method
+        public static string[] Registry_List = new string[] { "prompt", "prompt_color", "start_address", "screen_w", "screen_h", "tag", "color", "cursor_size", "cursor_show", "startup", "boot_into_clude", "high_security", "error_show" };
+        public static string[] Registry_Default_Value_List = new string[] { "@pwd-> ", "white", @"D:\CludeCore\Home\", "105", "25", " CludeCore OS", "not", "1", "on", "on", "off", "off", "on" };
+        public static string[] Registry_Type_List = new string[] { "str", "str", "str", "int", "int", "str", "str", "int", "swt", "swt", "swt", "swt", "swt" };
 
-        public static string[] Registry_List = new string[] { "prompt", "prompt_color", "start_address", "screen_w", "screen_h", "tag", "color", "cursor_size", "cursor_show", "startup" , "boot_into_clude" , "high_security" , "error_show" };
-        public static string[] Registry_Default_Value_List = new string[] { "@pwd-> ", "white", @"D:\CludeCore\Home\", "105", "25", " CludeCore OS", "not", "1", "on", "on" , "off" , "off" , "on" };
-        public static string[] Registry_Type_List = new string[] { "str", "str", "str", "int", "int", "str", "str", "int", "swt", "swt", "swt", "swt" , "swt"};
-
-        public static string[] Restore_Points_Parts = new string[] { "breakrc.tch", "error", "history", "main.zip", "reg", "result", "saved_history", "time", "ver"};
+        public static string[] Restore_Points_Parts = new string[] { "breakrc.tch", "error", "history", "main.zip", "reg", "result", "saved_history", "time", "ver" };
 
         public static string Address;
         public static string Default_Address = @"D:\CludeCore\";
@@ -46,25 +47,29 @@ namespace CludeCoreOS
         public static string Core_Address = Default_Address + @"Core\";
         public static string breakrc_Address = Core_Address + @"breakrc.tch";
         public static string Registry_Address = Core_Address + @"Registry\";
+        //for android remove default address and rename this to 'Default_Address' and make sure Security.Repair code is change
         private static string Android_Address = @"/storage/emulated/0/download/CludeCore/";
         public static string CludeOS_Address = Core_Address + @"CludeOS_Storage\";
+        //make system exit
         public static bool on_off;
 
         public static int Screen_w;
         public static int Screen_h;
 
+        //old cursor saved for 'tput' command
         public static int old_cursor_x = 0;
         public static int old_cursor_y = 0;
         public static string cursor_show;
         public static int cursor_size;
-
+        //switchs for registry
         public static string startup_switch;
         public static string boot_into_clude_switch;
         public static string high_security_switch;
         public static string boot_status_show_switch;
-        public static string error_show_switch; 
-        public static bool isDownloading;
+        public static string error_show_switch;
 
+        public static bool isDownloading;
+        //char used in random methods
         public static string char_word = "qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM";
         public static string char_number = "0123456789";
         public static string char_symbol = "`~!@#$%^&*()-_=+[]{}|;:',.<>/?";
@@ -72,7 +77,7 @@ namespace CludeCoreOS
         public static bool Color_Is_Random;
         public static string ColorCH;
         public static string[] Color_List = new string[] { "darkblue", "darkcyan", "darkgray", "darkgreen", "darkmagenta", "darkred", "darkyellow", "blue", "cyan", "gray", "green", "magenta", "red", "white", "yellow", "random" };
-
+        //every command added new to save in this list
         public static string[] Command_List = new string[]
         {
             "exit", "time", "date", "echo", "prompt", "color", "cd", "pwd", "clear", "ls", "hello", "version" , "ip", "tag", "beep", "paste", "wget","nslookup","tree",
@@ -80,20 +85,35 @@ namespace CludeCoreOS
                "math", "count", "rename", "makedir", "ishere", "read", "random", "space", "spell", "reverse", "timer", "move", "registry", "loop","kill", "devlist", "mem",
                "sleep", "run", "web", "notepad", "ping", "pipe","brix","help","info", "cs", "tput", "renamedir", "grep", "zip" , "unzip","top","wssv", "filetext", "gc",
         };
+        //exeption command for loop and torch
+        public static string[] loop_not_run_commands = { "prompt", "reboot", "exit", "cboot", "cs", "reg", "registry", "notepad", "brix", "kill", "run", "web", "buffer" };
+        public static string[] torch_shell_not_run_commands = { "cboot", "cs", "brix", "reg", "registry", "notepad", "pipe", "kill", "reboot", "torch", ";", "exit", "buffer" };
 
-        public static string[] loop_not_run_commands = { "prompt", "reboot", "exit", "cboot", "cs", "reg", "registry", "notepad", "brix", "kill", "run", "web","buffer" };
-        public static string[] torch_shell_not_run_commands = { "cboot", "cs", "brix", "reg", "registry", "notepad", "pipe", "kill", "reboot", "torch", ";", "exit", "buffer"};
-           
 
 
         private static void Main()
         {
+            //main method for boot
             Kernel.Boot();
         }
         private static void Boot()
         {
             try
             {
+                //Boot System, reset every thing for successful start, use this pipeline
+
+                //make on_off = ture ,for looping shell
+                //clear color and screen, also make text colors white
+                //clean list of history, comment, shell_input, and variable such as paste, result, old_cursor_xy, isdownloading
+                //run service 'Torch_init' to clear memory of torch programing language
+                //run service 'RealTime_Scan_Repair' located in 'Security', this is most important, need to be successful or cludecore boot fail,
+                //      this service make sure all system folders and file such as home\ core\ registry\ breakrc.tch\ and all reg is created 
+                //run service 'Registry' such as Create, OneTimeLoad, Load to update system confings, Very Important
+                //startup service checking through registry switchs and load 'breakrc.tch' script with torch
+                //boot_into_clude sevice checking through registry switch to boot into old cludeos, not very important just for old days
+                //run sevice 'RealTime_Protection' every turn for not supported error hapend and prevent crashes, very important for not freeze and crash
+                //run 'Break Shell' 
+                //Boot Successful
                 on_off = true;
                 Console.ResetColor();
                 Console.Clear();
@@ -109,16 +129,16 @@ namespace CludeCoreOS
                 Console.WriteLine();
                 Torch.Core.Torch_init();
                 Security.RealTime_Scan_Repair();
-                Registry_Create();
-                Registry_OneTimeLoad();
-                Registry_Load();
+                Registry.Registry_Create();
+                Registry.Registry_OneTimeLoad();
+                Registry.Registry_Load();
                 if (startup_switch == "on")
                 {
                     Torch.Core.Startup_Load();
                 }
                 if (boot_into_clude_switch == "off")
                 {
-                    Shell.Shell_Loop();///////////////////////////////////////////////////////////               
+                    Shell.Shell_Loop();
                 }
                 else
                 {
@@ -129,7 +149,7 @@ namespace CludeCoreOS
             {
                 Security.RealTime_Protection(e.Message);
             }
-}
+        }
         public const string ver_cs = "1.1";
         public const string ver_exit = "1.0";
         public const string ver_time = "1.2";
@@ -145,10 +165,10 @@ namespace CludeCoreOS
         public const string ver_version = "1.6";
         public const string ver_ip = "1.0.AI";
         public const string ver_tag = "1.0";
-        public const string ver_beep = "1.0";       
+        public const string ver_beep = "1.0";
         public const string ver_uname = "1.0";
         public const string ver_whoami = "1.1";
-        public const string ver_reboot= "1.8";
+        public const string ver_reboot = "1.8";
         public const string ver_history = "1.2";
         public const string ver_cal = "1.2.AI";
         public const string ver_uptime = "1.0.AI";
@@ -180,7 +200,7 @@ namespace CludeCoreOS
         public const string ver_pipe = "1.0";
         public const string ver_brix = "1.8";
         public const string ver_help = "1.4";
-        public const string ver_info = "1.0";       
+        public const string ver_info = "1.0";
         public const string ver_tput = "1.3";
         public const string ver_renamedir = "1.0";
         public const string ver_grep = "1.0.AI";
@@ -200,787 +220,11 @@ namespace CludeCoreOS
         public const string ver_mem = "1.0";
         public const string ver_gc = "1.0";
 
-        #region Registry 
-            public static void Registry_Load()
-            {
-                #region prompt
-                Shell_Prompt = File.ReadAllText(Registry_Address + "prompt");
-                #endregion
-                #region prompt color
-                Shell_Prompt_Color = File.ReadAllText(Registry_Address + "prompt_color").Trim().ToLower();
-                switch (Shell_Prompt_Color)
-                {
-                    #region colors
-                    case "blue":
-                        Shell_Prompt_Color_Is_Random = false;
-                        Shell_Prompt_Color = "blue";
-                        break;
-                    case "cyan":
-                        Shell_Prompt_Color_Is_Random = false;
-                        Shell_Prompt_Color = "cyan";
-                        break;
-                    case "darkblue":
-                        Shell_Prompt_Color_Is_Random = false;
-                        Shell_Prompt_Color = "darkblue";
-                        break;
-                    case "darkcyan":
-                        Shell_Prompt_Color_Is_Random = false;
-                        Shell_Prompt_Color = "darkcyan";
-                        break;
-                    case "darkgray":
-                        Shell_Prompt_Color_Is_Random = false;
-                        Shell_Prompt_Color = "darkgray";
-                        break;
-                    case "darkgreen":
-                        Shell_Prompt_Color_Is_Random = false;
-                        Shell_Prompt_Color = "darkgreen";
-                        break;
-                    case "darkmagenta":
-                        Shell_Prompt_Color_Is_Random = false;
-                        Shell_Prompt_Color = "darkmagenta";
-                        break;
-                    case "darkred":
-                        Shell_Prompt_Color_Is_Random = false;
-                        Shell_Prompt_Color = "darkred";
-                        break;
-                    case "darkyellow":
-                        Shell_Prompt_Color_Is_Random = false;
-                        Shell_Prompt_Color = "darkyellow";
-                        break;
-                    case "gray":
-                        Shell_Prompt_Color_Is_Random = false;
-                        Shell_Prompt_Color = "gray";
-                        break;
-                    case "green":
-                        Shell_Prompt_Color_Is_Random = false;
-                        Shell_Prompt_Color = "green";
-                        break;
-                    case "magenta":
-                        Shell_Prompt_Color_Is_Random = false;
-                        Shell_Prompt_Color = "magenta";
-                        break;
-                    case "red":
-                        Shell_Prompt_Color_Is_Random = false;
-                        Shell_Prompt_Color = "red";
-                        break;
-                    case "white":
-                    case "":
-                    default:
-                        Registry_SetRegDefault("prompt_color");
-                        Shell_Prompt_Color_Is_Random = false;
-                        Shell_Prompt_Color = "white";
-                        break;
-                    case "yellow":
-                        Shell_Prompt_Color_Is_Random = false;
-                        Shell_Prompt_Color = "yellow";
-                        break;
-                    case "random":
-                        Shell_Prompt_Color_Is_Random = true;
-                        break;
-                        #endregion
-                }
-                #endregion
-                #region screen
-                try
-                {
-                    Screen_w = Convert.ToInt32(File.ReadAllText(Registry_Address + "screen_w").Trim());
-                }
-                catch (FormatException) { Registry_SetRegDefault("screen_w"); Screen_w = Convert.ToInt32(File.ReadAllText(Registry_Address + "screen_w")); }
-                try
-                {
-                    Screen_h = Convert.ToInt32(File.ReadAllText(Registry_Address + "screen_h").Trim());
-                }
-                catch (FormatException) { Registry_SetRegDefault("screen_h"); Screen_h = Convert.ToInt32(File.ReadAllText(Registry_Address + "screen_h")); }
 
-                if (Screen_w >= 1 && Screen_w <= Console.LargestWindowWidth) { } else { Registry_SetRegDefault("screen_w"); Screen_w = Convert.ToInt32(File.ReadAllText(Registry_Address + "screen_w")); }
-                if (Screen_h >= 1 && Screen_h <= Console.LargestWindowHeight) { } else { Registry_SetRegDefault("screen_h"); Screen_h = Convert.ToInt32(File.ReadAllText(Registry_Address + "screen_h")); }
-                if (Console.WindowWidth == 211 && Console.WindowHeight == 49) { }
-                else { Console.WindowWidth = Screen_w; Console.WindowHeight = Screen_h; }
-                #endregion
-                #region tag
-                Console.Title = File.ReadAllText(Registry_Address + "tag");
-                #endregion
-                #region color
-                ColorCH = File.ReadAllText(Registry_Address + "color").Trim().ToLower();
-                switch (ColorCH)
-                {
-                    #region colors
-                    case "blue":
-                        Color_Is_Random = false;
-                        ColorCH = "blue";
-                        break;
-                    case "cyan":
-                        Color_Is_Random = false;
-                        ColorCH = "cyan";
-                        break;
-                    case "darkblue":
-                        Color_Is_Random = false;
-                        ColorCH = "darkblue";
-                        break;
-                    case "darkcyan":
-                        Color_Is_Random = false;
-                        ColorCH = "darkcyan";
-                        break;
-                    case "darkgray":
-                        Color_Is_Random = false;
-                        ColorCH = "darkgray";
-                        break;
-                    case "darkgreen":
-                        Color_Is_Random = false;
-                        ColorCH = "darkgreen";
-                        break;
-                    case "darkmagenta":
-                        Color_Is_Random = false;
-                        ColorCH = "darkmagenta";
-                        break;
-                    case "darkred":
-                        Color_Is_Random = false;
-                        ColorCH = "darkred";
-                        break;
-                    case "darkyellow":
-                        Color_Is_Random = false;
-                        ColorCH = "darkyellow";
-                        break;
-                    case "gray":
-                        Color_Is_Random = false;
-                        ColorCH = "gray";
-                        break;
-                    case "green":
-                        Color_Is_Random = false;
-                        ColorCH = "green";
-                        break;
-                    case "magenta":
-                        Color_Is_Random = false;
-                        ColorCH = "magenta";
-                        break;
-                    case "red":
-                        Color_Is_Random = false;
-                        ColorCH = "red";
-                        break;
-                    case "white":
-                        Color_Is_Random = false;
-                        ColorCH = "white";
-                        break;
-                    case "yellow":
-                        Color_Is_Random = false;
-                        ColorCH = "yellow";
-                        break;
-                    case "random":
-                        Color_Is_Random = true;
-                        break;
-                    case "not":
-                    case "":
-                    default:
-                        Registry_SetRegDefault("color");
-                        Color_Is_Random = false;
-                        ColorCH = "not";
-                        break;
-                        #endregion
-                }
-                #endregion
-                #region cursor size
-                try
-                {
-                    cursor_size = Convert.ToInt32(File.ReadAllText(Registry_Address + "cursor_size").Trim());
-                }
-                catch (FormatException) { Registry_SetRegDefault("cursor_size"); cursor_size = Convert.ToInt32(File.ReadAllText(Registry_Address + "cursor_size")); }
-                if (cursor_size >= 1 && cursor_size <= 100) { } else { Registry_SetRegDefault("cursor_size"); cursor_size = Convert.ToInt32(File.ReadAllText(Registry_Address + "cursor_size")); }
-                #endregion
-                #region cursor show
-                cursor_show = File.ReadAllText(Registry_Address + "cursor_show").Trim().ToLower();
-                switch (cursor_show)
-                {
-                    case "on":
-                    case "1":
-                    case "true":
-                    case "t":
-                    case "y":
-                    case "":
-                    default:
-                        Registry_SetRegDefault("cursor_show");
-                        cursor_show = "true";
-                        break;
-                    case "off":
-                    case "0":
-                    case "false":
-                    case "f":
-                    case "n":
-                        cursor_show = "false";
-                        break;
-                }
-                Console.CursorSize = cursor_size;
-                Console.CursorVisible = Convert.ToBoolean(cursor_show);
-                #endregion
-                #region high security
-                high_security_switch = File.ReadAllText(Registry_Address + "high_security").Trim().ToLower();
-                switch (high_security_switch)
-                {
-                    case "on":
-                    case "1":
-                    case "true":
-                    case "t":
-                    case "y":
-                        high_security_switch = "on";
-                        break;
-                    case "off":
-                    case "0":
-                    case "false":
-                    case "f":
-                    case "n":
-                    case "":
-                    default:
-                        Registry_SetRegDefault("high_security");
-                        high_security_switch = "off";
-                        break;
-                }
-
-                #endregion
-                #region error_show
-                error_show_switch = File.ReadAllText(Registry_Address + "error_show").Trim().ToLower();
-                switch (error_show_switch)
-                {
-                    case "on":
-                    case "1":
-                    case "true":
-                    case "t":
-                    case "y":
-                    case "":
-                    default:
-                        Registry_SetRegDefault("error_show");
-                        error_show_switch = "on";
-                        break;
-                    case "off":
-                    case "0":
-                    case "false":
-                    case "f":
-                    case "n":
-                        error_show_switch = "off";
-                        break;
-                }
-                #endregion
-            }
-            public static void Registry_OneTimeLoad()
-            {
-                #region address
-                Address = File.ReadAllText(Registry_Address + "start_address").Trim();
-                if (Directory.Exists(Address) == true && Address != "") { } else { Registry_SetRegDefault("start_address"); Address = File.ReadAllText(Registry_Address + "start_address"); }
-                #endregion
-                #region startup
-                startup_switch = File.ReadAllText(Registry_Address + "startup").Trim().ToLower();
-                switch (startup_switch)
-                {
-                    case "on":
-                    case "1":
-                    case "true":
-                    case "t":
-                    case "y":
-                    case "":
-                    default:
-                        Registry_SetRegDefault("startup");
-                        startup_switch = "on";
-                        break;
-                    case "off":
-                    case "0":
-                    case "false":
-                    case "f":
-                    case "n":
-                        startup_switch = "off";
-                        break;
-                }
-                #endregion
-                #region boot into clude
-                boot_into_clude_switch = File.ReadAllText(Registry_Address + "boot_into_clude").Trim().ToLower();
-                switch (boot_into_clude_switch)
-                {
-                    case "on":
-                    case "1":
-                    case "true":
-                    case "t":
-                    case "y":
-                        boot_into_clude_switch = "on";
-                        break;
-                    case "":
-                    default:
-                    case "off":
-                    case "0":
-                    case "false":
-                    case "f":
-                    case "n":
-                        Registry_SetRegDefault("boot_into_clude");
-                        boot_into_clude_switch = "off";
-                        break;
-                }
-                #endregion
-            }
-
-            public static void Registry_Create()
-            {
-                Registry_Repair();
-                foreach (var reg in Registry_List)
-                {
-                    if (File.Exists(Registry_Address + reg)) { }
-                    else
-                    {
-                        Registry_SetRegDefault(reg);
-                    }
-                }
-            }
-
-            public static void Registry_Repair()
-            {
-                if (File.Exists(Core_Address + "registry")) { File.Delete(Core_Address + "registry"); }
-                if (Directory.Exists(Registry_Address)) { }
-                else { Security.Repair(Registry_Address); }
-            }
-            public static void Registry_SetRegDefault(string reg_name)
-            {
-                Registry_Repair();
-                File.WriteAllText(Registry_Address + reg_name, Registry_Default_Value_List[Array.IndexOf(Registry_List, reg_name)]);
-            }
-
-            public static void Registry_Add(string reg_name, string value)
-            {
-                File.WriteAllText(Registry_Address + reg_name.Trim().ToLower(), value);
-            }
-            public static void Registry_AllDefaultTool()
-            {
-                for (int i = 0; i < Registry_List.Length; i++)
-                {
-                    File.WriteAllText(Registry_Address + Registry_List[i], Registry_Default_Value_List[i]);
-                }
-                Registry_Load();
-            }
-            public static void Registry_EditorDefaultAll()
-            {
-                History.Add("registry");
-                Registry_AllDefaultTool();
-            }
-            private static void banner_registry()
-            {
-                #region banner
-                Console.Clear();
-                Console.ResetColor();
-                Console.ForegroundColor = ConsoleColor.Black;
-                Console.BackgroundColor = ConsoleColor.White;
-                if (Console.WindowWidth == 211)
-                {
-                    Console.WriteLine("                                                                                                     Registry                                                                                                     ");
-                }
-                else
-                {
-                    string space1 = "";
-                    for (int i = 1; i <= (int)(Console.WindowWidth / 2); i++)
-                    {
-                        space1 += " ";
-                    }
-                    string space2 = "";
-                    for (int i = 1; i <= (int)(Console.WindowWidth / 2) - 5; i++)
-                    {
-                        space2 += " ";
-                    }
-                    Console.Write(space1 + "Registry" + space2); Console.WriteLine();
-                }
-                Console.ResetColor();
-                #endregion
-            }
-
-            public static void Registry_Editor(string input)
-            {
-                History.Add("registry");
-                Registry_Create();
-                string[] arg = input.Trim().Split(new[] { ' ' }, 2);
-                if (arg.Length == 2)
-                {
-                    string reg_name = arg[0].Trim().ToLower();
-                    string value = arg[1];
-                    if (Registry_List.Contains(reg_name) == true)
-                    {
-                        Registry_Add(reg_name, value);
-                        Registry_Load();
-                    }
-                    else
-                    {
-                    if (reg_name == "default")
-                    {
-                        #region default
-                        reg_name = value.Trim().ToLower();
-                        if (Registry_List.Contains(reg_name) == true)
-                        {
-                            int index = Array.IndexOf(Registry_List, reg_name);
-                            Registry_Add(reg_name, Registry_Default_Value_List[index]);
-                            Registry_Load();
-                        }
-                        else
-                        {
-                            Error.RegistryNotFound();
-                        }
-                        #endregion
-                    }
-                    else if (reg_name == "export")
-                    {
-                        #region export
-                        value = value.Trim();
-                        if (value.EndsWith(".creg")) { }
-                        else { value = value + ".creg"; }
-                        if (value.Replace(".creg", "") != "")
-                        {
-                            try
-                            {
-                                if (!File.Exists(Address + value))
-                                {
-                                    File.WriteAllText(Address + value, "");
-                                    foreach (var item in Registry_List)
-                                    {
-                                        File.AppendAllText(Address + value, File.ReadAllText(Registry_Address + item) + Environment.NewLine);
-                                    }
-                                    Registry_Load();
-                                }
-                                else
-                                {
-                                    Error.FileWithSameName();
-                                }
-                            }
-                            catch (IOException)
-                            {
-                                Error.EnterFilenameNotDirectory();
-                            }
-                        }
-                        else
-                        {
-                            Error.PleaseEnterName();
-                        }
-                        #endregion
-                    }
-                    else if (reg_name == "import")
-                    {
-                        #region import
-                        value = value.Trim();
-                        if (value != "")
-                        {
-                            if (File.Exists(Address + value))
-                            {
-                                if (value.EndsWith(".creg"))
-                                {
-                                    List<string> reg_in_file = new List<string>();
-                                    reg_in_file.AddRange(File.ReadAllLines(Address + value));
-                                    if (reg_in_file.Count == Registry_List.Length)
-                                    {
-                                        for (int i = 0; i < reg_in_file.Count; i++)
-                                        {
-                                            Registry_Add(Registry_List[i], reg_in_file[i]);
-                                        }
-                                        Registry_Load();
-                                    }
-                                    else
-                                    {
-                                        Error.RegistryIsBroken();
-                                    }
-                                }
-                                else
-                                {
-                                    Error.FormatNotSupported();
-                                }
-                            }
-                            else
-                            {
-                                Error.FileNotFound(value);
-                            }
-                        }
-                        else
-                        {
-                            Error.PleaseEnterName();
-                        }
-                        #endregion
-                    }
-                    else
-                    {
-                        Error.RegistryNotFound();
-                    }
-                    }
-                }
-                else
-                {
-                    Error.BadUsage("registry");
-                }
-            }
-
-        public static void Registry_Editor(int pointer)
-        {
-            Console.ResetColor();
-            History.Add("registry");
-            Registry_Create();
-            Registry_Load();
-            on_off = false;
-            while (on_off == false)
-            {
-                banner_registry();
-                Console.WriteLine("Name                   Type                Value     ");
-                string line = "";
-                for (int i = 0; i < Console.WindowWidth - 1; i++)
-                {
-                    line += "-";
-                }
-                Console.WriteLine(line);
-                Console.WriteLine();
-                List<string> value = new List<string>();
-                for (int i = 0; i < Registry_List.Length; i++)
-                {
-                    value.Add(File.ReadAllText(Registry_Address + Registry_List[i]));
-                    string space = "";
-                    for (int j = 1; j <= 18 - Registry_List[i].Length; j++)
-                    {
-                        space += " ";
-                    }
-                    if (pointer == i)
-                    {
-                        Console.ForegroundColor = ConsoleColor.Black;
-                        Console.BackgroundColor = ConsoleColor.White;
-                        Console.Write(Registry_List[i]);
-                        Console.ResetColor();
-                        Console.Write(space + "      " + Registry_Type_List[i] + "                 " + value[i]);
-                        Console.WriteLine();
-                    }
-                    else
-                    {
-                        Console.WriteLine(Registry_List[i] + space + "      " + Registry_Type_List[i] + "                 " + value[i]);
-                    }
-                }
-                Console.WriteLine();
-                Console.WriteLine();
-                Console.WriteLine("Use The Arrow Keys To Select Which Registry Is Highlighted.");
-                Console.WriteLine("Press 'Enter' To Set Value Of Highlighted Registry.");
-                Console.WriteLine("Press 'F' To Set All Registry To Default Valuse.");
-                Console.WriteLine("Press 'E' To Export Registry To File.");
-                Console.WriteLine("Press 'I' To Import Registry File.");
-                Console.WriteLine("Press '!' To Exit.");
-                Console.WriteLine();
-                Console.SetCursorPosition(0, 0);
-                Console.CursorVisible = false;
-                string input = Console.ReadKey().Key.ToString().Trim();
-                if (input == ConsoleKey.Enter.ToString())
-                {
-                    #region set registry
-                    Registry_Create();
-                    Console.CursorVisible = true;
-                    banner_registry();
-                    Console.WriteLine();
-                    Console.WriteLine("Current Value: " + File.ReadAllText(Registry_Address + Registry_List[pointer]));
-                    Console.WriteLine("Default Value: " + Registry_Default_Value_List[Array.IndexOf(Registry_List, Registry_List[pointer])]);
-                    Console.WriteLine("Registry Type: " + Registry_Type_List[Array.IndexOf(Registry_List, Registry_List[pointer])]);
-                    Console.WriteLine();
-                    Console.Write("Set Value For '{0}': ", Registry_List[pointer]);
-                    string value_of_reg = Console.ReadLine();
-                    Registry_Create();
-                    File.WriteAllText(Registry_Address + Registry_List[pointer], value_of_reg);
-                    Registry_Load();
-                    on_off = true;
-                    Console.Clear();
-                    Console.WriteLine();
-                    #endregion
-                }
-                else if (input == ConsoleKey.DownArrow.ToString())
-                {
-                    if (pointer + 1 >= Registry_List.Length) { }
-                    else { pointer = pointer + 1; }
-                }
-                else if (input == ConsoleKey.UpArrow.ToString())
-                {
-                    if (pointer - 1 <= -1) { }
-                    else { pointer = pointer - 1; }
-                }
-                else if (input == ConsoleKey.F.ToString())
-                {
-                    #region all default
-                    Registry_Create();
-                    Registry_AllDefaultTool();
-                    on_off = true;
-                    Console.Clear();
-                    Console.WriteLine();
-                    Registry_Load();
-                    #endregion
-                }
-                else if (input == ConsoleKey.D1.ToString())
-                {
-                    #region exit
-                    Registry_Create();
-                    on_off = true;
-                    Console.Clear();
-                    Console.WriteLine();
-                    Registry_Load();
-                    #endregion
-                }
-                else if (input == ConsoleKey.E.ToString())
-                {
-                    #region export
-                    Registry_Create();
-                    Console.CursorVisible = true;
-                    banner_registry();
-                    Console.WriteLine();
-                    Console.Write("Enter Name For Export Registry: ");
-                    string ex_name = Console.ReadLine().Trim();
-                    if (ex_name.Replace(".creg","") != "")
-                    {
-                        if (ex_name.EndsWith(".creg")) { }
-                        else { ex_name = ex_name + ".creg"; }
-                        if (ex_name != "")
-                        {
-                            try
-                            {
-                                Registry_Create();
-                                if (!File.Exists(Address + ex_name))
-                                {
-                                    File.WriteAllText(Address + ex_name, "");
-                                    foreach (var item in Registry_List)
-                                    {
-                                        File.AppendAllText(Address + ex_name, File.ReadAllText(Registry_Address + item) + Environment.NewLine);
-                                    }
-                                    on_off = true;
-                                    Console.Clear();
-                                    Console.WriteLine();
-                                    Registry_Load();
-                                }
-                                else
-                                {
-                                    on_off = true;
-                                    Console.Clear();
-                                    Console.WriteLine();
-                                    Registry_Load();
-                                    Error.FileWithSameName();
-                                }                           
-                            }
-                            catch(IOException)
-                            {
-                                on_off = true;
-                                Console.Clear();
-                                Console.WriteLine();
-                                Registry_Load();
-                                Error.EnterFilenameNotDirectory();
-                            }
-                        }
-                        else
-                        {
-                            on_off = true;
-                            Console.Clear();
-                            Console.WriteLine();
-                            Registry_Load();
-                            Error.PleaseEnterName();
-                        }
-                    }
-                    else
-                    {
-                        on_off = true;
-                        Console.Clear();
-                        Console.WriteLine();
-                        Registry_Load();
-                        Error.PleaseEnterName();
-                    }
-                    #endregion
-                }
-                else if (input == ConsoleKey.I.ToString())
-                {
-                    #region import
-                    Registry_Create();
-                    Console.CursorVisible = true;
-                    banner_registry();
-                    Console.WriteLine();
-                    string[] files = Directory.GetFiles(Address);
-                    int check = 0;
-                    foreach (var item in files)
-                    {
-                        if (item.Trim().EndsWith(".creg"))
-                        {
-                            check++;
-                        }
-                    }
-                    if (check != 0)
-                    {
-                        Console.WriteLine("Exports:");
-                        foreach (var item in files)
-                        {
-                            if (item.Trim().EndsWith(".creg"))
-                            {
-                                Console.WriteLine("-" + Path.GetFileName(item));
-                            }
-                        }
-                        Console.WriteLine();
-                        Console.Write("Enter Name Of Exported Registry: ");
-                        string ex_name = Console.ReadLine().Trim();
-                        if (ex_name != "")
-                        {
-                            if (File.Exists(Address + ex_name))
-                            {
-                                if (ex_name.EndsWith(".creg"))
-                                {
-                                    List<string> reg_in_file = new List<string>();
-                                    reg_in_file.AddRange(File.ReadAllLines(Address + ex_name));
-                                    if (reg_in_file.Count == Registry_List.Length)
-                                    {
-                                        Registry_Create();
-                                        for (int i = 0; i < reg_in_file.Count; i++)
-                                        {
-                                            Registry_Add(Registry_List[i], reg_in_file[i]);
-                                        }
-                                        on_off = true;
-                                        Console.Clear();
-                                        Console.WriteLine();
-                                        Registry_Load();
-                                    }
-                                    else
-                                    {
-                                        on_off = true;
-                                        Console.Clear();
-                                        Console.WriteLine();
-                                        Registry_Load();
-                                        Error.RegistryIsBroken();
-                                    }
-                                }
-                                else
-                                {
-                                    on_off = true;
-                                    Console.Clear();
-                                    Console.WriteLine();
-                                    Registry_Load();
-                                    Error.FormatNotSupported();
-                                }
-                            }
-                            else
-                            {
-                                on_off = true;
-                                Console.Clear();
-                                Console.WriteLine();
-                                Registry_Load();
-                                Error.FileNotFound(ex_name);
-                            }
-                        }
-                        else
-                        {
-                            on_off = true;
-                            Console.Clear();
-                            Console.WriteLine();
-                            Registry_Load();
-                            Error.PleaseEnterName();
-                        }
-                    }
-                    else
-                    {
-                        on_off = true;
-                        Console.Clear();
-                        Console.WriteLine();
-                        Registry_Load();
-                        Error.NoExportedFileFound(Address);
-                    }
-                    #endregion
-                }
-                else
-                {
-                    continue;
-                }
-            }
-        }      
-        #endregion
         #region System Functions
         public static void RunGC()
         {
+            //garbage collector of c#
             History.Add("gc");
             GC.Collect();
             GC.WaitForPendingFinalizers();
@@ -988,13 +232,15 @@ namespace CludeCoreOS
         }
         public static void Reboot()
         {
+            //reboot
             Kernel.Boot();
         }
         public static void cboot(string os)
         {
+            //setup boot for cludeos or cludecoreos  
             if (os == "cludeos")
             {
-                Registry_SetRegDefault("boot_into_clude");
+                Registry.Registry_SetRegDefault("boot_into_clude");
                 CludeCoreOS.Kernel.Reboot();
             }
             else
@@ -1004,19 +250,56 @@ namespace CludeCoreOS
         }
         public static void exit()
         {
+            //force exit by 2 ways 
             on_off = false;
             Environment.Exit(0);
         }
-        #endregion
-        #region Random Colors System
+        public static void RunLastCommand()
+        {
+            //run last comment
+            //every comamnd save to list 'shell_input' and used for located latest
+            //syntax is !!
+            if (Shell_Input.Count <= 0) { }
+            else
+            {
+                Shell.Break(Shell_Input[Shell_Input.Count - 1]);
+            }
+        }
+        public static int RandomNumberGeneratorSystem(int range1, int range2)
+        {
+
+            //this code generate random number not base of cpu speed
+            //even in heavy loops always numbers is random
+            if (range1 == range2)
+            {
+                return range1;
+            }
+            else
+            {
+                int r1, r2;
+                if (range1 > range2)
+                {
+                    r1 = range2;
+                    r2 = range1;
+                }
+                else
+                {
+                    r1 = range1;
+                    r2 = range2;
+                }
+                int num = 0;
+                byte[] randombyte = new byte[4];
+                RandomNumberGenerator.Create().GetBytes(randombyte);
+                int randomvalue = BitConverter.ToInt32(randombyte, 0) & int.MaxValue;
+                num = r1 + (randomvalue % (r2 + 1 - r1));
+                return num;
+            }
+        }
         public static string color_random_system()
         {
+            //random color system used in os and torch
             Random rnd = new Random();
-            int num = 0;
-            byte[] randombyte = new byte[4];
-            RandomNumberGenerator.Create().GetBytes(randombyte);
-            int randomvalue = BitConverter.ToInt32(randombyte, 0) & int.MaxValue;
-            num = 0 + (randomvalue % (13 + 1 - 0));
+            int num = Kernel.RandomNumberGeneratorSystem(0, 13);
             switch (num)
             {
                 case 0:
@@ -1050,177 +333,8 @@ namespace CludeCoreOS
                 default:
                     return "not";
             }
-
         }
-        public static void echo_color_random_system()
-        {
-            Random rnd = new Random();
-            int num = 0;
-            byte[] randombyte = new byte[4];
-            RandomNumberGenerator.Create().GetBytes(randombyte);
-            int randomvalue = BitConverter.ToInt32(randombyte, 0) & int.MaxValue;
-            num = 0 + (randomvalue % (13 + 1 - 0));
-            switch (num)
-            {
-                #region colors
-                case 0:
-                    switch (ColorCH)
-                    {
-                        case "blue":
-                            Console.ForegroundColor = ConsoleColor.DarkBlue;
-                            break;
-                        default:
-                            Console.ForegroundColor = ConsoleColor.Blue;
-                            break;
-                    }
-                    break;
-                case 1:
-                    switch (ColorCH)
-                    {
-                        case "cyan":
-                            Console.ForegroundColor = ConsoleColor.DarkCyan;
-                            break;
-                        default:
-                            Console.ForegroundColor = ConsoleColor.Cyan;
-                            break;
-                    }
-                    break;
-                case 2:
-                    switch (ColorCH)
-                    {
-                        case "darkblue":
-                            Console.ForegroundColor = ConsoleColor.Blue;
-                            break;
-                        default:
-                            Console.ForegroundColor = ConsoleColor.DarkBlue;
-                            break;
-                    }
-                    break;
-                case 3:
-                    switch (ColorCH)
-                    {
-                        case "darkcyan":
-                            Console.ForegroundColor = ConsoleColor.Cyan;
-                            break;
-                        default:
-                            Console.ForegroundColor = ConsoleColor.DarkCyan;
-                            break;
-                    }
-                    break;
-                case 4:
-                    switch (ColorCH)
-                    {
-                        case "darkgray":
-                            Console.ForegroundColor = ConsoleColor.Gray;
-                            break;
-                        default:
-                            Console.ForegroundColor = ConsoleColor.DarkGray;
-                            break;
-                    }
-                    break;
-                case 5:
-                    switch (ColorCH)
-                    {
-                        case "darkgreen":
-                            Console.ForegroundColor = ConsoleColor.Green;
-                            break;
-                        default:
-                            Console.ForegroundColor = ConsoleColor.DarkGreen;
-                            break;
-                    }
-                    break;
-                case 6:
-                    switch (ColorCH)
-                    {
-                        case "darkmagenta":
-                            Console.ForegroundColor = ConsoleColor.Magenta;
-                            break;
-                        default:
-                            Console.ForegroundColor = ConsoleColor.DarkMagenta;
-                            break;
-                    }
-                    break;
-                case 7:
-                    switch (ColorCH)
-                    {
-                        case "darkred":
-                            Console.ForegroundColor = ConsoleColor.Red;
-                            break;
-                        default:
-                            Console.ForegroundColor = ConsoleColor.DarkRed;
-                            break;
-                    }
-                    break;
-                case 8:
-                    switch (ColorCH)
-                    {
-                        case "darkyellow":
-                            Console.ForegroundColor = ConsoleColor.Yellow;
-                            break;
-                        default:
-                            Console.ForegroundColor = ConsoleColor.DarkYellow;
-                            break;
-                    }
-                    break;
-                case 9:
-                    switch (ColorCH)
-                    {
-                        case "gray":
-                            Console.ForegroundColor = ConsoleColor.DarkGray;
-                            break;
-                        default:
-                            Console.ForegroundColor = ConsoleColor.Gray;
-                            break;
-                    }
-                    break;
-                case 10:
-                    switch (ColorCH)
-                    {
-                        case "green":
-                            Console.ForegroundColor = ConsoleColor.DarkGreen;
-                            break;
-                        default:
-                            Console.ForegroundColor = ConsoleColor.Green;
-                            break;
-                    }
-                    break;
-                case 11:
-                    switch (ColorCH)
-                    {
-                        case "magenta":
-                            Console.ForegroundColor = ConsoleColor.DarkMagenta;
-                            break;
-                        default:
-                            Console.ForegroundColor = ConsoleColor.Magenta;
-                            break;
-                    }
-                    break;
-                case 12:
-                    switch (ColorCH)
-                    {
-                        case "red":
-                            Console.ForegroundColor = ConsoleColor.DarkRed;
-                            break;
-                        default:
-                            Console.ForegroundColor = ConsoleColor.Red;
-                            break;
-                    }
-                    break;
-                case 13:
-                    switch (ColorCH)
-                    {
-                        case "yellow":
-                            Console.ForegroundColor = ConsoleColor.DarkYellow;
-                            break;
-                        default:
-                            Console.ForegroundColor = ConsoleColor.Yellow;
-                            break;
-                    }
-                    break;
-                    #endregion
-            }
-        }
-#endregion
+        #endregion
         #region Pipe
 
         private static void pipe_command(string command)
@@ -1241,7 +355,7 @@ namespace CludeCoreOS
                         break;
                     case "torch":
                     case ";":
-                        Torch.Core.Start(Result,false);
+                        Torch.Core.Start(Result, false);
                         break;
                     case "wssv":
                         Command.wssv(Result);
@@ -1252,10 +366,10 @@ namespace CludeCoreOS
                         break;
                     case "kill":
                         if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
-                        else { Command.kill(Result); }                        
+                        else { Command.kill(Result); }
                         break;
-                    case "math.comp":
-                        Command.math_comp(Result);
+                    case "math.sort":
+                        Command.math_sort(Result);
                         break;
                     case "math.abs":
                         Command.math_abs(Result);
@@ -1585,13 +699,13 @@ namespace CludeCoreOS
         }
         #endregion
         #region Version
-       
+
         public static void version()
         {
             History.Add("version");
             Console.WriteLine("CludeCore: v{0} Patch {1}", CludeCore_Version, Patch_Version);
             Console.WriteLine("Torch: v{0}", Torch_Version);
-            Result = CludeCore_Version + " Patch " +Patch_Version + Environment.NewLine + Torch_Version;
+            Result = CludeCore_Version + " Patch " + Patch_Version + Environment.NewLine + Torch_Version;
             Console.WriteLine();
             Console.WriteLine("Version Notes: ");
             Console.WriteLine();
@@ -1798,7 +912,7 @@ namespace CludeCoreOS
                 case "math.round":
                 case "math.sqrt":
                 case "math.abs":
-                case "math.comp":
+                case "math.sort":
                     text += "v" + ver_math;
                     break;
                 case "count":
@@ -1888,7 +1002,7 @@ namespace CludeCoreOS
             History.Add("version");
             Console.WriteLine("CludeCore: v{0} Patch {1}", CludeCore_Version, Patch_Version);
             Console.WriteLine("Torch: v{0}", Torch_Version);
-            Result = CludeCore_Version + " Patch " + Patch_Version + Environment.NewLine + Torch_Version;          
+            Result = CludeCore_Version + " Patch " + Patch_Version + Environment.NewLine + Torch_Version;
         }
         public static void version_changelog()
         {
@@ -1902,26 +1016,833 @@ namespace CludeCoreOS
             Console.WriteLine(changelog);
         }
         #endregion
-        
-
-       
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     }
+    public class Registry : Kernel
+    {
+        public static void Registry_Load()
+        {
+            //registry load set this registry value after every changes
+            //all regisrty added need to register in 'load' or 'onetimeload'
+            #region prompt
+            Shell_Prompt = File.ReadAllText(Registry_Address + "prompt");
+            #endregion
+            #region prompt color
+            Shell_Prompt_Color = File.ReadAllText(Registry_Address + "prompt_color").Trim().ToLower();
+            switch (Shell_Prompt_Color)
+            {
+                #region colors
+                case "blue":
+                    Shell_Prompt_Color_Is_Random = false;
+                    Shell_Prompt_Color = "blue";
+                    break;
+                case "cyan":
+                    Shell_Prompt_Color_Is_Random = false;
+                    Shell_Prompt_Color = "cyan";
+                    break;
+                case "darkblue":
+                    Shell_Prompt_Color_Is_Random = false;
+                    Shell_Prompt_Color = "darkblue";
+                    break;
+                case "darkcyan":
+                    Shell_Prompt_Color_Is_Random = false;
+                    Shell_Prompt_Color = "darkcyan";
+                    break;
+                case "darkgray":
+                    Shell_Prompt_Color_Is_Random = false;
+                    Shell_Prompt_Color = "darkgray";
+                    break;
+                case "darkgreen":
+                    Shell_Prompt_Color_Is_Random = false;
+                    Shell_Prompt_Color = "darkgreen";
+                    break;
+                case "darkmagenta":
+                    Shell_Prompt_Color_Is_Random = false;
+                    Shell_Prompt_Color = "darkmagenta";
+                    break;
+                case "darkred":
+                    Shell_Prompt_Color_Is_Random = false;
+                    Shell_Prompt_Color = "darkred";
+                    break;
+                case "darkyellow":
+                    Shell_Prompt_Color_Is_Random = false;
+                    Shell_Prompt_Color = "darkyellow";
+                    break;
+                case "gray":
+                    Shell_Prompt_Color_Is_Random = false;
+                    Shell_Prompt_Color = "gray";
+                    break;
+                case "green":
+                    Shell_Prompt_Color_Is_Random = false;
+                    Shell_Prompt_Color = "green";
+                    break;
+                case "magenta":
+                    Shell_Prompt_Color_Is_Random = false;
+                    Shell_Prompt_Color = "magenta";
+                    break;
+                case "red":
+                    Shell_Prompt_Color_Is_Random = false;
+                    Shell_Prompt_Color = "red";
+                    break;
+                case "white":
+                case "":
+                default:
+                    Registry_SetRegDefault("prompt_color");
+                    Shell_Prompt_Color_Is_Random = false;
+                    Shell_Prompt_Color = "white";
+                    break;
+                case "yellow":
+                    Shell_Prompt_Color_Is_Random = false;
+                    Shell_Prompt_Color = "yellow";
+                    break;
+                case "random":
+                    Shell_Prompt_Color_Is_Random = true;
+                    break;
+                    #endregion
+            }
+            #endregion
+            #region screen
+            try
+            {
+                Screen_w = Convert.ToInt32(File.ReadAllText(Registry_Address + "screen_w").Trim());
+            }
+            catch (FormatException) { Registry_SetRegDefault("screen_w"); Screen_w = Convert.ToInt32(File.ReadAllText(Registry_Address + "screen_w")); }
+            try
+            {
+                Screen_h = Convert.ToInt32(File.ReadAllText(Registry_Address + "screen_h").Trim());
+            }
+            catch (FormatException) { Registry_SetRegDefault("screen_h"); Screen_h = Convert.ToInt32(File.ReadAllText(Registry_Address + "screen_h")); }
+
+            if (Screen_w >= 1 && Screen_w <= Console.LargestWindowWidth) { } else { Registry_SetRegDefault("screen_w"); Screen_w = Convert.ToInt32(File.ReadAllText(Registry_Address + "screen_w")); }
+            if (Screen_h >= 1 && Screen_h <= Console.LargestWindowHeight) { } else { Registry_SetRegDefault("screen_h"); Screen_h = Convert.ToInt32(File.ReadAllText(Registry_Address + "screen_h")); }
+            Console.WindowWidth = Screen_w;
+            Console.WindowHeight = Screen_h;
+            #endregion
+            #region tag
+            Console.Title = File.ReadAllText(Registry_Address + "tag");
+            #endregion
+            #region color
+            ColorCH = File.ReadAllText(Registry_Address + "color").Trim().ToLower();
+            switch (ColorCH)
+            {
+                #region colors
+                case "blue":
+                    Color_Is_Random = false;
+                    ColorCH = "blue";
+                    break;
+                case "cyan":
+                    Color_Is_Random = false;
+                    ColorCH = "cyan";
+                    break;
+                case "darkblue":
+                    Color_Is_Random = false;
+                    ColorCH = "darkblue";
+                    break;
+                case "darkcyan":
+                    Color_Is_Random = false;
+                    ColorCH = "darkcyan";
+                    break;
+                case "darkgray":
+                    Color_Is_Random = false;
+                    ColorCH = "darkgray";
+                    break;
+                case "darkgreen":
+                    Color_Is_Random = false;
+                    ColorCH = "darkgreen";
+                    break;
+                case "darkmagenta":
+                    Color_Is_Random = false;
+                    ColorCH = "darkmagenta";
+                    break;
+                case "darkred":
+                    Color_Is_Random = false;
+                    ColorCH = "darkred";
+                    break;
+                case "darkyellow":
+                    Color_Is_Random = false;
+                    ColorCH = "darkyellow";
+                    break;
+                case "gray":
+                    Color_Is_Random = false;
+                    ColorCH = "gray";
+                    break;
+                case "green":
+                    Color_Is_Random = false;
+                    ColorCH = "green";
+                    break;
+                case "magenta":
+                    Color_Is_Random = false;
+                    ColorCH = "magenta";
+                    break;
+                case "red":
+                    Color_Is_Random = false;
+                    ColorCH = "red";
+                    break;
+                case "white":
+                    Color_Is_Random = false;
+                    ColorCH = "white";
+                    break;
+                case "yellow":
+                    Color_Is_Random = false;
+                    ColorCH = "yellow";
+                    break;
+                case "random":
+                    Color_Is_Random = true;
+                    break;
+                case "not":
+                case "":
+                default:
+                    Registry_SetRegDefault("color");
+                    Color_Is_Random = false;
+                    ColorCH = "not";
+                    break;
+                    #endregion
+            }
+            #endregion
+            #region cursor size
+            try
+            {
+                cursor_size = Convert.ToInt32(File.ReadAllText(Registry_Address + "cursor_size").Trim());
+            }
+            catch (FormatException) { Registry_SetRegDefault("cursor_size"); cursor_size = Convert.ToInt32(File.ReadAllText(Registry_Address + "cursor_size")); }
+            if (cursor_size >= 1 && cursor_size <= 100) { } else { Registry_SetRegDefault("cursor_size"); cursor_size = Convert.ToInt32(File.ReadAllText(Registry_Address + "cursor_size")); }
+            #endregion
+            #region cursor show
+            cursor_show = File.ReadAllText(Registry_Address + "cursor_show").Trim().ToLower();
+            switch (cursor_show)
+            {
+                case "on":
+                case "1":
+                case "true":
+                case "t":
+                case "y":
+                case "":
+                default:
+                    Registry_SetRegDefault("cursor_show");
+                    cursor_show = "true";
+                    break;
+                case "off":
+                case "0":
+                case "false":
+                case "f":
+                case "n":
+                    cursor_show = "false";
+                    break;
+            }
+            Console.CursorSize = cursor_size;
+            Console.CursorVisible = Convert.ToBoolean(cursor_show);
+            #endregion
+            #region high security
+            high_security_switch = File.ReadAllText(Registry_Address + "high_security").Trim().ToLower();
+            switch (high_security_switch)
+            {
+                case "on":
+                case "1":
+                case "true":
+                case "t":
+                case "y":
+                    high_security_switch = "on";
+                    break;
+                case "off":
+                case "0":
+                case "false":
+                case "f":
+                case "n":
+                case "":
+                default:
+                    Registry_SetRegDefault("high_security");
+                    high_security_switch = "off";
+                    break;
+            }
+
+            #endregion
+            #region error_show
+            error_show_switch = File.ReadAllText(Registry_Address + "error_show").Trim().ToLower();
+            switch (error_show_switch)
+            {
+                case "on":
+                case "1":
+                case "true":
+                case "t":
+                case "y":
+                case "":
+                default:
+                    Registry_SetRegDefault("error_show");
+                    error_show_switch = "on";
+                    break;
+                case "off":
+                case "0":
+                case "false":
+                case "f":
+                case "n":
+                    error_show_switch = "off";
+                    break;
+            }
+            #endregion
+        }
+        public static void Registry_OneTimeLoad()
+        {
+            //registry load set this registry value after boot onetime
+            //all regisrty added need to register in 'load' or 'onetimeload'
+            #region address
+            Address = File.ReadAllText(Registry_Address + "start_address").Trim();
+            if (Directory.Exists(Address) == true && Address != "") { } else { Registry_SetRegDefault("start_address"); Address = File.ReadAllText(Registry_Address + "start_address"); }
+            #endregion
+            #region startup
+            startup_switch = File.ReadAllText(Registry_Address + "startup").Trim().ToLower();
+            switch (startup_switch)
+            {
+                case "on":
+                case "1":
+                case "true":
+                case "t":
+                case "y":
+                case "":
+                default:
+                    Registry_SetRegDefault("startup");
+                    startup_switch = "on";
+                    break;
+                case "off":
+                case "0":
+                case "false":
+                case "f":
+                case "n":
+                    startup_switch = "off";
+                    break;
+            }
+            #endregion
+            #region boot into clude
+            boot_into_clude_switch = File.ReadAllText(Registry_Address + "boot_into_clude").Trim().ToLower();
+            switch (boot_into_clude_switch)
+            {
+                case "on":
+                case "1":
+                case "true":
+                case "t":
+                case "y":
+                    boot_into_clude_switch = "on";
+                    break;
+                case "":
+                default:
+                case "off":
+                case "0":
+                case "false":
+                case "f":
+                case "n":
+                    Registry_SetRegDefault("boot_into_clude");
+                    boot_into_clude_switch = "off";
+                    break;
+            }
+            #endregion
+        }
+
+        public static void Registry_Create()
+        {
+            //checking all registry file is exist or not
+            //if exist pass
+            //if not exist created them with default values located in list
+            Registry_Repair();
+            foreach (var reg in Registry_List)
+            {
+                if (File.Exists(Registry_Address + reg)) { }
+                else
+                {
+                    Registry_SetRegDefault(reg);
+                }
+            }
+        }
+
+        public static void Registry_Repair()
+        {
+            //check registry folder is exist or not
+            //if exist pass
+            //if not exist created 
+            //also check on bug exeption
+            if (File.Exists(Core_Address + "registry")) { File.Delete(Core_Address + "registry"); }
+            if (Directory.Exists(Registry_Address)) { }
+            else { Security.Repair(Registry_Address); }
+        }
+        public static void Registry_SetRegDefault(string reg_name)
+        {
+            //set default value of entered registry
+            //'Registry_Default_Value_List[Array.IndexOf(Registry_List, reg_name)]' this part get output of default value by only name of registry
+            Registry_Repair();
+            File.WriteAllText(Registry_Address + reg_name, Registry_Default_Value_List[Array.IndexOf(Registry_List, reg_name)]);
+        }
+
+        public static void Registry_Add(string reg_name, string value)
+        {
+            //for change registry values
+            File.WriteAllText(Registry_Address + reg_name.Trim().ToLower(), value);
+        }
+        public static void Registry_AllDefaultTool()
+        {
+            //make all registry value to default by list
+            for (int i = 0; i < Registry_List.Length; i++)
+            {
+                File.WriteAllText(Registry_Address + Registry_List[i], Registry_Default_Value_List[i]);
+            }
+            Registry_Load();
+        }
+        public static void Registry_EditorDefaultAll()
+        {   //this is only used by shell
+            History.Add("registry");
+            Registry_AllDefaultTool();
+        }
+        private static void banner_registry()
+        {
+            #region banner
+            Console.Clear();
+            Console.ResetColor();
+            Console.ForegroundColor = ConsoleColor.Black;
+            Console.BackgroundColor = ConsoleColor.White;
+            if (Console.WindowWidth == 211)
+            {
+                Console.WriteLine("                                                                                                     Registry                                                                                                     ");
+            }
+            else
+            {
+                string space1 = "";
+                for (int i = 1; i <= (int)(Console.WindowWidth / 2); i++)
+                {
+                    space1 += " ";
+                }
+                string space2 = "";
+                for (int i = 1; i <= (int)(Console.WindowWidth / 2) - 5; i++)
+                {
+                    space2 += " ";
+                }
+                Console.Write(space1 + "Registry" + space2); Console.WriteLine();
+            }
+            Console.ResetColor();
+            #endregion
+        }
+
+        public static void Registry_Editor(string input)
+        {
+            History.Add("registry");
+            Registry_Create();
+            string[] arg = input.Trim().Split(new[] { ' ' }, 2);
+            if (arg.Length == 2)
+            {
+                string reg_name = arg[0].Trim().ToLower();
+                string value = arg[1];
+                if (Registry_List.Contains(reg_name) == true)
+                {
+                    //this part just for change value of registry
+                    Registry_Add(reg_name, value);
+                    Registry_Load();
+                }
+                else
+                {
+                    if (reg_name == "default")
+                    {
+                        //this part just for set default value for registry
+                        #region default
+                        reg_name = value.Trim().ToLower();
+                        if (Registry_List.Contains(reg_name) == true)
+                        {
+                            int index = Array.IndexOf(Registry_List, reg_name);
+                            Registry_Add(reg_name, Registry_Default_Value_List[index]);
+                            Registry_Load();
+                        }
+                        else
+                        {
+                            Error.RegistryNotFound();
+                        }
+                        #endregion
+                    }
+                    else if (reg_name == "export")
+                    {
+                        //this part just for exporting all regisrty to one single file
+                        #region export
+                        //
+                        value = value.Trim();
+                        //make sure name always end with '.creg'
+
+                        if (value.EndsWith(".creg")) { }
+                        else { value = value + ".creg"; }
+                        if (value.Replace(".creg", "") != "")
+                        {
+                            try
+                            {
+                                if (!File.Exists(Address + value))
+                                {
+                                    File.WriteAllText(Address + value, "");
+                                    foreach (var item in Registry_List)
+                                    {
+                                        File.AppendAllText(Address + value, File.ReadAllText(Registry_Address + item) + Environment.NewLine);
+                                    }
+                                    Registry_Load();
+                                }
+                                else
+                                {
+                                    Error.FileWithSameName();
+                                }
+                            }
+                            catch (IOException)
+                            {
+                                Error.EnterFilenameNotDirectory();
+                            }
+                        }
+                        else
+                        {
+                            Error.PleaseEnterName();
+                        }
+                        #endregion
+                    }
+                    else if (reg_name == "import")
+                    {
+                        //this part just for import registry file to system
+                        #region import
+                        value = value.Trim();
+                        if (value != "")
+                        {
+                            if (File.Exists(Address + value))
+                            {
+                                if (value.EndsWith(".creg"))
+                                {
+                                    List<string> reg_in_file = new List<string>();
+                                    reg_in_file.AddRange(File.ReadAllLines(Address + value));
+                                    if (reg_in_file.Count == Registry_List.Length)
+                                    {
+                                        for (int i = 0; i < reg_in_file.Count; i++)
+                                        {
+                                            Registry_Add(Registry_List[i], reg_in_file[i]);
+                                        }
+                                        Registry_Load();
+                                    }
+                                    else
+                                    {
+                                        Error.RegistryIsBroken();
+                                    }
+                                }
+                                else
+                                {
+                                    Error.FormatNotSupported();
+                                }
+                            }
+                            else
+                            {
+                                Error.FileNotFound(value);
+                            }
+                        }
+                        else
+                        {
+                            Error.PleaseEnterName();
+                        }
+                        #endregion
+                    }
+                    else
+                    {
+                        Error.RegistryNotFound();
+                    }
+                }
+            }
+            else
+            {
+                Error.BadUsage("registry");
+            }
+        }
+
+        public static void Registry_Editor(int pointer)
+        {
+            //interactive menu for registry like grub
+            Console.ResetColor();
+            History.Add("registry");
+            Registry_Create();
+            Registry_Load();
+            on_off = false;
+            while (on_off == false)
+            {
+                //banners system
+                banner_registry();
+                Console.WriteLine("Name                   Type                Value     ");
+                string line = "";
+                for (int i = 0; i < Console.WindowWidth - 1; i++)
+                {
+                    line += "-";
+                }
+                Console.WriteLine(line);
+                Console.WriteLine();
+                List<string> value = new List<string>();
+                for (int i = 0; i < Registry_List.Length; i++)
+                {
+                    value.Add(File.ReadAllText(Registry_Address + Registry_List[i]));
+                    string space = "";
+                    for (int j = 1; j <= 18 - Registry_List[i].Length; j++)
+                    {
+                        space += " ";
+                    }
+                    if (pointer == i)
+                    {
+                        Console.ForegroundColor = ConsoleColor.Black;
+                        Console.BackgroundColor = ConsoleColor.White;
+                        Console.Write(Registry_List[i]);
+                        Console.ResetColor();
+                        Console.Write(space + "      " + Registry_Type_List[i] + "                 " + value[i]);
+                        Console.WriteLine();
+                    }
+                    else
+                    {
+                        Console.WriteLine(Registry_List[i] + space + "      " + Registry_Type_List[i] + "                 " + value[i]);
+                    }
+                }
+                Console.WriteLine();
+                Console.WriteLine();
+                Console.WriteLine("Use The Arrow Keys To Select Which Registry Is Highlighted.");
+                Console.WriteLine("Press 'Enter' To Set Value Of Highlighted Registry.");
+                Console.WriteLine("Press 'F' To Set All Registry To Default Valuse.");
+                Console.WriteLine("Press 'E' To Export Registry To File.");
+                Console.WriteLine("Press 'I' To Import Registry File.");
+                Console.WriteLine("Press 'Q' To Exit.");
+                Console.WriteLine();
+                Console.SetCursorPosition(0, 0);
+                Console.CursorVisible = false;
+                string input = Console.ReadKey().Key.ToString().Trim();
+                if (input == ConsoleKey.Enter.ToString())
+                {
+                    //this part just for change value of registry
+                    #region set registry
+                    Registry_Create();
+                    Console.CursorVisible = true;
+                    banner_registry();
+                    Console.WriteLine();
+                    Console.WriteLine("Current Value: " + File.ReadAllText(Registry_Address + Registry_List[pointer]));
+                    Console.WriteLine("Default Value: " + Registry_Default_Value_List[Array.IndexOf(Registry_List, Registry_List[pointer])]);
+                    Console.WriteLine("Registry Type: " + Registry_Type_List[Array.IndexOf(Registry_List, Registry_List[pointer])]);
+                    Console.WriteLine();
+                    Console.Write("Set Value For '{0}': ", Registry_List[pointer]);
+                    string value_of_reg = Console.ReadLine();
+                    Registry_Create();
+                    File.WriteAllText(Registry_Address + Registry_List[pointer], value_of_reg);
+                    Registry_Load();
+                    on_off = true;
+                    Console.Clear();
+                    Console.WriteLine();
+                    #endregion
+                }
+                else if (input == ConsoleKey.DownArrow.ToString())
+                {
+                    if (pointer + 1 >= Registry_List.Length) { }
+                    else { pointer = pointer + 1; }
+                }
+                else if (input == ConsoleKey.UpArrow.ToString())
+                {
+                    if (pointer - 1 <= -1) { }
+                    else { pointer = pointer - 1; }
+                }
+                else if (input == ConsoleKey.F.ToString())
+                {
+                    //this part just for set default value for all registry
+                    #region all default
+                    Registry_Create();
+                    Registry_AllDefaultTool();
+                    on_off = true;
+                    Console.Clear();
+                    Console.WriteLine();
+                    Registry_Load();
+                    #endregion
+                }
+                else if (input == ConsoleKey.Q.ToString())
+                {
+                    #region exit
+                    Registry_Create();
+                    on_off = true;
+                    Console.Clear();
+                    Console.WriteLine();
+                    Registry_Load();
+                    #endregion
+                }
+                else if (input == ConsoleKey.E.ToString())
+                {
+                    //this part just for exporting all regisrty to one single file
+                    #region export
+                    Registry_Create();
+                    Console.CursorVisible = true;
+                    banner_registry();
+                    Console.WriteLine();
+                    Console.Write("Enter Name For Export Registry: ");
+                    string ex_name = Console.ReadLine().Trim();
+                    if (ex_name.Replace(".creg", "") != "")
+                    {
+                        if (ex_name.EndsWith(".creg")) { }
+                        else { ex_name = ex_name + ".creg"; }
+                        if (ex_name != "")
+                        {
+                            try
+                            {
+                                Registry_Create();
+                                if (!File.Exists(Address + ex_name))
+                                {
+                                    File.WriteAllText(Address + ex_name, "");
+                                    foreach (var item in Registry_List)
+                                    {
+                                        File.AppendAllText(Address + ex_name, File.ReadAllText(Registry_Address + item) + Environment.NewLine);
+                                    }
+                                    on_off = true;
+                                    Console.Clear();
+                                    Console.WriteLine();
+                                    Registry_Load();
+                                }
+                                else
+                                {
+                                    on_off = true;
+                                    Console.Clear();
+                                    Console.WriteLine();
+                                    Registry_Load();
+                                    Error.FileWithSameName();
+                                }
+                            }
+                            catch (IOException)
+                            {
+                                on_off = true;
+                                Console.Clear();
+                                Console.WriteLine();
+                                Registry_Load();
+                                Error.EnterFilenameNotDirectory();
+                            }
+                        }
+                        else
+                        {
+                            on_off = true;
+                            Console.Clear();
+                            Console.WriteLine();
+                            Registry_Load();
+                            Error.PleaseEnterName();
+                        }
+                    }
+                    else
+                    {
+                        on_off = true;
+                        Console.Clear();
+                        Console.WriteLine();
+                        Registry_Load();
+                        Error.PleaseEnterName();
+                    }
+                    #endregion
+                }
+                else if (input == ConsoleKey.I.ToString())
+                {
+                    //this part just for import registry file to system
+                    #region import
+                    Registry_Create();
+                    Console.CursorVisible = true;
+                    banner_registry();
+                    Console.WriteLine();
+                    string[] files = Directory.GetFiles(Address);
+                    int check = 0;
+                    foreach (var item in files)
+                    {
+                        if (item.Trim().EndsWith(".creg"))
+                        {
+                            check++;
+                        }
+                    }
+                    if (check != 0)
+                    {
+                        Console.WriteLine("Exports:");
+                        foreach (var item in files)
+                        {
+                            if (item.Trim().EndsWith(".creg"))
+                            {
+                                Console.WriteLine("-" + Path.GetFileName(item));
+                            }
+                        }
+                        Console.WriteLine();
+                        Console.Write("Enter Name Of Exported Registry: ");
+                        string ex_name = Console.ReadLine().Trim();
+                        if (ex_name != "")
+                        {
+                            if (File.Exists(Address + ex_name))
+                            {
+                                if (ex_name.EndsWith(".creg"))
+                                {
+                                    List<string> reg_in_file = new List<string>();
+                                    reg_in_file.AddRange(File.ReadAllLines(Address + ex_name));
+                                    if (reg_in_file.Count == Registry_List.Length)
+                                    {
+                                        Registry_Create();
+                                        for (int i = 0; i < reg_in_file.Count; i++)
+                                        {
+                                            Registry_Add(Registry_List[i], reg_in_file[i]);
+                                        }
+                                        on_off = true;
+                                        Console.Clear();
+                                        Console.WriteLine();
+                                        Registry_Load();
+                                    }
+                                    else
+                                    {
+                                        on_off = true;
+                                        Console.Clear();
+                                        Console.WriteLine();
+                                        Registry_Load();
+                                        Error.RegistryIsBroken();
+                                    }
+                                }
+                                else
+                                {
+                                    on_off = true;
+                                    Console.Clear();
+                                    Console.WriteLine();
+                                    Registry_Load();
+                                    Error.FormatNotSupported();
+                                }
+                            }
+                            else
+                            {
+                                on_off = true;
+                                Console.Clear();
+                                Console.WriteLine();
+                                Registry_Load();
+                                Error.FileNotFound(ex_name);
+                            }
+                        }
+                        else
+                        {
+                            on_off = true;
+                            Console.Clear();
+                            Console.WriteLine();
+                            Registry_Load();
+                            Error.PleaseEnterName();
+                        }
+                    }
+                    else
+                    {
+                        on_off = true;
+                        Console.Clear();
+                        Console.WriteLine();
+                        Registry_Load();
+                        Error.NoExportedFileFound(Address);
+                    }
+                    #endregion
+                }
+                else
+                {
+                    continue;
+                }
+            }
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }

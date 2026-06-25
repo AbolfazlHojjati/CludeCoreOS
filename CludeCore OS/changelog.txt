@@ -1,0 +1,200 @@
+1.0 >> Patch 1
+-Released On Windows.
+
+1.0 >> Patch 2
+-Update Command cboot,help,info.
+
+1.0 >> Patch 3
+-Fix Brix & Break Bug.
+-Add New Break math.round Method.
+-Boost Performance In Break math Method.
+-Update Break Help Text.
+
+1.0 >> Patch 4
+-Patch Pipe System.
+-Fix Bugs In notepad,cal,figlet.
+-Add Jump To count Command.
+
+1.0 >> Patch 5
+-Add Jump To Loop In Break.
+-Echo In Break Can Now Get Color For Loop Command That Have Count.
+-Fix Some Bug In Break.
+-Add Icon To Program.
+
+1.0 >> Patch 6
+-Update Break Loop, Now Loop Code Cant Get String.
+-ls Command Can Get Arg Now.
+
+1.0 >> Patch 7
+-Break v1.5 Update.
+-Break loop Now Can Get All CludeCore Command Available In Break.
+-Break loop Now Can Get use Command.
+-Update Banner System On Break.
+-Now CludeCore Command On Break Can Get All Var.
+-Fix All Helps Style On Break.
+-Add Helps For CludeCore Command In Break.
+-Fix Break Bug On Reboot CludeCore.
+
+1.1 >> Patch 8
+-Add New Security System.
+-Add New Command removeuser,cs.
+-Add New Option For history,removedir.
+-Update Repairing, Errors, Rebooting System.
+-Add cboot Repair System For Clude OS.
+-Update prompt Command And Add New Prompt Style System.
+-Update Command pipe,help,version And Break.
+-Add New Var For echo Command.
+-Fix Many Bugs And Change System To x64.
+
+1.1 >> Patch 9
+-Update Number System In Break.
+-Fix Bug In Reboot And Repair System.
+
+1.1 >> Patch 10
+-Brix Update, Can Edit File Haved Text And Change Command Syntax.
+-Update Style In Brix, Add New Command And Now Can Edit Break Files.
+-New Command tput.
+-Add Two Option For read Command.
+-Command read Now Have Color Theme Syntax For Break Files.
+-Add Did You Mean Error To Shell.
+-Now Break Comment Can Save In Break Files.
+-Fix Bug On screen, Brix And Break Loop.
+-Break Update.
+
+1.1 >> Patch 11
+-Add New Var To tput Command.
+-Remove Debug From Break.
+
+1.1 >> Patch 12
+-Break 1.6 Update.
+-Add New Method Draw In Break.
+-Add New Clude Command In Break.
+-Add New Syntax In Shell For Break Load Command.
+-Boost Performance In read Command.
+-Add New echo Var.
+-Change Syntax For num++ And num-- In Break, Now Its num.next And num.back.
+-Fix Some Bugs In Break.
+
+1.1 >> Patch 13
+-Update Break Performance, Now Its Very Faster.
+-Fix Performance Bug On Command count,random,space.
+-Add New Options For version Command.
+-Add New Color Var For echo Command.
+-Add Var Arg For time,date,cal Command.
+-Add New Brix Command.
+-Fix Many Bugs.
+
+1.1 >> Patch 14
+-Add New Snap System, Its Project Manager For Break.
+-Boost Performance In Break.
+-Add New Snap Control Command.
+-Change Snap Control Syntax.
+-Change Prompt System, Now Can Get More Style.
+-Update Random And Random Color System In Break.
+-Update CludeCore Command In Break.
+-Delete ?null Localvar From Break.
+-Add Help For Brix And Snap Command, Can Use As Options.
+-Add New Brix Command.
+-Update CS Scan System.
+
+1.1 >> Patch 15
+-Removed Command startup,screen.
+-Add New Var To tput For Work As screen Command.
+-Add New Command In Snap And New Usage For Break For Works As startup Command.
+-Add New Var In echo, Update Color System, Fix Some Bugs.
+-Command pipe Can Now Save Result To New File.
+-Update spell,notepad,cboot,prompt,read Command.
+-Update Snap Theme.
+-Add New Usage To run Command.
+
+1.1 >> Patch 16
+-Fix Bugs In Kernel And Break.
+-Add Security Systems For Some Command.
+-Add New Command renamedir.
+-Command move Now Can Move Folders.
+-Update copy Command.
+-Add New Method draw.circle To Break.
+-Brix Now Have Color Theme For Break Files.
+-Change Syntax For CludeCore Command In Break.
+-Add New Option For read Command.
+
+1.1 >> Patch 17
+-Add New Command grep And Its  Options.
+-Now Command copy,ishere,makedir,touch,remove,removedir Can Get Multi Args.
+-Updates Command version,brix,cs,help.
+
+1.1 >> Patch 18
+-Remove Completely User Systems.
+-Deleted Command adduser,removeuser,login,logout.
+-Update Security In cboot,cs.
+-Update Some Commands.
+
+1.2 >> Patch 19
+-Add New System Registry And Its Commands.
+-Add New Command zip,unzip,wget,loop,registry.
+-Update Kernel Boot And Repair.
+-Update Errors And Command help,grep,pipe.
+-Add New pipe Usage.
+-Boost Performance In Break.
+-Fix tput Bugs.
+-Add New echo Var.
+
+1.2 >> Patch 20
+-Add New Command kill,top.
+-Add 7 New Options For math Command.
+-Update Security, Add New High Security Mode.
+-Add New Restore Point System In Security.
+-Update Registry System And Add More Registry.
+-Fix read,brix Bugs.
+-New Syntax For Command registry,version.
+-Add New Var For echo,tput.
+-Update Result System In echo Command.
+-Fix All High Number Bug.
+-Update Some helps Text.
+
+1.2 >> Patch 21
+-Add New Commands wssv,nslookup,dns,devlist.
+-Change Registry Menu, Add New Registry, Add Registry Type.
+-Change Full System Of echo Command And Add More Var.
+-Update Shell,ls.info,RealTime Protection.
+-Update loop Command Arg System.
+-Add wget Command Progress Percent.
+-Remove Scan Feature Of cs Command.
+-Add Desktop Address To cd Command.
+
+1.2 >> Patch 22
+-Change Syntax For Command version.oldnote And Updated.
+-Better Color System In Command color,prompt.
+-Update Clude OS.
+-Fix Some Bugs.
+
+1.3 >> Patch 23
+-New Torch Programing Language Added, Stronger Than Break, Replace All Break System With Torch.
+-Update Break Language, Remove Compeletly All Unnecessary Thing Like String Num Bool, This Is Last Update And No Longer Support.
+-Update Clude OS, Remove Compeletly Shortcut System, Bug Fix And Much More See On Patch v6.6 Note.
+-Both Clude OS And Break Language Are Now Faster And Low Weight.
+-Redesign Security Scan Of Break.
+-Recreated random,cd Command, Fix Bug And Performance.
+-Redesign cboot, Now Its Only Command Not Menu.
+-Add Git To CludeCore Source Code.
+-Add New Brix Command.
+-Remove Registry boot_status_show.
+-Update Syntax Of Var In Command echo,loop,cd.
+-Change etc Foldern Name To Core.
+-Update And Fix Bug On Command loop,cs,echo,shell,count.
+
+1.3 >> Patch 24
+-Add New Commands filetext,tree.
+-Fix All Numberic And Overflow Error In OS.
+-Backup System Added To CS And Restore Point.
+-Better Error Handeling In RealTime Protection, Now Have 3 Options For Reboot.
+-All Error Are Optimized And System File Error Are Now Better.
+-Optimized A Lots In Command cs,loop And Break Language Command System.
+-New Shell Arg !! To Run Last Command.
+-Brix New Command .run Added And Fix .ls Bugs.
+-Recreate move,paste Command, Bug Fix And Better Performance.
+-New Torch Startup Reset Command.
+-Update Torch Now Have More Security Of System File And Bug Fix.
+-Command time Now Can Get Time From Torch Files.
+-Remove Break Language Color Theme.
+-Update All Commands Source Code.

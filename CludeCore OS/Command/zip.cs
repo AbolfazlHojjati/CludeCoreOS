@@ -1,4 +1,4 @@
-﻿using System;
+﻿using System; 
 using System.IO;
 using System.IO.Compression;
 
@@ -12,22 +12,28 @@ namespace CludeCoreOS
             filename = filename.Trim();
             string source_file = Address + filename;
             string zip_file = Address + filename + ".zip";
+            int tmp_name = Kernel.RandomNumberGeneratorSystem(100000, 999999);
             if (File.Exists(zip_file) == false)
             {
                 if (File.Exists(Address + filename) == true)
                 {
                     try
-                    {
-                        Random rnd = new Random();
-                        int name = rnd.Next(1000, 999999);
-                        Directory.CreateDirectory(Address + name.ToString() + @"\");
-                        File.Copy(source_file, Address + name.ToString() + @"\" + filename);
-                        ZipFile.CreateFromDirectory(Address + name.ToString() + @"\", zip_file);
-                        Directory.Delete(Address + name.ToString() + @"\", true);
+                    {                        
+                        Directory.CreateDirectory(Address + tmp_name.ToString() + @"\");
+                        File.Copy(source_file, Address + tmp_name.ToString() + @"\" + filename);
+                        ZipFile.CreateFromDirectory(Address + tmp_name.ToString() + @"\", zip_file);
+                        Result = filename;
                     }
                     catch (Exception)
                     {
                         Error.SomethingWrong("zip");
+                    }
+                    finally
+                    {
+                        if (Directory.Exists(Address + tmp_name.ToString() + @"\"))
+                        {
+                            Directory.Delete(Address + tmp_name.ToString() + @"\", true);
+                        }
                     }
                 }
                 else

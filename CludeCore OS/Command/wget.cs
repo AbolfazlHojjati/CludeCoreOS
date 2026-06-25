@@ -28,11 +28,14 @@ namespace CludeCoreOS
                         client.DownloadProgressChanged += progress_for_wget;
                         client.DownloadFileCompleted += compeleted_for_wget;
                         client.DownloadFileAsync(new Uri(arg[0].Trim()), Address + arg[1].Trim());
+                        Console.WriteLine();
                         Result = arg[0].Trim();
                     }
                     catch (Exception)
                     {
                         Error.SomethingWrong("wget");
+                        isDownloading = false;
+                        Console.CursorVisible = true;
                     }
                 }
             }
@@ -40,11 +43,12 @@ namespace CludeCoreOS
             {
                 Error.BadUsage("wget");
             }
+            Registry.Registry_Load();
         }
         private static void progress_for_wget(object sender, DownloadProgressChangedEventArgs e)
         {
             Console.SetCursorPosition(0, Console.CursorTop);
-            Console.Write($"\r{e.ProgressPercentage}% ({e.BytesReceived}/{e.TotalBytesToReceive}) byte");
+            Console.Write($"\r{e.ProgressPercentage}% ({e.BytesReceived}/{e.TotalBytesToReceive}) Byte");
         }
         private static void compeleted_for_wget(object sender, AsyncCompletedEventArgs e)
         {

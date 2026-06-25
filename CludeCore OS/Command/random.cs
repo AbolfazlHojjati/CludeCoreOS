@@ -8,9 +8,8 @@ namespace CludeCoreOS
         public static void random(string input)
         {
             History.Add("random");
-            string[] arg = input.Trim().Split(' ');
-            Random rnd = new Random();
-            int number = rnd.Next(0, arg.Length);
+            string[] arg = input.Trim().Split(' ');           
+            int number = Kernel.RandomNumberGeneratorSystem(0,arg.Length-1);
             Console.WriteLine(arg[number]);
             Result = arg[number];
         }
@@ -24,12 +23,11 @@ namespace CludeCoreOS
                 double range = Convert.ToDouble(input);
                 if ((int)range >= 1)
                 {
-                    Random rnd = new Random();
                     StringBuilder sb = new StringBuilder();
                     int num;
                     for (int i = 0; i < (int)range; i++)
                     {
-                        num = rnd.Next(0, Kernel.char_word.Length);
+                        num = Kernel.RandomNumberGeneratorSystem(0, Kernel.char_word.Length-1);
                         sb.Append(Kernel.char_word[num]);
                     }
                     Console.WriteLine(sb.ToString());
@@ -66,17 +64,16 @@ namespace CludeCoreOS
                     double range = Convert.ToDouble(input);
                     if ((int)range >= 1)
                     {
-                        Random rnd = new Random();
                         StringBuilder sb = new StringBuilder();
                         int num;
                         for (int i = 0; i < (int)range; i++)
                         {
-                            num = rnd.Next(0, Kernel.char_number.Length);
+                            num = Kernel.RandomNumberGeneratorSystem(0, Kernel.char_number.Length - 1);
                             sb.Append(Kernel.char_number[num]);
                         }
                         if (sb[0].ToString() == "0")
                         {
-                            sb[0] = (char)('0' + rnd.Next(1, 10));
+                            sb[0] = (char)('0' + Kernel.RandomNumberGeneratorSystem(1,10));
                         }
                         Console.WriteLine(sb.ToString());
                         Result = sb.ToString();
@@ -106,18 +103,8 @@ namespace CludeCoreOS
                 {
                     double range1 = Convert.ToDouble(arg[0]);
                     double range2 = Convert.ToDouble(arg[1]);
-                    int n;
-                    Random rnd = new Random();
-                    if ((int)range1 < (int)range2)
-                    {
-                        n = rnd.Next((int)range1, (int)range2 + 1);
-                    }
-                    else
-                    {
-                        n = rnd.Next((int)range2, (int)range1 + 1);
-                    }
+                    int n = Kernel.RandomNumberGeneratorSystem((int)range1, (int)range2);
                     Console.WriteLine(n);
-                    Result = n.ToString();
                 }
                 catch (FormatException)
                 {
@@ -127,7 +114,6 @@ namespace CludeCoreOS
                 {
                     Error.NumberNotLimited();
                 }
-
             }
             else 
             {
@@ -142,13 +128,12 @@ namespace CludeCoreOS
             {
                 double range = Convert.ToDouble(input);
                 if ((int)range >= 1)
-                {
-                    Random rnd = new Random();
+                {                   
                     StringBuilder sb = new StringBuilder();
                     int num;
                     for (int i = 0; i < (int)range; i++)
                     {
-                        num = rnd.Next(0, Kernel.char_symbol.Length);
+                        num = Kernel.RandomNumberGeneratorSystem(0, Kernel.char_symbol.Length - 1);
                         sb.Append(Kernel.char_symbol[num]);
                     }
                     Console.WriteLine(sb.ToString());
@@ -182,13 +167,12 @@ namespace CludeCoreOS
                 double range = Convert.ToDouble(input);
                 if ((int)range >= 1)
                 {
-                    Random rnd = new Random();
                     StringBuilder sb = new StringBuilder();
                     int num;
                     string sum = char_word + char_number;
                     for (int i = 0; i < (int)range; i++)
                     {
-                        num = rnd.Next(0, sum.Length);
+                        num = Kernel.RandomNumberGeneratorSystem(0, sum.Length - 1);
                         sb.Append(sum[num]);
                     }
                     Console.WriteLine(sb.ToString());
@@ -222,13 +206,12 @@ namespace CludeCoreOS
                 double range = Convert.ToDouble(input);
                 if ((int)range >= 1)
                 {
-                    Random rnd = new Random();
                     StringBuilder sb = new StringBuilder();
                     int num;
                     string sum = char_symbol + char_number;
                     for (int i = 0; i < (int)range; i++)
                     {
-                        num = rnd.Next(0, sum.Length);
+                        num = Kernel.RandomNumberGeneratorSystem(0, sum.Length - 1);
                         sb.Append(sum[num]);
                     }
                     Console.WriteLine(sb.ToString());
@@ -261,14 +244,13 @@ namespace CludeCoreOS
             {
                 double range = Convert.ToDouble(input);
                 if ((int)range >= 1)
-                {
-                    Random rnd = new Random();
+                {                   
                     StringBuilder sb = new StringBuilder();
                     int num;
                     string sum = char_word + char_symbol;
                     for (int i = 0; i < (int)range; i++)
                     {
-                        num = rnd.Next(0, sum.Length);
+                        num = Kernel.RandomNumberGeneratorSystem(0, sum.Length - 1);
                         sb.Append(sum[num]);
                     }
                     Console.WriteLine(sb.ToString());
@@ -302,13 +284,12 @@ namespace CludeCoreOS
                 double range = Convert.ToDouble(input);
                 if ((int)range >= 1)
                 {
-                    Random rnd = new Random();
                     StringBuilder sb = new StringBuilder();
                     int num;
                     string sum = char_word + char_number + char_symbol;
                     for (int i = 0; i < (int)range; i++)
                     {
-                        num = rnd.Next(0, sum.Length);
+                        num = Kernel.RandomNumberGeneratorSystem(0, sum.Length - 1);
                         sb.Append(sum[num]);
                     }
                     Console.WriteLine(sb.ToString());

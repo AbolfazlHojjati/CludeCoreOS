@@ -24,6 +24,7 @@ namespace CludeCoreOS
                             if (check == 1)
                             {
                                 if ((int)x >= Console.WindowWidth) { check++; }
+                                if ((int)y >= Console.WindowHeight) { check++; }
                                 if (check == 1)
                                 {
                                     if ((int)x >= 0 && (int)y >= 0)
@@ -72,7 +73,7 @@ namespace CludeCoreOS
                     #region code
                     if (arg.Length == 2)
                     {
-                        Registry_Create();
+                        Registry.Registry_Create();
                         switch (arg[1].Trim().ToLower())
                         {
                             case "on":
@@ -82,7 +83,7 @@ namespace CludeCoreOS
                             case "y":
                             case "":
                             default:
-                                Registry_Add("cursor_show", "true");
+                                Registry.Registry_Add("cursor_show", "true");
                                 Result = arg[1].Trim();
                                 break;
                             case "off":
@@ -90,11 +91,11 @@ namespace CludeCoreOS
                             case "false":
                             case "f":
                             case "n":
-                                Registry_Add("cursor_show", "false");
+                                Registry.Registry_Add("cursor_show", "false");
                                 Result = arg[1].Trim();
                                 break;
                         }
-                        Registry_Load();
+                        Registry.Registry_Load();
                     }
                     else
                     {
@@ -128,9 +129,9 @@ namespace CludeCoreOS
                             double size = Convert.ToDouble(arg[1].Trim());
                             if ((int)size >= 1 && (int)size <= 100)
                             {
-                                Registry_Create();
-                                Registry_Add("cursor_size", ((int)size).ToString());
-                                Registry_Load();
+                                Registry.Registry_Create();
+                                Registry.Registry_Add("cursor_size", ((int)size).ToString());
+                                Registry.Registry_Load();
                                 Result = ((int)size).ToString();
                             }
                             else
@@ -165,21 +166,18 @@ namespace CludeCoreOS
                             check_scr++;
                             if (check_scr == 1)
                             {
-                                if (Console.WindowWidth == 211 && Console.WindowHeight == 49) { }
+                                if ((int)w >= 1 && (int)w <= Console.LargestWindowWidth && (int)h >= 1 && (int)h <= Console.LargestWindowHeight)
+                                {
+                                    Registry.Registry_Create();
+                                    Registry.Registry_Add("screen_w", ((int)w).ToString());
+                                    Registry.Registry_Add("screen_h", ((int)h).ToString());
+                                    Registry.Registry_Load();
+                                }
                                 else
                                 {
-                                    if ((int)w >= 1 && (int)w <= Console.LargestWindowWidth && (int)h >= 1 && (int)h <= Console.LargestWindowHeight)
-                                    {
-                                        Registry_Create();
-                                        Registry_Add("screen_w", ((int)w).ToString());
-                                        Registry_Add("screen_h", ((int)h).ToString());
-                                        Registry_Load();
-                                    }
-                                    else
-                                    {
-                                        Error.NumberNotLimited();
-                                    }
+                                    Error.NumberNotLimited();
                                 }
+                                Registry.Registry_Load();
                                 Result = (int)w + " " + (int)h;
                             }
                         }
@@ -198,10 +196,10 @@ namespace CludeCoreOS
                     }
                     else if (arg.Length == 1)
                     {
-                        Registry_Create();
-                        Registry_SetRegDefault("screen_w");
-                        Registry_SetRegDefault("screen_h");
-                        Registry_Load();
+                        Registry.Registry_Create();
+                        Registry.Registry_SetRegDefault("screen_w");
+                        Registry.Registry_SetRegDefault("screen_h");
+                        Registry.Registry_Load();
                     }
                     else
                     {

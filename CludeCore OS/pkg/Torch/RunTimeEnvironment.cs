@@ -259,7 +259,7 @@ namespace Torch
                                     foreach (var item in vars)
                                     {
                                         cache_varname.Add(item);
-                                    }
+                                    }                                  
                                 }
                                 else if (input.StartsWith("num "))
                                 {

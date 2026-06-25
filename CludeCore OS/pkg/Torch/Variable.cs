@@ -66,28 +66,35 @@ namespace Torch
             string var_name = List_Var.FirstOrDefault(p => input.StartsWith(p));
             if (var_name != null)
             {
-                string value = input.Substring(var_name.Length + 1);
-                value = value.TrimStart();
-                if (value.StartsWith("= "))
+                if (input.Length <= var_name.Length)
                 {
-                    value = value.Substring(2);
-                    VariableRunTime.variable_set_value(var_name, value, false, GetVariableType(var_name));
-                }
-                else if (value.StartsWith("+= "))
-                {
-                    if (GetVariableType(var_name) == "bool")
-                    {
-                        Error.Show(Error.Message.VariableFormat);
-                    }
-                    else
-                    {
-                        value = value.Substring(3);
-                        VariableRunTime.variable_set_value(var_name, value, true, GetVariableType(var_name));
-                    }
+                    Error.Show(Error.Message.Syntax);
                 }
                 else
                 {
-                    Error.Show(Error.Message.Syntax);
+                    string value = input.Substring(var_name.Length);
+                    value = value.TrimStart();
+                    if (value.StartsWith("= "))
+                    {
+                        value = value.Substring(2);
+                        VariableRunTime.variable_set_value(var_name, value, false, GetVariableType(var_name));
+                    }
+                    else if (value.StartsWith("+= "))
+                    {
+                        if (GetVariableType(var_name) == "bool")
+                        {
+                            Error.Show(Error.Message.VariableFormat);
+                        }
+                        else
+                        {
+                            value = value.Substring(3);
+                            VariableRunTime.variable_set_value(var_name, value, true, GetVariableType(var_name));
+                        }
+                    }
+                    else
+                    {
+                        Error.Show(Error.Message.Syntax);
+                    }
                 }
             }
             else

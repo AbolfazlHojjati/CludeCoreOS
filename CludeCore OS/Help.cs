@@ -189,7 +189,7 @@ namespace CludeCoreOS
                 case "math.round":
                 case "math.sqrt":
                 case "math.abs":
-                case "math.comp":
+                case "math.sort":
                     help_math();
                     break;
                 case "count":
@@ -1049,7 +1049,7 @@ zip         Zip A Folder Or File");
             Console.WriteLine("*                                            *");
             Console.WriteLine("* Usage2: math.avg n<num>                    *");
             Console.WriteLine("*                                            *");
-            Console.WriteLine("* Usage3: math.comp n<num>                   *");
+            Console.WriteLine("* Usage3: math.sort n<num>                   *");
             Console.WriteLine("*                                            *");
             Console.WriteLine("* Usage4: math.parity <num>                  *");
             Console.WriteLine("*                                            *");

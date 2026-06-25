@@ -236,7 +236,7 @@ namespace CludeCoreOS
             }
             else if (text.Trim().ToLower().StartsWith("@random "))
             {
-                Kernel.echo_color_random_system();
+                echo_color_random_system();
                 int n = text.Trim().ToLower().IndexOf("@random");
                 text = text.ToLower().Trim().Remove(n, n + 8);
             }
@@ -429,7 +429,170 @@ namespace CludeCoreOS
 
 
 
-
+        private static void echo_color_random_system()
+        {
+            //this part only work for echo no where else
+            int num = Kernel.RandomNumberGeneratorSystem(0, 13);
+            switch (num)
+            {
+                #region colors
+                case 0:
+                    switch (ColorCH)
+                    {
+                        case "blue":
+                            Console.ForegroundColor = ConsoleColor.DarkBlue;
+                            break;
+                        default:
+                            Console.ForegroundColor = ConsoleColor.Blue;
+                            break;
+                    }
+                    break;
+                case 1:
+                    switch (ColorCH)
+                    {
+                        case "cyan":
+                            Console.ForegroundColor = ConsoleColor.DarkCyan;
+                            break;
+                        default:
+                            Console.ForegroundColor = ConsoleColor.Cyan;
+                            break;
+                    }
+                    break;
+                case 2:
+                    switch (ColorCH)
+                    {
+                        case "darkblue":
+                            Console.ForegroundColor = ConsoleColor.Blue;
+                            break;
+                        default:
+                            Console.ForegroundColor = ConsoleColor.DarkBlue;
+                            break;
+                    }
+                    break;
+                case 3:
+                    switch (ColorCH)
+                    {
+                        case "darkcyan":
+                            Console.ForegroundColor = ConsoleColor.Cyan;
+                            break;
+                        default:
+                            Console.ForegroundColor = ConsoleColor.DarkCyan;
+                            break;
+                    }
+                    break;
+                case 4:
+                    switch (ColorCH)
+                    {
+                        case "darkgray":
+                            Console.ForegroundColor = ConsoleColor.Gray;
+                            break;
+                        default:
+                            Console.ForegroundColor = ConsoleColor.DarkGray;
+                            break;
+                    }
+                    break;
+                case 5:
+                    switch (ColorCH)
+                    {
+                        case "darkgreen":
+                            Console.ForegroundColor = ConsoleColor.Green;
+                            break;
+                        default:
+                            Console.ForegroundColor = ConsoleColor.DarkGreen;
+                            break;
+                    }
+                    break;
+                case 6:
+                    switch (ColorCH)
+                    {
+                        case "darkmagenta":
+                            Console.ForegroundColor = ConsoleColor.Magenta;
+                            break;
+                        default:
+                            Console.ForegroundColor = ConsoleColor.DarkMagenta;
+                            break;
+                    }
+                    break;
+                case 7:
+                    switch (ColorCH)
+                    {
+                        case "darkred":
+                            Console.ForegroundColor = ConsoleColor.Red;
+                            break;
+                        default:
+                            Console.ForegroundColor = ConsoleColor.DarkRed;
+                            break;
+                    }
+                    break;
+                case 8:
+                    switch (ColorCH)
+                    {
+                        case "darkyellow":
+                            Console.ForegroundColor = ConsoleColor.Yellow;
+                            break;
+                        default:
+                            Console.ForegroundColor = ConsoleColor.DarkYellow;
+                            break;
+                    }
+                    break;
+                case 9:
+                    switch (ColorCH)
+                    {
+                        case "gray":
+                            Console.ForegroundColor = ConsoleColor.DarkGray;
+                            break;
+                        default:
+                            Console.ForegroundColor = ConsoleColor.Gray;
+                            break;
+                    }
+                    break;
+                case 10:
+                    switch (ColorCH)
+                    {
+                        case "green":
+                            Console.ForegroundColor = ConsoleColor.DarkGreen;
+                            break;
+                        default:
+                            Console.ForegroundColor = ConsoleColor.Green;
+                            break;
+                    }
+                    break;
+                case 11:
+                    switch (ColorCH)
+                    {
+                        case "magenta":
+                            Console.ForegroundColor = ConsoleColor.DarkMagenta;
+                            break;
+                        default:
+                            Console.ForegroundColor = ConsoleColor.Magenta;
+                            break;
+                    }
+                    break;
+                case 12:
+                    switch (ColorCH)
+                    {
+                        case "red":
+                            Console.ForegroundColor = ConsoleColor.DarkRed;
+                            break;
+                        default:
+                            Console.ForegroundColor = ConsoleColor.Red;
+                            break;
+                    }
+                    break;
+                case 13:
+                    switch (ColorCH)
+                    {
+                        case "yellow":
+                            Console.ForegroundColor = ConsoleColor.DarkYellow;
+                            break;
+                        default:
+                            Console.ForegroundColor = ConsoleColor.Yellow;
+                            break;
+                    }
+                    break;
+                    #endregion
+            }
+        }
 
         public static void echo()
         {

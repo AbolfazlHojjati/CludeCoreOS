@@ -7,14 +7,14 @@ namespace CludeCoreOS
         public static void color(string input)
         {
             History.Add("color");
-            Registry_Create();
+            Registry.Registry_Create();
             string[] arg = input.Trim().ToLower().Split(' ');
             if (arg.Length == 2)
             {
                 if (arg[0].Trim().ToLower() == "f")
                 {
                     color_engine(arg[1]);
-                    Registry_Load();
+                    Registry.Registry_Load();
                     Console.Clear();
                     Result = arg[1].Trim().ToLower();
                 }
@@ -26,7 +26,7 @@ namespace CludeCoreOS
             else if (arg.Length == 1)
             {
                 color_engine(arg[0]);
-                Registry_Load();
+                Registry.Registry_Load();
                 Result = arg[0].Trim().ToLower();
             }
             else
@@ -56,7 +56,7 @@ namespace CludeCoreOS
                 case "white":
                 case "yellow":
                 case "random":
-                    Registry_Add("color", color.Trim().ToLower());
+                    Registry.Registry_Add("color", color.Trim().ToLower());
                     break;
                 default:
                     Error.ColorNotFound();
@@ -68,9 +68,9 @@ namespace CludeCoreOS
         public static void color_clear()
         {
             History.Add("color");
-            Registry_Create();
-            Registry_SetRegDefault("color");
-            Registry_Load();
+            Registry.Registry_Create();
+            Registry.Registry_SetRegDefault("color");
+            Registry.Registry_Load();
             Console.ResetColor();
         }
     }

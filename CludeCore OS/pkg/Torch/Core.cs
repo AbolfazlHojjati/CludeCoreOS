@@ -36,7 +36,8 @@ namespace Torch
             }
             string[] args = filename.Trim().Split(' ');
             if (args.Length == 1)
-            {   if (filename.Trim().ToLower() == "new")
+            {
+                if (filename.Trim().ToLower() == "new")
                 {
                     Torch_init();
                 }
@@ -54,7 +55,7 @@ namespace Torch
                             if (securityLevel == 0)
                             {
                                 Torch_init();
-                                RunTimeEnvironment.BeforRun(code.Count, code, false, filename.Trim(),address);
+                                RunTimeEnvironment.BeforRun(code.Count, code, false, filename.Trim(), address);
                             }
                             else
                             {
@@ -69,7 +70,7 @@ namespace Torch
                         else
                         {
                             Torch_init();
-                            RunTimeEnvironment.BeforRun(code.Count, code, false, filename.Trim(),address);
+                            RunTimeEnvironment.BeforRun(code.Count, code, false, filename.Trim(), address);
                         }
                     }
                     else
@@ -160,7 +161,6 @@ namespace Torch
         {
             Console.WriteLine("Torch Programing Language v{0} For CludeCore Release In 2026/6/1.", Kernel.Torch_Version);
         }
-       
         public static void MemoryReset()
         {
             VariableEngine.Variable_Memory = new Dictionary<string, Variable>();
@@ -173,7 +173,7 @@ namespace Torch
             MemoryReset();
             OffSystem = false;
             Line = "0";
-            Kernel.Registry_Load();
+            Registry.Registry_Load();
         }        
         public static void Torch_init()
         {

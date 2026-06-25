@@ -355,20 +355,20 @@ namespace CludeCoreOS
         }
         private static void CS_Switch_HSM(string mode)
         {
-            Registry_Create();
+            Registry.Registry_Create();
             switch (mode)
             {
                 case "on":
-                    Registry_Add("high_security", "on");
+                    Registry.Registry_Add("high_security", "on");
                     Console.WriteLine("High Security Mode Is Turned On.");
                     break;
                 case "off":
-                    Registry_Add("high_security", "off");
+                    Registry.Registry_Add("high_security", "off");
                     Console.WriteLine("High Security Mode Is Turned Off.");
                     break;
             }
             Console.WriteLine();
-            Registry_Load();
+            Registry.Registry_Load();
         }             
         public static void CS_LoadRestorePoint()
         {
@@ -403,8 +403,7 @@ namespace CludeCoreOS
                         {
                             if (name.EndsWith(".crp"))
                             {
-                                Random rnd = new Random();
-                                int a = rnd.Next(1000, 999999);
+                                int a = Kernel.RandomNumberGeneratorSystem(100000,999999);
                                 string name_without_crp = name.Replace(".crp", "");
                                 string work_address1 = Address + name_without_crp + a.ToString() + ".zip";
                                 string work_address = Address + name_without_crp + a.ToString() + @"\";
@@ -433,10 +432,10 @@ namespace CludeCoreOS
                                                 reg_in_file.AddRange(File.ReadAllLines(work_address + "reg"));
                                                 if (reg_in_file.Count == Registry_List.Length)
                                                 {
-                                                    Registry_Create();
+                                                    Registry.Registry_Create();
                                                     for (int i = 0; i < reg_in_file.Count; i++)
                                                     {
-                                                        Registry_Add(Registry_List[i], reg_in_file[i]);
+                                                        Registry.Registry_Add(Registry_List[i], reg_in_file[i]);
                                                     }
                                                     File.Delete(breakrc_Address);
                                                     File.Copy(work_address + "breakrc.tch", breakrc_Address);
@@ -492,8 +491,8 @@ namespace CludeCoreOS
                                                             Directory.Delete(work_address, true);
                                                         }
 
-                                                        Registry_OneTimeLoad();
-                                                        Registry_Load();
+                                                        Registry.Registry_OneTimeLoad();
+                                                        Registry.Registry_Load();
                                                     }
                                                     else
                                                     {
@@ -565,8 +564,7 @@ namespace CludeCoreOS
             if (Directory.Exists(Address))
             {
                 Console.WriteLine();
-                Random rnd = new Random();
-                int a = rnd.Next(1000, 999999);
+                int a = Kernel.RandomNumberGeneratorSystem(100000,999999);
                 string address = Default_Address + a.ToString() + @"\";
                 Console.Write("Enter Restore Point Name: ");
                 string name = Console.ReadLine().Trim();
@@ -714,7 +712,7 @@ namespace CludeCoreOS
             string input = Console.ReadKey().Key.ToString().Trim();
             if (input == ConsoleKey.D1.ToString())
             {
-                Kernel.Registry_AllDefaultTool();
+                Registry.Registry_AllDefaultTool();
             }
             if (input == ConsoleKey.D2.ToString())
             {
@@ -723,14 +721,12 @@ namespace CludeCoreOS
             }
             if (input == ConsoleKey.D3.ToString())
             {
-                Kernel.Registry_AllDefaultTool();
+                Registry.Registry_AllDefaultTool();
                 File.Delete(breakrc_Address);
                 File.WriteAllText(breakrc_Address, "");
             }
             Kernel.Reboot();
         }
-        #endregion
-        #region Security Scan And Repair
         public static void RealTime_Scan_Repair()
         {
             if (Directory.Exists(Default_Address) == false) { Security.Repair(Default_Address); }
@@ -739,7 +735,7 @@ namespace CludeCoreOS
             if (File.Exists(breakrc_Address) == false) { Security.Repair(breakrc_Address); }
             if (File.Exists(Core_Address + "error.txt") == false) { Security.Repair(Core_Address + "error.txt"); }
             if (File.Exists(Core_Address + "history.txt") == false) { Security.Repair(Core_Address + "history.txt"); }
-            Registry_Create();
+            Registry.Registry_Create();
         }
         public static bool CS_IsSpecialResources(string input)
         {
@@ -768,7 +764,7 @@ namespace CludeCoreOS
             else { return true; }
         }
         public static void Repair(string path)
-        {           
+        {
             //if (path.EndsWith(@"/") == true)  //for android you need do this;; ANDROID
             if (path.EndsWith(@"\") == true)
             {
@@ -779,6 +775,10 @@ namespace CludeCoreOS
                 File.WriteAllText(path, "");
             }
         }
+        #endregion
+
+
+
 
         // PROGRESS BAR CODE
         //string text = "";
@@ -799,8 +799,6 @@ namespace CludeCoreOS
         //    Console.Write(text);
         //}
         //Console.WriteLine();
-
-        #endregion
     }
     public class Error 
     {

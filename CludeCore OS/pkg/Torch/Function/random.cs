@@ -13,14 +13,13 @@ namespace Torch
                 try
                 {
                     double length1 = Convert.ToDouble(Replace_Variable_With_Value(length));
-                    Random rnd = new Random();
                     StringBuilder sb = new StringBuilder();
                     if ((int)length1 >= 1)
                     {
                         int num;
                         for (int i = 0; i < (int)length1; i++)
                         {
-                            num = rnd.Next(0, CludeCoreOS.Kernel.char_word.Length);
+                            num = CludeCoreOS.Kernel.RandomNumberGeneratorSystem(0, CludeCoreOS.Kernel.char_word.Length - 1); ;
                             sb.Append(CludeCoreOS.Kernel.char_word[num]);
                         }
                         return sb.ToString();
@@ -58,14 +57,14 @@ namespace Torch
                         double range1 = Convert.ToDouble(range[0]);
                         double range2 = Convert.ToDouble(range[1]);
                         int num;
-                        Random rnd = new Random();
                         if (range1 < range2)
                         {
-                            num = rnd.Next((int)range1, (int)range2 + 1);
+                            //num = rnd.Next((int)range1, (int)range2 + 1);
+                            num = CludeCoreOS.Kernel.RandomNumberGeneratorSystem((int)range1,(int)range2);
                         }
                         else
                         {
-                            num = rnd.Next((int)range2, (int)range1 + 1);
+                            num = CludeCoreOS.Kernel.RandomNumberGeneratorSystem((int)range2, (int)range1);
                         }
                         return num.ToString();
                     }
@@ -100,8 +99,8 @@ namespace Torch
                 }
                 if (check == 0)
                 {
-                    Random rnd = new Random();
-                    return parts[rnd.Next(0, parts.Length)];
+                    return parts[CludeCoreOS.Kernel.RandomNumberGeneratorSystem(0, parts.Length-1)];
+                    //return parts[rnd.Next(0, parts.Length)];
                 }
                 else
                 {

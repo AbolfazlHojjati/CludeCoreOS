@@ -751,7 +751,7 @@ num{power}",
                 Info = "Compare 2 Number",
                 Syntax = "compare(value1 value2 value3)",
                 Value = @"num
-operation{<,>,==,>=,<=}
+operation{<,>,==,>=,<=,!=}
 num",
                 Return = "bool"
             },

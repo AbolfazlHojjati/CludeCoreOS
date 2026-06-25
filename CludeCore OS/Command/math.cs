@@ -133,9 +133,16 @@ namespace CludeCoreOS
             try
             {
                 double number = Convert.ToDouble(num.Trim());
-                double sqrt = Math.Sqrt(number);
-                Console.WriteLine(sqrt);
-                Result = sqrt.ToString();
+                if (number < 0)
+                {
+                    Error.NumberNotLimited();
+                }
+                else
+                {
+                    double sqrt = Math.Sqrt(number);
+                    Console.WriteLine(sqrt);
+                    Result = sqrt.ToString();
+                }
             }
             catch (FormatException)
             {
@@ -165,7 +172,7 @@ namespace CludeCoreOS
                 Error.NumberNotLimited();
             }
         }
-        public static void math_comp(string input)
+        public static void math_sort(string input)
         {
             History.Add("math");
             try
