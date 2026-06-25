@@ -4,6 +4,7 @@ using System.Linq;
 using System.Collections.Generic;
 using System.Security.Cryptography;
 using System.Reflection;
+using System.Diagnostics;
 
 //pkg
 using CludeOS_Alpha;
@@ -81,13 +82,13 @@ namespace CludeCoreOS
         public static string[] Command_List = new string[]
         {
             "exit", "time", "date", "echo", "prompt", "color", "cd", "pwd", "clear", "ls", "hello", "version" , "ip", "tag", "beep", "paste", "wget","nslookup","tree",
-             "uname", "whoami", "break", "reboot", "history", "cal", "uptime", "cboot", "touch", "copy", "figlet", "remove", "removedir", "chdrive", "dns", "torch",
+             "uname", "whoami", "break", "reboot", "history", "cal", "uptime", "cboot", "touch", "copy", "figlet", "remove", "removedir", "chdrive", "dns", "torch", "restart",
                "math", "count", "rename", "makedir", "ishere", "read", "random", "space", "spell", "reverse", "timer", "move", "registry", "loop","kill", "devlist", "mem",
                "sleep", "run", "web", "notepad", "ping", "pipe","brix","help","info", "cs", "tput", "renamedir", "grep", "zip" , "unzip","top","wssv", "filetext", "gc",
         };
         //exeption command for loop and torch
-        public static string[] loop_not_run_commands = { "prompt", "reboot", "exit", "cboot", "cs", "reg", "registry", "notepad", "brix", "kill", "run", "web", "buffer" };
-        public static string[] torch_shell_not_run_commands = { "cboot", "cs", "brix", "reg", "registry", "notepad", "pipe", "kill", "reboot", "torch", ";", "exit", "buffer" };
+        public static string[] loop_not_run_commands = { "prompt", "reboot", "exit", "cboot", "cs", "reg", "registry", "notepad", "brix", "kill", "run", "web", "buffer" ,"restart"};
+        public static string[] torch_shell_not_run_commands = { "cboot", "cs", "brix", "reg", "registry", "notepad", "pipe", "kill", "reboot", "torch", ";", "exit", "buffer" ,"restart"};
 
 
 
@@ -105,6 +106,7 @@ namespace CludeCoreOS
                 //make on_off = ture ,for looping shell
                 //clear color and screen, also make text colors white
                 //clean list of history, comment, shell_input, and variable such as paste, result, old_cursor_xy, isdownloading
+                //run garbage collector of system
                 //run service 'Torch_init' to clear memory of torch programing language
                 //run service 'RealTime_Scan_Repair' located in 'Security', this is most important, need to be successful or cludecore boot fail,
                 //      this service make sure all system folders and file such as home\ core\ registry\ breakrc.tch\ and all reg is created 
@@ -127,6 +129,7 @@ namespace CludeCoreOS
                 old_cursor_y = 0;
                 isDownloading = false;
                 Console.WriteLine();
+                Kernel.RunGC();
                 Torch.Core.Torch_init();
                 Security.RealTime_Scan_Repair();
                 Registry.Registry_Create();
@@ -219,6 +222,7 @@ namespace CludeCoreOS
         public const string ver_tree = "1.0.AI";
         public const string ver_mem = "1.0";
         public const string ver_gc = "1.0";
+        public const string ver_restart = "1.0";
 
 
         #region System Functions
@@ -234,6 +238,11 @@ namespace CludeCoreOS
         {
             //reboot
             Kernel.Boot();
+        }
+        public static void Restart()
+        {
+            Process.Start("cludecoreos.exe");
+            exit();
         }
         public static void cboot(string os)
         {
@@ -719,6 +728,9 @@ namespace CludeCoreOS
             switch (name.Trim().ToLower())
             {
                 #region command
+                case "restart":
+                    text += "v" + ver_restart;
+                    break;
                 case "gc":
                     text += "v" + ver_gc;
                     break;

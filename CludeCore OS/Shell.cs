@@ -65,6 +65,9 @@ namespace CludeCoreOS
                 case "exit":
                     Kernel.exit();
                     break;
+                case "restart":
+                    Kernel.Restart();
+                    break;
                 case "ver":
                     Command.ver();
                     break;

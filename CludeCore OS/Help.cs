@@ -12,6 +12,9 @@ namespace CludeCoreOS
             switch(command.Trim().ToLower())
             {
                 #region command
+                case "restart":
+                    help_restart();
+                    break;
                 case "gc":
                     help_gc();
                     break;
@@ -323,6 +326,7 @@ registry    Change Registry Value
 remove      Delete File
 removedir   Delete Folder
 rename      Rename A File
+restart     Restart CludeCore OS
 renamedir   Rename A Folder
 reverse     Show Reversed Text
 run         Run System Apps
@@ -355,7 +359,19 @@ zip         Zip A Folder Or File");
 
 
 
+        public static void help_restart()
+        {
 
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: restart                              *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: restart                             *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Restart CludeCore OS                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_restart);
+            Console.WriteLine("**********************************************");
+        }
         public static void help_gc()
         {
 
