@@ -7,22 +7,26 @@ namespace CludeCoreOS
     {
         public static void run(string appname)
         {
-            History.Add("run");
-            appname = appname.Trim();
-            if (appname.Trim() == "new")
-            {
-                Process.Start("cludecoreos.exe");
-            }
+            if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
             else
             {
-                try
+                History.Add("run");
+                appname = appname.Trim();
+                if (appname.Trim() == "new")
                 {
-                    Process.Start(appname);
-                    Result = appname;
+                    Process.Start("cludecoreos.exe");
                 }
-                catch (Exception)
+                else
                 {
-                    Error.CantFindApp(appname);
+                    try
+                    {
+                        Process.Start(appname);
+                        Result = appname;
+                    }
+                    catch (Exception)
+                    {
+                        Error.CantFindApp(appname);
+                    }
                 }
             }
         }

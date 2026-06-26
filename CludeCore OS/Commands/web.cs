@@ -7,9 +7,13 @@ namespace CludeCoreOS
     {
         public static void web(string link)
         {
-            History.Add("web");
-            Process.Start("chrome.exe", link.Trim());
-            Result = link.Trim();
+            if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
+            else
+            {
+                History.Add("web");
+                Process.Start("chrome.exe", link.Trim());
+                Result = link.Trim();
+            }
         }
     }
 }

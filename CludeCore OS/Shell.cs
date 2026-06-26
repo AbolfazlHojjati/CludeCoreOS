@@ -2,29 +2,14 @@
 using System.Collections.Generic;
 using System.Net;
 using System.Text.RegularExpressions;
+using Torch;
 
 namespace CludeCoreOS
 {
     public class Shell : Kernel
     {
-        private static int check = 0;
         public static List<string> suggestions = new List<string>();
         public static List<string> buffer = new List<string>();
-
-        public static void Shell_Loop()
-        {
-            while (on_off)
-            {
-                if (isDownloading == false)
-                {
-                    Before_Shell_Run();
-                    string input = (Console.ReadLine() ?? "").TrimStart();
-                    if (input.Trim() == "!!" || input.Trim() == "" || input.Trim().StartsWith("#")) { }
-                    else { Shell_Input.Add(input); }
-                    Break(input);
-                }
-            }
-        }
 
         public static void Break(string input)
         {
@@ -32,6 +17,12 @@ namespace CludeCoreOS
             {
                 //// default command
 
+                case "":
+                case "break":
+                    break;
+                case "!!":
+                    Kernel.RunLastCommand();
+                    break;
                 case "prompt":
                     Command.prompt();
                     break;
@@ -85,13 +76,7 @@ namespace CludeCoreOS
                     break;
                 case "cd":
                     Command.cd();
-                    break;
-                case "":
-                case "break":
-                    break;
-                case "!!":
-                    Kernel. RunLastCommand();
-                    break;
+                    break;            
                 case "color.clear":
                     Command.color_clear();
                     break;
@@ -134,8 +119,10 @@ namespace CludeCoreOS
                     Command.notepad();
                     break;
                 case "gc":
-                    Kernel.RunGC();
+                    Command.gc();
                     break;
+
+                //// high security default command
 
                 case "ip":
                     if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
@@ -271,608 +258,133 @@ namespace CludeCoreOS
                     }
                     else
                     {
-                        if (input.ToLower().StartsWith("torch ") == true) // torch
+                        string[] parser = input.TrimStart().Split(new[] { ' ' }, 2);
+                        if (parser.Length >= 2)
                         {
-                            string arg = input.Substring(6);
-                            Torch.Core.Start(arg, false);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith(";") == true) // torch
-                        {
-                            string arg = input.Substring(1);
-                            Torch.Core.Start(arg, false);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("echo ") == true) // echo
-                        {
-                            string arg = input.Substring(5);
-                            Command.echo(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("color ") == true) // color
-                        {
-                            string arg = input.Substring(6);
-                            Command.color(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("cd ") == true) // cd
-                        {
-                            string arg = input.Substring(3);
-                            Command.cd(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("touch ") == true) // touch
-                        {
-                            string arg = input.Substring(6);
-                            Command.touch(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("copy ") == true) // copy
-                        {
-                            string arg = input.Substring(5);
-                            Command.copy(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("figlet ") == true) // figlet
-                        {
-                            string arg = input.Substring(7);
-                            Command.figlet(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("remove ") == true) // remove
-                        {
-                            if (high_security_switch == "on") { Error.HighSecurityIsOn(); check++; }
+                            string command = parser[0].Trim().ToLower();
+                            string args = parser[1];
+                            var commands = new Dictionary<string, Action<string>>
+                             {
+                             { "echo", arg => Command.echo(arg) },
+                             { "torch", arg => Torch.Core.Start(arg,false) },
+                             { ";", arg => Torch.Core.Start(arg,false) },
+                             { "cd", arg => Command.cd(arg) },
+                             { "touch", arg => Command.touch(arg) },
+                             { "copy", arg => Command.copy(arg) },
+                             { "figlet", arg => Command.figlet(arg) },
+                             { "remove", arg => Command.remove(arg) },
+                             { "removedir", arg => Command.removedir(arg) },
+                             { "removedir.all", arg => Command.removedir_all(arg) },
+                             { "chdrive", arg => Command.chdrive(arg) },
+                             { "math", arg => Command.math(arg) },
+                             { "math.avg", arg => Command.math_avg(arg) },
+                             { "math.bmi", arg => Command.math_bmi(arg) },
+                             { "math.parity", arg => Command.math_parity(arg) },
+                             { "math.round", arg => Command.math_round(arg) },
+                             { "math.sqrt", arg => Command.math_sqrt(arg) },
+                             { "math.abs", arg => Command.math_abs(arg) },
+                             { "math.sort", arg => Command.math_sort(arg) },
+                             { "count", arg => Command.count(arg) },
+                             { "rename", arg => Command.rename(arg) },
+                             { "renamedir", arg => Command.renamedir(arg) },
+                             { "makedir", arg => Command.makedir(arg) },
+                             { "ishere", arg => Command.ishere(arg) },
+                             { "tag", arg => Command.tag(arg) },
+                             { "read", arg => Command.read(arg,"not") },
+                             { "read.start", arg => Command.read(arg,"start") },
+                             { "read.end", arg => Command.read(arg,"end") },
+                             { "read.line", arg => Command.read_line(arg) },
+                             { "beep", arg => Command.beep(arg) },
+                             { "random", arg => Command.random(arg) },
+                             { "random.text", arg => Command.random_text(arg) },
+                             { "random.number", arg => Command.random_number(arg) },
+                             { "random.symbol", arg => Command.random_symbol(arg) },
+                             { "random.text.number", arg => Command.random_text_number(arg) },
+                             { "random.number.text", arg => Command.random_text_number(arg) },
+                             { "random.text.symbol", arg => Command.random_text_symbol(arg) },
+                             { "random.symbol.text", arg => Command.random_text_symbol(arg) },
+                             { "random.number.symbol", arg => Command.random_number_symbol(arg) },
+                             { "random.symbol.number", arg => Command.random_number_symbol(arg) },
+                             { "random.text.number.symbol", arg => Command.random_text_number_symbol(arg) },
+                             { "random.text.symbol.number", arg => Command.random_text_number_symbol(arg) },
+                             { "random.number.text.symbol", arg => Command.random_text_number_symbol(arg) },
+                             { "random.number.symbol.text", arg => Command.random_text_number_symbol(arg) },
+                             { "random.symbol.text.number", arg => Command.random_text_number_symbol(arg) },
+                             { "random.symbol.number.text", arg => Command.random_text_number_symbol(arg) },
+                             { "space", arg => Command.space(arg) },
+                             { "spell", arg => Command.spell(arg) },
+                             { "reverse", arg => Command.reverse(arg) },
+                             { "timer", arg => Command.timer(arg) },
+                             { "move", arg => Command.move(arg) },
+                             { "sleep", arg => Command.sleep(arg) },
+                             { "run", arg => Command.run(arg) },
+                             { "web", arg => Command.web(arg) },
+                             { "notepad", arg => Command.notepad(arg) },
+                             { "ping", arg => Command.ping(arg) },
+                             { "version", arg => Command.version(arg) },
+                             { "ver", arg => Command.version(arg) },
+                             { "pipe", arg => Command.pipe(arg) },
+                             { "brix", arg => Brix.TextEditor.new_file_setup(arg) },
+                             { "help", arg => Help.help(arg) },
+                             { "ls", arg => Command.ls(arg,"arg") },
+                             { "ls.info", arg => Command.ls_info(arg,"arg") },
+                             { "tput", arg => Command.tput(arg) },
+                             { "time", arg => Command.time(arg) },
+                             { "date", arg => Command.date(arg) },
+                             { "cal", arg => Command.cal(arg) },
+                             { "grep", arg => Command.grep(arg) },
+                             { "grep.outbool", arg => Command.grep_outbool(arg) },
+                             { "grep.outline", arg => Command.grep_outline(arg) },
+                             { "grep.outcount", arg => Command.grep_outcount(arg) },
+                             { "zip", arg => Command.zip(arg) },
+                             { "unzip", arg => Command.unzip(arg) },
+                             { "reg", arg => Registry.Registry_Editor(arg) },
+                             { "registry", arg => Registry.Registry_Editor(arg) },
+                             { "loop", arg => Command.loop(arg) },
+                             { "wget", arg => Command.wget(arg) },
+                             { "kill", arg => Command.kill(arg) },
+                             { "nslookup", arg => Command.nslookup(arg) },
+                             { "wssv", arg => Command.wssv(arg) },
+                             { "cs", arg => Security.CS_Shortcut(arg) },
+                             { "filetext.add", arg => Command.filetext_add(arg) },
+                             { "filetext.write", arg => Command.filetext_write(arg) },
+                             { "filetext.clear", arg => Command.filetext_clear(arg) },
+                             { "color", arg => Command.color(arg) }
+                             };
+                            Action<string> handler;
+                            if (commands.TryGetValue(command, out handler))
+                            {
+                                handler(Shell_Variable(args));
+                            }
                             else
                             {
-                                string arg = input.Substring(7);
-                                Command.remove(arg);
-                                check++;
+                                Shell_Continue(input);
                             }
                         }
-                        if (input.ToLower().StartsWith("removedir ") == true) // removedir 
-                        {
-                            if (high_security_switch == "on") { Error.HighSecurityIsOn(); check++; }
-                            else
-                            {
-                                string arg = input.Substring(10);
-                                Command.removedir(arg);
-                                check++;
-                            }
-                        }
-                        if (input.ToLower().StartsWith("removedir.all ") == true) // removedir.all 
-                        {
-                            if (high_security_switch == "on") { Error.HighSecurityIsOn(); check++; }
-                            else
-                            {
-                                string arg = input.Substring(14);
-                                Command.removedir_all(arg);
-                                check++;
-                            }
-                        }
-                        if (input.ToLower().StartsWith("chdrive ") == true) // chdrive 
-                        {
-                            string arg = input.Substring(8);
-                            Command.chdrive(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("math ") == true) // math 
-                        {
-                            string arg = input.Substring(5);
-                            Command.math(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("math.avg ") == true) // math.avg 
-                        {
-                            string arg = input.Substring(9);
-                            Command.math_avg(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("math.bmi ") == true) // math.bmi 
-                        {
-                            string arg = input.Substring(9);
-                            Command.math_bmi(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("math.parity ") == true) // math.parity 
-                        {
-                            string arg = input.Substring(12);
-                            Command.math_parity(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("math.round ") == true) // math.round 
-                        {
-                            string arg = input.Substring(11);
-                            Command.math_round(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("math.sqrt ") == true) // math.sqrt 
-                        {
-                            string arg = input.Substring(10);
-                            Command.math_sqrt(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("math.abs ") == true) // math.abs 
-                        {
-                            string arg = input.Substring(9);
-                            Command.math_abs(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("math.sort ") == true) // math.sort 
-                        {
-                            string arg = input.Substring(10);
-                            Command.math_sort(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("count ") == true) // count 
-                        {
-                            string arg = input.Substring(6);
-                            Command.count(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("rename ") == true) // rename
-                        {
-                            if (high_security_switch == "on") { Error.HighSecurityIsOn(); check++; }
-                            else
-                            {
-                                string arg = input.Substring(7);
-                                Command.rename(arg);
-                                check++;
-                            }
-                        }
-                        if (input.ToLower().StartsWith("renamedir ") == true) // renamedir
-                        {
-                            if (high_security_switch == "on") { Error.HighSecurityIsOn(); check++; }
-                            else
-                            {
-                                string arg = input.Substring(10);
-                                Command.renamedir(arg);
-                                check++;
-                            }
-                        }
-                        if (input.ToLower().StartsWith("makedir ") == true) // makedir 
-                        {
-                            string arg = input.Substring(8);
-                            Command.makedir(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("ishere ") == true) // ishere 
-                        {
-                            string arg = input.Substring(7);
-                            Command.ishere(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("tag ") == true) // tag 
-                        {
-                            string arg = input.Substring(4);
-                            Command.tag(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("read ") == true) // read 
-                        {
-                            string arg = input.Substring(5);
-                            Command.read(arg, "not");
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("read.start ") == true) // read.start
-                        {
-                            string arg = input.Substring(11);
-                            Command.read(arg, "start");
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("read.end ") == true) // read.end
-                        {
-                            string arg = input.Substring(9);
-                            Command.read(arg, "end");
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("read.line ") == true) // read.line
-                        {
-                            string arg = input.Substring(10);
-                            Command.read_line(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("beep ") == true) // beep 
-                        {
-                            string arg = input.Substring(5);
-                            Command.beep(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("random ") == true) // random 
-                        {
-                            string arg = input.Substring(7);
-                            Command.random(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("random.text ") == true) // random 
-                        {
-                            string arg = input.Substring(12);
-                            Command.random_text(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("random.number ") == true) // random 
-                        {
-                            string arg = input.Substring(14);
-                            Command.random_number(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("random.symbol ") == true) // random 
-                        {
-                            string arg = input.Substring(14);
-                            Command.random_symbol(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("random.text.number ") == true || input.ToLower().StartsWith("random.number.text ") == true) // random 
-                        {
-                            string arg = input.Substring(19);
-                            Command.random_text_number(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("random.text.symbol ") == true || input.ToLower().StartsWith("random.symbol.text ") == true) // random 
-                        {
-                            string arg = input.Substring(19);
-                            Command.random_text_symbol(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("random.symbol.number ") == true || input.ToLower().StartsWith("random.number.symbol ") == true) // random 
-                        {
-                            string arg = input.Substring(21);
-                            Command.random_number_symbol(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("random.text.number.symbol ") == true || input.ToLower().StartsWith("random.text.symbol.number ") == true || input.ToLower().StartsWith("random.number.text.symbol ") == true || input.ToLower().StartsWith("random.number.symbol.text ") == true || input.ToLower().StartsWith("random.symbol.text.number ") == true || input.ToLower().StartsWith("random.symbol.number.text ") == true) // random 
-                        {
-                            string arg = input.Substring(26);
-                            Command.random_text_number_symbol(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("space ") == true) // space 
-                        {
-                            string arg = input.Substring(6);
-                            Command.space(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("spell ") == true) // spell 
-                        {
-                            string arg = input.Substring(6);
-                            Command.spell(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("reverse ") == true) // reverse 
-                        {
-                            string arg = input.Substring(8);
-                            Command.reverse(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("timer ") == true) // timer 
-                        {
-                            string arg = input.Substring(6);
-                            Command.timer(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("move ") == true) // move 
-                        {
-                            if (high_security_switch == "on") { Error.HighSecurityIsOn(); check++; }
-                            else
-                            {
-                                string arg = input.Substring(5);
-                                Command.move(arg);
-                                check++;
-                            }
-                        }
-                        if (input.ToLower().StartsWith("sleep ") == true) // sleep 
-                        {
-                            string arg = input.Substring(6);
-                            Command.sleep(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("run ") == true) // run 
-                        {
-                            if (high_security_switch == "on") { Error.HighSecurityIsOn(); check++; }
-                            else
-                            {
-                                string arg = input.Substring(4);
-                                Command.run(arg);
-                                check++;
-                            }
-                        }
-                        if (input.ToLower().StartsWith("web ") == true) // web 
-                        {
-                            if (high_security_switch == "on") { Error.HighSecurityIsOn(); check++; }
-                            else
-                            {
-                                string arg = input.Substring(4);
-                                Command.web(arg);
-                                check++;
-                            }
-                        }
-                        if (input.ToLower().StartsWith("notepad ") == true) // notepad 
-                        {
-                            if (high_security_switch == "on") { Error.HighSecurityIsOn(); check++; }
-                            else
-                            {
-                                string arg = input.Substring(8);
-                                Command.notepad(arg);
-                                check++;
-                            }
-                        }
-                        if (input.ToLower().StartsWith("ping ") == true) // ping 
-                        {
-                            if (high_security_switch == "on") { Error.HighSecurityIsOn(); check++; }
-                            else
-                            {
-                                string arg = input.Substring(5);
-                                Command.ping(arg);
-                                check++;
-                            }
-                        }
-                        if (input.ToLower().StartsWith("version ") == true) // version 
-                        {
-                            string arg = input.Substring(8);
-                            Command.version(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("ver ") == true) // version 
-                        {
-                            string arg = input.Substring(4);
-                            Command.version(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("pipe ") == true) // pipe 
-                        {
-                            string arg = input.Substring(5);
-                            Kernel.pipe(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("brix ") == true) // brix 
-                        {
-                            if (high_security_switch == "on") { Error.HighSecurityIsOn(); check++; }
-                            else
-                            {
-                                string arg = input.Substring(5);
-                                Brix.TextEditor.new_file_setup(arg);
-                                check++;
-                            }
-                        }
-                        if (input.ToLower().StartsWith("help ") == true) // help 
-                        {
-                            string arg = input.Substring(5);
-                            Help.help(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("ls ") == true) // ls 
-                        {
-                            string arg = input.Substring(3);
-                            Command.ls(arg, "arg");
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("ls.info ") == true) // ls.info
-                        {
-                            string arg = input.Substring(8);
-                            Command.ls_info(arg, "arg");
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("tput ") == true) // tput 
-                        {
-                            string arg = input.Substring(5);
-                            Command.tput(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("time ") == true) // time 
-                        {
-                            string arg = input.Substring(5);
-                            Command.time(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("date ") == true) // date 
-                        {
-                            string arg = input.Substring(5);
-                            Command.date(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("cal ") == true) // cal
-                        {
-                            string arg = input.Substring(4);
-                            Command.cal(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("grep ") == true) // grep
-                        {
-                            string arg = input.Substring(5);
-                            Command.grep(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("grep.outbool ") == true) // grep.outbool
-                        {
-                            string arg = input.Substring(13);
-                            Command.grep_outbool(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("grep.outline ") == true) // grep.outline
-                        {
-                            string arg = input.Substring(13);
-                            Command.grep_outline(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("grep.outcount ") == true) // grep.outcount
-                        {
-                            string arg = input.Substring(14);
-                            Command.grep_outcount(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("zip ") == true) // zip
-                        {
-                            string arg = input.Substring(4);
-                            Command.zip(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("unzip ") == true) // unzip
-                        {
-                            string arg = input.Substring(6);
-                            Command.unzip(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("registry ") == true) // registry
-                        {
-                            if (high_security_switch == "on") { Error.HighSecurityIsOn(); check++; }
-                            else
-                            {
-                                string arg = input.Substring(9);
-                                Registry.Registry_Editor(arg);
-                                check++;
-                            }
-                        }
-                        if (input.ToLower().StartsWith("reg ") == true) // registry
-                        {
-                            if (high_security_switch == "on") { Error.HighSecurityIsOn(); check++; }
-                            else
-                            {
-                                string arg = input.Substring(4);
-                                Registry.Registry_Editor(arg);
-                                check++;
-                            }
-                        }
-                        if (input.ToLower().StartsWith("loop ") == true) // loop
-                        {
-                            string arg = input.Substring(5);
-                            Command.loop(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("wget ") == true) // wget
-                        {
-                            if (high_security_switch == "on") { Error.HighSecurityIsOn(); check++; }
-                            else
-                            {
-                                string arg = input.Substring(5);
-                                Command.wget(arg);
-                                check++;
-                            }
-                        }
-                        if (input.ToLower().StartsWith("kill ") == true) // kill
-                        {
-                            if (high_security_switch == "on") { Error.HighSecurityIsOn(); check++; }
-                            else
-                            {
-                                string arg = input.Substring(5);
-                                Command.kill(arg);
-                                check++;
-                            }
-                        }
-                        if (input.ToLower().StartsWith("nslookup ") == true) // nslookup
-                        {
-                            if (high_security_switch == "on") { Error.HighSecurityIsOn(); check++; }
-                            else
-                            {
-                                string arg = input.Substring(9);
-                                Command.nslookup(arg);
-                                check++;
-                            }
-                        }
-                        if (input.ToLower().StartsWith("wssv ") == true) // wssv
-                        {
-                            if (high_security_switch == "on") { Error.HighSecurityIsOn(); check++; }
-                            else
-                            {
-                                string arg = input.Substring(5);
-                                Command.wssv(arg);
-                                check++;
-                            }
-                        }
-                        if (input.ToLower().StartsWith("cs ") == true) // cs
-                        {
-                            string arg = input.Substring(3);
-                            Security.CS_Shortcut(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("filetext.add ") == true) // filetext
-                        {
-                            string arg = input.Substring(13);
-                            Command.filetext_add(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("filetext.write ") == true) // filetext
-                        {
-                            string arg = input.Substring(15);
-                            Command.filetext_write(arg);
-                            check++;
-                        }
-                        if (input.ToLower().StartsWith("filetext.clear ") == true) // filetext
-                        {
-                            string arg = input.Substring(15);
-                            Command.filetext_clear(arg);
-                            check++;
-                        }
-
-
                         else
                         {
-                            if (check == 0)
-                            {
-                                foreach (var command in Command_List)
-                                {
-                                    if (command.StartsWith(input.Trim(), StringComparison.OrdinalIgnoreCase))
-                                    {
-                                        suggestions.Add(command);
-                                    }
-                                }
-                                if (suggestions.Count > 0)
-                                {
-                                    Error.Command_Not_Found_Did_You_Mean(input.Trim()); // command not found + did you mean
-                                    suggestions.Clear();
-                                }
-                                else
-                                {
-                                    buffer.Clear();                                   
-                                    if (input.Trim().ToLower() == "buffer")
-                                    {
-                                        #region buffer system
-                                        string tInput = "";
-                                        while (tInput.ToLower() != ".exit;")
-                                        {
-                                            tInput = Console.ReadLine().Trim();
-                                            if (tInput.ToLower() == ".run;")
-                                            {
-                                                Torch.RunTimeEnvironment.BeforRun(buffer.Count, buffer, false, "shell","");
-                                                break;
-                                            }
-                                            else if (tInput.ToLower() == ".clear;")
-                                            {
-                                                buffer.Clear();
-                                            }
-                                            else if (tInput.ToLower() == ".exit;")
-                                            {
-                                                break;
-                                            }
-                                            else if (tInput.ToLower() == ".list;")
-                                            {
-                                                for (int i = 1; i <= buffer.Count; i++)
-                                                {
-                                                    Console.WriteLine(i + ": " + buffer[i-1]);
-                                                }
-                                            }
-                                            else
-                                            {
-                                                buffer.Add(tInput);
-                                            }
-                                        }
-                                        #endregion
-                                        suggestions.Clear();
-                                    }
-                                    else if (input.Trim().StartsWith("fn")) { Error.Command_Not_Found(input.Trim()); }
-                                    else
-                                    {
-                                        buffer.Add(input);
-                                        Torch.RunTimeEnvironment.Run(1, buffer, false, "shell");
-                                        suggestions.Clear();
-                                    }
-                                }
-                            }
+                            Shell_Continue(input);
                         }
                     }
                     break;
             }
-            check = 0;
         }
 
+
+        public static void Shell_Loop()
+        {
+            while (on_off)
+            {
+                if (isDownloading == false)
+                {
+                    Before_Shell_Run();
+                    string input = (Console.ReadLine() ?? "").TrimStart();
+                    if (input.Trim() == "!!" || input.Trim() == "" || input.Trim().StartsWith("#")) { }
+                    else { Shell_Input.Add(input); }
+                    Break(input);
+                }
+            }
+        }
         private static void Prompt_Creator()
         {
             string prompt = Shell_Prompt;
@@ -883,7 +395,7 @@ namespace CludeCoreOS
             }
             if (Shell_Prompt.Contains("@date"))
             {
-                string date = DateTime.Now.Year.ToString() + "/"+ DateTime.Now.Month.ToString() +"/"+ DateTime.Now.Day.ToString();
+                string date = DateTime.Now.Year.ToString() + "/" + DateTime.Now.Month.ToString() + "/" + DateTime.Now.Day.ToString();
                 prompt = prompt.Replace("@date", date);
             }
             if (Shell_Prompt.Contains("@pwd"))
@@ -1089,7 +601,7 @@ namespace CludeCoreOS
                     break;
                     #endregion
             }
- 
+
             Console.Write(prompt);
             Console.ForegroundColor = ConsoleColor.White;
         }
@@ -1152,8 +664,8 @@ namespace CludeCoreOS
                     Console.ResetColor();
                     break;
                     #endregion
-            }            
-            Prompt_Creator();            
+            }
+            Prompt_Creator();
             Security.RealTime_Scan_Repair();
             switch (ColorCH)
             {
@@ -1168,9 +680,90 @@ namespace CludeCoreOS
                     break;
             }
         }
-        
-        
+        private static void Shell_Continue(string input)
+        {
+            foreach (var command in Command_List)
+            {
+                if (command.StartsWith(input.Trim(), StringComparison.OrdinalIgnoreCase))
+                {
+                    suggestions.Add(command);
+                }
+            }
+            if (suggestions.Count > 0)
+            {
+                Error.Command_Not_Found_Did_You_Mean(input.Trim()); // command not found + did you mean
+                suggestions.Clear();
+            }
+            else
+            {
+                buffer.Clear();
+                if (input.Trim().ToLower() == "buffer")
+                {
+                    #region buffer system
+                    string tInput = "";
+                    while (tInput.ToLower() != ".exit;")
+                    {
+                        tInput = Console.ReadLine().Trim();
+                        if (tInput.ToLower() == ".run;")
+                        {
+                            Torch.RunTimeEnvironment.BeforRun(buffer.Count, buffer, false, "shell", "");
+                            break;
+                        }
+                        else if (tInput.ToLower() == ".clear;")
+                        {
+                            buffer.Clear();
+                        }
+                        else if (tInput.ToLower() == ".exit;")
+                        {
+                            break;
+                        }
+                        else if (tInput.ToLower() == ".list;")
+                        {
+                            for (int i = 1; i <= buffer.Count; i++)
+                            {
+                                Console.WriteLine(i + ": " + buffer[i - 1]);
+                            }
+                        }
+                        else
+                        {
+                            buffer.Add(tInput);
+                        }
+                    }
+                    #endregion
+                    suggestions.Clear();
+                }
+                else if (input.Trim().StartsWith("fn")) { Error.Command_Not_Found(input.Trim()); }
+                else
+                {
+                    buffer.Add(input);
+                    Torch.RunTimeEnvironment.Run(1, buffer, false, "shell");
+                    suggestions.Clear();
+                }
+            }
+        }
+        private static string Shell_Variable(string value)
+        {
+            for (int i = 0; i < Torch.Core.List_Var.Count; i++)
+            {
+                if (value.Contains("$" + Torch.Core.List_Var[i]))
+                {
+                    Variable var = VariableEngine.Variable_Memory[Torch.Core.List_Var[i]];
+                    if (var.IsSet == false)
+                    {
+                        value = value.Replace("$" + Torch.Core.List_Var[i], "$" +var.Name);
+                    }
+                    else
+                    {
+                        value = value.Replace("$" + Torch.Core.List_Var[i], var.Value);
+                    }
+                }
+            }
+            return value;
+        }
 
-}
+
+
+
+    }
 }
 

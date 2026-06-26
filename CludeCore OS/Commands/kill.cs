@@ -8,20 +8,24 @@ namespace CludeCoreOS
     {
         public static void kill(string pid)
         {
-            History.Add("kill");
-            try
+            if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
+            else
             {
-                double id = Convert.ToDouble(pid.Trim());
-                Process proc = Process.GetProcessById((int)id);
-                proc.Kill();
-            }
-            catch (FormatException)
-            {
-                Error.EnterNumber();
-            }
-            catch (ArgumentException)
-            {
-                Error.ProcessNotFound(pid);
+                History.Add("kill");
+                try
+                {
+                    double id = Convert.ToDouble(pid.Trim());
+                    Process proc = Process.GetProcessById((int)id);
+                    proc.Kill();
+                }
+                catch (FormatException)
+                {
+                    Error.EnterNumber();
+                }
+                catch (ArgumentException)
+                {
+                    Error.ProcessNotFound(pid);
+                }
             }
         }
     }

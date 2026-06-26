@@ -7,34 +7,38 @@ namespace CludeCoreOS
     {
         public static void remove(string input)
         {
-            History.Add("remove");
-            string[] arg = input.Trim().Split(' ');
-            for (int i = 0; i < arg.Length; i++)
+            if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
+            else
             {
-                string path = Address + arg[i].Trim();
-                if (File.Exists(path))
+                History.Add("remove");
+                string[] arg = input.Trim().Split(' ');
+                for (int i = 0; i < arg.Length; i++)
                 {
-                    if (Security.CS_IsSpecialResources(path) == false)
+                    string path = Address + arg[i].Trim();
+                    if (File.Exists(path))
                     {
-                        File.Delete(path);
-                        Result = input.Trim();
-                    }
-                    else
-                    {
-                        Error.CSCantRemoveThisFile();
-                    }
-                }
-                else
-                {
-                    if (arg[i].Trim() != "")
-                    {
-                        if (Directory.Exists(Address + arg[i].Trim() + @"\") == true)
+                        if (Security.CS_IsSpecialResources(path) == false)
                         {
-                            Error.CantRemoveDirectory();
+                            File.Delete(path);
+                            Result = input.Trim();
                         }
                         else
                         {
-                            Error.FileNotFound(arg[i].Trim());
+                            Error.CSCantRemoveThisFile();
+                        }
+                    }
+                    else
+                    {
+                        if (arg[i].Trim() != "")
+                        {
+                            if (Directory.Exists(Address + arg[i].Trim() + @"\") == true)
+                            {
+                                Error.CantRemoveDirectory();
+                            }
+                            else
+                            {
+                                Error.FileNotFound(arg[i].Trim());
+                            }
                         }
                     }
                 }

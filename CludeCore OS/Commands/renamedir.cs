@@ -7,56 +7,60 @@ namespace CludeCoreOS
     {
         public static void renamedir(string input)
         {
-            History.Add("renamedir");
-            input = input.Trim();
-            string[] arg = input.Split(' ');
-            if (arg.Length == 2)
+            if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
+            else
             {
-                string oldname = arg[0];
-                string newname = arg[1];
-                if (Directory.Exists(Address + oldname + @"\"))
+                History.Add("renamedir");
+                input = input.Trim();
+                string[] arg = input.Split(' ');
+                if (arg.Length == 2)
                 {
-                    if (Directory.Exists(Address + newname + @"\"))
+                    string oldname = arg[0];
+                    string newname = arg[1];
+                    if (Directory.Exists(Address + oldname + @"\"))
                     {
-                        Error.FolderWithSameName();
-                    }
-                    else
-                    {
-                        if (File.Exists(Address + newname))
+                        if (Directory.Exists(Address + newname + @"\"))
                         {
-                            Error.FileWithSameName();
+                            Error.FolderWithSameName();
                         }
                         else
                         {
-                            if (Security.CS_IsSpecialResources(Address + oldname.Trim() + @"\") == false)
+                            if (File.Exists(Address + newname))
                             {
-                                try
-                                {
-                                    newname = Address + newname.Trim() + @"\";
-                                    oldname = Address + oldname.Trim() + @"\";
-                                    Directory.Move(oldname, newname);
-                                    Result = arg[0] + " " + arg[1];
-                                }
-                                catch (Exception)
-                                {
-                                    Error.SomethingWrong("renamedir");
-                                }
+                                Error.FileWithSameName();
                             }
                             else
                             {
-                                Error.CSCantRenameThisDirectory();
+                                if (Security.CS_IsSpecialResources(Address + oldname.Trim() + @"\") == false)
+                                {
+                                    try
+                                    {
+                                        newname = Address + newname.Trim() + @"\";
+                                        oldname = Address + oldname.Trim() + @"\";
+                                        Directory.Move(oldname, newname);
+                                        Result = arg[0] + " " + arg[1];
+                                    }
+                                    catch (Exception)
+                                    {
+                                        Error.SomethingWrong("renamedir");
+                                    }
+                                }
+                                else
+                                {
+                                    Error.CSCantRenameThisDirectory();
+                                }
                             }
                         }
+                    }
+                    else
+                    {
+                        Error.DirectoryNotFound(oldname.Trim());
                     }
                 }
                 else
                 {
-                    Error.DirectoryNotFound(oldname.Trim());
+                    Error.BadUsage("renamedir");
                 }
-            }
-            else
-            {
-                Error.BadUsage("renamedir");
             }
         }
     }

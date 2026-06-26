@@ -79,6 +79,7 @@
     <Compile Include="Commands\chdrive.cs" />
     <Compile Include="Commands\beep.cs" />
     <Compile Include="Commands\cal.cs" />
+    <Compile Include="Commands\gc.cs" />
     <Compile Include="Commands\mem.cs" />
     <Compile Include="Commands\tree.cs" />
     <Compile Include="Commands\filetext.cs" />

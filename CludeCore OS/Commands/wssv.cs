@@ -7,17 +7,21 @@ namespace CludeCoreOS
     {
         public static void wssv(string link)
         {
-            History.Add("wssv");
-            link = link.Trim();
-            try
+            if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
+            else
             {
-                WebClient client = new WebClient();
-                ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
-                Console.WriteLine(client.DownloadString(link));
-            }
-            catch (Exception)
-            {
-                Error.SomethingWrong("wssv");
+                History.Add("wssv");
+                link = link.Trim();
+                try
+                {
+                    WebClient client = new WebClient();
+                    ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
+                    Console.WriteLine(client.DownloadString(link));
+                }
+                catch (Exception)
+                {
+                    Error.SomethingWrong("wssv");
+                }
             }
         }
     }

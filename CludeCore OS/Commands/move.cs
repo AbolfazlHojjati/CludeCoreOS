@@ -7,37 +7,41 @@ namespace CludeCoreOS
     {
         public static void move(string file)
         {
-            History.Add("move");
-            file = file.Trim();
-            if (File.Exists(Address + file))
-            {
-                if (Security.CS_IsSpecialResources(Address + file) == false)
-                {
-                    Paste = Address + file;
-                    Result = Paste;
-                }
-                else
-                {
-                    Error.CSCantMoveThisFile();
-                }
-            }
+            if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
             else
             {
-                if (Directory.Exists(Address + file + @"\"))
+                History.Add("move");
+                file = file.Trim();
+                if (File.Exists(Address + file))
                 {
-                    if (Security.CS_IsSpecialResources(Address + file + @"\") == false)
+                    if (Security.CS_IsSpecialResources(Address + file) == false)
                     {
-                        Paste = Address + file + @"\";
+                        Paste = Address + file;
                         Result = Paste;
                     }
                     else
                     {
-                        Error.CSCantMoveThisDirectory();
+                        Error.CSCantMoveThisFile();
                     }
                 }
                 else
                 {
-                    Error.FileNotFound(file);
+                    if (Directory.Exists(Address + file + @"\"))
+                    {
+                        if (Security.CS_IsSpecialResources(Address + file + @"\") == false)
+                        {
+                            Paste = Address + file + @"\";
+                            Result = Paste;
+                        }
+                        else
+                        {
+                            Error.CSCantMoveThisDirectory();
+                        }
+                    }
+                    else
+                    {
+                        Error.FileNotFound(file);
+                    }
                 }
             }
         }

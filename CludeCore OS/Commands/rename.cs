@@ -7,49 +7,53 @@ namespace CludeCoreOS
     {
         public static void rename(string input)
         {
-            History.Add("rename");
-            input = input.Trim();
-            string[] arg = input.Split(' ');
-            if (arg.Length == 2)
+            if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
+            else
             {
-                string oldname = arg[0];
-                string newname = arg[1];
-                if (File.Exists(Address + oldname))
+                History.Add("rename");
+                input = input.Trim();
+                string[] arg = input.Split(' ');
+                if (arg.Length == 2)
                 {
-                    if (File.Exists(Address + newname))
+                    string oldname = arg[0];
+                    string newname = arg[1];
+                    if (File.Exists(Address + oldname))
                     {
-                        Error.FileWithSameName();
-                    }
-                    else
-                    {
-                        if (Directory.Exists(Address + newname + @"\"))
+                        if (File.Exists(Address + newname))
                         {
-                            Error.FolderWithSameName();
+                            Error.FileWithSameName();
                         }
                         else
                         {
-                            if (Security.CS_IsSpecialResources(Address + oldname.Trim()) == false)
+                            if (Directory.Exists(Address + newname + @"\"))
                             {
-                                newname = Address + newname.Trim();
-                                oldname = Address + oldname.Trim();
-                                File.Move(oldname, newname);
-                                Result = arg[0] + " " + arg[1];
+                                Error.FolderWithSameName();
                             }
                             else
                             {
-                                Error.CSCantRenameThisFile();
+                                if (Security.CS_IsSpecialResources(Address + oldname.Trim()) == false)
+                                {
+                                    newname = Address + newname.Trim();
+                                    oldname = Address + oldname.Trim();
+                                    File.Move(oldname, newname);
+                                    Result = arg[0] + " " + arg[1];
+                                }
+                                else
+                                {
+                                    Error.CSCantRenameThisFile();
+                                }
                             }
                         }
+                    }
+                    else
+                    {
+                        Error.FileNotFound(oldname.Trim());
                     }
                 }
                 else
                 {
-                    Error.FileNotFound(oldname.Trim());
+                    Error.BadUsage("rename");
                 }
-            }
-            else
-            {
-                Error.BadUsage("rename");
             }
         }
     }

@@ -7,34 +7,38 @@ namespace CludeCoreOS
     {
         public static void nslookup(string input)
         {
-            History.Add("nslookup");
-            input = input.Trim();
-            IPAddress ip;
-            if (IPAddress.TryParse(input, out ip))
-            {
-                try
-                {
-                    IPHostEntry entry = Dns.GetHostEntry(ip);
-                    Console.WriteLine($"HostName: {entry.HostName}");
-                }
-                catch
-                {
-                    Console.WriteLine("HostName Not Found For This IP.");
-                }
-            }
+            if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
             else
             {
-                try
+                History.Add("nslookup");
+                input = input.Trim();
+                IPAddress ip;
+                if (IPAddress.TryParse(input, out ip))
                 {
-                    IPAddress[] addresses = Dns.GetHostAddresses(input);
-                    foreach (var address in addresses)
+                    try
                     {
-                        Console.WriteLine($"IP: " + address);
+                        IPHostEntry entry = Dns.GetHostEntry(ip);
+                        Console.WriteLine($"HostName: {entry.HostName}");
+                    }
+                    catch
+                    {
+                        Console.WriteLine("HostName Not Found For This IP.");
                     }
                 }
-                catch
+                else
                 {
-                    Console.WriteLine("IP Not Found For This HostName.");
+                    try
+                    {
+                        IPAddress[] addresses = Dns.GetHostAddresses(input);
+                        foreach (var address in addresses)
+                        {
+                            Console.WriteLine($"IP: " + address);
+                        }
+                    }
+                    catch
+                    {
+                        Console.WriteLine("IP Not Found For This HostName.");
+                    }
                 }
             }
         }

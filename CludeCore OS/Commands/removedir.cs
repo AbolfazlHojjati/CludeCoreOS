@@ -7,40 +7,44 @@ namespace CludeCoreOS
     {
         public static void removedir(string input)
         {
-            History.Add("removedir");
-            string[] arg = input.Trim().Split(' ');
-            for (int i = 0; i < arg.Length; i++)
+            if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
+            else
             {
-                if (arg[i].Trim() != "")
+                History.Add("removedir");
+                string[] arg = input.Trim().Split(' ');
+                for (int i = 0; i < arg.Length; i++)
                 {
-                    if (Directory.Exists(Address + arg[i].Trim() + @"\"))
+                    if (arg[i].Trim() != "")
                     {
-                        try
+                        if (Directory.Exists(Address + arg[i].Trim() + @"\"))
                         {
-                            if (Security.CS_IsSpecialResources(Address + arg[i].Trim() + @"\") == false)
+                            try
                             {
-                                Directory.Delete(Address + arg[i].Trim());
-                                Result = input.Trim();
+                                if (Security.CS_IsSpecialResources(Address + arg[i].Trim() + @"\") == false)
+                                {
+                                    Directory.Delete(Address + arg[i].Trim());
+                                    Result = input.Trim();
+                                }
+                                else
+                                {
+                                    Error.CSCantRemoveThisDirectory();
+                                }
                             }
-                            else
+                            catch (Exception)
                             {
-                                Error.CSCantRemoveThisDirectory();
+                                Error.DirectoryIsNotEmpty(arg[i].Trim());
                             }
-                        }
-                        catch (Exception)
-                        {
-                            Error.DirectoryIsNotEmpty(arg[i].Trim());
-                        }
-                    }
-                    else
-                    {
-                        if (File.Exists(Address + arg[i].Trim()) == true)
-                        {
-                            Error.CantRemoveFile();
                         }
                         else
                         {
-                            Error.DirectoryNotFound(arg[i].Trim());
+                            if (File.Exists(Address + arg[i].Trim()) == true)
+                            {
+                                Error.CantRemoveFile();
+                            }
+                            else
+                            {
+                                Error.DirectoryNotFound(arg[i].Trim());
+                            }
                         }
                     }
                 }
@@ -48,33 +52,37 @@ namespace CludeCoreOS
         }
         public static void removedir_all(string input)
         {
-            History.Add("removedir");
-            string[] arg = input.Trim().Split(' ');
-            for (int i = 0; i < arg.Length; i++)
+            if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
+            else
             {
-                if (arg[i].Trim() != "")
+                History.Add("removedir");
+                string[] arg = input.Trim().Split(' ');
+                for (int i = 0; i < arg.Length; i++)
                 {
-                    if (Directory.Exists(Address + arg[i].Trim() + @"\"))
+                    if (arg[i].Trim() != "")
                     {
-                        if (Security.CS_IsSpecialResources(Address + arg[i].Trim() + @"\") == false)
+                        if (Directory.Exists(Address + arg[i].Trim() + @"\"))
                         {
-                            Directory.Delete(Address + arg[i].Trim(), true);
-                            Result = input.Trim();
+                            if (Security.CS_IsSpecialResources(Address + arg[i].Trim() + @"\") == false)
+                            {
+                                Directory.Delete(Address + arg[i].Trim(), true);
+                                Result = input.Trim();
+                            }
+                            else
+                            {
+                                Error.CSCantRemoveThisDirectory();
+                            }
                         }
                         else
                         {
-                            Error.CSCantRemoveThisDirectory();
-                        }
-                    }
-                    else
-                    {
-                        if (File.Exists(Address + arg[i].Trim()) == true)
-                        {
-                            Error.CantRemoveFile();
-                        }
-                        else
-                        {
-                            Error.DirectoryNotFound(arg[i].Trim());
+                            if (File.Exists(Address + arg[i].Trim()) == true)
+                            {
+                                Error.CantRemoveFile();
+                            }
+                            else
+                            {
+                                Error.DirectoryNotFound(arg[i].Trim());
+                            }
                         }
                     }
                 }

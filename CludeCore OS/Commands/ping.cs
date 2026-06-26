@@ -7,27 +7,31 @@ namespace CludeCoreOS
     {
         public static void ping(string host)
         {
-            History.Add("ping");
-            host = host.Trim();
-            Ping ping = new Ping();
-            try
+            if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
+            else
             {
-                PingReply replay = ping.Send(host);
-                if (replay.Status == IPStatus.Success)
+                History.Add("ping");
+                host = host.Trim();
+                Ping ping = new Ping();
+                try
                 {
-                    Console.WriteLine("Ping To '{0}' Success.", host);
-                    Console.WriteLine("IP Address: " + replay.Address);
-                    Console.WriteLine("Time: " + replay.RoundtripTime + " ms");
-                    Result = host + Environment.NewLine + replay.Address + Environment.NewLine + replay.RoundtripTime + " ms";
+                    PingReply replay = ping.Send(host);
+                    if (replay.Status == IPStatus.Success)
+                    {
+                        Console.WriteLine("Ping To '{0}' Success.", host);
+                        Console.WriteLine("IP Address: " + replay.Address);
+                        Console.WriteLine("Time: " + replay.RoundtripTime + " ms");
+                        Result = host + Environment.NewLine + replay.Address + Environment.NewLine + replay.RoundtripTime + " ms";
+                    }
+                    else
+                    {
+                        Console.WriteLine("Ping To '{0}' Not Success.", host);
+                    }
                 }
-                else
+                catch (Exception)
                 {
-                    Console.WriteLine("Ping To '{0}' Not Success.", host);
+                    Error.PingError(host);
                 }
-            }
-            catch (Exception)
-            {
-                Error.PingError(host);
             }
         }
     }

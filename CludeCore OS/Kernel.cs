@@ -229,7 +229,6 @@ namespace CludeCoreOS
         public static void RunGC()
         {
             //garbage collector of c#
-            History.Add("gc");
             GC.Collect();
             GC.WaitForPendingFinalizers();
             GC.Collect();
@@ -1431,128 +1430,132 @@ namespace CludeCoreOS
 
         public static void Registry_Editor(string input)
         {
-            History.Add("registry");
-            Registry_Create();
-            string[] arg = input.Trim().Split(new[] { ' ' }, 2);
-            if (arg.Length == 2)
+            if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
+            else
             {
-                string reg_name = arg[0].Trim().ToLower();
-                string value = arg[1];
-                if (Registry_List.Contains(reg_name) == true)
+                History.Add("registry");
+                Registry_Create();
+                string[] arg = input.Trim().Split(new[] { ' ' }, 2);
+                if (arg.Length == 2)
                 {
-                    //this part just for change value of registry
-                    Registry_Add(reg_name, value);
-                    Registry_Load();
-                }
-                else
-                {
-                    if (reg_name == "default")
+                    string reg_name = arg[0].Trim().ToLower();
+                    string value = arg[1];
+                    if (Registry_List.Contains(reg_name) == true)
                     {
-                        //this part just for set default value for registry
-                        #region default
-                        reg_name = value.Trim().ToLower();
-                        if (Registry_List.Contains(reg_name) == true)
-                        {
-                            int index = Array.IndexOf(Registry_List, reg_name);
-                            Registry_Add(reg_name, Registry_Default_Value_List[index]);
-                            Registry_Load();
-                        }
-                        else
-                        {
-                            Error.RegistryNotFound();
-                        }
-                        #endregion
+                        //this part just for change value of registry
+                        Registry_Add(reg_name, value);
+                        Registry_Load();
                     }
-                    else if (reg_name == "export")
+                    else
                     {
-                        //this part just for exporting all regisrty to one single file
-                        #region export
-                        //
-                        value = value.Trim();
-                        //make sure name always end with '.creg'
+                        if (reg_name == "default")
+                        {
+                            //this part just for set default value for registry
+                            #region default
+                            reg_name = value.Trim().ToLower();
+                            if (Registry_List.Contains(reg_name) == true)
+                            {
+                                int index = Array.IndexOf(Registry_List, reg_name);
+                                Registry_Add(reg_name, Registry_Default_Value_List[index]);
+                                Registry_Load();
+                            }
+                            else
+                            {
+                                Error.RegistryNotFound();
+                            }
+                            #endregion
+                        }
+                        else if (reg_name == "export")
+                        {
+                            //this part just for exporting all regisrty to one single file
+                            #region export
+                            //
+                            value = value.Trim();
+                            //make sure name always end with '.creg'
 
-                        if (value.EndsWith(".creg")) { }
-                        else { value = value + ".creg"; }
-                        if (value.Replace(".creg", "") != "")
-                        {
-                            try
+                            if (value.EndsWith(".creg")) { }
+                            else { value = value + ".creg"; }
+                            if (value.Replace(".creg", "") != "")
                             {
-                                if (!File.Exists(Address + value))
+                                try
                                 {
-                                    File.WriteAllText(Address + value, "");
-                                    foreach (var item in Registry_List)
+                                    if (!File.Exists(Address + value))
                                     {
-                                        File.AppendAllText(Address + value, File.ReadAllText(Registry_Address + item) + Environment.NewLine);
-                                    }
-                                    Registry_Load();
-                                }
-                                else
-                                {
-                                    Error.FileWithSameName();
-                                }
-                            }
-                            catch (IOException)
-                            {
-                                Error.EnterFilenameNotDirectory();
-                            }
-                        }
-                        else
-                        {
-                            Error.PleaseEnterName();
-                        }
-                        #endregion
-                    }
-                    else if (reg_name == "import")
-                    {
-                        //this part just for import registry file to system
-                        #region import
-                        value = value.Trim();
-                        if (value != "")
-                        {
-                            if (File.Exists(Address + value))
-                            {
-                                if (value.EndsWith(".creg"))
-                                {
-                                    List<string> reg_in_file = new List<string>();
-                                    reg_in_file.AddRange(File.ReadAllLines(Address + value));
-                                    if (reg_in_file.Count == Registry_List.Length)
-                                    {
-                                        for (int i = 0; i < reg_in_file.Count; i++)
+                                        File.WriteAllText(Address + value, "");
+                                        foreach (var item in Registry_List)
                                         {
-                                            Registry_Add(Registry_List[i], reg_in_file[i]);
+                                            File.AppendAllText(Address + value, File.ReadAllText(Registry_Address + item) + Environment.NewLine);
                                         }
                                         Registry_Load();
                                     }
                                     else
                                     {
-                                        Error.RegistryIsBroken();
+                                        Error.FileWithSameName();
                                     }
                                 }
-                                else
+                                catch (IOException)
                                 {
-                                    Error.FormatNotSupported();
+                                    Error.EnterFilenameNotDirectory();
                                 }
                             }
                             else
                             {
-                                Error.FileNotFound(value);
+                                Error.PleaseEnterName();
                             }
+                            #endregion
+                        }
+                        else if (reg_name == "import")
+                        {
+                            //this part just for import registry file to system
+                            #region import
+                            value = value.Trim();
+                            if (value != "")
+                            {
+                                if (File.Exists(Address + value))
+                                {
+                                    if (value.EndsWith(".creg"))
+                                    {
+                                        List<string> reg_in_file = new List<string>();
+                                        reg_in_file.AddRange(File.ReadAllLines(Address + value));
+                                        if (reg_in_file.Count == Registry_List.Length)
+                                        {
+                                            for (int i = 0; i < reg_in_file.Count; i++)
+                                            {
+                                                Registry_Add(Registry_List[i], reg_in_file[i]);
+                                            }
+                                            Registry_Load();
+                                        }
+                                        else
+                                        {
+                                            Error.RegistryIsBroken();
+                                        }
+                                    }
+                                    else
+                                    {
+                                        Error.FormatNotSupported();
+                                    }
+                                }
+                                else
+                                {
+                                    Error.FileNotFound(value);
+                                }
+                            }
+                            else
+                            {
+                                Error.PleaseEnterName();
+                            }
+                            #endregion
                         }
                         else
                         {
-                            Error.PleaseEnterName();
+                            Error.RegistryNotFound();
                         }
-                        #endregion
-                    }
-                    else
-                    {
-                        Error.RegistryNotFound();
                     }
                 }
-            }
-            else
-            {
-                Error.BadUsage("registry");
+                else
+                {
+                    Error.BadUsage("registry");
+                }
             }
         }
 
