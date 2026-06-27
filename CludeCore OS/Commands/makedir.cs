@@ -30,9 +30,13 @@ namespace CludeCoreOS
                                 Directory.CreateDirectory(Address + arg[i].Trim() + @"\");
                                 Result = input.Trim();
                             }
-                            catch (Exception)
+                            catch (ArgumentException)  
                             {
-                                Error.CantCreateFolder();
+                                Error.NamingProblem();
+                            }
+                            catch (NotSupportedException)
+                            {
+                                Error.NamingProblem();
                             }
                         }
                     }

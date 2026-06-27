@@ -12,14 +12,25 @@ namespace Torch
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); }
             else
             {
-                string foldername = Kernel.Address + Replace_Variable_With_Value(value).Trim() + @"\";
-                if (Directory.Exists(foldername))
+                try
                 {
-                    Error.Show(Error.Message.FolderAlreadyExist);
+                    string foldername = Kernel.Address + Replace_Variable_With_Value(value).Trim() + @"\";
+                    if (Directory.Exists(foldername))
+                    {
+                        Error.Show(Error.Message.FolderAlreadyExist);
+                    }
+                    else
+                    {
+                        Directory.CreateDirectory(foldername);
+                    }
                 }
-                else
+                catch (NotSupportedException)
                 {
-                    Directory.CreateDirectory(foldername);
+                    Error.Show(Error.Message.NamingProblem);
+                }
+                catch (ArgumentException)
+                {
+                    Error.Show(Error.Message.NamingProblem);
                 }
             }
         }

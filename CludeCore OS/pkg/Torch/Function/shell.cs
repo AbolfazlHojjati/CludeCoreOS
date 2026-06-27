@@ -7,7 +7,8 @@ namespace Torch
     {
         public static void shell(string input)
         {
-            input = Replace_Variable_With_Value(input);           
+            input = Replace_Variable_With_Value(input);  
+            
             bool found = CludeCoreOS.Kernel.torch_shell_not_run_commands.Any(cmd => input.Trim().ToLower().StartsWith(cmd));
             if (found)
             {

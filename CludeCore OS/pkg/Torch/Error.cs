@@ -53,6 +53,7 @@ namespace Torch
             CSCantMoveFolder,
             FeatureNotAvailableInShell,
             EnterFilenameNotFoldername,
+            VariableReservedBySystemCantCreate,
             DebugNotAvailable
         }
         public static void Show(Message message)
@@ -228,6 +229,9 @@ namespace Torch
                 case Message.EnterFilenameNotFoldername:
                     text += "Enter Filename Not Foldername";
                     break;
+                case Message.VariableReservedBySystemCantCreate:
+                    text += "This Variable Is Reserved For System Can Not Created Already Exist";
+                    break;        
             }
             if (CludeCoreOS.Kernel.error_show_switch == "off") { }
             else

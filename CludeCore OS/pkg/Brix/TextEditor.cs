@@ -66,6 +66,14 @@ namespace Brix
             {
                 CludeCoreOS.Error.FileIsSoBig();
             }
+            catch(NotSupportedException)
+            {
+                CludeCoreOS.Error.NamingProblem();
+            }
+            catch (ArgumentException)
+            {
+                CludeCoreOS.Error.NamingProblem();
+            }
         }
     }
 
@@ -141,6 +149,10 @@ namespace Brix
                         {
                             CludeCoreOS.Error.EnterFilenameNotDirectory();
                         }
+                        catch (ArgumentException)
+                        {
+                            CludeCoreOS.Error.NamingProblem();
+                        }
                         break;
                     case ".se":
                         try
@@ -163,6 +175,11 @@ namespace Brix
                         catch (IOException)
                         {
                             CludeCoreOS.Error.EnterFilenameNotDirectory();
+                            loop_on = false;
+                        }
+                        catch (ArgumentException)
+                        {
+                            CludeCoreOS.Error.NamingProblem();
                             loop_on = false;
                         }
                         break;

@@ -32,6 +32,14 @@ namespace Torch
                     {
                         Error.Show(Error.Message.ThereIsFolderWithSameName);
                     }
+                    catch (NotSupportedException)
+                    {
+                        Error.Show(Error.Message.NamingProblem);
+                    }
+                    catch (ArgumentException)
+                    {
+                        Error.Show(Error.Message.NamingProblem);
+                    }
                 }
             }
         }

@@ -31,35 +31,42 @@ namespace Torch
                     }
                     else
                     {
-                        if (Variable_Memory.ContainsKey(var_name.Trim()))
+                        if (CludeCoreOS.Kernel.System_Variables.Contains(var_name.Trim().ToLower()))
                         {
-                            Error.Show(Error.Message.VariableAlreadyExist);
+                            Error.Show(Error.Message.VariableReservedBySystemCantCreate);
                         }
                         else
                         {
-                            if (Scan_Name_For_Special_Char(var_name.Trim()))
+                            if (Variable_Memory.ContainsKey(var_name.Trim()))
                             {
-                                Error.Show(Error.Message.NamingProblem);
+                                Error.Show(Error.Message.VariableAlreadyExist);
                             }
                             else
                             {
-                                Variable var = new Variable
+                                if (Scan_Name_For_Special_Char(var_name.Trim()))
                                 {
-                                    Name = var_name.Trim(),
-                                    Type = type,
-                                    Value = GetDefaultValue(type),
-                                    IsSet = false
-                                };
-                                Variable_Memory[var_name.Trim()] = var;
-                                List_Var.Add(var_name.Trim());
-                                Sort_List_Variable();
+                                    Error.Show(Error.Message.NamingProblem);
+                                }
+                                else
+                                {
+                                    Variable var = new Variable
+                                    {
+                                        Name = var_name.Trim(),
+                                        Type = type,
+                                        Value = GetDefaultValue(type),
+                                        IsSet = false
+                                    };
+                                    Variable_Memory[var_name.Trim()] = var;
+                                    List_Var.Add(var_name.Trim());
+                                    Sort_List_Variable();
+                                }
                             }
                         }
                     }
                 }
             }           
         }
-        
+
         public static void UseVariable_RunTime(string input)
         {
             input = input.Substring(1);

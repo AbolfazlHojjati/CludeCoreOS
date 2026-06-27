@@ -34,6 +34,14 @@ namespace CludeCoreOS
                             {
                                 Error.FolderWithSameName();
                             }
+                            catch (NotSupportedException)
+                            {
+                                Error.NamingProblem();
+                            }
+                            catch (ArgumentException)
+                            {
+                                Error.NamingProblem();
+                            }
                         }
                     }
                 }

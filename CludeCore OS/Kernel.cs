@@ -87,10 +87,10 @@ namespace CludeCoreOS
                "sleep", "run", "web", "notepad", "ping", "pipe","brix","help","info", "cs", "tput", "renamedir", "grep", "zip" , "unzip","top","wssv", "filetext", "gc",
         };
         //exeption command for loop and torch
-        public static string[] loop_not_run_commands = { "prompt", "reboot", "exit", "cboot", "cs", "reg", "registry", "notepad", "brix", "kill", "run", "web", "buffer" ,"restart"};
-        public static string[] torch_shell_not_run_commands = { "cboot", "cs", "brix", "reg", "registry", "notepad", "pipe", "kill", "reboot", "torch", ";", "exit", "buffer" ,"restart"};
+        public static string[] loop_not_run_commands = { "prompt", "reboot", "exit", "cboot", "cs", "reg", "registry", "notepad", "brix", "kill", "run", "web", "buffer" ,"restart", "restorepoint" ,"backup", "restorebackup" , "highsecurity" };
+        public static string[] torch_shell_not_run_commands = { "cboot", "cs", "brix", "reg", "registry", "notepad", "pipe", "kill", "reboot", "torch", ";", "exit", "buffer" ,"restart", "restorepoint", "backup", "restorebackup", "highsecurity" };
 
-
+        public static string[] System_Variables = new string[] { "pwd" , "home", "desktop" };
 
         private static void Main()
         {
@@ -1226,6 +1226,7 @@ namespace CludeCoreOS
                 case "true":
                 case "t":
                 case "y":
+                case "yes":
                 case "":
                 default:
                     Registry_SetRegDefault("cursor_show");
@@ -1236,6 +1237,7 @@ namespace CludeCoreOS
                 case "false":
                 case "f":
                 case "n":
+                case "no":
                     cursor_show = "false";
                     break;
             }
@@ -1251,6 +1253,7 @@ namespace CludeCoreOS
                 case "true":
                 case "t":
                 case "y":
+                case "yes":
                     high_security_switch = "on";
                     break;
                 case "off":
@@ -1258,6 +1261,7 @@ namespace CludeCoreOS
                 case "false":
                 case "f":
                 case "n":
+                case "no":
                 case "":
                 default:
                     Registry_SetRegDefault("high_security");
@@ -1275,6 +1279,7 @@ namespace CludeCoreOS
                 case "true":
                 case "t":
                 case "y":
+                case "yes":
                 case "":
                 default:
                     Registry_SetRegDefault("error_show");
@@ -1285,6 +1290,7 @@ namespace CludeCoreOS
                 case "false":
                 case "f":
                 case "n":
+                case "no":
                     error_show_switch = "off";
                     break;
             }
@@ -1307,6 +1313,7 @@ namespace CludeCoreOS
                 case "true":
                 case "t":
                 case "y":
+                case "yes":
                 case "":
                 default:
                     Registry_SetRegDefault("startup");
@@ -1317,6 +1324,7 @@ namespace CludeCoreOS
                 case "false":
                 case "f":
                 case "n":
+                case "no":
                     startup_switch = "off";
                     break;
             }
@@ -1330,6 +1338,7 @@ namespace CludeCoreOS
                 case "true":
                 case "t":
                 case "y":
+                case "yes":
                     boot_into_clude_switch = "on";
                     break;
                 case "":
@@ -1339,6 +1348,7 @@ namespace CludeCoreOS
                 case "false":
                 case "f":
                 case "n":
+                case "no":
                     Registry_SetRegDefault("boot_into_clude");
                     boot_into_clude_switch = "off";
                     break;
@@ -1496,6 +1506,14 @@ namespace CludeCoreOS
                                 catch (IOException)
                                 {
                                     Error.EnterFilenameNotDirectory();
+                                }
+                                catch (NotSupportedException)
+                                {        
+                                    Error.NamingProblem();
+                                }
+                                catch (ArgumentException)
+                                {
+                                    Error.NamingProblem();
                                 }
                             }
                             else
@@ -1715,6 +1733,22 @@ namespace CludeCoreOS
                                 Console.WriteLine();
                                 Registry_Load();
                                 Error.EnterFilenameNotDirectory();
+                            }
+                            catch (NotSupportedException)
+                            {
+                                on_off = true;
+                                Console.Clear();
+                                Console.WriteLine();
+                                Registry_Load();
+                                Error.NamingProblem();
+                            }
+                            catch (ArgumentException)
+                            {
+                                on_off = true;
+                                Console.Clear();
+                                Console.WriteLine();
+                                Registry_Load();
+                                Error.NamingProblem();
                             }
                         }
                         else

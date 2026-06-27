@@ -23,9 +23,6 @@ namespace Torch
                             sb.Append(CludeCoreOS.Kernel.char_word[num]);
                         }
                         return sb.ToString();
-                        sb.Clear();
-                        sb = null;
-                        CludeCoreOS.Kernel.RunGC();
                     }
                     else
                     {
@@ -59,7 +56,6 @@ namespace Torch
                         int num;
                         if (range1 < range2)
                         {
-                            //num = rnd.Next((int)range1, (int)range2 + 1);
                             num = CludeCoreOS.Kernel.RandomNumberGeneratorSystem((int)range1,(int)range2);
                         }
                         else
@@ -100,7 +96,6 @@ namespace Torch
                 if (check == 0)
                 {
                     return parts[CludeCoreOS.Kernel.RandomNumberGeneratorSystem(0, parts.Length-1)];
-                    //return parts[rnd.Next(0, parts.Length)];
                 }
                 else
                 {

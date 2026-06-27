@@ -76,11 +76,17 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Commands\backup.cs" />
     <Compile Include="Commands\chdrive.cs" />
     <Compile Include="Commands\beep.cs" />
     <Compile Include="Commands\cal.cs" />
+    <Compile Include="Commands\errorlog.cs" />
     <Compile Include="Commands\gc.cs" />
+    <Compile Include="Commands\highsecurity.cs" />
     <Compile Include="Commands\mem.cs" />
+    <Compile Include="Commands\repairnow.cs" />
+    <Compile Include="Commands\restorepoint.cs" />
+    <Compile Include="Commands\scannow.cs" />
     <Compile Include="Commands\tree.cs" />
     <Compile Include="Commands\filetext.cs" />
     <Compile Include="Commands\devlist.cs" />

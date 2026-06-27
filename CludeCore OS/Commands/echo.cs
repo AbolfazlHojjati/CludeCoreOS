@@ -22,7 +22,7 @@ namespace CludeCoreOS
                         break;
                 }
                 int n = text.Trim().ToLower().IndexOf("@darkblue");
-                text = text.ToLower().Trim().Remove(n, n + 10);
+                text = text.Trim().Remove(n, n + 10);
             }
             else if (text.Trim().ToLower().StartsWith("@darkcyan "))
             {
@@ -36,7 +36,7 @@ namespace CludeCoreOS
                         break;
                 }
                 int n = text.Trim().ToLower().IndexOf("@darkcyan");
-                text = text.ToLower().Trim().Remove(n, n + 10);
+                text = text.Trim().Remove(n, n + 10);
             }
             else if (text.Trim().ToLower().StartsWith("@darkgray "))
             {
@@ -50,7 +50,7 @@ namespace CludeCoreOS
                         break;
                 }
                 int n = text.Trim().ToLower().IndexOf("@darkgray");
-                text = text.ToLower().Trim().Remove(n, n + 10);
+                text = text.Trim().Remove(n, n + 10);
             }
             else if (text.Trim().ToLower().StartsWith("@darkgreen "))
             {
@@ -64,7 +64,7 @@ namespace CludeCoreOS
                         break;
                 }
                 int n = text.Trim().ToLower().IndexOf("@darkgreen");
-                text = text.ToLower().Trim().Remove(n, n + 11);
+                text = text.Trim().Remove(n, n + 11);
             }
             else if (text.Trim().ToLower().StartsWith("@darkmagenta "))
             {
@@ -78,7 +78,7 @@ namespace CludeCoreOS
                         break;
                 }
                 int n = text.Trim().ToLower().IndexOf("@darkmagenta");
-                text = text.ToLower().Trim().Remove(n, n + 13);
+                text = text.Trim().Remove(n, n + 13);
             }
             else if (text.Trim().ToLower().StartsWith("@darkred "))
             {
@@ -92,7 +92,7 @@ namespace CludeCoreOS
                         break;
                 }
                 int n = text.Trim().ToLower().IndexOf("@darkred");
-                text = text.ToLower().Trim().Remove(n, n + 8);
+                text = text.Trim().Remove(n, n + 8);
             }
             else if (text.Trim().ToLower().StartsWith("@darkyellow "))
             {
@@ -106,7 +106,7 @@ namespace CludeCoreOS
                         break;
                 }
                 int n = text.Trim().ToLower().IndexOf("@darkyellow");
-                text = text.ToLower().Trim().Remove(n, n + 12);
+                text = text.Trim().Remove(n, n + 12);
             }
             else if (text.Trim().ToLower().StartsWith("@blue "))
             {
@@ -120,7 +120,7 @@ namespace CludeCoreOS
                         break;
                 }
                 int n = text.Trim().ToLower().IndexOf("@blue");
-                text = text.ToLower().Trim().Remove(n, n + 6);
+                text = text.Trim().Remove(n, n + 6);
             }
             else if (text.Trim().ToLower().StartsWith("@cyan "))
             {
@@ -134,7 +134,7 @@ namespace CludeCoreOS
                         break;
                 }
                 int n = text.Trim().ToLower().IndexOf("@cyan");
-                text = text.ToLower().Trim().Remove(n, n + 6);
+                text = text.Trim().Remove(n, n + 6);
             }
             else if (text.Trim().ToLower().StartsWith("@gray "))
             {
@@ -148,7 +148,7 @@ namespace CludeCoreOS
                         break;
                 }
                 int n = text.Trim().ToLower().IndexOf("@gray");
-                text = text.ToLower().Trim().Remove(n, n + 6);
+                text = text.Trim().Remove(n, n + 6);
             }
             else if (text.Trim().ToLower().StartsWith("@green "))
             {
@@ -162,7 +162,7 @@ namespace CludeCoreOS
                         break;
                 }
                 int n = text.Trim().ToLower().IndexOf("@green");
-                text = text.ToLower().Trim().Remove(n, n + 7);
+                text = text.Trim().Remove(n, n + 7);
             }
             else if (text.Trim().ToLower().StartsWith("@white "))
             {
@@ -176,7 +176,7 @@ namespace CludeCoreOS
                         break;
                 }
                 int n = text.Trim().ToLower().IndexOf("@white");
-                text = text.ToLower().Trim().Remove(n, n + 7);
+                text = text.Trim().Remove(n, n + 7);
             }
             else if (text.Trim().ToLower().StartsWith("@magenta "))
             {
@@ -190,7 +190,7 @@ namespace CludeCoreOS
                         break;
                 }
                 int n = text.Trim().ToLower().IndexOf("@magenta");
-                text = text.ToLower().Trim().Remove(n, n + 9);
+                text = text.Trim().Remove(n, n + 9);
             }
             else if (text.Trim().ToLower().StartsWith("@red "))
             {
@@ -204,7 +204,7 @@ namespace CludeCoreOS
                         break;
                 }
                 int n = text.Trim().ToLower().IndexOf("@red");
-                text = text.ToLower().Trim().Remove(n, n + 5);
+                text = text.Trim().Remove(n, n + 5);
             }
             else if (text.Trim().ToLower().StartsWith("@yellow "))
             {
@@ -218,7 +218,7 @@ namespace CludeCoreOS
                         break;
                 }
                 int n = text.Trim().ToLower().IndexOf("@yellow");
-                text = text.ToLower().Trim().Remove(n, n + 8);
+                text = text.Trim().Remove(n, n + 8);
             }
             else if (text.Trim().ToLower().StartsWith("@cyan "))
             {
@@ -232,13 +232,13 @@ namespace CludeCoreOS
                         break;
                 }
                 int n = text.Trim().ToLower().IndexOf("@cyan");
-                text = text.ToLower().Trim().Remove(n, n + 6);
+                text = text.Trim().Remove(n, n + 6);
             }
             else if (text.Trim().ToLower().StartsWith("@random "))
             {
                 echo_color_random_system();
                 int n = text.Trim().ToLower().IndexOf("@random");
-                text = text.ToLower().Trim().Remove(n, n + 8);
+                text = text.Trim().Remove(n, n + 8);
             }
             else
             {

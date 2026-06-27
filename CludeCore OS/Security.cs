@@ -1,8 +1,9 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
-using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 
 namespace CludeCoreOS
 {
@@ -29,11 +30,11 @@ namespace CludeCoreOS
             Console.WriteLine("[6]: Load Restore Point");
             Console.WriteLine("[7]: Backup Home Directory");
             Console.WriteLine("[8]: Restore Backup");
-            Console.WriteLine("[9]: Exit");
+            Console.WriteLine("[Q]: Exit");
             Console.WriteLine();
             Console.Write("Enter: ");
             string select = Console.ReadLine().Trim().ToLower();
-            switch(select)
+            switch (select)
             {
                 case "1":
                     if (high_security_switch == "on")
@@ -55,18 +56,18 @@ namespace CludeCoreOS
                     CS_ShowScriptSecurity();
                     break;
                 case "5":
-                    CS_SaveRestorePoint();
+                    CS_Cmd_SaveRestorePoint();
                     break;
                 case "6":
-                    CS_LoadRestorePoint();
+                    CS_Cmd_LoadRestorePoint();
                     break;
                 case "7":
-                    CS_Backup();
+                    CS_Cmd_Backup();
                     break;
                 case "8":
-                    CS_RestoreBackup();
+                    CS_Cmd_RestoreBackup();
                     break;
-                case "9":
+                case "q":
                 case "!":
                 case "exit":
                     Console.WriteLine();
@@ -101,16 +102,16 @@ namespace CludeCoreOS
                     CS_ShowScriptSecurity();
                     break;
                 case "5":
-                    CS_SaveRestorePoint();
+                    CS_Cmd_SaveRestorePoint();
                     break;
                 case "6":
-                    CS_LoadRestorePoint();
+                    CS_Cmd_LoadRestorePoint();
                     break;
                 case "7":
-                    CS_Backup();
+                    CS_Cmd_Backup();
                     break;
                 case "8":
-                    CS_RestoreBackup();
+                    CS_Cmd_RestoreBackup();
                     break;
                 case "":
                 default:
@@ -140,7 +141,7 @@ namespace CludeCoreOS
             }
             return output;
         }
-        public static void CS_RestoreBackup()
+        public static void CS_Cmd_RestoreBackup()
         {
             if (Directory.Exists(Default_Address + @"Backup\")) { }
             else { Directory.CreateDirectory(Default_Address + @"Backup\"); }
@@ -167,83 +168,21 @@ namespace CludeCoreOS
                 Console.WriteLine();
                 Console.Write("Enter Backup Name: ");
                 string name = Console.ReadLine().Trim();
-                if (name != "")
-                {
-                    if (Directory.Exists(Default_Address + @"Backup\")) { }
-                    else { Directory.CreateDirectory(Default_Address + @"Backup\"); }
-                    if (File.Exists(address + name))
-                    {
-                        string name_withzip = name.Replace(".bak", ".zip");
-                        File.Move(address + name, address + name_withzip);
-                        try
-                        {
-                            string extract = (address + name_withzip).Replace(".zip", "");
-                            ZipFile.ExtractToDirectory(address + name_withzip, extract);
-                            Directory.Delete(Home_Address, true);
-                            Directory.Move(extract, Home_Address);
-                            File.Move(address + name_withzip, address + name);
-                            Console.WriteLine("Backup Restored Successfully.");
-                            Console.WriteLine();
-                        }
-                        catch (Exception)
-                        {
-                            Error.SomethingWrong("cs");
-                        }
-                    }
-                    else
-                    {
-                        Error.BackupNotFound();
-                    }
-                }
-                else
-                {
-                    Error.PleaseEnterName();
-                    Console.WriteLine();
-                }
+                CS_Engine_RestoreBackup(name, address);
             }
+
             else
             {
-                Console.WriteLine("No Backup Find In {0}.",address);
+                Console.WriteLine("No Backup Find In {0}.", address);
                 Console.WriteLine();
-            }          
-        }
-        public static void CS_Backup()
+            }
+        }     
+        public static void CS_Cmd_Backup()
         {
-            if (Directory.Exists(Default_Address + @"Backup\")) { }
-            else { Directory.CreateDirectory(Default_Address + @"Backup\"); }
             Console.Write("Enter Backup Name: ");
             string name = Console.ReadLine().Trim();
-            if (name.Replace(".bak","") != "")
-            {
-                try
-                {
-                    if (Directory.Exists(Default_Address + @"Backup\")) { }
-                    else { Directory.CreateDirectory(Default_Address + @"Backup\"); }
-                    if (File.Exists(Default_Address + @"Backup\" + name + ".bak"))
-                    {
-                        Error.FileWithSameName();
-                    }
-                    else
-                    {
-                        ZipFile.CreateFromDirectory(Home_Address, Default_Address + @"Backup\" + name + ".bak");
-                        Console.WriteLine(@"Backup Compeleted Successfully, Saved On {0}Backup\{1}.bak Address.", Default_Address, name);
-                        Console.WriteLine();
-                    }
-                }
-                catch(IOException)
-                {
-                    Error.EnterFilenameNotDirectory();
-                }
-                catch (UnauthorizedAccessException)
-                {
-                    Error.FolderWithSameName();
-                }
-            }
-            else
-            {
-                Error.PleaseEnterName();
-            }          
-        }
+            CS_Engine_Backup(name);
+        }        
         public static void CS_ShowScriptSecurity()
         {
             if (Directory.Exists(Address))
@@ -369,136 +308,149 @@ namespace CludeCoreOS
             }
             Console.WriteLine();
             Registry.Registry_Load();
-        }             
-        public static void CS_LoadRestorePoint()
+        }
+        public static void CS_Cmd_LoadRestorePoint()
         {
-            if (Directory.Exists(Address))
+            Console.WriteLine();
+            string[] files = Directory.GetFiles(Address);
+            int check = 0;
+            foreach (var item in files)
             {
-                Console.WriteLine();
-                string[] files = Directory.GetFiles(Address);
-                int check = 0;
+                if (item.Trim().EndsWith(".crp"))
+                {
+                    check++;
+                }
+            }
+            if (check != 0)
+            {
+                Console.WriteLine("Files:");
                 foreach (var item in files)
                 {
                     if (item.Trim().EndsWith(".crp"))
                     {
-                        check++;
+                        Console.WriteLine("-" + Path.GetFileName(item));
                     }
                 }
-                if (check != 0)
+                Console.WriteLine();
+                Console.Write("Enter Name: ");
+                string name = Console.ReadLine().Trim();
+                CS_Engine_LoadRestorePoint(name);
+            }
+            else
+            {
+                Console.WriteLine("No Restore Point File Find In Address: " + Address);
+                Console.WriteLine();
+            }
+        }   
+        public static void CS_Cmd_SaveRestorePoint()
+        {
+            Console.WriteLine();
+            Console.Write("Enter Restore Point Name: ");
+            string name = Console.ReadLine().Trim();
+            Console.Write("Make Backup Of Home Address: ");
+            string backup = Console.ReadLine().Trim().ToLower();
+            CS_Engine_SaveRestorePoint(name,backup);
+        }
+        public static void CS_Engine_LoadRestorePoint(string name)
+        {
+            if (Directory.Exists(Address))
+            {
+                if (name != "")
                 {
-                    Console.WriteLine("Files:");
-                    foreach (var item in files)
+                    if (File.Exists(Address + name))
                     {
-                        if (item.Trim().EndsWith(".crp"))
+                        if (name.EndsWith(".crp"))
                         {
-                            Console.WriteLine("-" + Path.GetFileName(item));
-                        }
-                    }
-                    Console.WriteLine();
-                    Console.Write("Enter Name: ");
-                    string name = Console.ReadLine().Trim();
-                    if (name != "")
-                    {
-                        if (File.Exists(Address + name))
-                        {
-                            if (name.EndsWith(".crp"))
+                            int a = Kernel.RandomNumberGeneratorSystem(100000, 999999);
+                            string name_without_crp = name.Replace(".crp", "");
+                            string work_address1 = Address + name_without_crp + a.ToString() + ".zip";
+                            string work_address = Address + name_without_crp + a.ToString() + @"\";
+                            File.Copy(Address + name, work_address1);
+                            ZipFile.ExtractToDirectory(work_address1, work_address);
+                            File.Delete(work_address1);
+                            string[] files_in_work_address = Directory.GetFiles(work_address);
+                            string[] files_name_in_work_address = files_in_work_address.Select(Path.GetFileName).ToArray();
+                            int count = 0;
+                            try
                             {
-                                int a = Kernel.RandomNumberGeneratorSystem(100000,999999);
-                                string name_without_crp = name.Replace(".crp", "");
-                                string work_address1 = Address + name_without_crp + a.ToString() + ".zip";
-                                string work_address = Address + name_without_crp + a.ToString() + @"\";
-                                File.Copy(Address + name, work_address1);
-                                ZipFile.ExtractToDirectory(work_address1, work_address);
-                                File.Delete(work_address1);
-                                string[] files_in_work_address = Directory.GetFiles(work_address);
-                                string[] files_name_in_work_address = files_in_work_address.Select(Path.GetFileName).ToArray();
-                                int count = 0;
-                                try
+                                foreach (var item in Restore_Points_Parts)
                                 {
-                                    foreach (var item in Restore_Points_Parts)
+                                    if (files_name_in_work_address.Contains(item))
                                     {
-                                        if (files_name_in_work_address.Contains(item))
-                                        {
-                                            count++;
-                                        }
+                                        count++;
                                     }
-                                    if (count == Restore_Points_Parts.Length)
+                                }
+                                if (count == Restore_Points_Parts.Length)
+                                {
+                                    if (CS_RestorePointCompatibilityCheck(work_address) == true)
                                     {
-                                        if (CS_RestorePointCompatibilityCheck(work_address) == true)
+                                        try
                                         {
-                                            try
+                                            List<string> reg_in_file = new List<string>();
+                                            reg_in_file.AddRange(File.ReadAllLines(work_address + "reg"));
+                                            if (reg_in_file.Count == Registry_List.Length)
                                             {
-                                                List<string> reg_in_file = new List<string>();
-                                                reg_in_file.AddRange(File.ReadAllLines(work_address + "reg"));
-                                                if (reg_in_file.Count == Registry_List.Length)
+                                                Registry.Registry_Create();
+                                                for (int i = 0; i < reg_in_file.Count; i++)
                                                 {
-                                                    Registry.Registry_Create();
-                                                    for (int i = 0; i < reg_in_file.Count; i++)
+                                                    Registry.Registry_Add(Registry_List[i], reg_in_file[i]);
+                                                }
+                                                File.Delete(breakrc_Address);
+                                                File.Copy(work_address + "breakrc.tch", breakrc_Address);
+                                                File.Delete(Core_Address + "error.txt");
+                                                File.Copy(work_address + "error", Core_Address + "error.txt");
+                                                File.Delete(Core_Address + "history.txt");
+                                                File.Copy(work_address + "saved_history", Core_Address + "history.txt");
+                                                History.Clear();
+                                                List<string> history_in_file = new List<string>();
+                                                history_in_file.AddRange(File.ReadAllLines(work_address + "history"));
+                                                if (history_in_file.Count == 0) { }
+                                                else
+                                                {
+                                                    for (int i = 0; i < history_in_file.Count; i++)
                                                     {
-                                                        Registry.Registry_Add(Registry_List[i], reg_in_file[i]);
+                                                        History.Add(history_in_file[i]);
                                                     }
-                                                    File.Delete(breakrc_Address);
-                                                    File.Copy(work_address + "breakrc.tch", breakrc_Address);
-                                                    File.Delete(Core_Address + "error.txt");
-                                                    File.Copy(work_address + "error", Core_Address + "error.txt");
-                                                    File.Delete(Core_Address + "history.txt");
-                                                    File.Copy(work_address + "saved_history", Core_Address + "history.txt");
-                                                    History.Clear();
-                                                    List<string> history_in_file = new List<string>();
-                                                    history_in_file.AddRange(File.ReadAllLines(work_address + "history"));
-                                                    if (history_in_file.Count == 0) { }
-                                                    else
-                                                    {
-                                                        for (int i = 0; i < history_in_file.Count; i++)
-                                                        {
-                                                            History.Add(history_in_file[i]);
-                                                        }
-                                                    }
+                                                }
 
-                                                    if (Directory.Exists(Default_Address + @"Backup\")) { }
-                                                    else { Directory.CreateDirectory(Default_Address + @"Backup\"); }
+                                                if (Directory.Exists(Default_Address + @"Backup\")) { }
+                                                else { Directory.CreateDirectory(Default_Address + @"Backup\"); }
+                                                if (File.ReadAllText(work_address + "main.zip") == "no") { }
+                                                else
+                                                {
+                                                    string extract = (work_address + "main.zip").Replace(".zip", "");
+                                                    ZipFile.ExtractToDirectory(work_address + "main.zip", extract);
+                                                    Directory.Move(work_address + @"main\", Default_Address + @"Backup\Home" + a + @"\");
+                                                }
+
+                                                Result = File.ReadAllText(work_address + "result");
+                                                DateTime time = Convert.ToDateTime(File.ReadAllText(work_address + "time"));
+                                                string ver = File.ReadAllText(work_address + "ver");
+                                                if (ver.Length == 2)
+                                                {
+                                                    Console.WriteLine();
+                                                    Console.WriteLine("Your Restore Point Is Loaded.");
+                                                    Console.WriteLine("Restore Point Time: " + time);
+                                                    Console.WriteLine("Restore Point Patch Version: " + ver);
+                                                    Console.WriteLine();
                                                     if (File.ReadAllText(work_address + "main.zip") == "no") { }
                                                     else
                                                     {
-                                                        string extract = (work_address + "main.zip").Replace(".zip", "");
-                                                        ZipFile.ExtractToDirectory(work_address + "main.zip", extract);
-                                                        Directory.Move(work_address + @"main\", Default_Address + @"Backup\Home" + a + @"\");
+                                                        ZipFile.CreateFromDirectory(work_address, Default_Address + @"Backup\Home" + a + @"\" + name);
                                                     }
-
-                                                    Result = File.ReadAllText(work_address + "result");
-                                                    DateTime time = Convert.ToDateTime(File.ReadAllText(work_address + "time"));
-                                                    string ver = File.ReadAllText(work_address + "ver");
-                                                    if (ver.Length == 2)
-                                                    {
-                                                        Console.WriteLine();
-                                                        Console.WriteLine("Your Restore Point Is Loaded.");
-                                                        Console.WriteLine("Restore Point Time: " + time);
-                                                        Console.WriteLine("Restore Point Patch Version: " + ver);
-                                                        Console.WriteLine();
-                                                        if (File.ReadAllText(work_address + "main.zip") == "no") { }
-                                                        else
-                                                        {
-                                                            ZipFile.CreateFromDirectory(work_address, Default_Address + @"Backup\Home" + a + @"\" + name);
-                                                        }
-                                                        if (File.ReadAllText(work_address + "main.zip") == "no") { }
-                                                        else
-                                                        {
-                                                            Directory.Delete(Home_Address, true);
-                                                            Directory.Move(Default_Address + @"Backup\Home" + a + @"\", Home_Address);
-                                                        }
-                                                        if (Directory.Exists(work_address))
-                                                        {
-                                                            Directory.Delete(work_address, true);
-                                                        }
-
-                                                        Registry.Registry_OneTimeLoad();
-                                                        Registry.Registry_Load();
-                                                    }
+                                                    if (File.ReadAllText(work_address + "main.zip") == "no") { }
                                                     else
                                                     {
-                                                        Error.RestorePointBroken();
+                                                        Directory.Delete(Home_Address, true);
+                                                        Directory.Move(Default_Address + @"Backup\Home" + a + @"\", Home_Address);
+                                                    }
+                                                    if (Directory.Exists(work_address))
+                                                    {
                                                         Directory.Delete(work_address, true);
                                                     }
+
+                                                    Registry.Registry_OneTimeLoad();
+                                                    Registry.Registry_Load();
                                                 }
                                                 else
                                                 {
@@ -506,52 +458,52 @@ namespace CludeCoreOS
                                                     Directory.Delete(work_address, true);
                                                 }
                                             }
-                                            catch (Exception)
+                                            else
                                             {
                                                 Error.RestorePointBroken();
-                                                if (Directory.Exists(work_address))
-                                                {
-                                                    Directory.Delete(work_address, true);
-                                                }
+                                                Directory.Delete(work_address, true);
                                             }
                                         }
-                                        else
+                                        catch (Exception)
                                         {
-                                            Error.RestorePointNotCompatible();
-                                            Directory.Delete(work_address, true);
+                                            Error.RestorePointBroken();
+                                            if (Directory.Exists(work_address))
+                                            {
+                                                Directory.Delete(work_address, true);
+                                            }
                                         }
                                     }
                                     else
                                     {
-                                        Error.RestorePointBroken();
+                                        Error.RestorePointNotCompatible();
                                         Directory.Delete(work_address, true);
                                     }
                                 }
-                                catch (IndexOutOfRangeException)
+                                else
                                 {
                                     Error.RestorePointBroken();
                                     Directory.Delete(work_address, true);
                                 }
                             }
-                            else
+                            catch (IndexOutOfRangeException)
                             {
-                                Error.FormatNotSupported();
+                                Error.RestorePointBroken();
+                                Directory.Delete(work_address, true);
                             }
                         }
                         else
                         {
-                            Error.FileNotFound(name);
+                            Error.FormatNotSupported();
                         }
                     }
                     else
                     {
-                        Error.PleaseEnterName();
+                        Error.FileNotFound(name);
                     }
                 }
                 else
                 {
-                    Console.WriteLine("No Restore Point File Find In Address: " + Address);
-                    Console.WriteLine();
+                    Error.PleaseEnterName();
                 }
             }
             else
@@ -559,15 +511,13 @@ namespace CludeCoreOS
                 Error.AddressNotFound();
             }
         }
-        public static void CS_SaveRestorePoint()
+        public static void CS_Engine_SaveRestorePoint(string name, string backup)
         {
             if (Directory.Exists(Address))
             {
                 Console.WriteLine();
-                int a = Kernel.RandomNumberGeneratorSystem(100000,999999);
+                int a = Kernel.RandomNumberGeneratorSystem(100000, 999999);
                 string address = Default_Address + a.ToString() + @"\";
-                Console.Write("Enter Restore Point Name: ");
-                string name = Console.ReadLine().Trim();
                 try
                 {
                     if (name.Replace(".crp", "") != "")
@@ -596,8 +546,7 @@ namespace CludeCoreOS
                             File.WriteAllText(address + "time", DateTime.Now.ToLongTimeString());
                             File.WriteAllText(address + "ver", Patch_Version);
                             File.Copy(breakrc_Address, address + "breakrc.tch");
-                            Console.Write("Make Backup Of Home Address: ");
-                            string backup = Console.ReadLine().Trim().ToLower();
+                            
                             switch (backup)
                             {
                                 case "on":
@@ -605,6 +554,7 @@ namespace CludeCoreOS
                                 case "true":
                                 case "t":
                                 case "y":
+                                case "yes":
                                     ZipFile.CreateFromDirectory(Home_Address, address + "main.zip");
                                     break;
                                 default:
@@ -623,9 +573,19 @@ namespace CludeCoreOS
                         Error.PleaseEnterName();
                     }
                 }
-                catch(IOException)
+                catch (IOException)
                 {
                     Error.EnterFilenameNotDirectory();
+                    Directory.Delete(address, true);
+                }
+                catch(NotSupportedException)
+                {
+                    Error.NamingProblem();
+                    Directory.Delete(address, true);
+                }
+                catch (ArgumentException)
+                {
+                    Error.NamingProblem();
                     Directory.Delete(address, true);
                 }
             }
@@ -633,7 +593,86 @@ namespace CludeCoreOS
             {
                 Error.AddressNotFound();
             }
-        }                                    
+        }
+        public static void CS_Engine_Backup(string name)
+        {
+            if (Directory.Exists(Default_Address + @"Backup\")) { }
+            else { Directory.CreateDirectory(Default_Address + @"Backup\"); }
+            if (name.Replace(".bak", "") != "")
+            {
+                try
+                {
+                    if (Directory.Exists(Default_Address + @"Backup\")) { }
+                    else { Directory.CreateDirectory(Default_Address + @"Backup\"); }
+                    if (File.Exists(Default_Address + @"Backup\" + name + ".bak"))
+                    {
+                        Error.FileWithSameName();
+                    }
+                    else
+                    {
+                        ZipFile.CreateFromDirectory(Home_Address, Default_Address + @"Backup\" + name + ".bak");
+                        Console.WriteLine(@"Backup Compeleted Successfully, Saved On {0}Backup\{1}.bak Address.", Default_Address, name);
+                        Console.WriteLine();
+                    }
+                }
+                catch (IOException)
+                {
+                    Error.EnterFilenameNotDirectory();
+                }
+                catch (UnauthorizedAccessException)
+                {
+                    Error.FolderWithSameName();
+                }
+                catch(NotSupportedException)
+                {
+                    Error.NamingProblem();
+                }
+                catch (ArgumentException)
+                {
+                    Error.NamingProblem();
+                }
+            }
+            else
+            {
+                Error.PleaseEnterName();
+            }
+        }
+        public static void CS_Engine_RestoreBackup(string name, string address)
+        {
+            if (Directory.Exists(Default_Address + @"Backup\")) { }
+            else { Directory.CreateDirectory(Default_Address + @"Backup\"); }
+            if (name != "")
+            {
+                if (File.Exists(address + name))
+                {
+                    string name_withzip = name.Replace(".bak", ".zip");
+                    File.Move(address + name, address + name_withzip);
+                    try
+                    {
+                        string extract = (address + name_withzip).Replace(".zip", "");
+                        ZipFile.ExtractToDirectory(address + name_withzip, extract);
+                        Directory.Delete(Home_Address, true);
+                        Directory.Move(extract, Home_Address);
+                        File.Move(address + name_withzip, address + name);
+                        Console.WriteLine("Backup Restored Successfully.");
+                        Console.WriteLine();
+                    }
+                    catch (Exception)
+                    {
+                        Error.SomethingWrong("cs");
+                    }
+                }
+                else
+                {
+                    Error.BackupNotFound();
+                }
+            }
+            else
+            {
+                Error.PleaseEnterName();
+                Console.WriteLine();
+            }
+        }
         public static void CS_ShowError()
         {
             if (File.Exists(Core_Address + "error.txt") == true)
@@ -776,7 +815,6 @@ namespace CludeCoreOS
             }
         }
         #endregion
-
 
 
 
@@ -1318,7 +1356,7 @@ namespace CludeCoreOS
             if (Kernel.error_show_switch == "on")
             {
                 redcolor();
-                Console.WriteLine(@" CludeCore: Backup Not Found In Address {0}Backup\!", Kernel.Default_Address);
+                Console.WriteLine(@" CludeCore: Backup Not Found!");
                 Console.ForegroundColor = ConsoleColor.White;
                 Console.WriteLine();
             }
@@ -1370,6 +1408,16 @@ namespace CludeCoreOS
             {
                 redcolor();
                 Console.WriteLine(" CludeCore: Enter Filename Not Directory!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
+        }
+        public static void NamingProblem()
+        {
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Naming Problem, Try Another Name!");
                 Console.ForegroundColor = ConsoleColor.White;
                 Console.WriteLine();
             }

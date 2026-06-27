@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Net;
-using System.Text.RegularExpressions;
 using Torch;
 
 namespace CludeCoreOS
@@ -121,6 +120,21 @@ namespace CludeCoreOS
                 case "gc":
                     Command.gc();
                     break;
+                case "repairnow":
+                    Command.repairnow();
+                    break;
+                case "errorlog":
+                    Command.errorlog();
+                    break;
+                case "scannow":
+                    Command.scannow();
+                    break;
+                case "restorepoint":
+                    Command.restorepoint();
+                    break;
+                case "color":
+                    Command.color();
+                    break;
 
                 //// high security default command
 
@@ -185,7 +199,6 @@ namespace CludeCoreOS
                 case "removedir.all":
                 case "touch":
                 case "copy":
-                case "color":
                 case "figlet":
                 case "chdrive":
                 case "math":
@@ -248,13 +261,22 @@ namespace CludeCoreOS
                 case "filetext.add":
                 case "filetext.write":
                 case "filetext.clear":
+                case "highsecurity":
+                case "backup":
+                case "restorebackup":
                     Error.BadUsage(input.ToLower().Trim());
                     break;
-                //// arg need command                
+
+                //// arg need command
+
                 default:
                     if (input.StartsWith("#")) // comment
                     {
                         Comment.Add(input.Trim());
+                    }
+                    else if (input.Trim().StartsWith(";")) // torch shortcut
+                    {
+                        Torch.Core.Start(input.Remove(0, 1), false);
                     }
                     else
                     {
@@ -267,7 +289,6 @@ namespace CludeCoreOS
                              {
                              { "echo", arg => Command.echo(arg) },
                              { "torch", arg => Torch.Core.Start(arg,false) },
-                             { ";", arg => Torch.Core.Start(arg,false) },
                              { "cd", arg => Command.cd(arg) },
                              { "touch", arg => Command.touch(arg) },
                              { "copy", arg => Command.copy(arg) },
@@ -349,6 +370,10 @@ namespace CludeCoreOS
                              { "filetext.add", arg => Command.filetext_add(arg) },
                              { "filetext.write", arg => Command.filetext_write(arg) },
                              { "filetext.clear", arg => Command.filetext_clear(arg) },
+                             { "highsecurity", arg => Command.highsecurity(arg) },
+                             { "restorepoint", arg => Command.restorepoint(arg) },
+                             { "backup", arg => Command.backup(arg) },
+                             { "restorebackup", arg => Command.restore_backup(arg) },
                              { "color", arg => Command.color(arg) }
                              };
                             Action<string> handler;
@@ -736,7 +761,7 @@ namespace CludeCoreOS
                 else
                 {
                     buffer.Add(input);
-                    Torch.RunTimeEnvironment.Run(1, buffer, false, "shell");
+                    Torch.RunTimeEnvironment.BeforRun(1, buffer, false, "shell", Address);
                     suggestions.Clear();
                 }
             }
@@ -757,6 +782,18 @@ namespace CludeCoreOS
                         value = value.Replace("$" + Torch.Core.List_Var[i], var.Value);
                     }
                 }
+            }
+            if (value.Contains(@"$pwd"))
+            {
+                value = value.Replace(@"$pwd", Kernel.Address);
+            }
+            if (value.Contains(@"$home"))
+            {
+                value = value.Replace(@"$home", Kernel.Home_Address);
+            }
+            if (value.Contains(@"$desktop"))
+            {
+                value = value.Replace(@"$desktop", @"C:\Users\" + Environment.UserName + @"\Desktop\");
             }
             return value;
         }

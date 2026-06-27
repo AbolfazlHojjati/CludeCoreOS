@@ -81,6 +81,7 @@ namespace CludeCoreOS
                             case "true":
                             case "t":
                             case "y":
+                            case "yes":
                             case "":
                             default:
                                 Registry.Registry_Add("cursor_show", "true");
@@ -91,6 +92,7 @@ namespace CludeCoreOS
                             case "false":
                             case "f":
                             case "n":
+                            case "no":
                                 Registry.Registry_Add("cursor_show", "false");
                                 Result = arg[1].Trim();
                                 break;

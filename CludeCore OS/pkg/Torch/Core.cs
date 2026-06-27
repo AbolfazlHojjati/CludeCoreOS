@@ -223,9 +223,9 @@ namespace Torch
             {
                 value = value.Replace(@"\n", Environment.NewLine);
             }
-            if (value.Contains(@"\address"))
+            if (value.Contains(@"$pwd"))
             {
-                value = value.Replace(@"\address", Kernel.Address);
+                value = value.Replace(@"$pwd", Kernel.Address);
             }
             return value;
         }

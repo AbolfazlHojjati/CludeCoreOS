@@ -1,4 +1,5 @@
-﻿using System;
+﻿using CludeCoreOS;
+using System;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 
@@ -21,7 +22,14 @@ namespace Torch
 
                         //loop here/////////////////////////////////////////
                         program_name_ = program_name;
-                        Core.Line = (i + 1).ToString() + "][" + program_name;
+                        if (program_name_ == "shell")
+                        {
+                            Core.Line = program_name;
+                        }
+                        else
+                        {
+                            Core.Line = (i + 1).ToString() + "][" + program_name;
+                        }  
                         //loop here/////////////////////////////////////////
 
                         string input = code[i].TrimStart();
@@ -39,6 +47,8 @@ namespace Torch
                             case "string":
                             case "num":
                             case "bool":
+                                break;
+
                             case "fn":
                                 if (program_name == "shell")
                                 {
@@ -74,13 +84,14 @@ namespace Torch
                                     MethodEngine.UseMethod_RunTime(input);
                                 }
                                 else if (input.StartsWith(">"))
-                                {                                    
+                                {
+                                    #region shell
                                     if (shell_isused == false)
                                     {
                                         shell_isused = true;
                                         function_class.shell(input.Remove(0, 1));
                                         shell_isused = false;
-                                    }   
+                                    }
                                     else
                                     {
                                         if (program_name == "shell")
@@ -91,7 +102,8 @@ namespace Torch
                                         {
                                             Error.Show(Error.Message.Syntax);
                                         }
-                                    }                                
+                                    }
+#endregion
                                 }
                                 else if (input.StartsWith("fn "))
                                 {
@@ -225,7 +237,14 @@ namespace Torch
                     if (!OffSystem)
                     {
                         program_name_ = program_name;
-                        Core.Line = (i + 1).ToString() + "][" + program_name;
+                        if (program_name_ == "shell")
+                        {
+                            Core.Line = program_name;
+                        }
+                        else
+                        {
+                            Core.Line = (i + 1).ToString() + "][" + program_name;
+                        }
                         string input = code[i].TrimStart();
                         switch (input.Trim())
                         {

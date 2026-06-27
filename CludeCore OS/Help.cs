@@ -1296,6 +1296,8 @@ zip         Zip A Folder Or File");
             Console.WriteLine("*                                            *");
             Console.WriteLine("* Usage2: color f <colorname>                *");
             Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage3: color                              *");
+            Console.WriteLine("*                                            *");
             Console.WriteLine("* Work: Change System Color                  *");
             Console.WriteLine("*                                            *");
             Console.WriteLine("* Option: .clear                             *");

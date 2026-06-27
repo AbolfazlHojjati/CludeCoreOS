@@ -46,6 +46,18 @@ namespace CludeCoreOS
                             exit = true;
                             break;
                         }
+                        catch (NotSupportedException)
+                        {
+                            Error.NamingProblem();
+                            exit = true;
+                            break;
+                        }
+                        catch (ArgumentException)
+                        {
+                            Error.NamingProblem();
+                            exit = true;
+                            break;
+                        }
                     }
                     else
                     {
@@ -102,6 +114,14 @@ namespace CludeCoreOS
                 catch (UnauthorizedAccessException)
                 {
                     Error.CantEditDirectory();
+                }
+                catch (NotSupportedException)
+                {
+                    Error.NamingProblem();
+                }
+                catch (ArgumentException)
+                {
+                    Error.NamingProblem();
                 }
             }
             else
