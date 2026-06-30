@@ -1422,6 +1422,16 @@ namespace CludeCoreOS
                 Console.WriteLine();
             }
         }
+        public static void HashFileNotFound()
+        {
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Orginal File For Scan Not Found In Address {0}!",Kernel.Address);
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
+        }
     }
 }
 

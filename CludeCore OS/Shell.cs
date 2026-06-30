@@ -264,6 +264,8 @@ namespace CludeCoreOS
                 case "highsecurity":
                 case "backup":
                 case "restorebackup":
+                case "stat":
+                case "sha1x":
                     Error.BadUsage(input.ToLower().Trim());
                     break;
 
@@ -374,6 +376,8 @@ namespace CludeCoreOS
                              { "restorepoint", arg => Command.restorepoint(arg) },
                              { "backup", arg => Command.backup(arg) },
                              { "restorebackup", arg => Command.restore_backup(arg) },
+                             { "stat", arg => Command.stat(arg) },
+                             { "sha1x", arg => Command.sha1x(arg) },
                              { "color", arg => Command.color(arg) }
                              };
                             Action<string> handler;

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.IO;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace CludeCoreOS
 {
@@ -10,7 +11,7 @@ namespace CludeCoreOS
         {
             History.Add("read");
             filename = filename.Trim();
-            if (File.Exists(Address + filename.ToLower()))
+            if (File.Exists(Address + filename))
             {
                 Console.ForegroundColor = ConsoleColor.White;
                 try
@@ -18,7 +19,7 @@ namespace CludeCoreOS
                     if (start_end == "start")
                     {
                         List<string> text = new List<string>();
-                        text.AddRange(File.ReadAllLines(Address + filename.ToLower()));
+                        text.AddRange(File.ReadAllLines(Address + filename));
                         int text_length = Convert.ToInt32(text.Count / 2);
                         string for_result = "";
                         for (int i = 0; i < text_length; i++)
@@ -31,7 +32,7 @@ namespace CludeCoreOS
                     else if (start_end == "end")
                     {
                         List<string> text = new List<string>();
-                        text.AddRange(File.ReadAllLines(Address + filename.ToLower()));
+                        text.AddRange(File.ReadAllLines(Address + filename));
                         int text_length = Convert.ToInt32(text.Count / 2);
                         string for_result = "";
                         if (text_length < 1) { text_length = 0; }
@@ -44,7 +45,7 @@ namespace CludeCoreOS
                     }
                     else
                     {
-                        string text = File.ReadAllText(Address + filename.ToLower());
+                        string text = File.ReadAllText(Address + filename);
                         if (text.Trim() == "") { }
                         else
                         {
@@ -66,14 +67,11 @@ namespace CludeCoreOS
             History.Add("read");
             try
             {
-                if (File.Exists(Address + filename.ToLower()))
+                if (File.Exists(Address + filename.Trim()))
                 {
-                    int counter = 0;
-                    List<string> text = new List<string>();
-                    text.AddRange(File.ReadAllLines(Address + filename.ToLower()));
-                    for (int i = 0; i < text.Count; i++) { counter++; }
-                    Console.WriteLine(filename.Trim() + " Have " + counter + " Line.");
-                    Result = counter.ToString();
+                    int lines = File.ReadAllLines(Address + filename.Trim()).Count();
+                    Console.WriteLine("File {0} Have {1} Lines.",filename.Trim(), lines);
+                    Result = lines.ToString();
                 }
                 else
                 {

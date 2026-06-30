@@ -99,8 +99,8 @@ namespace CludeCoreOS
         }
         private static void Boot()
         {
-            try
-            {
+            //try
+            //{
                 //Boot System, reset every thing for successful start, use this pipeline
 
                 //make on_off = ture ,for looping shell
@@ -147,11 +147,11 @@ namespace CludeCoreOS
                 {
                     CludeOS_Alpha.Kernel.Reboot();
                 }
-            }
-            catch (Exception e)
-            {
-                Security.RealTime_Protection(e.Message);
-            }
+            //}
+            //catch (Exception e)
+            //{
+            //    Security.RealTime_Protection(e.Message);
+            //}
         }
         public const string ver_cs = "1.1";
         public const string ver_exit = "1.0";
