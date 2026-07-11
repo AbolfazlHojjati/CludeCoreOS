@@ -73,7 +73,7 @@ namespace CludeCoreOS
         //char used in random methods
         public static string char_word = "qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM";
         public static string char_number = "0123456789";
-        public static string char_symbol = "`~!@#$%^&*()-_=+[]{}|;:',.<>/?";
+        public static string char_chars = "`~!@#$%^&*()-_=+[]{}|;:',.<>/?";
 
         public static bool Color_Is_Random;
         public static string ColorCH;
@@ -81,14 +81,14 @@ namespace CludeCoreOS
         //every command added new to save in this list
         public static string[] Command_List = new string[]
         {
-            "exit", "time", "date", "echo", "prompt", "color", "cd", "pwd", "clear", "ls", "hello", "version" , "ip", "tag", "beep", "paste", "wget","nslookup","tree",
-             "uname", "whoami", "break", "reboot", "history", "cal", "uptime", "cboot", "touch", "copy", "figlet", "remove", "removedir", "chdrive", "dns", "torch", "restart",
-               "math", "count", "rename", "makedir", "ishere", "read", "random", "space", "spell", "reverse", "timer", "move", "registry", "loop","kill", "devlist", "mem",
-               "sleep", "run", "web", "notepad", "ping", "pipe","brix","help","info", "cs", "tput", "renamedir", "grep", "zip" , "unzip","top","wssv", "filetext", "gc",
+            "exit", "time", "date", "echo", "prompt", "color", "cd", "pwd", "clear", "ls", "hello", "version" , "ip", "tag", "beep", "paste", "wget","nslookup","tree", "scannow", "restorepoint",
+             "uname", "whoami", "break", "reboot", "history", "cal", "uptime", "cboot", "touch", "copy", "figlet", "remove", "removedir", "chdrive", "dns", "torch", "restart", "repairnow", "sha1x",
+               "math", "count", "rename", "makedir", "ishere", "read", "random", "space", "spell", "reverse", "timer", "move", "registry", "loop","kill", "devlist", "mem", "errorlog", "backup",
+               "sleep", "run", "web", "notepad", "ping", "pipe","brix","help","info", "cs", "tput", "renamedir", "grep", "zip" , "unzip","top","wssv", "filetext", "gc", "highsecurity", "stat",
         };
         //exeption command for loop and torch
-        public static string[] loop_not_run_commands = { "prompt", "reboot", "exit", "cboot", "cs", "reg", "registry", "notepad", "brix", "kill", "run", "web", "buffer" ,"restart", "restorepoint" ,"backup", "restorebackup" , "highsecurity" };
-        public static string[] torch_shell_not_run_commands = { "cboot", "cs", "brix", "reg", "registry", "notepad", "pipe", "kill", "reboot", "torch", ";", "exit", "buffer" ,"restart", "restorepoint", "backup", "restorebackup", "highsecurity" };
+        public static string[] loop_not_run_commands = { "prompt", "reboot", "exit", "cboot", "cs", "reg", "registry", "notepad", "brix", "kill", "run", "web", "buffer" ,"restart", "restorepoint" ,"backup", "highsecurity" };
+        public static string[] torch_shell_not_run_commands = { "cboot", "cs", "brix", "reg", "registry", "notepad", "pipe", "kill", "reboot", "torch", ";", "exit", "buffer" ,"restart", "restorepoint", "backup", "highsecurity" };
 
         public static string[] System_Variables = new string[] { "pwd" , "home", "desktop" };
 
@@ -223,7 +223,14 @@ namespace CludeCoreOS
         public const string ver_mem = "1.0";
         public const string ver_gc = "1.0";
         public const string ver_restart = "1.0";
-
+        public const string ver_scannow = "1.0";
+        public const string ver_errorlog = "1.0";
+        public const string ver_highsecurity = "1.0";
+        public const string ver_repairnow = "0.1";
+        public const string ver_restorepoint = "1.0";
+        public const string ver_backup = "1.0";
+        public const string ver_stat = "1.0";
+        public const string ver_sha1x = "1.0";
 
         #region System Functions
         public static void RunGC()
@@ -516,28 +523,28 @@ namespace CludeCoreOS
                     case "random.number":
                         Command.random_number(Result);
                         break;
-                    case "random.symbol":
-                        Command.random_symbol(Result);
+                    case "random.char":
+                        Command.random_char(Result);
                         break;
                     case "random.text.number":
                     case "random.number.text":
-                        Command.random_text_number(Result);
+                        Command.random_text_char(Result);
                         break;
-                    case "random.number.symbol":
-                    case "random.symbol.number":
-                        Command.random_number_symbol(Result);
+                    case "random.number.char":
+                    case "random.char.number":
+                        Command.random_number_char(Result);
                         break;
-                    case "random.text.symbol":
-                    case "random.symbol.text":
-                        Command.random_text_symbol(Result);
+                    case "random.text.char":
+                    case "random.char.text":
+                        Command.random_text_char(Result);
                         break;
-                    case "random.text.number.symbol":
-                    case "random.text.symbol.number":
-                    case "random.number.text.symbol":
-                    case "random.number.symbol.text":
-                    case "random.symbol.text.number":
-                    case "random.symbol.number.text":
-                        Command.random_text_number_symbol(Result);
+                    case "random.text.number.char":
+                    case "random.text.char.number":
+                    case "random.number.text.char":
+                    case "random.number.char.text":
+                    case "random.char.text.number":
+                    case "random.char.number.text":
+                        Command.random_text_number_char(Result);
                         break;
                     case "ls":
                         Command.ls(Result, "arg");
@@ -727,6 +734,32 @@ namespace CludeCoreOS
             switch (name.Trim().ToLower())
             {
                 #region command
+                case "sha1x":
+                    text += "v" + ver_sha1x;
+                    break;
+                case "stat":
+                    text += "v" + ver_stat;
+                    break;
+                case "backup":
+                case "backup.save":
+                case "backup.restore":
+                    text += "v" + ver_backup;
+                    break;
+                case "restorepoint":
+                    text += "v" + ver_restorepoint;
+                    break;
+                case "repairnow":
+                    text += "v" + ver_repairnow;
+                    break;
+                case "highsecurity":
+                    text += "v" + ver_highsecurity;
+                    break;
+                case "errorlog":
+                    text += "v" + ver_errorlog;
+                    break;
+                case "scannow":
+                    text += "v" + ver_scannow;
+                    break;
                 case "restart":
                     text += "v" + ver_restart;
                     break;
@@ -947,19 +980,19 @@ namespace CludeCoreOS
                 case "random":
                 case "random.text":
                 case "random.number":
-                case "random.symbol":
+                case "random.char":
                 case "random.text.number":
                 case "random.number.text":
-                case "random.text.symbol":
-                case "random.symbol.text":
-                case "random.number.symbol":
-                case "random.symbol.number":
-                case "random.text.number.symbol":
-                case "random.text.symbol.number":
-                case "random.number.text.symbol":
-                case "random.number.symbol.text":
-                case "random.symbol.text.number":
-                case "random.symbol.number.text":
+                case "random.text.char":
+                case "random.char.text":
+                case "random.number.char":
+                case "random.char.number":
+                case "random.text.number.char":
+                case "random.text.char.number":
+                case "random.number.text.char":
+                case "random.number.char.text":
+                case "random.char.text.number":
+                case "random.char.number.text":
                     text += "v" + ver_random;
                     break;
                 case "space":

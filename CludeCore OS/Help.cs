@@ -12,6 +12,32 @@ namespace CludeCoreOS
             switch(command.Trim().ToLower())
             {
                 #region command
+                case "sha1x":
+                    help_sha1x();
+                    break;
+                case "stat":
+                    help_stat();
+                    break;
+                case "backup":
+                case "backup.save":
+                case "backup.restorepoint":
+                    help_backup();
+                    break;
+                case "restorepoint":
+                    help_restorepoint();
+                    break;
+                case "repairnow":
+                    help_repairnow();
+                    break;
+                case "highsecurity":
+                    help_highsecurity();
+                    break;
+                case "errorlog":
+                    help_errorlog();
+                    break;
+                case "scannow":
+                    help_scannow();
+                    break;
                 case "restart":
                     help_restart();
                     break;
@@ -216,19 +242,19 @@ namespace CludeCoreOS
                 case "random":
                 case "random.text":
                 case "random.number":
-                case "random.symbol":
+                case "random.char":
                 case "random.text.number":
                 case "random.number.text":
-                case "random.text.symbol":
-                case "random.symbol.text":
-                case "random.number.symbol":
-                case "random.symbol.number":
-                case "random.text.number.symbol":
-                case "random.text.symbol.number":
-                case "random.number.text.symbol":
-                case "random.number.symbol.text":
-                case "random.symbol.text.number":
-                case "random.symbol.number.text":
+                case "random.text.char":
+                case "random.char.text":
+                case "random.number.char":
+                case "random.char.number":
+                case "random.text.number.char":
+                case "random.text.char.number":
+                case "random.number.text.char":
+                case "random.number.char.text":
+                case "random.char.text.number":
+                case "random.char.number.text":
                     help_random();
                     break;
                 case "space":
@@ -279,77 +305,85 @@ namespace CludeCoreOS
         {
             History.Add("help");
             Result = "help";
-            Console.WriteLine(@"beep        Make A Sound
-brix        Create New File For Edit
-cal         Show Today Calender
-cboot       Boot To Clude OS
-cd          Change System Working Directory
-chdrive     Change System Working Drive
-clear       Clear Screen
-color       Change System Color
-copy        Copy A File
-count       Type Number Between 2 Ranges
-cs          Clude Security Tools 
-date        Show System Date
-devlist     Show All Connected Devices In OS
-dns         Show Dns And Adapter Names
-echo        Type Your Text & Echo Var
-exit        Exit CludeCore OS
-figlet      Show Large Characters Made Up Of Ordinary Screen Characters
-filetext    Edit File Text Content
-gc          Trigger Garbage Collector And Free Memory
-grep        Look For Text In File & Show The Matches
-hello       Say Hello World!
-help        Show Information About Command
-history     Show Used Command List
-ip          Show System IP & HostName
-info        Show Information About CludeCore
-ishere      Checking Existence Of File In Address
-kill        Kill A Task
-loop        Loop From Range
-ls          List Address Contents
-makedir     Create Folder In Address
-math        Powerful Calculator
-mem         Show System Memory Usage
-move        Move A File
-notepad     Basic Text Editor
-nslookup    Resolve HostName And IP Addresse To Each Others
-paste       Paste A Moved File In Address
-ping        Checking Access To An IP Address
-pipe        Use Last Command Result To New Command Input
-prompt      Change Shell Prompt Text & Color
-pwd         Show Current Working Address
-random      Many Random Works
-read        Show File Text Content
-reboot      Reboot CludeCore OS
-registry    Change Registry Value
-remove      Delete File
-removedir   Delete Folder
-rename      Rename A File
-restart     Restart CludeCore OS
-renamedir   Rename A Folder
-reverse     Show Reversed Text
-run         Run System Apps
-sleep       Sleep System By Second
-space       Print Empty Line
-spell       Spelling Text & Show Text Length
-tag         Change CludeCore Windows Tag
-time        Show System Time
-timer       Timer By Second
-top         Monitoring System Process
-torch       Run Torch Language Project
-touch       Create File
-tput        Does Work According Var
-tree        Display Directorys As A Tree
-uname       Show System Kernel Name
-unzip       Extract Zip File
-uptime      Show System Uptime
-version     Show CludeCore Or Command Version
-web         Use Chrome Browser
-wget        Download A File
-whoami      Show System UserName
-wssv        View Html Source Code Of WebSite
-zip         Zip A Folder Or File");
+            Console.WriteLine(@"backup       Backup And RestoreBackup
+beep         Make A Sound
+brix         Create New File For Edit
+cal          Show Today Calender
+cboot        Boot To Clude OS
+cd           Change System Working Directory
+chdrive      Change System Working Drive
+clear        Clear Screen
+color        Change System Color
+copy         Copy A File
+count        Type Number Between 2 Ranges
+cs           Clude Security Tools 
+date         Show System Date
+devlist      Show All Connected Devices In OS
+dns          Show Dns And Adapter Names
+echo         Type Your Text & Echo Var
+errorlog     Show Errors Log
+exit         Exit CludeCore OS
+figlet       Show Large Characters Made Up Of Ordinary Screen Characters
+filetext     Edit File Text Content
+gc           Trigger Garbage Collector And Free Memory
+grep         Look For Text In File & Show The Matches
+hello        Say Hello World!
+help         Show Information About Command
+highsecurity Switch HighSecurity Mode
+history      Show Used Command List
+ip           Show System IP & HostName
+info         Show Information About CludeCore
+ishere       Checking Existence Of File In Address
+kill         Kill A Task
+loop         Loop From Range
+ls           List Address Contents
+makedir      Create Folder In Address
+math         Powerful Calculator
+mem          Show System Memory Usage
+move         Move A File Or Folder
+notepad      Basic Text Editor
+nslookup     Resolve HostName And IP Addresse To Each Others
+paste        Paste A Moved File In Address
+ping         Checking Access To An IP Address
+pipe         Use Last Command Result To New Command Input
+prompt       Change Shell Prompt Text & Color
+pwd          Show Current Working Address
+random       Many Random Works
+read         Show File Text Content
+reboot       Reboot CludeCore OS
+registry     Change Registry Value
+remove       Delete File
+removedir    Delete Folder
+rename       Rename A File
+restart      Restart CludeCore OS
+renamedir    Rename A Folder
+repairnow    Repair System Directorys
+restorepoint Save Or Load Restorepoint
+reverse      Show Reversed Text
+run          Run System Apps
+scannow      Security Scan Of Scripts Files
+sha1x        Generate Sha1x Hash From Files
+sleep        Sleep System By Second
+space        Print Empty Line
+spell        Spelling Text & Show Text Length
+stat         Show Information About File Or Folder
+tag          Change CludeCore Windows Tag
+time         Show System Time
+timer        Timer By Second
+top          Monitoring System Process
+torch        Run Torch Language Project
+touch        Create File
+tput         Does Work According Var
+tree         Display Directorys As A Tree
+uname        Show System Kernel Name
+unzip        Extract Zip File
+uptime       Show System Uptime
+version      Show CludeCore Or Command Version
+web          Use Chrome Browser
+wget         Download A File
+whoami       Show System UserName
+wssv         View Html Source Code Of WebSite
+zip          Zip A Folder Or File");
 
             Console.WriteLine();
             Console.WriteLine("Enter 'help <commandname>' To Show More About Command.");
@@ -359,9 +393,112 @@ zip         Zip A Folder Or File");
 
 
 
+        public static void help_sha1x()
+        {
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: sha1x                                *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage1: sha1x <filename>                   *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage2: sha1x <hash filename>              *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Generate Sha1x Hash From Files       *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_sha1x);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_stat()
+        {
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: stat                                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage1: stat <filename>                    *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage2: stat <foldername>                  *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Show Information About File Or Folder*");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_stat);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_backup()
+        {
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: backup                               *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage1: backup.save <name>                 *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage2: backup.restore <name>              *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Backup And RestoreBackup             *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_backup);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_restorepoint()
+        {
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: restorepoint                         *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage1: restorepoint save <on or off>      *");
+            Console.WriteLine("*         <name>                             *");
+            Console.WriteLine("* Usage2: restorepoint load <name>           *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Save Or Load Restorepoint            *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_restorepoint);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_repairnow()
+        {
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: repairnow                            *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: repairnow                           *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Repair System Directorys             *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_repairnow);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_highsecurity()
+        {
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: highsecurity                         *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: highsecurity <on or off>            *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Switch HighSecurity Mode             *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_highsecurity);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_errorlog()
+        {
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: errorlog                             *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: errorlog                            *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Show Errors Log                      *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_errorlog);
+            Console.WriteLine("**********************************************");
+        }
+        public static void help_scannow()
+        {
+            Console.WriteLine("**********************************************");
+            Console.WriteLine("* Name: scannow                              *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Usage: scannow                             *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Security Scan Of Scripts Files       *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Version: {0}                               *", ver_scannow);
+            Console.WriteLine("**********************************************");
+        }
         public static void help_restart()
         {
-
             Console.WriteLine("**********************************************");
             Console.WriteLine("* Name: restart                              *");
             Console.WriteLine("*                                            *");
@@ -374,7 +511,6 @@ zip         Zip A Folder Or File");
         }
         public static void help_gc()
         {
-
             Console.WriteLine("**********************************************");
             Console.WriteLine("* Name: gc                                   *");
             Console.WriteLine("*                                            *");
@@ -388,7 +524,6 @@ zip         Zip A Folder Or File");
         }
         public static void help_mem()
         {
-
             Console.WriteLine("**********************************************");
             Console.WriteLine("* Name: mem                                  *");
             Console.WriteLine("*                                            *");
@@ -413,7 +548,6 @@ zip         Zip A Folder Or File");
         }
         public static void help_filetext()
         {
-
             Console.WriteLine("**********************************************");
             Console.WriteLine("* Name: filetext                             *");
             Console.WriteLine("*                                            *");
@@ -941,7 +1075,7 @@ zip         Zip A Folder Or File");
             Console.WriteLine("*                                            *");
             Console.WriteLine("* Work: Many Random Works                    *");
             Console.WriteLine("*                                            *");
-            Console.WriteLine("* Option: .text|.number|.symbol              *");
+            Console.WriteLine("* Option: .text|.number|.char                *");
             Console.WriteLine("*                                            *");
             Console.WriteLine("* Info: Can Mix Options                      *");
             Console.WriteLine("*                                            *");
@@ -1048,9 +1182,11 @@ zip         Zip A Folder Or File");
             Console.WriteLine("**********************************************");
             Console.WriteLine("* Name: move                                 *");
             Console.WriteLine("*                                            *");
-            Console.WriteLine("* Usage: move <filename>                     *");
+            Console.WriteLine("* Usage1: move <filename>                    *");
             Console.WriteLine("*                                            *");
-            Console.WriteLine("* Work: Move A File                          *");
+            Console.WriteLine("* Usage2: move <foldername>                  *");
+            Console.WriteLine("*                                            *");
+            Console.WriteLine("* Work: Move A File Or Folder                *");
             Console.WriteLine("*                                            *");
             Console.WriteLine("* Version: {0}                               *", ver_move);
             Console.WriteLine("**********************************************");

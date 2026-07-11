@@ -120,7 +120,7 @@ namespace CludeCoreOS
                 Error.BadUsage("random");
             }
         }
-        public static void random_symbol(string input)
+        public static void random_char(string input)
         {
             History.Add("random");
             input = input.Trim().ToLower();
@@ -133,8 +133,8 @@ namespace CludeCoreOS
                     int num;
                     for (int i = 0; i < (int)range; i++)
                     {
-                        num = Kernel.RandomNumberGeneratorSystem(0, Kernel.char_symbol.Length - 1);
-                        sb.Append(Kernel.char_symbol[num]);
+                        num = Kernel.RandomNumberGeneratorSystem(0, Kernel.char_chars.Length - 1);
+                        sb.Append(Kernel.char_chars[num]);
                     }
                     Console.WriteLine(sb.ToString());
                     Result = sb.ToString();
@@ -197,7 +197,7 @@ namespace CludeCoreOS
                 Error.NumberNotLimited();
             }
         }
-        public static void random_number_symbol(string input)
+        public static void random_number_char(string input)
         {
             History.Add("random");
             input = input.Trim().ToLower();
@@ -208,7 +208,7 @@ namespace CludeCoreOS
                 {
                     StringBuilder sb = new StringBuilder();
                     int num;
-                    string sum = char_symbol + char_number;
+                    string sum = char_chars + char_number;
                     for (int i = 0; i < (int)range; i++)
                     {
                         num = Kernel.RandomNumberGeneratorSystem(0, sum.Length - 1);
@@ -236,7 +236,7 @@ namespace CludeCoreOS
                 Error.NumberNotLimited();
             }
         }
-        public static void random_text_symbol(string input)
+        public static void random_text_char(string input)
         {
             History.Add("random");
             input = input.Trim().ToLower();
@@ -247,7 +247,7 @@ namespace CludeCoreOS
                 {                   
                     StringBuilder sb = new StringBuilder();
                     int num;
-                    string sum = char_word + char_symbol;
+                    string sum = char_word + char_chars;
                     for (int i = 0; i < (int)range; i++)
                     {
                         num = Kernel.RandomNumberGeneratorSystem(0, sum.Length - 1);
@@ -275,7 +275,7 @@ namespace CludeCoreOS
                 Error.NumberNotLimited();
             }
         }
-        public static void random_text_number_symbol(string input)
+        public static void random_text_number_char(string input)
         {
             History.Add("random");
             input = input.Trim().ToLower();
@@ -286,7 +286,7 @@ namespace CludeCoreOS
                 {
                     StringBuilder sb = new StringBuilder();
                     int num;
-                    string sum = char_word + char_number + char_symbol;
+                    string sum = char_word + char_number + char_chars;
                     for (int i = 0; i < (int)range; i++)
                     {
                         num = Kernel.RandomNumberGeneratorSystem(0, sum.Length - 1);

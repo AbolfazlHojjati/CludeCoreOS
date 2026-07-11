@@ -217,19 +217,19 @@ namespace CludeCoreOS
                 case "random":
                 case "random.text":
                 case "random.number":
-                case "random.symbol":
+                case "random.char":
                 case "random.text.number":
                 case "random.number.text":
-                case "random.text.symbol":
-                case "random.symbol.text":
-                case "random.number.symbol":
-                case "random.symbol.number":
-                case "random.text.number.symbol":
-                case "random.text.symbol.number":
-                case "random.number.text.symbol":
-                case "random.number.symbol.text":
-                case "random.symbol.text.number":
-                case "random.symbol.number.text":
+                case "random.text.char":
+                case "random.char.text":
+                case "random.number.char":
+                case "random.char.number":
+                case "random.text.number.char":
+                case "random.text.char.number":
+                case "random.number.text.char":
+                case "random.number.char.text":
+                case "random.char.text.number":
+                case "random.char.number.text":
                 case "space":
                 case "spell":
                 case "reverse":
@@ -263,6 +263,8 @@ namespace CludeCoreOS
                 case "filetext.clear":
                 case "highsecurity":
                 case "backup":
+                case "backup.save":
+                case "backup.restore":
                 case "restorebackup":
                 case "stat":
                 case "sha1x":
@@ -321,19 +323,19 @@ namespace CludeCoreOS
                              { "random", arg => Command.random(arg) },
                              { "random.text", arg => Command.random_text(arg) },
                              { "random.number", arg => Command.random_number(arg) },
-                             { "random.symbol", arg => Command.random_symbol(arg) },
+                             { "random.char", arg => Command.random_char(arg) },
                              { "random.text.number", arg => Command.random_text_number(arg) },
                              { "random.number.text", arg => Command.random_text_number(arg) },
-                             { "random.text.symbol", arg => Command.random_text_symbol(arg) },
-                             { "random.symbol.text", arg => Command.random_text_symbol(arg) },
-                             { "random.number.symbol", arg => Command.random_number_symbol(arg) },
-                             { "random.symbol.number", arg => Command.random_number_symbol(arg) },
-                             { "random.text.number.symbol", arg => Command.random_text_number_symbol(arg) },
-                             { "random.text.symbol.number", arg => Command.random_text_number_symbol(arg) },
-                             { "random.number.text.symbol", arg => Command.random_text_number_symbol(arg) },
-                             { "random.number.symbol.text", arg => Command.random_text_number_symbol(arg) },
-                             { "random.symbol.text.number", arg => Command.random_text_number_symbol(arg) },
-                             { "random.symbol.number.text", arg => Command.random_text_number_symbol(arg) },
+                             { "random.text.char", arg => Command.random_text_char(arg) },
+                             { "random.char.text", arg => Command.random_text_char(arg) },
+                             { "random.number.char", arg => Command.random_number_char(arg) },
+                             { "random.char.number", arg => Command.random_number_char(arg) },
+                             { "random.text.number.char", arg => Command.random_text_number_char(arg) },
+                             { "random.text.char.number", arg => Command.random_text_number_char(arg) },
+                             { "random.number.text.char", arg => Command.random_text_number_char(arg) },
+                             { "random.number.char.text", arg => Command.random_text_number_char(arg) },
+                             { "random.char.text.number", arg => Command.random_text_number_char(arg) },
+                             { "random.char.number.text", arg => Command.random_text_number_char(arg) },
                              { "space", arg => Command.space(arg) },
                              { "spell", arg => Command.spell(arg) },
                              { "reverse", arg => Command.reverse(arg) },
@@ -374,8 +376,8 @@ namespace CludeCoreOS
                              { "filetext.clear", arg => Command.filetext_clear(arg) },
                              { "highsecurity", arg => Command.highsecurity(arg) },
                              { "restorepoint", arg => Command.restorepoint(arg) },
-                             { "backup", arg => Command.backup(arg) },
-                             { "restorebackup", arg => Command.restore_backup(arg) },
+                             { "backup.save", arg => Command.backup_save(arg) },
+                             { "backup.restore", arg => Command.backup_restore(arg) },
                              { "stat", arg => Command.stat(arg) },
                              { "sha1x", arg => Command.sha1x(arg) },
                              { "color", arg => Command.color(arg) }

@@ -1,12 +1,11 @@
 ﻿using System; 
 using System.IO;
-using System.Linq;
 
 namespace CludeCoreOS
 {
     public partial class Command : Kernel
     {
-        private static ulong sha1x_hash(string path)
+        private static string sha1x_hash(string path)
         {
             ulong hash = 0;
             StreamReader sr = new StreamReader(path);
@@ -16,10 +15,11 @@ namespace CludeCoreOS
                 hash = (hash * 131) ^ ((ulong)c << 7) ^ (hash >> 3);
             }
             sr.Dispose();
-            return hash;
+            return hash.ToString("X");
         }
         public static void sha1x(string filename)
         {
+            History.Add("sha1x");
             filename = filename.Trim();
             if (File.Exists(Address + filename))
             {
@@ -36,8 +36,8 @@ namespace CludeCoreOS
                     }
                     if (orginalFileAddress.Trim() != "")
                     {
-                        string savedHash = File.ReadAllText(Address + filename);
-                        string currentHash = sha1x_hash(orginalFileAddress).ToString();
+                        string savedHash = File.ReadAllText(Address + filename).Trim();
+                        string currentHash = sha1x_hash(orginalFileAddress).Trim();
                         if (savedHash == currentHash)
                         {
                             Console.WriteLine("Verified");
@@ -54,10 +54,9 @@ namespace CludeCoreOS
                 }
                 else
                 {
-                    ulong hash = sha1x_hash(Address + filename);
                     if (!File.Exists(Address + filename + ".sha1x"))
                     {
-                        File.WriteAllText(Address + filename + ".sha1x", hash.ToString());
+                        File.WriteAllText(Address + filename + ".sha1x", sha1x_hash(Address + filename));
                     }
                     else
                     {

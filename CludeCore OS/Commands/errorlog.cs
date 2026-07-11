@@ -7,6 +7,7 @@ namespace CludeCoreOS
     {
         public static void errorlog()
         {
+            History.Add("errorlog");
             if (File.Exists(Core_Address + "error.txt") == true)
             {
                 string text = File.ReadAllText(Core_Address + "error.txt");

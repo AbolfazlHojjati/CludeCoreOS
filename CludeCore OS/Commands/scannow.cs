@@ -7,6 +7,7 @@ namespace CludeCoreOS
     {
         public static void scannow()
         {
+            History.Add("scannow");
             Security.CS_ShowScriptSecurity();
         }
     }

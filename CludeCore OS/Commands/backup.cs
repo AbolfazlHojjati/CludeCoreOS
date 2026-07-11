@@ -4,12 +4,14 @@ namespace CludeCoreOS
 {
     public partial class Command : Kernel
     {
-        public static void backup(string name)
+        public static void backup_save(string name)
         {
-           Security.CS_Engine_Backup(name.Trim());
+            History.Add("backup");
+            Security.CS_Engine_Backup(name.Trim());
         }
-        public static void restore_backup(string name)
+        public static void backup_restore(string name)
         {
+            History.Add("backup");
             Security.CS_Engine_RestoreBackup(name.Trim(), Address);
         }
     }

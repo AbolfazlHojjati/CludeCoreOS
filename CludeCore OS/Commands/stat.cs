@@ -8,6 +8,7 @@ namespace CludeCoreOS
     {
         public static void stat(string name)
         {
+            History.Add("stat");
             name = name.Trim();
             if (Directory.Exists(Address + name + @"\"))
             {

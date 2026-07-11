@@ -7,6 +7,7 @@ namespace CludeCoreOS
     {
         public static void highsecurity(string input)
         {
+            History.Add("highsecurity");
             switch (input.Trim().ToLower())
             {
                 case "on":

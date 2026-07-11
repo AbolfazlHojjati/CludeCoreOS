@@ -7,6 +7,7 @@ namespace CludeCoreOS
     {
         public static void restorepoint(string input)
         {
+            History.Add("restorepoint");
             string[] args = input.Trim().Split(' ');
             if (args.Length == 3)
             {
@@ -65,6 +66,7 @@ namespace CludeCoreOS
 
         public static void restorepoint()
         {
+            History.Add("restorepoint");
             Console.WriteLine("Clude Security v" + Kernel.ver_cs);
             Console.WriteLine();
             Console.WriteLine("[1]: Save Restore Point");
