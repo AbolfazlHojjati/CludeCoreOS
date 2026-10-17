@@ -41,7 +41,7 @@ namespace CludeCoreOS
                     Command.info();
                     break;
                 case "help":
-                    Help.Main_Help();
+                    Help.Help_Show_Main();
                     break;
                 case "reboot":
                     Kernel.Reboot();
@@ -268,6 +268,10 @@ namespace CludeCoreOS
                 case "restorebackup":
                 case "stat":
                 case "sha1x":
+                case "help.work":
+                case "help.ver":
+                case "help.version":
+                case "help.usage":
                     Error.BadUsage(input.ToLower().Trim());
                     break;
 
@@ -346,11 +350,15 @@ namespace CludeCoreOS
                              { "web", arg => Command.web(arg) },
                              { "notepad", arg => Command.notepad(arg) },
                              { "ping", arg => Command.ping(arg) },
-                             { "version", arg => Command.version(arg) },
-                             { "ver", arg => Command.version(arg) },
+                             { "version", arg => Help.Help_Show_Command_Version(arg) },
+                             { "ver", arg =>  Help.Help_Show_Command_Version(arg) },
+                             { "help.version", arg => Help.Help_Show_Command_Version(arg) },
+                             { "help.ver", arg =>  Help.Help_Show_Command_Version(arg) },
                              { "pipe", arg => Command.pipe(arg) },
                              { "brix", arg => Brix.TextEditor.new_file_setup(arg) },
-                             { "help", arg => Help.help(arg) },
+                             { "help", arg => Help.Help_Show_Command_Full(arg) },
+                             { "help.work", arg => Help.Help_Show_Command_Work(arg) },
+                             { "help.usage", arg => Help.Help_Show_Command_Usage(arg) },
                              { "ls", arg => Command.ls(arg,"arg") },
                              { "ls.info", arg => Command.ls_info(arg,"arg") },
                              { "tput", arg => Command.tput(arg) },
