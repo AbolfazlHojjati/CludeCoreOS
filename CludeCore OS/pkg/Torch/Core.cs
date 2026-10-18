@@ -15,7 +15,7 @@ namespace Torch
         public static bool OffSystem = false;
         private const string Extention = ".tch";
 
-        public static string[] Special_Char_List = new string[] { "!", "`", "~", "@", "#", "$", "%", "^", "&", "*", "(", ")", "_", "-", "=", "+", "/", @"\", "|", "]", "[", "}", "{", "'", "\"", ";", ":", "?", ".", ",", ">", "<" };
+        public static string[] Special_Char_List = new string[] { "!", "`", "~", "@", "#", "$", "%", "^", "&", "*", "(", ")", "-", "=", "+", "/", @"\", "|", "]", "[", "}", "{", "'", "\"", ";", ":", "?", ".", ",", ">", "<" };
 
         public static string color_fg_value = "not";
         public static string color_bg_value = "not";
@@ -245,7 +245,12 @@ namespace Torch
         public static bool Scan_Name_For_Special_Char(string name)
         {
             int check = 0;
-            double num;
+
+            if (!(name.Trim('_').Length > 0))
+            {
+                check++;
+            }
+
             foreach (var item in Special_Char_List)
             {
                 if (name.Contains(item))
@@ -253,8 +258,11 @@ namespace Torch
                     check++;
                 }               
             }
+
+            double num;
             bool flag = double.TryParse(name, out num);
             if (flag == true) { check++; }
+
             if (check == 0) { return false; } else { return true; }
         }
       
