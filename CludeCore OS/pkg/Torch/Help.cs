@@ -1355,6 +1355,24 @@ object{value}",
 object{text}",
                 Return = "object"
             },
+            new HelpEntry // biggerthanzero
+            {
+                Name = "biggerthanzero",
+                Group = "Math",
+                Info = "Check If Value Is Bigger Than Zero",
+                Syntax = "biggerthanzero(value)",
+                Value = "num",
+                Return = "bool"
+            },
+            new HelpEntry // lessthanzero
+            {
+                Name = "lessthanzero",
+                Group = "Math",
+                Info = "Check If Value Is Less Than Zero",
+                Syntax = "lessthanzero(value)",
+                Value = "num",
+                Return = "bool"
+            },
         };
     }
 }

@@ -447,8 +447,56 @@ namespace Torch
         }
 
 
-
-
+        public static string biggerthanzero(string value)
+        {
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "false"; }
+            else
+            {
+                try
+                {
+                    value = Replace_Variable_With_Value(value);
+                    double num = Convert.ToDouble(value.Trim());
+                    if (num > 0)
+                    {
+                        return "true";
+                    }
+                    else
+                    {
+                        return "false";
+                    }
+                }
+                catch (FormatException)
+                {
+                    Error.Show(Error.Message.EnterNumber);
+                    return value;
+                }
+            }
+        }
+        public static string lessthanzero(string value)
+        {
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "false"; }
+            else
+            {
+                try
+                {
+                    value = Replace_Variable_With_Value(value);
+                    double num = Convert.ToDouble(value.Trim());
+                    if (num < 0)
+                    {
+                        return "true";
+                    }
+                    else
+                    {
+                        return "false";
+                    }
+                }
+                catch (FormatException)
+                {
+                    Error.Show(Error.Message.EnterNumber);
+                    return value;
+                }
+            }
+        }
 
 
 
