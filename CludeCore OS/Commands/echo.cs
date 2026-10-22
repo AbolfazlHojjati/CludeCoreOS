@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Diagnostics;
+using System.Linq;
 
 namespace CludeCoreOS
 {
@@ -257,11 +258,11 @@ namespace CludeCoreOS
             }
             if (text.Trim().ToLower().Contains("@list.command"))
             {
-                Array.Sort(Command_List);
+                Command_List.Sort();
                 string t = "";
-                foreach (var item in Command_List)
+                foreach (var name in Command_List)
                 {
-                    t += item + Environment.NewLine;
+                    t += name + "\n";
                 }
                 text = text.Replace("@list.command", t);
             }

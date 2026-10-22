@@ -233,7 +233,6 @@ namespace CludeCoreOS
                 case "space":
                 case "spell":
                 case "reverse":
-                case "timer":
                 case "move":
                 case "sleep":
                 case "run":
@@ -325,25 +324,24 @@ namespace CludeCoreOS
                              { "read.line", arg => Command.read_line(arg) },
                              { "beep", arg => Command.beep(arg) },
                              { "random", arg => Command.random(arg) },
-                             { "random.text", arg => Command.random_text(arg) },
-                             { "random.number", arg => Command.random_number(arg) },
-                             { "random.char", arg => Command.random_char(arg) },
-                             { "random.text.number", arg => Command.random_text_number(arg) },
-                             { "random.number.text", arg => Command.random_text_number(arg) },
-                             { "random.text.char", arg => Command.random_text_char(arg) },
-                             { "random.char.text", arg => Command.random_text_char(arg) },
-                             { "random.number.char", arg => Command.random_number_char(arg) },
-                             { "random.char.number", arg => Command.random_number_char(arg) },
-                             { "random.text.number.char", arg => Command.random_text_number_char(arg) },
-                             { "random.text.char.number", arg => Command.random_text_number_char(arg) },
-                             { "random.number.text.char", arg => Command.random_text_number_char(arg) },
-                             { "random.number.char.text", arg => Command.random_text_number_char(arg) },
-                             { "random.char.text.number", arg => Command.random_text_number_char(arg) },
-                             { "random.char.number.text", arg => Command.random_text_number_char(arg) },
+                             { "random.text", arg => Command.random_command_generator(arg,true,false,false) },
+                             { "random.number", arg => Command.random_command_generator(arg, false, true, false) },
+                             { "random.char", arg => Command.random_command_generator(arg,false,false,true) },
+                             { "random.text.number", arg => Command.random_command_generator(arg,true,true,false) },
+                             { "random.number.text", arg => Command.random_command_generator(arg,true,true,false) },
+                             { "random.text.char", arg => Command.random_command_generator(arg,true,false,true) },
+                             { "random.char.text", arg => Command.random_command_generator(arg, true, false, true) },
+                             { "random.number.char", arg => Command.random_command_generator(arg,false,true,true) },
+                             { "random.char.number", arg => Command.random_command_generator(arg,false,true,true) },
+                             { "random.text.number.char", arg => Command.random_command_generator(arg, true, true, true) },
+                             { "random.text.char.number", arg => Command.random_command_generator(arg, true, true, true) },
+                             { "random.number.text.char", arg => Command.random_command_generator(arg, true, true, true) },
+                             { "random.number.char.text", arg => Command.random_command_generator(arg, true, true, true) },
+                             { "random.char.text.number", arg => Command.random_command_generator(arg, true, true, true) },
+                             { "random.char.number.text", arg => Command.random_command_generator(arg, true, true, true) },
                              { "space", arg => Command.space(arg) },
                              { "spell", arg => Command.spell(arg) },
                              { "reverse", arg => Command.reverse(arg) },
-                             { "timer", arg => Command.timer(arg) },
                              { "move", arg => Command.move(arg) },
                              { "sleep", arg => Command.sleep(arg) },
                              { "run", arg => Command.run(arg) },

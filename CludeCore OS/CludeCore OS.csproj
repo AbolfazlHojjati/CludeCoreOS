@@ -9,7 +9,7 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>CludeCoreOS</RootNamespace>
     <AssemblyName>CludeCoreOS</AssemblyName>
-    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8.1</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <IsWebBootstrapper>false</IsWebBootstrapper>
@@ -112,7 +112,6 @@
     <Compile Include="Commands\whoami.cs" />
     <Compile Include="Commands\uname.cs" />
     <Compile Include="Commands\move.cs" />
-    <Compile Include="Commands\timer.cs" />
     <Compile Include="Commands\reverse.cs" />
     <Compile Include="Commands\spell.cs" />
     <Compile Include="Commands\space.cs" />

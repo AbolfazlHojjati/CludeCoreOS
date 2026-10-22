@@ -1432,6 +1432,36 @@ namespace CludeCoreOS
                 Console.WriteLine();
             }
         }
+        public static void LoopIsTerminateBecauseItertion()
+        {
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Loop Process Is Terminated Because It Reached Max Itertions!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
+        }
+        public static void LoopIsTerminateToPreventInfinite()
+        {
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Loop Process Is Terminated To Prevent Infinite Loop!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
+        }
+        public static void RandomOnlyNumberOptionWorkForRange()
+        {
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Only Number Option Work With Ranged Arg, Cant Mix Options!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
+        }
     }
 }
 

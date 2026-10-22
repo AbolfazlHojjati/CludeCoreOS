@@ -138,7 +138,7 @@ namespace Brix
                                 {
                                     File.AppendAllText(Address + filename, text_list[i] + Environment.NewLine);
                                 }
-                                Console.WriteLine("Text {0} Saved.", filename.Trim());
+                                Console.WriteLine("File {0} Saved.", filename.Trim());
                             }
                             else
                             {
@@ -164,7 +164,7 @@ namespace Brix
                                 {
                                     File.AppendAllText(Address + filename, text_list[i] + Environment.NewLine);
                                 }
-                                Console.WriteLine("Text {0} Saved.", filename.Trim());
+                                Console.WriteLine("File {0} Saved.", filename.Trim());
                                 loop_on = false;
                             }
                             else

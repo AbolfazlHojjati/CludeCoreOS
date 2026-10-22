@@ -1,23 +1,24 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
-using System.Collections.Generic;
-using System.Security.Cryptography;
 using System.Reflection;
-using System.Diagnostics;
+using System.Security.Cryptography;
+using System.Text;
 
 //pkg
 using CludeOS_Alpha;
-using Brix;
 using Torch;
+using Brix;
 
 namespace CludeCoreOS
 {
     public class Kernel
     {
         public const string CludeCore_Version = "2.0";
-        public const string Torch_Version = "0.9.1";
-        public const string Break_Version = "1.7.1";
+        public const string Torch_Version = "0.9.2";
+        public const string Break_Version = "2.0.1";
         public const string Patch_Version = "25";
         //compatibility check for restorepoint, for multipe version use >> "ver1|ver2|ver3"
         public static string RestorePoint_Compatibility_Version = "25";
@@ -78,14 +79,9 @@ namespace CludeCoreOS
         public static bool Color_Is_Random;
         public static string ColorCH;
         public static string[] Color_List = new string[] { "darkblue", "darkcyan", "darkgray", "darkgreen", "darkmagenta", "darkred", "darkyellow", "blue", "cyan", "gray", "green", "magenta", "red", "white", "yellow", "random" };
-        //every command added new to save in this list
-        public static string[] Command_List = new string[]
-        {
-            "exit", "time", "date", "echo", "prompt", "color", "cd", "pwd", "clear", "ls", "hello", "version" , "ip", "tag", "beep", "paste", "wget","nslookup","tree", "scannow", "restorepoint",
-             "uname", "whoami", "break", "reboot", "history", "cal", "uptime", "cboot", "touch", "copy", "figlet", "remove", "removedir", "chdrive", "dns", "torch", "restart", "repairnow", "sha1x",
-               "math", "count", "rename", "makedir", "ishere", "read", "random", "space", "spell", "reverse", "timer", "move", "registry", "loop","kill", "devlist", "mem", "errorlog", "backup",
-               "sleep", "run", "web", "notepad", "ping", "pipe","brix","help","info", "cs", "tput", "renamedir", "grep", "zip" , "unzip","top","wssv", "filetext", "gc", "highsecurity", "stat",
-        };
+
+        public static List<string> Command_List = Help.Entries.Select(q => q.Name).ToList();
+
         //exeption command for loop and torch
         public static string[] loop_not_run_commands = { "prompt", "reboot", "exit", "cboot", "cs", "reg", "registry", "notepad", "brix", "kill", "run", "web", "buffer" ,"restart", "restorepoint" ,"backup", "highsecurity" };
         public static string[] torch_shell_not_run_commands = { "cboot", "cs", "brix", "reg", "registry", "notepad", "pipe", "kill", "reboot", "torch", ";", "exit", "buffer" ,"restart", "restorepoint", "backup", "highsecurity" };
@@ -183,7 +179,7 @@ namespace CludeCoreOS
         public const string ver_removedir = "1.3";
         public const string ver_chdrive = "1.0";
         public const string ver_math = "1.1";
-        public const string ver_count = "1.3";
+        public const string ver_count = "2.0";
         public const string ver_rename = "1.2";
         public const string ver_makedir = "1.1";
         public const string ver_ishere = "1.1";
@@ -192,7 +188,6 @@ namespace CludeCoreOS
         public const string ver_space = "1.1";
         public const string ver_spell = "1.1";
         public const string ver_reverse = "1.0";
-        public const string ver_timer = "1.0";
         public const string ver_move = "1.4";
         public const string ver_paste = "1.1";
         public const string ver_sleep = "1.0";
@@ -233,6 +228,13 @@ namespace CludeCoreOS
         public const string ver_sha1x = "1.0";
 
         #region System Functions
+
+        public static void Flush_StringBuilder(StringBuilder sb)
+        {
+            if (sb.Length == 0) return;
+            Console.WriteLine(sb.ToString());
+            sb.Clear();
+        }
         public static void RunGC()
         {
             //garbage collector of c#
@@ -484,9 +486,7 @@ namespace CludeCoreOS
                     case "reverse":
                         Command.reverse(Result);
                         break;
-                    case "timer":
-                        Command.timer(Result);
-                        break;
+
                     case "move":
                         if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
                         else { Command.move(Result); }
@@ -518,25 +518,25 @@ namespace CludeCoreOS
                         Command.random(Result);
                         break;
                     case "random.text":
-                        Command.random_text(Result);
+                        Command.random_command_generator(Result, true, false, false);
                         break;
                     case "random.number":
-                        Command.random_number(Result);
+                        Command.random_command_generator(Result, false, true, false);
                         break;
                     case "random.char":
-                        Command.random_char(Result);
+                        Command.random_command_generator(Result, false, false, true);
                         break;
                     case "random.text.number":
                     case "random.number.text":
-                        Command.random_text_char(Result);
+                        Command.random_command_generator(Result, true, true, false);
                         break;
                     case "random.number.char":
                     case "random.char.number":
-                        Command.random_number_char(Result);
+                        Command.random_command_generator(Result, false, true, true);
                         break;
                     case "random.text.char":
                     case "random.char.text":
-                        Command.random_text_char(Result);
+                        Command.random_command_generator(Result, true, false, true);
                         break;
                     case "random.text.number.char":
                     case "random.text.char.number":
@@ -544,7 +544,7 @@ namespace CludeCoreOS
                     case "random.number.char.text":
                     case "random.char.text.number":
                     case "random.char.number.text":
-                        Command.random_text_number_char(Result);
+                        Command.random_command_generator(Result, true, true, true);
                         break;
                     case "ls":
                         Command.ls(Result, "arg");
@@ -724,7 +724,39 @@ namespace CludeCoreOS
             Console.WriteLine();
             Console.WriteLine("Version Notes: ");
             Console.WriteLine();
-            Console.WriteLine("-.");
+            Console.WriteLine("-Rewrite Shell System Entirely For Better Performance And Faster Usage And Programing.");
+            Console.WriteLine("-Torch Repl System Is Added, Now Can Use Torch In Shell.");
+            Console.WriteLine("-Now Can Use Torch Variable In Shell And All Command.");
+            Console.WriteLine("-New Buffer System In Shell For Use Torch Better.");
+            Console.WriteLine("-Native Support For Shell In Torch.");
+            Console.WriteLine("-Fix All File/Folder And IO Bug And Error In All System.");
+            Console.WriteLine("-New Command scannow,errorlog,highsecurity,repairnow,restorepoint,backup,stat,sha1x,mem,gc,restart.");
+            Console.WriteLine("-Rewrite Help System And Add New Options To It.");
+            Console.WriteLine("-New Default Var For Shell $pwd,$home,$desktop.");
+            Console.WriteLine("-Rewrite Registry System, Only Load One Time And In Important Cases, Fix Bug And Better Performance.");
+            Console.WriteLine("-New Registry Mode Export, Import, Load.");
+            Console.WriteLine("-New Registry showerror Added.");
+            Console.WriteLine("-Kernel Optimiztion And Fix Bug A Lot.");
+            Console.WriteLine("-Rewrite Loop System, Better Performance, Can Get Negetive Range And Jump, Prevent Infinite Loop, Also For Commands count,random.");
+            Console.WriteLine("-Fix High Memory Usage Of Command random,count.");
+            Console.WriteLine("-Fix Bug With Help Of AI In Shell,math.bmi,prompt,copy,time,restorepoint,registry,kernel,memory,wget,torch-var,tput,torch-math.");
+            Console.WriteLine("-Fix All Color Overlayer Bug Entirely.");
+            Console.WriteLine("-Fix Torch Method Bug.");
+            Console.WriteLine("-Fix A Lot Of Bug In Torch-RunTime.");
+            Console.WriteLine("-Fix Bug In Command read,echo.");
+            Console.WriteLine("-Fix Color Registry Delay Bug.");
+            Console.WriteLine("-Fix Restorepoint Bug For Registrys.");
+            Console.WriteLine("-Better Random System For Everythings, In Kernel,Color,Number.");
+            Console.WriteLine("-Better Naming Variable And Method In Torch Also Fixed Bugs.");          
+            Console.WriteLine("-Better random Command System, New Syntax For symbol Option.");
+            Console.WriteLine("-Optimize Command read.line,version.changelog,version.");
+            Console.WriteLine("-Better Stopwatch In time Command.");
+            Console.WriteLine("-New Torch Methods biggerthanzero,lessthanzero.");
+            Console.WriteLine("-New Debug System In Torch.");
+            Console.WriteLine("-Set Address Universal In Torch.");
+            Console.WriteLine("-New Usage For color,notepad.");
+            Console.WriteLine("-New Color BG Mode.");
+            Console.WriteLine("-Remove Command timer.");
             Console.WriteLine();
         }
         public static void ver()

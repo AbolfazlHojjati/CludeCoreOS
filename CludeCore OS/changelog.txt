@@ -198,3 +198,38 @@
 -Command time Now Can Get Time From Torch Files.
 -Remove Break Language Color Theme.
 -Update All Commands Source Code.
+
+2.0 >> Patch 25
+-Rewrite Shell System Entirely For Better Performance And Faster Usage And Programing.
+-Torch Repl System Is Added, Now Can Use Torch In Shell.
+-Now Can Use Torch Variable In Shell And All Command.
+-New Buffer System In Shell For Use Torch Better.
+-Native Support For Shell In Torch.
+-Fix All File/Folder And IO Bug And Error In All System.
+-New Command scannow,errorlog,highsecurity,repairnow,restorepoint,backup,stat,sha1x,mem,gc,restart.
+-Rewrite Help System And Add New Options To It.
+-New Default Var For Shell $pwd,$home,$desktop.
+-Rewrite Registry System, Only Load One Time And In Important Cases, Fix Bug And Better Performance.
+-New Registry Mode Export, Import, Load.
+-New Registry showerror Added.
+-Kernel Optimiztion And Fix Bug A Lot.
+-Rewrite Loop System, Better Performance, Can Get Negetive Range And Jump, Prevent Infinite Loop, Also For Commands count,random.
+-Fix High Memory Usage Of Command random,count.
+-Fix Bug With Help Of AI In Shell,math.bmi,prompt,copy,time,restorepoint,registry,kernel,memory,wget,torch-var,tput,torch-math.
+-Fix All Color Overlayer Bug Entirely.
+-Fix Torch Method Bug.
+-Fix A Lot Of Bug In Torch-RunTime.
+-Fix Bug In Command read,echo.
+-Fix Color Registry Delay Bug.
+-Fix Restorepoint Bug For Registrys.
+-Better Random System For Everythings, In Kernel,Color,Number.
+-Better Naming Variable And Method In Torch Also Fixed Bugs.
+-Better random Command System, New Syntax For symbol Option.
+-Optimize Command read.line,version.changelog,version.
+-Better Stopwatch In time Command.
+-New Torch Methods biggerthanzero,lessthanzero.
+-New Debug System In Torch.
+-Set Address Universal In Torch.
+-New Usage For color,notepad.
+-New Color BG Mode.
+-Remove Command timer.

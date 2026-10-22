@@ -14,45 +14,8 @@ namespace CludeCoreOS
             Result = arg[number];
         }
 
-        public static void random_text(string input)
-        {
-            History.Add("random");
-            input = input.Trim().ToLower();
-            try
-            {
-                double range = Convert.ToDouble(input);
-                if ((int)range >= 1)
-                {
-                    StringBuilder sb = new StringBuilder();
-                    int num;
-                    for (int i = 0; i < (int)range; i++)
-                    {
-                        num = Kernel.RandomNumberGeneratorSystem(0, Kernel.char_word.Length-1);
-                        sb.Append(Kernel.char_word[num]);
-                    }
-                    Console.WriteLine(sb.ToString());
-                    Result = sb.ToString();
-                    sb.Clear();
-                    sb = null;
-                    GC.Collect();
-                    GC.WaitForPendingFinalizers();
-                    GC.Collect();
-                }
-                else
-                {
-                    Error.NumberNotLimited();
-                }
-            }
-            catch (FormatException)
-            {
-                Error.EnterNumber();
-            }
-            catch (OverflowException)
-            {
-                Error.NumberNotLimited();
-            }
-        }
-        public static void random_number(string input)
+
+        public static void random_command_generator(string input, bool text, bool number, bool chars)
         {
             History.Add("random");
             input = input.Trim().ToLower();
@@ -64,24 +27,31 @@ namespace CludeCoreOS
                     double range = Convert.ToDouble(input);
                     if ((int)range >= 1)
                     {
-                        StringBuilder sb = new StringBuilder();
+                        StringBuilder sb = new StringBuilder(100_000);
                         int num;
+                        long iteration = 0;
+                        string list = "";
+                        if (text) { list += Kernel.char_word; }
+                        if (number) { list += Kernel.char_number; }
+                        if (chars) { list += Kernel.char_chars; }
                         for (int i = 0; i < (int)range; i++)
                         {
-                            num = Kernel.RandomNumberGeneratorSystem(0, Kernel.char_number.Length - 1);
-                            sb.Append(Kernel.char_number[num]);
+                            iteration++;
+                            if (iteration > 1_000_000_000)
+                            {
+                                Flush_StringBuilder(sb);
+                                Error.LoopIsTerminateBecauseItertion();
+                                return;
+                            }
+                            num = Kernel.RandomNumberGeneratorSystem(0, list.Length - 1);
+                            sb.Append(list[num]);
+                            if (sb.Length > 100_000)
+                            {
+                                Flush_StringBuilder(sb);
+                            }
                         }
-                        if (sb[0].ToString() == "0")
-                        {
-                            sb[0] = (char)('0' + Kernel.RandomNumberGeneratorSystem(1,10));
-                        }
-                        Console.WriteLine(sb.ToString());
-                        Result = sb.ToString();
-                        sb.Clear();
-                        sb = null;
-                        GC.Collect();
-                        GC.WaitForPendingFinalizers();
-                        GC.Collect();
+                        Flush_StringBuilder(sb);
+                        Result = sb.ToString();                      
                     }
                     else
                     {
@@ -101,10 +71,17 @@ namespace CludeCoreOS
             {
                 try
                 {
-                    double range1 = Convert.ToDouble(arg[0]);
-                    double range2 = Convert.ToDouble(arg[1]);
-                    int n = Kernel.RandomNumberGeneratorSystem((int)range1, (int)range2);
-                    Console.WriteLine(n);
+                    if (text == true || chars == true)
+                    {
+                        Error.RandomOnlyNumberOptionWorkForRange();
+                    }
+                    else
+                    {
+                        double range1 = Convert.ToDouble(arg[0]);
+                        double range2 = Convert.ToDouble(arg[1]);
+                        int num = Kernel.RandomNumberGeneratorSystem((int)range1, (int)range2);
+                        Console.WriteLine(num);
+                    }
                 }
                 catch (FormatException)
                 {
@@ -115,204 +92,15 @@ namespace CludeCoreOS
                     Error.NumberNotLimited();
                 }
             }
-            else 
+            else
             {
                 Error.BadUsage("random");
             }
         }
-        public static void random_char(string input)
-        {
-            History.Add("random");
-            input = input.Trim().ToLower();
-            try
-            {
-                double range = Convert.ToDouble(input);
-                if ((int)range >= 1)
-                {                   
-                    StringBuilder sb = new StringBuilder();
-                    int num;
-                    for (int i = 0; i < (int)range; i++)
-                    {
-                        num = Kernel.RandomNumberGeneratorSystem(0, Kernel.char_chars.Length - 1);
-                        sb.Append(Kernel.char_chars[num]);
-                    }
-                    Console.WriteLine(sb.ToString());
-                    Result = sb.ToString();
-                    sb.Clear();
-                    sb = null;
-                    GC.Collect();
-                    GC.WaitForPendingFinalizers();
-                    GC.Collect();
-                }
-                else
-                {
-                    Error.NumberNotLimited();
-                }
-            }
-            catch (FormatException)
-            {
-                Error.EnterNumber();
-            }
-            catch (OverflowException)
-            {
-                Error.NumberNotLimited();
-            }
-        }
-        public static void random_text_number(string input)
-        {
-            History.Add("random");
-            input = input.Trim().ToLower();
-            try
-            {
-                double range = Convert.ToDouble(input);
-                if ((int)range >= 1)
-                {
-                    StringBuilder sb = new StringBuilder();
-                    int num;
-                    string sum = char_word + char_number;
-                    for (int i = 0; i < (int)range; i++)
-                    {
-                        num = Kernel.RandomNumberGeneratorSystem(0, sum.Length - 1);
-                        sb.Append(sum[num]);
-                    }
-                    Console.WriteLine(sb.ToString());
-                    Result = sb.ToString();
-                    sb.Clear();
-                    sb = null;
-                    GC.Collect();
-                    GC.WaitForPendingFinalizers();
-                    GC.Collect();
-                }
-                else
-                {
-                    Error.NumberNotLimited();
-                }
-            }
-            catch (FormatException)
-            {
-                Error.EnterNumber();
-            }
-            catch (OverflowException)
-            {
-                Error.NumberNotLimited();
-            }
-        }
-        public static void random_number_char(string input)
-        {
-            History.Add("random");
-            input = input.Trim().ToLower();
-            try
-            {
-                double range = Convert.ToDouble(input);
-                if ((int)range >= 1)
-                {
-                    StringBuilder sb = new StringBuilder();
-                    int num;
-                    string sum = char_chars + char_number;
-                    for (int i = 0; i < (int)range; i++)
-                    {
-                        num = Kernel.RandomNumberGeneratorSystem(0, sum.Length - 1);
-                        sb.Append(sum[num]);
-                    }
-                    Console.WriteLine(sb.ToString());
-                    Result = sb.ToString();
-                    sb.Clear();
-                    sb = null;
-                    GC.Collect();
-                    GC.WaitForPendingFinalizers();
-                    GC.Collect();
-                }
-                else
-                {
-                    Error.NumberNotLimited();
-                }
-            }
-            catch (FormatException)
-            {
-                Error.EnterNumber();
-            }
-            catch (OverflowException)
-            {
-                Error.NumberNotLimited();
-            }
-        }
-        public static void random_text_char(string input)
-        {
-            History.Add("random");
-            input = input.Trim().ToLower();
-            try
-            {
-                double range = Convert.ToDouble(input);
-                if ((int)range >= 1)
-                {                   
-                    StringBuilder sb = new StringBuilder();
-                    int num;
-                    string sum = char_word + char_chars;
-                    for (int i = 0; i < (int)range; i++)
-                    {
-                        num = Kernel.RandomNumberGeneratorSystem(0, sum.Length - 1);
-                        sb.Append(sum[num]);
-                    }
-                    Console.WriteLine(sb.ToString());
-                    Result = sb.ToString();
-                    sb.Clear();
-                    sb = null;
-                    GC.Collect();
-                    GC.WaitForPendingFinalizers();
-                    GC.Collect();
-                }
-                else
-                {
-                    Error.NumberNotLimited();
-                }
-            }
-            catch (FormatException)
-            {
-                Error.EnterNumber();
-            }
-            catch (OverflowException)
-            {
-                Error.NumberNotLimited();
-            }
-        }
-        public static void random_text_number_char(string input)
-        {
-            History.Add("random");
-            input = input.Trim().ToLower();
-            try
-            {
-                double range = Convert.ToDouble(input);
-                if ((int)range >= 1)
-                {
-                    StringBuilder sb = new StringBuilder();
-                    int num;
-                    string sum = char_word + char_number + char_chars;
-                    for (int i = 0; i < (int)range; i++)
-                    {
-                        num = Kernel.RandomNumberGeneratorSystem(0, sum.Length - 1);
-                        sb.Append(sum[num]);
-                    }
-                    Console.WriteLine(sb.ToString());
-                    Result = sb.ToString();
-                    sb.Clear();
-                    sb = null;
-                    GC.Collect();
-                    GC.WaitForPendingFinalizers();
-                    GC.Collect();
-                }
-                else
-                {
-                    Error.NumberNotLimited();
-                }
-            }
-            catch (FormatException)
-            {
-                Error.EnterNumber();
-            }
-            catch (OverflowException)
-            {
-                Error.NumberNotLimited();
-            }
-        }
+
+
+      
+       
+        
     }
 }

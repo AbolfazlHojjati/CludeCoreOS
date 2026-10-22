@@ -203,8 +203,8 @@ nslookup <hostname>",
             new HelpEntry
             {
                 Name = "loop",
-                Usage = @"loop <range1>-<range2> <jump> <commandname>
-loop <range1>-<range2> <jump> <commandname> <N* arg>",
+                Usage = @"loop <range1> <range2> <jump> <commandname>
+loop <range1> <range2> <jump> <commandname> <N* arg>",
                 Work = "Loop From Range",
                 Extra = @"Info: Use @count In arg To Use Counter Number",
                 Version = Kernel.ver_loop,
@@ -353,14 +353,6 @@ ver <commandname>",
                 Work = "Create File",
                 Extra = @"",
                 Version = Kernel.ver_touch,
-            },
-            new HelpEntry
-            {
-                Name = "timer",
-                Usage = @"timer <second>",
-                Work = "Timer By Second",
-                Extra = @"",
-                Version = Kernel.ver_timer,
             },
             new HelpEntry
             {
