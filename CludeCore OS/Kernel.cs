@@ -735,7 +735,7 @@ namespace CludeCoreOS
             Console.WriteLine("-New Default Var For Shell $pwd,$home,$desktop.");
             Console.WriteLine("-Rewrite Registry System, Only Load One Time And In Important Cases, Fix Bug And Better Performance.");
             Console.WriteLine("-New Registry Mode Export, Import, Load.");
-            Console.WriteLine("-New Registry showerror Added.");
+            Console.WriteLine("-New Registry error_show Added.");
             Console.WriteLine("-Kernel Optimiztion And Fix Bug A Lot.");
             Console.WriteLine("-Rewrite Loop System, Better Performance, Can Get Negetive Range And Jump, Prevent Infinite Loop, Also For Commands count,random.");
             Console.WriteLine("-Fix High Memory Usage Of Command random,count.");
