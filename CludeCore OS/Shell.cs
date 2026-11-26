@@ -452,7 +452,7 @@ namespace CludeCoreOS
             }
             if (Shell_Prompt.Contains("@newline"))
             {
-                prompt = prompt.Replace("@newline", Environment.NewLine);
+                prompt = prompt.Replace("@newline", "\n");
             }
             if (Shell_Prompt.Contains("@hostname"))
             {

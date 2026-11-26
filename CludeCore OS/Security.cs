@@ -532,12 +532,12 @@ namespace CludeCoreOS
                             File.WriteAllText(address + "reg", "");
                             foreach (var item in Registry_List)
                             {
-                                File.AppendAllText(address + "reg", File.ReadAllText(Registry_Address + item) + Environment.NewLine);
+                                File.AppendAllText(address + "reg", File.ReadAllText(Registry_Address + item) + "\n");
                             }
                             File.WriteAllText(address + "history", "");
                             foreach (var item in History)
                             {
-                                File.AppendAllText(address + "history", item + Environment.NewLine);
+                                File.AppendAllText(address + "history", item + "\n");
                             }
                             File.WriteAllText(address + "result", Result);
                             File.Copy(Core_Address + "error.txt", address + "error");
@@ -734,12 +734,12 @@ namespace CludeCoreOS
             if (History.Max() == null)
             {
                 Console.WriteLine("Error Not Found, Last Command(?), Time: {0}, Info: {1}", DateTime.Now.ToLongTimeString(), error_text);
-                File.AppendAllText(Core_Address + "error.txt", "Error Not Found, Last Command(?), Time: " + DateTime.Now.ToLongTimeString() + ", Info: " + error_text + Environment.NewLine + Environment.NewLine);
+                File.AppendAllText(Core_Address + "error.txt", "Error Not Found, Last Command(?), Time: " + DateTime.Now.ToLongTimeString() + ", Info: " + error_text + "\n" + "\n");
             }
             else
             {
                 Console.WriteLine("Error Not Found, Last Command({0}), Time: {1}, Info: {2}", History.Max(), DateTime.Now.ToLongTimeString(), error_text);
-                File.AppendAllText(Core_Address + "error.txt", "Error Not Found, Last Command(" + History.Max() + "), Time: " + DateTime.Now.ToLongTimeString() + ", Info: " + error_text + Environment.NewLine + Environment.NewLine);
+                File.AppendAllText(Core_Address + "error.txt", "Error Not Found, Last Command(" + History.Max() + "), Time: " + DateTime.Now.ToLongTimeString() + ", Info: " + error_text + "\n" + "\n");
             }
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();

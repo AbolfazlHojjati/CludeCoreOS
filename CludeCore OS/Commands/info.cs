@@ -13,7 +13,7 @@ namespace CludeCoreOS
             Console.WriteLine();
             Console.WriteLine("Please Report Any Bug To Us.");
             Console.WriteLine("Email: cludeos.reports@gmail.com");
-            Result = "CludeCore OS, A Open Source Operating System " + Environment.NewLine + "Without Need To Boot On System & Cant Be Install " + Environment.NewLine + "On Other OS Like Windows, Finished On 26 Sep 2024 In C#." + Environment.NewLine + " " + Environment.NewLine + "Please Report Any Bug To Us." + Environment.NewLine + "Email: cludeos.reports@gmail.com";
+            Result = "CludeCore OS, A Open Source Operating System " + "\n" + "Without Need To Boot On System & Cant Be Install " + "\n" + "On Other OS Like Windows, Finished On 26 Sep 2024 In C#." + "\n" + " " + "\n" + "Please Report Any Bug To Us." + "\n" + "Email: cludeos.reports@gmail.com";
         }
     }
 }

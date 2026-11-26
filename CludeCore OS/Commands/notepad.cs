@@ -29,7 +29,7 @@ namespace CludeCoreOS
                             else { File.WriteAllText(Address + filename, ""); }
                             for (int i = 0; i < text.Count; i++)
                             {
-                                File.AppendAllText(Address + filename, text[i] + Environment.NewLine);
+                                File.AppendAllText(Address + filename, text[i] + "\n");
                             }
                             exit = true;
                             break;
@@ -105,13 +105,13 @@ namespace CludeCoreOS
                     {
                         if (i >= 1)
                         {
-                            File.AppendAllText(Address + filename, text + Environment.NewLine);
+                            File.AppendAllText(Address + filename, text + "\n");
                         }
                         text = Console.ReadLine();
                         i++;
                         if (text.ToLower().Trim() != ".exit")
                         {
-                            textforresult += text + Environment.NewLine;
+                            textforresult += text + "\n";
                         }
                     }
                     Result = textforresult;

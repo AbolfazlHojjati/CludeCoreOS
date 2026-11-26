@@ -35,7 +35,7 @@ namespace CludeCoreOS
                     }
                     Console.WriteLine(Path.GetFileName(folder));
                     Console.ForegroundColor = ConsoleColor.White;
-                    text += Path.GetFileName(folder) + Environment.NewLine;
+                    text += Path.GetFileName(folder) + "\n";
                 }
                 foreach (var file in files)
                 {
@@ -58,7 +58,7 @@ namespace CludeCoreOS
                         Console.WriteLine(Path.GetFileName(file));
                         Console.ForegroundColor = ConsoleColor.White;
                     }
-                    text += Path.GetFileName(file) + Environment.NewLine;
+                    text += Path.GetFileName(file) + "\n";
                 }
                 Result = text;
             }
@@ -106,7 +106,7 @@ namespace CludeCoreOS
                     Console.ForegroundColor = ConsoleColor.White;
                     Console.Write(info.CreationTime);
                     Console.WriteLine();
-                    text += Path.GetFileName(folder) + space + info.CreationTime + Environment.NewLine;
+                    text += Path.GetFileName(folder) + space + info.CreationTime + "\n";
                 }
                 foreach (var file in files)
                 {
@@ -153,7 +153,7 @@ namespace CludeCoreOS
                         Console.WriteLine(Path.GetFileName(file) + space1 + filesize + size_formate + space2 + info.CreationTime);
                         Console.ForegroundColor = ConsoleColor.White;
                     }
-                    text += Path.GetFileName(file) + space1 + filesize + size_formate + space2 + info.CreationTime + Environment.NewLine;
+                    text += Path.GetFileName(file) + space1 + filesize + size_formate + space2 + info.CreationTime + "\n";
                 }
                 Result = text;
             }

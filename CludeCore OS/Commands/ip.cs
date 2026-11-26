@@ -12,11 +12,11 @@ namespace CludeCoreOS
             var hostname = Dns.GetHostName();
             var ip = Dns.GetHostEntry(hostname);
             Console.WriteLine(hostname);
-            text += hostname + Environment.NewLine;
+            text += hostname + "\n";
             foreach (var address in ip.AddressList)
             {
                 Console.WriteLine(address.ToString());
-                text += address.ToString() + Environment.NewLine;
+                text += address.ToString() + "\n";
             }
             Result = text;
         }

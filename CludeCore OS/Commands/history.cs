@@ -12,7 +12,7 @@ namespace CludeCoreOS
             foreach (var item in History)
             {
                 Console.WriteLine("{0} -{1}", i, item);
-                text += item + Environment.NewLine;
+                text += item + "\n";
                 i++;
             }
             Result = text;
@@ -28,8 +28,8 @@ namespace CludeCoreOS
             File.WriteAllText(Core_Address + "history.txt", "");
             foreach (var item in History)
             {
-                File.AppendAllText(Core_Address + "history.txt", i + " -" + item + Environment.NewLine);
-                text += item + Environment.NewLine;
+                File.AppendAllText(Core_Address + "history.txt", i + " -" + item + "\n");
+                text += item + "\n";
                 i++;
             }
             Result = text;

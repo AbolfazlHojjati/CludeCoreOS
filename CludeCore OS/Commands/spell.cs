@@ -13,7 +13,7 @@ namespace CludeCoreOS
             foreach (var item in word)
             {
                 Console.WriteLine(item);
-                arg += item + Environment.NewLine;
+                arg += item + "\n";
             }
             Console.WriteLine();
             Console.WriteLine("This Text Has {0} Character.", text.Length);

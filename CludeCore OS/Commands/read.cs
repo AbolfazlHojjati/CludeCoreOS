@@ -25,7 +25,7 @@ namespace CludeCoreOS
                         for (int i = 0; i < text_length; i++)
                         {
                             Console.WriteLine(text[i]);
-                            for_result += text[i] + Environment.NewLine;
+                            for_result += text[i] + "\n";
                         }
                         Result = for_result;
                     }
@@ -39,7 +39,7 @@ namespace CludeCoreOS
                         for (int i = text_length; i < text.Count; i++)
                         {
                             Console.WriteLine(text[i]);
-                            for_result += text[i] + Environment.NewLine;
+                            for_result += text[i] + "\n";
                         }
                         Result = for_result;
                     }

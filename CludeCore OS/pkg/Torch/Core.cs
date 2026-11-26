@@ -119,7 +119,7 @@ namespace Torch
                                 int length = text.Count;
                                 for (int i = 0; i < length; i++)
                                 {
-                                    File.AppendAllText(breakrc_Address, text[i] + Environment.NewLine);
+                                    File.AppendAllText(breakrc_Address, text[i] + "\n");
                                 }
                             }
                             else
@@ -221,7 +221,7 @@ namespace Torch
             }
             if (value.Contains(@"\n"))
             {
-                value = value.Replace(@"\n", Environment.NewLine);
+                value = value.Replace(@"\n", "\n");
             }
             if (value.Contains(@"$pwd"))
             {

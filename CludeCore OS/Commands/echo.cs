@@ -251,7 +251,7 @@ namespace CludeCoreOS
                 string t = "";
                 foreach (var item in Comment)
                 {
-                    t += item + Environment.NewLine;
+                    t += item + "\n";
                 }
                 text = text.Replace("@list.comment", t);
             }
@@ -270,7 +270,7 @@ namespace CludeCoreOS
                 string t = "";
                 foreach (var item in Registry_List)
                 {
-                    t += item + Environment.NewLine;
+                    t += item + "\n";
                 }
                 text = text.Replace("@list.reg", t);
             }
@@ -279,7 +279,7 @@ namespace CludeCoreOS
                 string t = "";
                 foreach (var item in Color_List)
                 {
-                    t += item + Environment.NewLine;
+                    t += item + "\n";
                 }
                 text = text.Replace("@list.color", t);
             }
@@ -301,7 +301,7 @@ namespace CludeCoreOS
             }
             if (text.Trim().ToLower().Contains("@n"))
             {
-                text = text.Replace("@n", Environment.NewLine);
+                text = text.Replace("@n", "\n");
             }
             if (text.Trim().ToLower().Contains("@line"))
             {

@@ -21,7 +21,7 @@ namespace CludeCoreOS
                         Console.WriteLine("Ping To '{0}' Success.", host);
                         Console.WriteLine("IP Address: " + replay.Address);
                         Console.WriteLine("Time: " + replay.RoundtripTime + " ms");
-                        Result = host + Environment.NewLine + replay.Address + Environment.NewLine + replay.RoundtripTime + " ms";
+                        Result = host + "\n" + replay.Address + "\n" + replay.RoundtripTime + " ms";
                     }
                     else
                     {

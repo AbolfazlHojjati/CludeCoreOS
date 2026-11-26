@@ -359,7 +359,7 @@ namespace CludeCoreOS
             History.Add("version");
             Console.WriteLine("CludeCore: v{0} Patch {1}", CludeCore_Version, Patch_Version);
             Console.WriteLine("Torch: v{0}", Torch_Version);
-            Result = CludeCore_Version + " Patch " + Patch_Version + Environment.NewLine + Torch_Version;
+            Result = CludeCore_Version + " Patch " + Patch_Version + "\n" + Torch_Version;
             Console.WriteLine();
             Console.WriteLine("Version Notes: ");
             Console.WriteLine();
@@ -371,7 +371,7 @@ namespace CludeCoreOS
             History.Add("version");
             Console.WriteLine("CludeCore: v{0} Patch {1}", CludeCore_Version, Patch_Version);
             Console.WriteLine("Torch: v{0}", Torch_Version);
-            Result = CludeCore_Version + " Patch " + Patch_Version + Environment.NewLine + Torch_Version;
+            Result = CludeCore_Version + " Patch " + Patch_Version + "\n" + Torch_Version;
         }
         public static void version_changelog()
         {
@@ -827,7 +827,7 @@ namespace CludeCoreOS
                                         File.WriteAllText(Address + value, "");
                                         foreach (var item in Registry_List)
                                         {
-                                            File.AppendAllText(Address + value, File.ReadAllText(Registry_Address + item) + Environment.NewLine);
+                                            File.AppendAllText(Address + value, File.ReadAllText(Registry_Address + item) + "\n");
                                         }
                                         Registry_Load();
                                     }
@@ -1043,7 +1043,7 @@ namespace CludeCoreOS
                                     File.WriteAllText(Address + ex_name, "");
                                     foreach (var item in Registry_List)
                                     {
-                                        File.AppendAllText(Address + ex_name, File.ReadAllText(Registry_Address + item) + Environment.NewLine);
+                                        File.AppendAllText(Address + ex_name, File.ReadAllText(Registry_Address + item) + "\n");
                                     }
                                     on_off = true;
                                     Console.Clear();

@@ -22,13 +22,13 @@ namespace CludeCoreOS
                 if (dnsAddresses.Count > 0)
                 {
                     Console.WriteLine("Adapter: " + ni.Name);
-                    text += "Adapter: " + ni.Name + Environment.NewLine;
+                    text += "Adapter: " + ni.Name + "\n";
                     foreach (IPAddress dns in dnsAddresses)
                     {
                         if (dns.AddressFamily == AddressFamily.InterNetwork || (dns.AddressFamily == AddressFamily.InterNetworkV6 && !dns.IsIPv6LinkLocal))
                         {
                             Console.WriteLine("DNS: " + dns);
-                            text += "DNS: " + dns + Environment.NewLine;
+                            text += "DNS: " + dns + "\n";
                         }
                     }
                     Console.WriteLine();

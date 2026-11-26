@@ -136,7 +136,7 @@ namespace Brix
                                 File.WriteAllText(Address + filename, "");
                                 for (int i = 1; i <= pointer_cache; i++)
                                 {
-                                    File.AppendAllText(Address + filename, text_list[i] + Environment.NewLine);
+                                    File.AppendAllText(Address + filename, text_list[i] + "\n");
                                 }
                                 Console.WriteLine("File {0} Saved.", filename.Trim());
                             }
@@ -162,7 +162,7 @@ namespace Brix
                                 File.WriteAllText(Address + filename, "");
                                 for (int i = 1; i <= pointer_cache; i++)
                                 {
-                                    File.AppendAllText(Address + filename, text_list[i] + Environment.NewLine);
+                                    File.AppendAllText(Address + filename, text_list[i] + "\n");
                                 }
                                 Console.WriteLine("File {0} Saved.", filename.Trim());
                                 loop_on = false;
@@ -470,7 +470,7 @@ namespace Brix
             File.WriteAllText(Address + filename, "");
             for (int i = 1; i <= pointer_cache; i++)
             {
-                File.AppendAllText(Address + filename, text_list[i] + Environment.NewLine);
+                File.AppendAllText(Address + filename, text_list[i] + "\n");
             }
             Torch.Core.Start(filename,false);
             Console.WriteLine();
