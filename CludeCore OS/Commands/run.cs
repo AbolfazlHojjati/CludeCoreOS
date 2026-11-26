@@ -21,7 +21,6 @@ namespace CludeCoreOS
                     try
                     {
                         Process.Start(appname);
-                        Result = appname;
                     }
                     catch (Exception)
                     {

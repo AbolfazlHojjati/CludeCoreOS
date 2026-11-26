@@ -17,7 +17,6 @@ namespace CludeCoreOS
                     if (Security.CS_IsSpecialResources(Address + file) == false)
                     {
                         Paste = Address + file;
-                        Result = Paste;
                     }
                     else
                     {
@@ -31,7 +30,6 @@ namespace CludeCoreOS
                         if (Security.CS_IsSpecialResources(Address + file + @"\") == false)
                         {
                             Paste = Address + file + @"\";
-                            Result = Paste;
                         }
                         else
                         {
@@ -64,7 +62,6 @@ namespace CludeCoreOS
                         {
                             File.Move(Paste, Address + info.Name);
                             Paste = "";
-                            Result = Address + info.Name;
                         }
                     }
                     else
@@ -82,7 +79,6 @@ namespace CludeCoreOS
                                 {
                                     Directory.Move(Paste, Address + info.Name);
                                     Paste = "";
-                                    Result = Address + info.Name;
                                 }
                                 catch (IOException)
                                 {

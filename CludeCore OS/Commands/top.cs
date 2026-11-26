@@ -17,6 +17,7 @@ namespace CludeCoreOS
             }
             Console.WriteLine(line);
             Process[] processList = Process.GetProcesses();
+            EmptyResultPipe();
             foreach (Process p in processList)
             {
                 try
@@ -30,7 +31,8 @@ namespace CludeCoreOS
                     {
                         space += " ";
                     }
-                    Console.WriteLine("{0}\t\t\t{1}{2}{3}", pid, name, space, mem);
+                    Console.WriteLine("{0}\t\t\t{1}{2}{3}", pid, name, space, mem);                
+                    Result += pid + "\n";
                 }
                 catch { }
             }

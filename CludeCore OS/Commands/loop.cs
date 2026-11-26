@@ -73,7 +73,6 @@ namespace CludeCoreOS
                             }
                         }
                     }
-                    Result = command;
                 }
             }
             catch (OverflowException)
@@ -138,7 +137,6 @@ namespace CludeCoreOS
                             }
                         }
                     }
-                    Result = command;
                 }
             }
             catch (OverflowException)

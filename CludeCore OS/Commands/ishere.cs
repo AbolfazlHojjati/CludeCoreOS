@@ -14,7 +14,7 @@ namespace CludeCoreOS
                 if (File.Exists(Address + arg[i].ToLower()))
                 {
                     Console.WriteLine("{0} Is Here.", arg[i]);
-                    Result = true.ToString();
+                    Result = "true";
                 }
                 else
                 {
@@ -28,7 +28,7 @@ namespace CludeCoreOS
                         else
                         {
                             Console.WriteLine("{0} Not Found.", arg[i]);
-                            Result = false.ToString();
+                            Result = "false";
                         }
                     }
                 }

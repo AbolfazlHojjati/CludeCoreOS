@@ -14,6 +14,7 @@ namespace CludeCoreOS
                 if (text != "")
                 {
                     Console.WriteLine(text);
+                    Result = text;
                 }
             }
         }

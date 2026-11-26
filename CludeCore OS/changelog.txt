@@ -211,7 +211,7 @@
 -New Default Var For Shell $pwd,$home,$desktop.
 -Rewrite Registry System, Only Load One Time And In Important Cases, Fix Bug And Better Performance.
 -New Registry Mode Export, Import, Load.
--New Registry showerror Added.
+-New Registry error_show Added.
 -Kernel Optimiztion And Fix Bug A Lot.
 -Rewrite Loop System, Better Performance, Can Get Negetive Range And Jump, Prevent Infinite Loop, Also For Commands count,random.
 -Fix High Memory Usage Of Command random,count.

@@ -15,7 +15,7 @@ namespace CludeCoreOS
         }
 
 
-        public static void random_command_generator(string input, bool text, bool number, bool chars)
+        public static void random(string input, bool text, bool number, bool chars)
         {
             History.Add("random");
             input = input.Trim().ToLower();
@@ -29,15 +29,13 @@ namespace CludeCoreOS
                     {
                         StringBuilder sb = new StringBuilder(100_000);
                         int num;
-                        long iteration = 0;
                         string list = "";
                         if (text) { list += Kernel.char_word; }
                         if (number) { list += Kernel.char_number; }
                         if (chars) { list += Kernel.char_chars; }
                         for (int i = 0; i < (int)range; i++)
                         {
-                            iteration++;
-                            if (iteration > 1_000_000_000)
+                            if (i > 1_000_000_000)
                             {
                                 Flush_StringBuilder(sb);
                                 Error.LoopIsTerminateBecauseItertion();
@@ -50,8 +48,7 @@ namespace CludeCoreOS
                                 Flush_StringBuilder(sb);
                             }
                         }
-                        Flush_StringBuilder(sb);
-                        Result = sb.ToString();                      
+                        Flush_StringBuilder(sb);                                          
                     }
                     else
                     {
@@ -81,6 +78,7 @@ namespace CludeCoreOS
                         double range2 = Convert.ToDouble(arg[1]);
                         int num = Kernel.RandomNumberGeneratorSystem((int)range1, (int)range2);
                         Console.WriteLine(num);
+                        Result = num.ToString();
                     }
                 }
                 catch (FormatException)

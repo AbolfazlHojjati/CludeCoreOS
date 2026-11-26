@@ -32,7 +32,6 @@ namespace CludeCoreOS
                                         old_cursor_x = Console.CursorLeft;
                                         old_cursor_y = Console.CursorTop;
                                         Console.SetCursorPosition((int)x, (int)y);
-                                        Result = (int)x + " " + (int)y;
                                     }
                                     else
                                     {
@@ -61,7 +60,6 @@ namespace CludeCoreOS
                     if (arg.Length == 1)
                     {
                         Console.Beep(800, 500);
-                        Result = "bel";
                     }
                     else
                     {
@@ -85,7 +83,6 @@ namespace CludeCoreOS
                             case "":
                             default:
                                 Registry.Registry_Add("cursor_show", "true");
-                                Result = arg[1].Trim();
                                 break;
                             case "off":
                             case "0":
@@ -94,7 +91,6 @@ namespace CludeCoreOS
                             case "n":
                             case "no":
                                 Registry.Registry_Add("cursor_show", "false");
-                                Result = arg[1].Trim();
                                 break;
                         }
                         Registry.Registry_Load();
@@ -113,7 +109,6 @@ namespace CludeCoreOS
                         {
                             Console.SetCursorPosition(old_cursor_x, old_cursor_y - 1);
                             int old_cursory = old_cursor_y - 1;
-                            Result = old_cursor_x + " " + old_cursory;
                         }
                     }
                     else
@@ -134,7 +129,6 @@ namespace CludeCoreOS
                                 Registry.Registry_Create();
                                 Registry.Registry_Add("cursor_size", ((int)size).ToString());
                                 Registry.Registry_Load();
-                                Result = ((int)size).ToString();
                             }
                             else
                             {
@@ -180,7 +174,6 @@ namespace CludeCoreOS
                                     Error.NumberNotLimited();
                                 }
                                 Registry.Registry_Load();
-                                Result = (int)w + " " + (int)h;
                             }
                         }
                         catch (FormatException)
@@ -218,7 +211,6 @@ namespace CludeCoreOS
                         Console.ResetColor();
                         Console.Clear();
                         Console.WriteLine();
-                        Result = "flash";
 
                     }
                     else

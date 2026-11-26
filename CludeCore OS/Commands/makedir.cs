@@ -28,7 +28,6 @@ namespace CludeCoreOS
                             try
                             {
                                 Directory.CreateDirectory(Address + arg[i].Trim() + @"\");
-                                Result = input.Trim();
                             }
                             catch (ArgumentException)  
                             {

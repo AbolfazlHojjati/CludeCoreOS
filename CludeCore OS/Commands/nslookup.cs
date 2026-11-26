@@ -19,6 +19,7 @@ namespace CludeCoreOS
                     {
                         IPHostEntry entry = Dns.GetHostEntry(ip);
                         Console.WriteLine($"HostName: {entry.HostName}");
+                        Result = entry.HostName;
                     }
                     catch
                     {
@@ -30,9 +31,11 @@ namespace CludeCoreOS
                     try
                     {
                         IPAddress[] addresses = Dns.GetHostAddresses(input);
+                        EmptyResultPipe();
                         foreach (var address in addresses)
                         {
                             Console.WriteLine($"IP: " + address);
+                            Result += address + "\n";
                         }
                     }
                     catch

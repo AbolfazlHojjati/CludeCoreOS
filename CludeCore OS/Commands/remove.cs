@@ -20,7 +20,6 @@ namespace CludeCoreOS
                         if (Security.CS_IsSpecialResources(path) == false)
                         {
                             File.Delete(path);
-                            Result = input.Trim();
                         }
                         else
                         {

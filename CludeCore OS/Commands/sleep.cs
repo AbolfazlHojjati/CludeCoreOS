@@ -15,7 +15,6 @@ namespace CludeCoreOS
                 if (second > 0)
                 {
                     Thread.Sleep(Convert.ToInt32(second) * 1000);
-                    Result = time;
                 }
                 else
                 {

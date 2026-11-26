@@ -52,8 +52,7 @@ namespace CludeCoreOS
             else
             {
                 Error.BadUsage("date");
-            }
-            string date = DateTime.Now.ToLongDateString() + "/" + DateTime.Now.Month + "/" + DateTime.Now.Day;
+            }          
         }
     }
 }

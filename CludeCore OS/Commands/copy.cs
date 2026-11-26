@@ -30,7 +30,6 @@ namespace CludeCoreOS
                     try
                     {
                         File.Copy(Address + arg[j].Trim(), Address + "(" + num + ")" + arg[j].Trim());
-                        Result = input.Trim();
                     }
                     catch (IOException)
                     {

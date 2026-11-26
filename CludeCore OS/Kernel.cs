@@ -8,7 +8,6 @@ using System.Security.Cryptography;
 using System.Text;
 
 //pkg
-using CludeOS_Alpha;
 using Torch;
 using Brix;
 
@@ -19,9 +18,9 @@ namespace CludeCoreOS
         public const string CludeCore_Version = "2.0";
         public const string Torch_Version = "0.9.2";
         public const string Break_Version = "2.0.1";
-        public const string Patch_Version = "25";
+        public const string Patch_Version = "26";
         //compatibility check for restorepoint, for multipe version use >> "ver1|ver2|ver3"
-        public static string RestorePoint_Compatibility_Version = "25";
+        public static string RestorePoint_Compatibility_Version = "26";
         //output of command save in this
         public static string Result = "";
         //moving file address save in this
@@ -37,9 +36,9 @@ namespace CludeCoreOS
         //used only for !! system in shell
         public static List<string> Shell_Input = new List<string>();
         //every registry need to add in this lists and load method
-        public static string[] Registry_List = new string[] { "prompt", "prompt_color", "start_address", "screen_w", "screen_h", "tag", "color", "cursor_size", "cursor_show", "startup", "boot_into_clude", "high_security", "error_show" };
-        public static string[] Registry_Default_Value_List = new string[] { "@pwd-> ", "white", @"D:\CludeCore\Home\", "105", "25", " CludeCore OS", "not", "1", "on", "on", "off", "off", "on" };
-        public static string[] Registry_Type_List = new string[] { "str", "str", "str", "int", "int", "str", "str", "int", "swt", "swt", "swt", "swt", "swt" };
+        public static string[] Registry_List = new string[] { "prompt", "prompt_color", "start_address", "screen_w", "screen_h", "tag", "color", "cursor_size", "cursor_show", "startup", "high_security", "error_show" };
+        public static string[] Registry_Default_Value_List = new string[] { "@pwd-> ", "white", @"D:\CludeCore\Home\", "105", "25", " CludeCore OS", "not", "1", "on", "on", "off", "on" };
+        public static string[] Registry_Type_List = new string[] { "str", "str", "str", "int", "int", "str", "str", "int", "swt", "swt", "swt", "swt" };
 
         public static string[] Restore_Points_Parts = new string[] { "breakrc.tch", "error", "history", "main.zip", "reg", "result", "saved_history", "time", "ver" };
 
@@ -51,7 +50,6 @@ namespace CludeCoreOS
         public static string Registry_Address = Core_Address + @"Registry\";
         //for android remove default address and rename this to 'Default_Address' and make sure Security.Repair code is change
         private static string Android_Address = @"/storage/emulated/0/download/CludeCore/";
-        public static string CludeOS_Address = Core_Address + @"CludeOS_Storage\";
         //make system exit
         public static bool on_off;
 
@@ -83,10 +81,10 @@ namespace CludeCoreOS
         public static List<string> Command_List = Help.Entries.Select(q => q.Name).ToList();
 
         //exeption command for loop and torch
-        public static string[] loop_not_run_commands = { "prompt", "reboot", "exit", "cboot", "cs", "reg", "registry", "notepad", "brix", "kill", "run", "web", "buffer" ,"restart", "restorepoint" ,"backup", "highsecurity" };
-        public static string[] torch_shell_not_run_commands = { "cboot", "cs", "brix", "reg", "registry", "notepad", "pipe", "kill", "reboot", "torch", ";", "exit", "buffer" ,"restart", "restorepoint", "backup", "highsecurity" };
+        public static string[] loop_not_run_commands = { "prompt", "reboot", "exit", "cs", "reg", "registry", "notepad", "brix", "kill", "run", "web", "buffer" ,"restart", "restorepoint" ,"backup", "highsecurity" };
+        public static string[] torch_shell_not_run_commands = { "cs", "brix", "reg", "registry", "notepad", "kill", "reboot", "torch", ";", "exit", "buffer" ,"restart", "restorepoint", "backup", "highsecurity" };
 
-        public static string[] System_Variables = new string[] { "pwd" , "home", "desktop" };
+        public static string[] System_Variables = new string[] { "pwd" , "home", "desktop", "result" };
 
         private static void Main()
         {
@@ -108,7 +106,6 @@ namespace CludeCoreOS
                 //      this service make sure all system folders and file such as home\ core\ registry\ breakrc.tch\ and all reg is created 
                 //run service 'Registry' such as Create, OneTimeLoad, Load to update system confings, Very Important
                 //startup service checking through registry switchs and load 'breakrc.tch' script with torch
-                //boot_into_clude sevice checking through registry switch to boot into old cludeos, not very important just for old days
                 //run sevice 'RealTime_Protection' every turn for not supported error hapend and prevent crashes, very important for not freeze and crash
                 //run 'Break Shell' 
                 //Boot Successful
@@ -135,100 +132,115 @@ namespace CludeCoreOS
                 {
                     Torch.Core.Startup_Load();
                 }
-                if (boot_into_clude_switch == "off")
-                {
-                    Shell.Shell_Loop();
-                }
-                else
-                {
-                    CludeOS_Alpha.Kernel.Reboot();
-                }
+                Shell.Shell_Loop();
             }
             catch (Exception e)
             {
                 Security.RealTime_Protection(e.Message);
             }
         }
-        public const string ver_cs = "1.1";
-        public const string ver_exit = "1.0";
-        public const string ver_time = "1.2";
-        public const string ver_date = "1.1";
-        public const string ver_echo = "2.3";
-        public const string ver_prompt = "1.7";
-        public const string ver_color = "1.2";
-        public const string ver_cd = "1.2";
-        public const string ver_pwd = "1.0";
-        public const string ver_clear = "1.0";
-        public const string ver_ls = "1.4";
-        public const string ver_hello = "1.0";
-        public const string ver_version = "1.6";
-        public const string ver_ip = "1.0.AI";
-        public const string ver_tag = "1.0";
+        public const string ver_brix = "1.8.1";
+        public const string ver_backup = "1.0";
         public const string ver_beep = "1.0";
-        public const string ver_uname = "1.0";
-        public const string ver_whoami = "1.1";
-        public const string ver_reboot = "1.8";
-        public const string ver_history = "1.2";
+
         public const string ver_cal = "1.2.AI";
-        public const string ver_uptime = "1.0.AI";
-        public const string ver_cboot = "1.5";
-        public const string ver_touch = "1.4";
+        public const string ver_cd = "1.3";
+        public const string ver_chdrive = "1.0";
+        public const string ver_clear = "1.0";
+        public const string ver_color = "1.2";
         public const string ver_copy = "1.2";
+        public const string ver_count = "2.0";
+        public const string ver_cs = "1.1";
+
+        public const string ver_date = "1.1";
+        public const string ver_devlist = "1.0.AI";
+        public const string ver_dns = "1.0.AI";
+
+        public const string ver_echo = "2.3";
+        public const string ver_exit = "1.0";
+        public const string ver_errorlog = "1.0";
+
         public const string ver_figlet = "1.2";
+        public const string ver_filetext = "1.0";
+
+        public const string ver_gc = "1.0";
+        public const string ver_grep = "1.0.AI";
+
+        public const string ver_hello = "1.0";
+        public const string ver_highsecurity = "1.0";
+        public const string ver_history = "1.2";
+        public const string ver_help = "2.0";
+
+        public const string ver_info = "1.0";
+        public const string ver_ip = "1.0.AI";
+        public const string ver_ishere = "1.1";
+
+        public const string ver_kill = "1.0.AI";
+
+        public const string ver_ls = "1.4";
+        public const string ver_loop = "1.3";
+
+        public const string ver_makedir = "1.1";
+        public const string ver_math = "1.1";
+        public const string ver_mem = "1.0";
+        public const string ver_move = "1.4";
+
+        public const string ver_notepad = "1.4";
+        public const string ver_nslookup = "1.0.AI";
+
+        public const string ver_prompt = "1.7";
+        public const string ver_pwd = "1.0";
+        public const string ver_ping = "1.0.AI";
+        public const string ver_paste = "1.1";
+
+        public const string ver_random = "1.6";
+        public const string ver_read = "1.8";
         public const string ver_remove = "1.2";
         public const string ver_removedir = "1.3";
-        public const string ver_chdrive = "1.0";
-        public const string ver_math = "1.1";
-        public const string ver_count = "2.0";
         public const string ver_rename = "1.2";
-        public const string ver_makedir = "1.1";
-        public const string ver_ishere = "1.1";
-        public const string ver_read = "1.8";
-        public const string ver_random = "1.6";
-        public const string ver_space = "1.1";
-        public const string ver_spell = "1.1";
-        public const string ver_reverse = "1.0";
-        public const string ver_move = "1.4";
-        public const string ver_paste = "1.1";
-        public const string ver_sleep = "1.0";
-        public const string ver_run = "1.1";
-        public const string ver_web = "1.0";
-        public const string ver_notepad = "1.4";
-        public const string ver_ping = "1.0.AI";
-        public const string ver_pipe = "1.0";
-        public const string ver_brix = "1.8";
-        public const string ver_help = "2.0";
-        public const string ver_info = "1.0";
-        public const string ver_tput = "1.3";
         public const string ver_renamedir = "1.0";
-        public const string ver_grep = "1.0.AI";
-        public const string ver_zip = "1.1";
-        public const string ver_unzip = "1.0";
-        public const string ver_registry = "1.3";
-        public const string ver_loop = "1.3";
-        public const string ver_wget = "1.1";
-        public const string ver_top = "1.0.AI";
-        public const string ver_kill = "1.0.AI";
-        public const string ver_dns = "1.0.AI";
-        public const string ver_nslookup = "1.0.AI";
-        public const string ver_wssv = "1.0";
-        public const string ver_devlist = "1.0.AI";
-        public const string ver_filetext = "1.0";
-        public const string ver_tree = "1.0.AI";
-        public const string ver_mem = "1.0";
-        public const string ver_gc = "1.0";
+        public const string ver_reboot = "1.8";
         public const string ver_restart = "1.0";
-        public const string ver_scannow = "1.0";
-        public const string ver_errorlog = "1.0";
-        public const string ver_highsecurity = "1.0";
         public const string ver_repairnow = "0.1";
         public const string ver_restorepoint = "1.0";
-        public const string ver_backup = "1.0";
+        public const string ver_reverse = "1.0";
+        public const string ver_run = "1.1";
+        public const string ver_registry = "1.3";
+
+        public const string ver_scannow = "1.0";
         public const string ver_stat = "1.0";
         public const string ver_sha1x = "1.0";
+        public const string ver_space = "1.1";
+        public const string ver_spell = "1.1";
+        public const string ver_sleep = "1.0";
+
+
+        public const string ver_tag = "1.0";
+        public const string ver_time = "1.2";
+        public const string ver_touch = "1.4";
+        public const string ver_tput = "1.3";
+        public const string ver_top = "1.0.AI";
+        public const string ver_tree = "1.0.AI";
+
+        public const string ver_uname = "1.0";
+        public const string ver_uptime = "1.0.AI";
+        public const string ver_unzip = "1.0";
+
+        public const string ver_version = "1.6";
+
+        public const string ver_whoami = "1.1";
+        public const string ver_web = "1.0";
+        public const string ver_wget = "1.1";
+        public const string ver_wssv = "1.0";
+
+        public const string ver_zip = "1.1";
 
         #region System Functions
 
+        public static void EmptyResultPipe()
+        {
+            Result = "";
+        }
         public static void Flush_StringBuilder(StringBuilder sb)
         {
             if (sb.Length == 0) return;
@@ -252,19 +264,7 @@ namespace CludeCoreOS
             Process.Start("cludecoreos.exe");
             exit();
         }
-        public static void cboot(string os)
-        {
-            //setup boot for cludeos or cludecoreos  
-            if (os == "cludeos")
-            {
-                Registry.Registry_SetRegDefault("boot_into_clude");
-                CludeCoreOS.Kernel.Reboot();
-            }
-            else
-            {
-                CludeOS_Alpha.Kernel.Reboot();
-            }
-        }
+        
         public static void exit()
         {
             //force exit by 2 ways 
@@ -352,367 +352,6 @@ namespace CludeCoreOS
             }
         }
         #endregion
-        #region Pipe
-
-        private static void pipe_command(string command)
-        {
-            if (Result.Trim() != "")
-            {
-                switch (command.Trim().ToLower())
-                {
-                    #region command
-                    case "filetext.add":
-                        Command.filetext_add(Result);
-                        break;
-                    case "filetext.write":
-                        Command.filetext_write(Result);
-                        break;
-                    case "filetext.clear":
-                        Command.filetext_clear(Result);
-                        break;
-                    case "torch":
-                    case ";":
-                        Torch.Core.Start(Result, false);
-                        break;
-                    case "wssv":
-                        Command.wssv(Result);
-                        break;
-                    case "nslookup":
-                        if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
-                        else { Command.nslookup(Result); }
-                        break;
-                    case "kill":
-                        if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
-                        else { Command.kill(Result); }
-                        break;
-                    case "math.sort":
-                        Command.math_sort(Result);
-                        break;
-                    case "math.abs":
-                        Command.math_abs(Result);
-                        break;
-                    case "math.sqrt":
-                        Command.math_sqrt(Result);
-                        break;
-                    case "math.round":
-                        Command.math_round(Result);
-                        break;
-                    case "math.parity":
-                        Command.math_parity(Result);
-                        break;
-                    case "math.bmi":
-                        Command.math_bmi(Result);
-                        break;
-                    case "math.avg":
-                        Command.math_avg(Result);
-                        break;
-                    case "wget":
-                        if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
-                        else { Command.wget(Result); }
-                        break;
-                    case "loop":
-                        Command.loop(Result);
-                        break;
-                    case "unzip":
-                        Command.unzip(Result);
-                        break;
-                    case "zip":
-                        Command.zip(Result);
-                        break;
-                    case "echo":
-                        Command.echo(Result);
-                        break;
-                    case "color":
-                        Command.color(Result);
-                        break;
-                    case "cd":
-                        Command.cd(Result);
-                        break;
-                    case "touch":
-                        Command.touch(Result);
-                        break;
-                    case "copy":
-                        Command.copy(Result);
-                        break;
-                    case "figlet":
-                        Command.figlet(Result);
-                        break;
-                    case "remove":
-                        if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
-                        else { Command.remove(Result); }
-                        break;
-                    case "removedir":
-                        if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
-                        else { Command.removedir(Result); }
-                        break;
-                    case "removedir.all":
-                        if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
-                        else { Command.removedir_all(Result); }
-                        break;
-                    case "chdrive":
-                        Command.chdrive(Result);
-                        break;
-                    case "math":
-                        Command.math(Result);
-                        break;
-                    case "count":
-                        Command.count(Result);
-                        break;
-                    case "rename":
-                        if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
-                        else { Command.rename(Result); }
-                        break;
-                    case "makedir":
-                        Command.makedir(Result);
-                        break;
-                    case "ishere":
-                        Command.ishere(Result);
-                        break;
-                    case "tag":
-                        Command.tag(Result);
-                        break;
-                    case "read":
-                        Command.read(Result, "not");
-                        break;
-                    case "beep":
-                        Command.beep(Result);
-                        break;
-                    case "space":
-                        Command.space(Result);
-                        break;
-                    case "spell":
-                        Command.spell(Result);
-                        break;
-                    case "reverse":
-                        Command.reverse(Result);
-                        break;
-
-                    case "move":
-                        if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
-                        else { Command.move(Result); }
-                        break;
-                    case "sleep":
-                        Command.sleep(Result);
-                        break;
-                    case "run":
-                        if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
-                        else { Command.run(Result); }
-                        break;
-                    case "web":
-                        if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
-                        else { Command.web(Result); }
-                        break;
-                    case "notepad":
-                        if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
-                        else { Command.notepad(Result); }
-                        break;
-                    case "ping":
-                        if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
-                        else { Command.ping(Result); }
-                        break;
-                    case "version":
-                    case "ver":
-                        Help.Help_Show_Command_Version(Result);
-                        break;
-                    case "random":
-                        Command.random(Result);
-                        break;
-                    case "random.text":
-                        Command.random_command_generator(Result, true, false, false);
-                        break;
-                    case "random.number":
-                        Command.random_command_generator(Result, false, true, false);
-                        break;
-                    case "random.char":
-                        Command.random_command_generator(Result, false, false, true);
-                        break;
-                    case "random.text.number":
-                    case "random.number.text":
-                        Command.random_command_generator(Result, true, true, false);
-                        break;
-                    case "random.number.char":
-                    case "random.char.number":
-                        Command.random_command_generator(Result, false, true, true);
-                        break;
-                    case "random.text.char":
-                    case "random.char.text":
-                        Command.random_command_generator(Result, true, false, true);
-                        break;
-                    case "random.text.number.char":
-                    case "random.text.char.number":
-                    case "random.number.text.char":
-                    case "random.number.char.text":
-                    case "random.char.text.number":
-                    case "random.char.number.text":
-                        Command.random_command_generator(Result, true, true, true);
-                        break;
-                    case "ls":
-                        Command.ls(Result, "arg");
-                        break;
-                    case "ls.info":
-                        Command.ls_info(Result, "arg");
-                        break;
-                    case "help":
-                        Help.Help_Show_Command_Full(Result);
-                        break;
-                    case "read.end":
-                        Command.read(Result, "end");
-                        break;
-                    case "read.start":
-                        Command.read(Result, "start");
-                        break;
-                    case "read.line":
-                        Command.read_line(Result);
-                        break;
-                    case "tput":
-                        Command.tput(Result);
-                        break;
-                    default:
-                    case "":
-                        Error.PipeCommandNotFound(command.Trim());
-                        break;
-                    case "pipe":
-                        Error.CantPipeInPipe();
-                        break;
-                    case "renamedir":
-                        if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
-                        else { Command.renamedir(Result); }
-                        break;
-                    case "grep":
-                        Command.grep(Result);
-                        break;
-                    case "grep.outbool":
-                        Command.grep_outbool(Result);
-                        break;
-                    case "grep.outline":
-                        Command.grep_outline(Result);
-                        break;
-                    case "grep.outcount":
-                        Command.grep_outcount(Result);
-                        break;
-                        #endregion
-                }
-            }
-            else
-            {
-                Error.ResultIsEmpty();
-            }
-        }
-        public static void pipe(string command)
-        {
-            string[] arg = command.Split(' ');
-            if (arg.Length == 2)
-            {
-                if (arg[0].ToLower().Trim() == "addtofile")
-                {
-                    if (Result.Trim() != "")
-                    {
-                        if (Directory.Exists(Address))
-                        {
-                            if (File.Exists(Address + (arg[1].Trim())))
-                            {
-                                File.AppendAllText(Address + arg[1], Result + Environment.NewLine);
-                            }
-                            else
-                            {
-                                try
-                                {
-                                    File.WriteAllText(Address + arg[1].Trim(), "");
-                                    File.AppendAllText(Address + arg[1], Result + Environment.NewLine);
-                                }
-                                catch (Exception)
-                                {
-                                    Error.SomethingWrong("pipe");
-                                }
-                            }
-                        }
-                        else
-                        {
-                            Error.AddressNotFound();
-                        }
-                    }
-                    else
-                    {
-                        Error.ResultIsEmpty();
-                    }
-                }
-                else
-                {
-                    if (arg[0].ToLower().Trim() == "tofile")
-                    {
-                        if (Result.Trim() != "")
-                        {
-                            if (Directory.Exists(Address))
-                            {
-                                if (File.Exists(Address + (arg[1].Trim())))
-                                {
-                                    File.WriteAllText(Address + arg[1], Result + Environment.NewLine);
-                                }
-                                else
-                                {
-                                    try
-                                    {
-                                        File.WriteAllText(Address + arg[1], Result + Environment.NewLine);
-                                    }
-                                    catch (Exception)
-                                    {
-                                        Error.SomethingWrong("pipe");
-                                    }
-                                }
-
-                            }
-                            else
-                            {
-                                Error.AddressNotFound();
-                            }
-                        }
-                        else
-                        {
-                            Error.ResultIsEmpty();
-                        }
-                    }
-                    else
-                    {
-                        Error.PipeCommandNotFound(arg[0].Trim());
-                    }
-                }
-            }
-            else
-            {
-                if (arg.Length == 3)
-                {
-                    if (arg[0].ToLower().Trim() == "from")
-                    {
-                        if (Directory.Exists(Address))
-                        {
-                            if (File.Exists(Address + (arg[1].Trim())))
-                            {
-                                Result = File.ReadAllText(Address + arg[1].Trim());
-                                if (Result.Trim() == "") { Error.FileIsEmpty(arg[1].Trim()); }
-                                else { pipe_command(arg[2].Trim()); }
-                            }
-                            else
-                            {
-                                Error.FileNotFound(arg[1].Trim());
-                            }
-                        }
-                        else
-                        {
-                            Error.AddressNotFound();
-                        }
-                    }
-                    else
-                    {
-                        Error.PipeCommandNotFound(arg[0].Trim());
-                    }
-                }
-                else
-                {
-                    pipe_command(command.Trim());
-                }
-            }
-        }
-        #endregion
         #region Version
 
         public static void version()
@@ -724,39 +363,7 @@ namespace CludeCoreOS
             Console.WriteLine();
             Console.WriteLine("Version Notes: ");
             Console.WriteLine();
-            Console.WriteLine("-Rewrite Shell System Entirely For Better Performance And Faster Usage And Programing.");
-            Console.WriteLine("-Torch Repl System Is Added, Now Can Use Torch In Shell.");
-            Console.WriteLine("-Now Can Use Torch Variable In Shell And All Command.");
-            Console.WriteLine("-New Buffer System In Shell For Use Torch Better.");
-            Console.WriteLine("-Native Support For Shell In Torch.");
-            Console.WriteLine("-Fix All File/Folder And IO Bug And Error In All System.");
-            Console.WriteLine("-New Command scannow,errorlog,highsecurity,repairnow,restorepoint,backup,stat,sha1x,mem,gc,restart.");
-            Console.WriteLine("-Rewrite Help System And Add New Options To It.");
-            Console.WriteLine("-New Default Var For Shell $pwd,$home,$desktop.");
-            Console.WriteLine("-Rewrite Registry System, Only Load One Time And In Important Cases, Fix Bug And Better Performance.");
-            Console.WriteLine("-New Registry Mode Export, Import, Load.");
-            Console.WriteLine("-New Registry error_show Added.");
-            Console.WriteLine("-Kernel Optimiztion And Fix Bug A Lot.");
-            Console.WriteLine("-Rewrite Loop System, Better Performance, Can Get Negetive Range And Jump, Prevent Infinite Loop, Also For Commands count,random.");
-            Console.WriteLine("-Fix High Memory Usage Of Command random,count.");
-            Console.WriteLine("-Fix Bug With Help Of AI In Shell,math.bmi,prompt,copy,time,restorepoint,registry,kernel,memory,wget,torch-var,tput,torch-math.");
-            Console.WriteLine("-Fix All Color Overlayer Bug Entirely.");
-            Console.WriteLine("-Fix Torch Method Bug.");
-            Console.WriteLine("-Fix A Lot Of Bug In Torch-RunTime.");
-            Console.WriteLine("-Fix Bug In Command read,echo.");
-            Console.WriteLine("-Fix Color Registry Delay Bug.");
-            Console.WriteLine("-Fix Restorepoint Bug For Registrys.");
-            Console.WriteLine("-Better Random System For Everythings, In Kernel,Color,Number.");
-            Console.WriteLine("-Better Naming Variable And Method In Torch Also Fixed Bugs.");          
-            Console.WriteLine("-Better random Command System, New Syntax For symbol Option.");
-            Console.WriteLine("-Optimize Command read.line,version.changelog,version.");
-            Console.WriteLine("-Better Stopwatch In time Command.");
-            Console.WriteLine("-New Torch Methods biggerthanzero,lessthanzero.");
-            Console.WriteLine("-New Debug System In Torch.");
-            Console.WriteLine("-Set Address Universal In Torch.");
-            Console.WriteLine("-New Usage For color,notepad.");
-            Console.WriteLine("-New Color BG Mode.");
-            Console.WriteLine("-Remove Command timer.");
+            Console.WriteLine("-.");
             Console.WriteLine();
         }
         public static void ver()
@@ -1079,32 +686,7 @@ namespace CludeCoreOS
                     startup_switch = "off";
                     break;
             }
-            #endregion
-            #region boot into clude
-            boot_into_clude_switch = File.ReadAllText(Registry_Address + "boot_into_clude").Trim().ToLower();
-            switch (boot_into_clude_switch)
-            {
-                case "on":
-                case "1":
-                case "true":
-                case "t":
-                case "y":
-                case "yes":
-                    boot_into_clude_switch = "on";
-                    break;
-                case "":
-                default:
-                case "off":
-                case "0":
-                case "false":
-                case "f":
-                case "n":
-                case "no":
-                    Registry_SetRegDefault("boot_into_clude");
-                    boot_into_clude_switch = "off";
-                    break;
-            }
-            #endregion
+            #endregion          
         }
 
         public static void Registry_Create()

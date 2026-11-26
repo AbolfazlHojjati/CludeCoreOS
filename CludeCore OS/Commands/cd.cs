@@ -8,52 +8,55 @@ namespace CludeCoreOS
         public static void cd(string path)
         {
             History.Add("cd");
-            if (path.Trim() == "..")
+            try
             {
-                DirectoryInfo info = new DirectoryInfo(Address);
-                string address = Address.Remove(Address.LastIndexOf(info.Name));
-                if (Directory.Exists(address))
+                if (path.Trim() == "..")
                 {
-                    Address = address;
-                }
-                else
-                {
-                    Error.DirectoryAccess();
-                    Address = info.Root.ToString();
-                }
-                Result = Address;
-            }
-            else if (path.Trim().ToLower() == "@desktop")
-            {
-                Address = @"C:\Users\" + Environment.UserName + @"\Desktop\";
-                Result = Address;
-            }
-            else
-            {
-                DirectoryInfo info = new DirectoryInfo(Address + path.Trim());
-                if (Directory.Exists(info.FullName))
-                {
-                    if (info.FullName.EndsWith(@"\"))
+                    DirectoryInfo info = new DirectoryInfo(Address);
+                    string address = Address.Remove(Address.LastIndexOf(info.Name));
+                    if (Directory.Exists(address))
                     {
-                        Address = info.FullName;
+                        Address = address;
                     }
                     else
                     {
-                        Address = info.FullName + @"\";
+                        Error.DirectoryAccess();
+                        Address = info.Root.ToString();
                     }
-                    Result = Address;
+                }
+                else if (path.Trim().ToLower() == "@desktop")
+                {
+                    Address = @"C:\Users\" + Environment.UserName + @"\Desktop\";
                 }
                 else
                 {
-                    Error.DirectoryNotFound(info.Name);
+                    DirectoryInfo info = new DirectoryInfo(Address + path.Trim());
+                    if (Directory.Exists(info.FullName))
+                    {
+                        if (info.FullName.EndsWith(@"\"))
+                        {
+                            Address = info.FullName;
+                        }
+                        else
+                        {
+                            Address = info.FullName + @"\";
+                        }
+                    }
+                    else
+                    {
+                        Error.DirectoryNotFound(info.Name);
+                    }
                 }
+            }
+            catch(ArgumentException)
+            {
+                Error.SomethingWrong("cd");
             }
         }
         public static void cd()
         {
             History.Add("cd");
             Address = Home_Address;
-            Result = Home_Address;
         }
     }
 }

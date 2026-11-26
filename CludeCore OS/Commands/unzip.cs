@@ -19,7 +19,6 @@ namespace CludeCoreOS
                     {
                         string extract = path.Replace(".zip", "");
                         ZipFile.ExtractToDirectory(path, extract);
-                        Result = filename;
                     }
                     catch (Exception)
                     {

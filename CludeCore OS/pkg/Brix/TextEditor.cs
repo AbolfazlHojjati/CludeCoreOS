@@ -224,24 +224,29 @@ namespace Brix
 
         public static void help()
         {
-            Console.WriteLine("*************************************************************");
-            Console.WriteLine("* .s                    save file content                   *");
-            Console.WriteLine("* .e                    exit brix without save              *");
-            Console.WriteLine("* .se                   exit brix and save file content     *");
-            Console.WriteLine("* .cp                   copy text of line                   *");
-            Console.WriteLine("* .p                    paste copyed text in line           *");
-            Console.WriteLine("* .ch                   show file all character number      *");
-            Console.WriteLine("* .ls                   show file content                   *");
-            Console.WriteLine("* ;<line>               change number line                  *");
-            Console.WriteLine("* ;start                change number line to first of text *");
-            Console.WriteLine("* ;end                  change number line to end of text   *");
-            Console.WriteLine("* ;mid                  change number line to midle of text *");
-            Console.WriteLine("* .as <text>            add text to start of line           *");
-            Console.WriteLine("* .ae <text>            add text to end of line             *");
-            Console.WriteLine("* .ll <range> <text>    loop a line of text in range        *");
-            Console.WriteLine("* .lw <range> <text>    loop text in range in one line      *");
-            Console.WriteLine("* .run                  run script in torch                 *");
-            Console.WriteLine("*************************************************************");
+            string line = "";
+            for (int i = 0; i < Console.WindowWidth - 1; i++)
+            {
+                line += "*";
+            }
+            Console.WriteLine(line);
+            Console.WriteLine(".s                    save file content                   ");
+            Console.WriteLine(".e                    exit brix without save              ");
+            Console.WriteLine(".se                   exit brix and save file content     ");
+            Console.WriteLine(".cp                   copy text of line                   ");
+            Console.WriteLine(".p                    paste copyed text in line           ");
+            Console.WriteLine(".ch                   show file all character number      ");
+            Console.WriteLine(".ls                   show file content                   ");
+            Console.WriteLine(";<line>               change number line                  ");
+            Console.WriteLine(";start                change number line to first of text ");
+            Console.WriteLine(";end                  change number line to end of text   ");
+            Console.WriteLine(";mid                  change number line to midle of text ");
+            Console.WriteLine(".as <text>            add text to start of line           ");
+            Console.WriteLine(".ae <text>            add text to end of line             ");
+            Console.WriteLine(".ll <range> <text>    loop a line of text in range        ");
+            Console.WriteLine(".lw <range> <text>    loop text in range in one line      ");
+            Console.WriteLine(".run                  run script in torch                 ");
+            Console.WriteLine(line);
         }
         public static void character_count_cmd()
         {

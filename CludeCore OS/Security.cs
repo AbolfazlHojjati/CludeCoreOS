@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
-using System.Net;
 
 namespace CludeCoreOS
 {
@@ -1117,16 +1116,7 @@ namespace CludeCoreOS
                 Console.WriteLine();
             }
         }
-        public static void PipeCommandNotFound(string command)
-        {
-            if (Kernel.error_show_switch == "on")
-            {
-                redcolor();
-                Console.WriteLine(" CludeCore: Command '{0}' Not Defined In Pipe!", command);
-                Console.ForegroundColor = ConsoleColor.White;
-                Console.WriteLine();
-            }
-        }
+
         public static void HelpNotFound(string command)
         {
             if (Kernel.error_show_switch == "on")
@@ -1137,16 +1127,7 @@ namespace CludeCoreOS
                 Console.WriteLine();
             }
         }
-        public static void CantPipeInPipe()
-        {
-            if (Kernel.error_show_switch == "on")
-            {
-                redcolor();
-                Console.WriteLine(" CludeCore: Cant Pipe In Pipe!");
-                Console.ForegroundColor = ConsoleColor.White;
-                Console.WriteLine();
-            }
-        }
+
         public static void AddressNotFound()
         {
             if (Kernel.error_show_switch == "on")

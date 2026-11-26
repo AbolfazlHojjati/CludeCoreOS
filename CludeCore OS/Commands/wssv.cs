@@ -17,6 +17,7 @@ namespace CludeCoreOS
                     WebClient client = new WebClient();
                     ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
                     Console.WriteLine(client.DownloadString(link));
+                    Result = client.DownloadString(link);
                 }
                 catch (Exception)
                 {

@@ -32,7 +32,6 @@ namespace CludeCoreOS
                             client.DownloadFileCompleted += compeleted_for_wget;
                             client.DownloadFileAsync(new Uri(arg[0].Trim()), Address + arg[1].Trim());
                             Console.WriteLine();
-                            Result = arg[0].Trim();
                         }
                         catch (Exception)
                         {

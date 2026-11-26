@@ -15,7 +15,6 @@ namespace CludeCoreOS
                 if (Directory.Exists(drive))
                 {
                     Address = drive;
-                    Result = drive;
                 }
                 else
                 {

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace CludeCoreOS
 {
@@ -6,7 +7,7 @@ namespace CludeCoreOS
     {
         public static void gc()
         {
-            History.Add("gc");
+            History.Add("gc");                
             Kernel.RunGC();
         }
     }

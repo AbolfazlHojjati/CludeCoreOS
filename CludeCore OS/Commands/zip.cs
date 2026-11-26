@@ -22,7 +22,6 @@ namespace CludeCoreOS
                         Directory.CreateDirectory(Address + tmp_name.ToString() + @"\");
                         File.Copy(source_file, Address + tmp_name.ToString() + @"\" + filename);
                         ZipFile.CreateFromDirectory(Address + tmp_name.ToString() + @"\", zip_file);
-                        Result = filename;
                     }
                     catch (Exception)
                     {
@@ -41,7 +40,6 @@ namespace CludeCoreOS
                     if (Directory.Exists(Address + filename + @"\"))
                     {
                         ZipFile.CreateFromDirectory(source_file, zip_file);
-                        Result = filename;
                     }
                     else
                     {

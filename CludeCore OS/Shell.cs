@@ -88,9 +88,6 @@ namespace CludeCoreOS
                 case "tag":
                     Command.tag_default();
                     break;
-                case "cboot":
-                    Kernel.cboot("CludeCoreOS");
-                    break;
                 case "cs":
                     Security.CS_Menu();
                     break;
@@ -238,7 +235,6 @@ namespace CludeCoreOS
                 case "run":
                 case "web":
                 case "ping":
-                case "pipe":
                 case "brix":
                 case "read.start":
                 case "read.end":
@@ -287,12 +283,22 @@ namespace CludeCoreOS
                     }
                     else
                     {
-                        string[] parser = input.TrimStart().Split(new[] { ' ' }, 2);
-                        if (parser.Length >= 2)
+                        string[] Parts = input.TrimStart().Split('&');
+                        if (Parts.Length > 1)
                         {
-                            string command = parser[0].Trim().ToLower();
-                            string args = parser[1];
-                            var commands = new Dictionary<string, Action<string>>
+                            for (int i = 0; i < Parts.Length; i++)
+                            {
+                                Break(Parts[i]);
+                            }
+                        }
+                        else
+                        {
+                            string[] parser = input.TrimStart().Split(new[] { ' ' }, 2);
+                            if (parser.Length >= 2)
+                            {
+                                string command = parser[0].Trim().ToLower();
+                                string args = parser[1];
+                                var commands = new Dictionary<string, Action<string>>
                              {
                              { "echo", arg => Command.echo(arg) },
                              { "torch", arg => Torch.Core.Start(arg,false) },
@@ -324,21 +330,21 @@ namespace CludeCoreOS
                              { "read.line", arg => Command.read_line(arg) },
                              { "beep", arg => Command.beep(arg) },
                              { "random", arg => Command.random(arg) },
-                             { "random.text", arg => Command.random_command_generator(arg,true,false,false) },
-                             { "random.number", arg => Command.random_command_generator(arg, false, true, false) },
-                             { "random.char", arg => Command.random_command_generator(arg,false,false,true) },
-                             { "random.text.number", arg => Command.random_command_generator(arg,true,true,false) },
-                             { "random.number.text", arg => Command.random_command_generator(arg,true,true,false) },
-                             { "random.text.char", arg => Command.random_command_generator(arg,true,false,true) },
-                             { "random.char.text", arg => Command.random_command_generator(arg, true, false, true) },
-                             { "random.number.char", arg => Command.random_command_generator(arg,false,true,true) },
-                             { "random.char.number", arg => Command.random_command_generator(arg,false,true,true) },
-                             { "random.text.number.char", arg => Command.random_command_generator(arg, true, true, true) },
-                             { "random.text.char.number", arg => Command.random_command_generator(arg, true, true, true) },
-                             { "random.number.text.char", arg => Command.random_command_generator(arg, true, true, true) },
-                             { "random.number.char.text", arg => Command.random_command_generator(arg, true, true, true) },
-                             { "random.char.text.number", arg => Command.random_command_generator(arg, true, true, true) },
-                             { "random.char.number.text", arg => Command.random_command_generator(arg, true, true, true) },
+                             { "random.text", arg => Command.random(arg,true,false,false) },
+                             { "random.number", arg => Command.random(arg, false, true, false) },
+                             { "random.char", arg => Command.random(arg,false,false,true) },
+                             { "random.text.number", arg => Command.random(arg,true,true,false) },
+                             { "random.number.text", arg => Command.random(arg,true,true,false) },
+                             { "random.text.char", arg => Command.random(arg,true,false,true) },
+                             { "random.char.text", arg => Command.random(arg, true, false, true) },
+                             { "random.number.char", arg => Command.random(arg,false,true,true) },
+                             { "random.char.number", arg => Command.random(arg,false,true,true) },
+                             { "random.text.number.char", arg => Command.random(arg, true, true, true) },
+                             { "random.text.char.number", arg => Command.random(arg, true, true, true) },
+                             { "random.number.text.char", arg => Command.random(arg, true, true, true) },
+                             { "random.number.char.text", arg => Command.random(arg, true, true, true) },
+                             { "random.char.text.number", arg => Command.random(arg, true, true, true) },
+                             { "random.char.number.text", arg => Command.random(arg, true, true, true) },
                              { "space", arg => Command.space(arg) },
                              { "spell", arg => Command.spell(arg) },
                              { "reverse", arg => Command.reverse(arg) },
@@ -352,7 +358,6 @@ namespace CludeCoreOS
                              { "ver", arg =>  Help.Help_Show_Command_Version(arg) },
                              { "help.version", arg => Help.Help_Show_Command_Version(arg) },
                              { "help.ver", arg =>  Help.Help_Show_Command_Version(arg) },
-                             { "pipe", arg => Command.pipe(arg) },
                              { "brix", arg => Brix.TextEditor.new_file_setup(arg) },
                              { "help", arg => Help.Help_Show_Command_Full(arg) },
                              { "help.work", arg => Help.Help_Show_Command_Work(arg) },
@@ -388,19 +393,20 @@ namespace CludeCoreOS
                              { "sha1x", arg => Command.sha1x(arg) },
                              { "color", arg => Command.color(arg) }
                              };
-                            Action<string> handler;
-                            if (commands.TryGetValue(command, out handler))
-                            {
-                                handler(Shell_Variable(args));
+                                Action<string> handler;
+                                if (commands.TryGetValue(command, out handler))
+                                {
+                                    handler(Shell_Variable(args));
+                                }
+                                else
+                                {
+                                    Shell_Continue(input);
+                                }
                             }
                             else
                             {
                                 Shell_Continue(input);
                             }
-                        }
-                        else
-                        {
-                            Shell_Continue(input);
                         }
                     }
                     break;
@@ -806,6 +812,17 @@ namespace CludeCoreOS
             if (value.Contains(@"$desktop"))
             {
                 value = value.Replace(@"$desktop", @"C:\Users\" + Environment.UserName + @"\Desktop\");
+            }
+            if (value.Contains(@"$result"))
+            {
+                if (Kernel.Result.Trim() != "")
+                {
+                    value = value.Replace(@"$result", Kernel.Result);
+                }
+                else
+                {
+                    Error.ResultIsEmpty();
+                }
             }
             return value;
         }

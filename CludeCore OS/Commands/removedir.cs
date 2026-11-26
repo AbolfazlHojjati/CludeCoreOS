@@ -66,7 +66,6 @@ namespace CludeCoreOS
                             if (Security.CS_IsSpecialResources(Address + arg[i].Trim() + @"\") == false)
                             {
                                 Directory.Delete(Address + arg[i].Trim(), true);
-                                Result = input.Trim();
                             }
                             else
                             {

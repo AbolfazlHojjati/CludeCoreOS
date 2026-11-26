@@ -15,7 +15,6 @@ namespace CludeCoreOS
                 {
                     Console.WriteLine();
                 }
-                Result = ((int)range).ToString();
             }
             catch (FormatException)
             {

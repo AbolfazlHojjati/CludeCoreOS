@@ -13,7 +13,6 @@ namespace CludeCoreOS
                 Registry.Registry_Create();
                 Registry.Registry_Add("tag", text);
                 Registry.Registry_Load();
-                Result = text;
             }
             catch (Exception)
             {

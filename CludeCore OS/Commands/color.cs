@@ -16,7 +16,6 @@ namespace CludeCoreOS
                     color_engine(arg[1]);
                     Registry.Registry_Load();
                     Console.Clear();
-                    Result = arg[1].Trim().ToLower();
                 }
                 else
                 {
@@ -27,7 +26,6 @@ namespace CludeCoreOS
             {
                 color_engine(arg[0]);
                 Registry.Registry_Load();
-                Result = arg[0].Trim().ToLower();
             }
             else
             {

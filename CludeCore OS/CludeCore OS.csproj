@@ -172,14 +172,6 @@
     <Compile Include="Help.cs" />
     <Compile Include="Kernel.cs" />
     <Compile Include="pkg\Brix\TextEditor.cs" />
-    <Compile Include="pkg\CludeOS\Error.cs" />
-    <Compile Include="pkg\CludeOS\Helps.cs" />
-    <Compile Include="pkg\CludeOS\History.cs" />
-    <Compile Include="pkg\CludeOS\Home Clear.cs" />
-    <Compile Include="pkg\CludeOS\Kernel.cs" />
-    <Compile Include="pkg\CludeOS\Security.cs" />
-    <Compile Include="pkg\CludeOS\Shell.cs" />
-    <Compile Include="pkg\CludeOS\Version Info.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Shell.cs" />
   </ItemGroup>

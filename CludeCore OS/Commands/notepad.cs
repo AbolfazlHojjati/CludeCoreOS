@@ -72,6 +72,15 @@ namespace CludeCoreOS
                     break;
                 }
             }
+            EmptyResultPipe();
+            foreach (var item in text)
+            {
+                if (item.Trim().ToLower() == ".exit") { }
+                else
+                {
+                    Result += item + "\n";
+                }
+            }
             text.Clear();
         }
         public static void notepad(string filename)

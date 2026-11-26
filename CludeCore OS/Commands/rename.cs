@@ -36,7 +36,6 @@ namespace CludeCoreOS
                                     newname = Address + newname.Trim();
                                     oldname = Address + oldname.Trim();
                                     File.Move(oldname, newname);
-                                    Result = arg[0] + " " + arg[1];
                                 }
                                 else
                                 {

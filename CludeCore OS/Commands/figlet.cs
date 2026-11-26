@@ -678,7 +678,7 @@ namespace CludeCoreOS
                 Console.WriteLine(line3);
                 Console.WriteLine(line4);
                 Console.WriteLine(line5);
-                Result = line1 + Environment.NewLine + line2 + Environment.NewLine + line3 + Environment.NewLine + line4 + Environment.NewLine + line5;
+                Result = line1 + "\n" + line2 + "\n" + line3 + "\n" + line4 + "\n" + line5;
             }
         }
     }

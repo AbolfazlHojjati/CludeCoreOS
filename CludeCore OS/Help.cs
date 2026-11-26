@@ -486,17 +486,6 @@ Colors: random|red|blue|cyan|gray|green|yellow|magenta|white|darkred|darkblue|da
             },
             new HelpEntry
             {
-                Name = "pipe",
-                Usage = @"pipe <commandname>
-pipe tofile <filename>
-pipe addtofile <filename>
-pipe from <filename> <commandname>",
-                Work = "Use Last Command Result To New Command Input",
-                Extra = @"",
-                Version = Kernel.ver_pipe,
-            },
-            new HelpEntry
-            {
                 Name = "ping",
                 Usage = @"ping <site>",
                 Work = "Checking Access To An IP Address",
@@ -683,15 +672,7 @@ cd @desktop",
                 Work = "Change System Working Directory",
                 Extra = @"",
                 Version = Kernel.ver_cd,
-            },
-            new HelpEntry
-            {
-                Name = "cboot",
-                Usage = @"cboot",
-                Work = "Boot To Clude OS",
-                Extra = @"",
-                Version = Kernel.ver_cboot,
-            },
+            },           
             new HelpEntry
             {
                 Name = "cal",

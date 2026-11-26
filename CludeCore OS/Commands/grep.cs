@@ -16,7 +16,6 @@ namespace CludeCoreOS
                 string filename = arg[0].Trim();
                 if (File.Exists(Address + filename))
                 {
-                    Result = key;
                     string text = File.ReadAllText(Address + filename);
                     int index = 0;
                     int keyline = key.Length;
@@ -44,6 +43,7 @@ namespace CludeCoreOS
                         Console.ForegroundColor = ConsoleColor.White;
                         index = nextindex + keyline;
                     }
+                    Result = text;
                     Console.ForegroundColor = ConsoleColor.White;
                 }
                 else
@@ -99,8 +99,8 @@ namespace CludeCoreOS
                 string filename = arg[0].Trim();
                 if (File.Exists(Address + filename))
                 {
-                    Result = key;
                     string[] lines = File.ReadAllLines(Address + filename);
+                    EmptyResultPipe();
                     for (int i = 0; i < lines.Length; i++)
                     {
                         string line = lines[i];
@@ -115,8 +115,10 @@ namespace CludeCoreOS
                             if (index == 0)
                             {
                                 Console.Write(i + 1 + ": ");
+                                Result += i + 1 + ": ";
                             }
                             Console.Write(line.Substring(index, nextindex - index));
+                            Result += line.Substring(index, nextindex - index);
                             switch (ColorCH)
                             {
                                 case "red":
@@ -127,12 +129,14 @@ namespace CludeCoreOS
                                     break;
                             }
                             Console.Write(line.Substring(nextindex, key.Length));
+                            Result += line.Substring(nextindex, key.Length);
                             index = nextindex + key.Length;
                         }
                         if (found)
                         {
                             Console.ForegroundColor = ConsoleColor.White;
                             Console.WriteLine(line.Substring(index));
+                            Result += line.Substring(index)+ "\n";
                         }
                         Console.ForegroundColor = ConsoleColor.White;
                     }

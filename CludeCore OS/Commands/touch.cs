@@ -24,7 +24,6 @@ namespace CludeCoreOS
                             try
                             {
                                 File.WriteAllText(Address + arg[i].Trim(), "");
-                                Result = input.Trim();
                             }
                             catch (IOException)
                             {

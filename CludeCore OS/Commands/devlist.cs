@@ -11,9 +11,11 @@ namespace CludeCoreOS
             try
             {
                 ManagementObjectSearcher searcher = new ManagementObjectSearcher("SELECT * FROM Win32_PnPEntity");
+                EmptyResultPipe();
                 foreach (ManagementObject obj in searcher.Get())
                 {
                     Console.WriteLine("Device: " + obj["Name"]);
+                    Result += obj["Name"] + "\n";
                 }
             }
             catch (Exception)
