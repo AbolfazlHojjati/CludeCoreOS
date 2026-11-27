@@ -1024,16 +1024,6 @@ namespace CludeCoreOS
                 Console.WriteLine();
             }
         }
-        public static void CantCreateFolder()
-        {
-            if (Kernel.error_show_switch == "on")
-            {
-                redcolor();
-                Console.WriteLine(" CludeCore: Cant Create Folder!");
-                Console.ForegroundColor = ConsoleColor.White;
-                Console.WriteLine();
-            }
-        }
             
         public static void EnterNumber()
         {
@@ -1095,7 +1085,6 @@ namespace CludeCoreOS
                 Console.WriteLine();
             }
         }
-
         public static void PingError(string sitename)
         {
             if (Kernel.error_show_switch == "on")
@@ -1347,7 +1336,7 @@ namespace CludeCoreOS
             if (Kernel.error_show_switch == "on")
             {
                 redcolor();
-                Console.WriteLine(@" CludeCore: Command {0} Not Supported In Loop!", command.Trim());
+                Console.WriteLine(@" CludeCore: Command '{0}' Not Supported In Loop!", command.Trim());
                 Console.ForegroundColor = ConsoleColor.White;
                 Console.WriteLine();
             }
@@ -1367,7 +1356,7 @@ namespace CludeCoreOS
             if (Kernel.error_show_switch == "on")
             {
                 redcolor();
-                Console.WriteLine(@" CludeCore: No Exported File Found In Address {0}!", address.Trim());
+                Console.WriteLine(@" CludeCore: No Exported File Found In Address '{0}'!", address.Trim());
                 Console.ForegroundColor = ConsoleColor.White;
                 Console.WriteLine();
             }
@@ -1408,7 +1397,7 @@ namespace CludeCoreOS
             if (Kernel.error_show_switch == "on")
             {
                 redcolor();
-                Console.WriteLine(" CludeCore: Orginal File For Scan Not Found In Address {0}!",Kernel.Address);
+                Console.WriteLine(" CludeCore: Orginal File For Scan Not Found In Address '{0}'!",Kernel.Address);
                 Console.ForegroundColor = ConsoleColor.White;
                 Console.WriteLine();
             }
