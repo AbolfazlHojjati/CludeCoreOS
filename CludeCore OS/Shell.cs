@@ -12,6 +12,8 @@ namespace CludeCoreOS
 
         public static void Break(string input)
         {
+            if (input.Trim().Contains("!!") == true || input.Trim() == "" || input.Trim().StartsWith("#")) { }
+            else { ShellLastInput = input; }
             switch (input.ToLower().Trim())
             {
                 //// default command
@@ -20,7 +22,7 @@ namespace CludeCoreOS
                 case "break":
                     break;
                 case "!!":
-                    Kernel.RunLastCommand();
+                    Shell.RunLastCommand();
                     break;
                 case "prompt":
                     Command.prompt();
@@ -288,7 +290,7 @@ namespace CludeCoreOS
                         {
                             for (int i = 0; i < Parts.Length; i++)
                             {
-                                Break(Parts[i]);
+                                Shell.Break(Parts[i]);
                             }
                         }
                         else
@@ -422,8 +424,6 @@ namespace CludeCoreOS
                 {
                     Before_Shell_Run();
                     string input = (Console.ReadLine() ?? "").TrimStart();
-                    if (input.Trim() == "!!" || input.Trim() == "" || input.Trim().StartsWith("#")) { }
-                    else { Shell_Input.Add(input); }
                     Break(input);
                 }
             }
@@ -826,7 +826,17 @@ namespace CludeCoreOS
             }
             return value;
         }
-
+        private static void RunLastCommand()
+        {
+            //run last comment
+            //every comamnd save to 'ShellLastInput' and used for located latest
+            //syntax is !!
+            if (ShellLastInput.Trim() == "") { }
+            else
+            {
+                Shell.Break(ShellLastInput);
+            }
+        }
 
 
 

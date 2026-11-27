@@ -34,7 +34,7 @@ namespace CludeCoreOS
 
         public static List<string> Comment = new List<string>();
         //used only for !! system in shell
-        public static List<string> Shell_Input = new List<string>();
+        public static string ShellLastInput;
         //every registry need to add in this lists and load method
         public static string[] Registry_List = new string[] { "prompt", "prompt_color", "start_address", "screen_w", "screen_h", "tag", "color", "cursor_size", "cursor_show", "startup", "high_security", "error_show" };
         public static string[] Registry_Default_Value_List = new string[] { "@pwd-> ", "white", @"D:\CludeCore\Home\", "105", "25", " CludeCore OS", "not", "1", "on", "on", "off", "on" };
@@ -115,7 +115,7 @@ namespace CludeCoreOS
                 Console.ForegroundColor = ConsoleColor.White;
                 History.Clear();
                 Comment.Clear();
-                Shell_Input.Clear();
+                ShellLastInput = "";
                 Paste = "";
                 Result = "";
                 old_cursor_x = 0;
@@ -271,17 +271,7 @@ namespace CludeCoreOS
             on_off = false;
             Environment.Exit(0);
         }
-        public static void RunLastCommand()
-        {
-            //run last comment
-            //every comamnd save to list 'shell_input' and used for located latest
-            //syntax is !!
-            if (Shell_Input.Count <= 0) { }
-            else
-            {
-                Shell.Break(Shell_Input[Shell_Input.Count - 1]);
-            }
-        }
+        
         public static int RandomNumberGeneratorSystem(int range1, int range2)
         {
 
