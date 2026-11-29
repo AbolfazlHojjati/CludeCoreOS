@@ -263,15 +263,13 @@ namespace CludeCoreOS
         {
             Process.Start("cludecoreos.exe");
             exit();
-        }
-        
+        }        
         public static void exit()
         {
             //force exit by 2 ways 
             on_off = false;
             Environment.Exit(0);
-        }
-        
+        }       
         public static int RandomNumberGeneratorSystem(int range1, int range2)
         {
 
@@ -353,7 +351,14 @@ namespace CludeCoreOS
             Console.WriteLine();
             Console.WriteLine("Version Notes: ");
             Console.WriteLine();
-            Console.WriteLine("-.");
+            Console.WriteLine("-Torch Update, Add Loop System, Fix Bugs, Clean And Optimize Code In RunTime.");
+            Console.WriteLine("-Rewrite Pipe System, Remove Old Pipe, Change Result System For Better Use.");
+            Console.WriteLine("-Deleted CludeOS Alpha.");
+            Console.WriteLine("-Add New And System To Shell For Use Many Command In One Line.");
+            Console.WriteLine("-Kernel Optimization.");
+            Console.WriteLine("-Fix Bugs Of Command cd And RunLastCommand System.");
+            Console.WriteLine("-Remove Command cboot,pipe.");
+            Console.WriteLine("-Update Help System Of Brix.");
             Console.WriteLine();
         }
         public static void ver()
