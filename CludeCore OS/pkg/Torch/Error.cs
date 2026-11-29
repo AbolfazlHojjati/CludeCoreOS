@@ -58,6 +58,7 @@ namespace Torch
             VariableReservedBySystemCantCreate,
             CantCreateMethodInLoop,
             LoopIsTerminateBecauseItertion,
+            LoopIsTerminateToPreventInfinite,
             DebugNotAvailable
         }
         public static void Show(Message message)
@@ -89,6 +90,9 @@ namespace Torch
             string  text = $"Error[{Core.Line}]: ";
             switch (message)
             {
+                case Message.LoopIsTerminateToPreventInfinite:
+                    text += "Loop Process Is Terminated To Prevent Infinite Loop";
+                    break;
                 case Message.LoopIsTerminateBecauseItertion:
                     text += "Loop Process Is Terminated Because It Reached Max Itertions";
                     break;

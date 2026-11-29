@@ -117,34 +117,45 @@ namespace Torch
             }
             else
             {
-                if (i <= range)
+                if (i < range && adder <= 0)
                 {
-                    for (; i <= range; i += adder)
-                    {
-                        iteration++;
-                        if (iteration > Max_Iteration)
-                        {
-                            Error.Show(Error.Message.LoopIsTerminateBecauseItertion);
-                            return;
-                        }
-                        loop_code[0] = ("$" + var_name + " = " + i);
-                        RunTimeEnvironment.Loop_RunTime(loop_code.Count, loop_code, program_name);
-                        loop_code[0] = "";
-                    }
+                    Error.Show(Error.Message.LoopIsTerminateToPreventInfinite);
+                }
+                else if (i > range && adder >= 0)
+                {
+                    Error.Show(Error.Message.LoopIsTerminateToPreventInfinite);
                 }
                 else
                 {
-                    for (; i >= range; i += adder)
+                    if (i <= range)
                     {
-                        iteration++;
-                        if (iteration > Max_Iteration)
+                        for (; i <= range; i += adder)
                         {
-                            Error.Show(Error.Message.LoopIsTerminateBecauseItertion);
-                            return;
+                            iteration++;
+                            if (iteration > Max_Iteration)
+                            {
+                                Error.Show(Error.Message.LoopIsTerminateBecauseItertion);
+                                return;
+                            }
+                            loop_code[0] = ("$" + var_name + " = " + i);
+                            RunTimeEnvironment.Loop_RunTime(loop_code.Count, loop_code, program_name);
+                            loop_code[0] = "";
                         }
-                        loop_code[0] = ("$" + var_name + " = " + i);
-                        RunTimeEnvironment.Loop_RunTime(loop_code.Count, loop_code, program_name);
-                        loop_code[0] = "";
+                    }
+                    else
+                    {
+                        for (; i >= range; i += adder)
+                        {
+                            iteration++;
+                            if (iteration > Max_Iteration)
+                            {
+                                Error.Show(Error.Message.LoopIsTerminateBecauseItertion);
+                                return;
+                            }
+                            loop_code[0] = ("$" + var_name + " = " + i);
+                            RunTimeEnvironment.Loop_RunTime(loop_code.Count, loop_code, program_name);
+                            loop_code[0] = "";
+                        }
                     }
                 }
             }
