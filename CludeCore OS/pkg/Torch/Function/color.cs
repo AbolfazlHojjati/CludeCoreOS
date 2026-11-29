@@ -312,13 +312,17 @@ namespace Torch
                 }
             }
         }
-        public static void color_clear()
+        public static void color_clear(string input)
         {
-            color_fg_value = "not";
-            color_fg_is_random = false;
-            color_bg_value = "not";
-            color_bg_is_random = false;
-            Console.ResetColor();
+            if (!Is_Value_Empty(input)) { Error.Show(Error.Message.MethodDontNeedArgButEntered); }
+            else
+            {
+                color_fg_value = "not";
+                color_fg_is_random = false;
+                color_bg_value = "not";
+                color_bg_is_random = false;
+                Console.ResetColor();
+            }
         }
 
 

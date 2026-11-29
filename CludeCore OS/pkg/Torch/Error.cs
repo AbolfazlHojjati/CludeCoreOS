@@ -17,7 +17,9 @@ namespace Torch
             CantCreateMethodInMethod,
             MethodSelfInvocation,
             EnterVariableForMethod,
+            EnterVariableForLoop,
             MethodDontHaveEnd,
+            LoopDontHaveEnd,
             NamingProblem,
             MethodNeedArgButNotEntered,
             ValueIsEmpty,
@@ -54,6 +56,8 @@ namespace Torch
             FeatureNotAvailableInShell,
             EnterFilenameNotFoldername,
             VariableReservedBySystemCantCreate,
+            CantCreateMethodInLoop,
+            LoopIsTerminateBecauseItertion,
             DebugNotAvailable
         }
         public static void Show(Message message)
@@ -85,6 +89,9 @@ namespace Torch
             string  text = $"Error[{Core.Line}]: ";
             switch (message)
             {
+                case Message.LoopIsTerminateBecauseItertion:
+                    text += "Loop Process Is Terminated Because It Reached Max Itertions";
+                    break;
                 case Message.CSCantMoveFolder:
                     text += "System Folders Are Protected And Cannot Be Move";
                     break;
@@ -124,14 +131,23 @@ namespace Torch
                 case Message.CantCreateMethodInMethod:
                     text += "Cant Create Method In Method";
                     break;
+                case Message.CantCreateMethodInLoop:
+                    text += "Cant Create Method In Loop";
+                    break;
                 case Message.MethodSelfInvocation:
                     text += "Method Cant Call ItSelf";
                     break;
                 case Message.EnterVariableForMethod:
                     text += "Enter Variable For Method";
                     break;
+                case Message.EnterVariableForLoop:
+                    text += "Enter Variable For Loop";
+                    break;
                 case Message.MethodDontHaveEnd:
                     text += "Method Does Not Ended";
+                    break;
+                case Message.LoopDontHaveEnd:
+                    text += "Loop Does Not Ended";
                     break;
                 case Message.NamingProblem:
                     text += "Naming Problem";

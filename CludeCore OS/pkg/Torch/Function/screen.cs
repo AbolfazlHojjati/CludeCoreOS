@@ -4,9 +4,13 @@ namespace Torch
 {
     public partial class function_class : RunTimeEnvironment
     {
-        public static void screen_clear()
+        public static void screen_clear(string input)
         {
-            Console.Clear();
+            if (!Is_Value_Empty(input)) { Error.Show(Error.Message.MethodDontNeedArgButEntered); }
+            else
+            {
+                Console.Clear();
+            }
         }
         public static void screen_cursor_visible(string input)
         {

@@ -7,7 +7,7 @@ namespace Torch
     public class VariableRunTime : RunTimeEnvironment
     {
 
-       public static Dictionary<string,Func<string, string>> VariableMethods = new Dictionary<string, Func<string, string>>
+       private static Dictionary<string,Func<string, string>> VariableMethods = new Dictionary<string, Func<string, string>>
        {
                     { "string.lower", function_class.string_lower },
                     { "string.upper", function_class.string_upper },

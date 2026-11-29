@@ -124,6 +124,10 @@ namespace Torch
                 {
                     ExtraHelp_color();
                 }
+                if (entry.Name == "loop")
+                {
+                    ExtraHelp_loop();
+                }
                 if (entry.Name == "fn")
                 {
                     ExtraHelp_fn();
@@ -171,6 +175,11 @@ namespace Torch
             }
             color_text = color_text.Trim().Remove(color_text.Length - 2);
             Console.WriteLine(color_text + ".");
+        }
+        private static void ExtraHelp_loop()
+        {
+            Console.WriteLine();
+            Console.WriteLine("End: end.loop");
         }
         private static void ExtraHelp_fn()
         {
@@ -339,6 +348,17 @@ namespace Torch
                 Syntax = @"fn <name>(N*value)
 fn <name>()",
                 Value = "variable",
+                Return = ""
+            },
+            new HelpEntry // loop + extra
+            {
+                Name = "loop",
+                Group = "Core",
+                Info = "Loop To Range",
+                Syntax = @"loop(value1:value2:value3)",
+                Value = @"variable{num variable}
+num{range}
+num{adder}",
                 Return = ""
             },
             new HelpEntry // equal

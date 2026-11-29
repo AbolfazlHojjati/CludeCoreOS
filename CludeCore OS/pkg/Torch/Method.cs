@@ -68,7 +68,7 @@ namespace Torch
                                 else if (code[t].TrimStart().StartsWith(@"@" + name + "("))
                                 {
                                     Error.Show(Error.Message.MethodSelfInvocation);
-                                     check++;
+                                    check++;
                                     break;
                                 }
                                 else
@@ -141,7 +141,7 @@ namespace Torch
             {
                 Error.Show(Error.Message.Syntax);
             }
-            i_methodline_end = method_end;
+            RunTimeEnvironment.line_cache = method_end;
         }
 
         public static void UseMethod_RunTime(string input)
@@ -256,7 +256,7 @@ namespace Torch
                     break;
                 }
             }
-            i_methodline_end = method_end;
+            RunTimeEnvironment.line_cache = method_end;
         }
 
 

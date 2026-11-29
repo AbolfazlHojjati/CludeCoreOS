@@ -10,7 +10,6 @@ namespace Torch
     {
         public static List<string> List_Var = new List<string>();
         public static Stack<string> MethodRunTime_Stack = new Stack<string>();
-        public static int i_methodline_end;
         public static string Line = "0";
         public static bool OffSystem = false;
         private const string Extention = ".tch";
@@ -169,7 +168,7 @@ namespace Torch
         }
         public static void Exit_Protecol()
         {
-            function_class.color_clear();
+            function_class.color_clear("");
             MemoryReset();
             OffSystem = false;
             Line = "0";
@@ -266,6 +265,10 @@ namespace Torch
             if (check == 0) { return false; } else { return true; }
         }
       
+
+       
+
+
 
     }
 }

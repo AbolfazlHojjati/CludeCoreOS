@@ -22,9 +22,13 @@ namespace Torch
             }
         }
 
-        public static void input_anykey()
+        public static void input_anykey(string input)
         {
-            Console.ReadKey();
+            if (!Is_Value_Empty(input)) { Error.Show(Error.Message.MethodDontNeedArgButEntered); }
+            else
+            {
+                Console.ReadKey();
+            }
         }
         public static string input_keypressed(string value)
         {
