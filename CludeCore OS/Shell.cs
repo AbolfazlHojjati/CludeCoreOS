@@ -208,6 +208,7 @@ namespace CludeCoreOS
                 case "math.sqrt":
                 case "math.abs":
                 case "math.sort":
+                case "math.sum":
                 case "count":
                 case "rename":
                 case "makedir":
@@ -320,6 +321,7 @@ namespace CludeCoreOS
                              { "math.sqrt", arg => Command.math_sqrt(arg) },
                              { "math.abs", arg => Command.math_abs(arg) },
                              { "math.sort", arg => Command.math_sort(arg) },
+                             { "math.sum", arg => Command.math_sum(arg) },
                              { "count", arg => Command.count(arg) },
                              { "rename", arg => Command.rename(arg) },
                              { "renamedir", arg => Command.renamedir(arg) },

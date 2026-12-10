@@ -448,7 +448,7 @@ namespace CludeCoreOS
                                                     }
                                                     if (Directory.Exists(work_address))
                                                     {
-                                                        Directory.Delete(work_address, true);
+                                                        Kernel.SafeDeleteDirectory(work_address);
                                                     }
 
                                                     Registry.Registry_OneTimeLoad();

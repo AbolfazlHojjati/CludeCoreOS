@@ -50,7 +50,7 @@ namespace Torch
                         {
                             if (CludeCoreOS.Security.CS_IsSpecialResources(address) == false)
                             {
-                                Directory.Delete(address, true);
+                                Kernel.SafeDeleteDirectory(address);
                             }
                             else
                             {

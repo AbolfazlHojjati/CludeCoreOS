@@ -181,7 +181,7 @@ namespace CludeCoreOS
         public const string ver_loop = "1.3";
 
         public const string ver_makedir = "1.1";
-        public const string ver_math = "1.2";
+        public const string ver_math = "1.3";
         public const string ver_mem = "1.0";
         public const string ver_move = "1.4";
 

@@ -523,6 +523,7 @@ move <foldername>",
                 Name = "math",
                 Usage = @"math <formula>
 math.avg <N*num>
+math.sum <N*num>
 math.sort <N*num>
 math.parity <num>
 math.abs <num>

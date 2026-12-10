@@ -205,5 +205,30 @@ namespace CludeCoreOS
                 Error.NumberNotLimited();
             }
         }
+
+        public static void math_sum(string input)
+        {
+            History.Add("math");
+            try
+            {
+                string[] arg = input.Trim().Split(' ');
+                double num = 0;
+                for (int i = 0; i < arg.Length; i++)
+                {
+                    num += Convert.ToDouble(arg[i]);
+                }               
+                Console.WriteLine(num);
+                Result = num.ToString();
+            }
+            catch (FormatException)
+            {
+                Error.EnterNumber();
+            }
+            catch (OverflowException)
+            {
+                Error.NumberNotLimited();
+            }
+        }
+
     }
 }

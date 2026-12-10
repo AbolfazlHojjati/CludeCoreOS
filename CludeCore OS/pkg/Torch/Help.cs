@@ -674,6 +674,15 @@ num{power}",
                 Value = "num",
                 Return = "num"
             },
+            new HelpEntry // math.sum
+            {
+                Name = "math.sum",
+                Group = "Math",
+                Info = "Get Sum Of Numbers",
+                Syntax = "math.sum(N*value)",
+                Value = "num",
+                Return = "num"
+            },
             new HelpEntry // math.round
             {
                 Name = "math.round",

@@ -118,7 +118,32 @@ namespace Torch
             }
         }
 
-       
+        public static string math_sum(string value)
+        {
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
+            else
+            {
+                try
+                {
+                    string[] nums = value.Split(',');
+                    for (int i = 0; i < nums.Length; i++)
+                    {
+                        nums[i] = Replace_Variable_With_Value(nums[i]);
+                    }
+                    double num = 0;
+                    for (int i = 0; i < nums.Length; i++)
+                    {
+                        num += Convert.ToDouble(nums[i]);
+                    }
+                    return num.ToString();
+                }
+                catch (FormatException)
+                {
+                    Error.Show(Error.Message.EnterNumber);
+                    return value;
+                }
+            }
+        }
 
         public static string math_getbiggest(string value)
         {

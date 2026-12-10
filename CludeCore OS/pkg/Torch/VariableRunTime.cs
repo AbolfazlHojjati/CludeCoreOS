@@ -48,6 +48,7 @@ namespace Torch
                     { "math.pow", function_class.math_pow },
                     { "math.abs", function_class.math_abs },
                     { "math.avg", function_class.math_avg },
+                    { "math.sum", function_class.math_sum },
                     { "math.round", function_class.math_round },
                     { "math.sin", function_class.math_sin },
                     { "math.cos", function_class.math_cos },
