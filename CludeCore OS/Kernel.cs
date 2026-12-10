@@ -237,6 +237,14 @@ namespace CludeCoreOS
 
         #region System Functions
 
+        public static void SafeDeleteDirectory(string path)
+        {
+            foreach (string file in Directory.GetFiles(path.Trim(), "*", SearchOption.AllDirectories))
+            {
+                File.SetAttributes(file, FileAttributes.Normal);
+            }
+            Directory.Delete(path.Trim(), true);
+        }
         public static void RemoveReadOnly(string address)
         {
             address = address.Trim();

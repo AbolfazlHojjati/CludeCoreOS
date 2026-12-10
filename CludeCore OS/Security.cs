@@ -443,7 +443,7 @@ namespace CludeCoreOS
                                                     if (File.ReadAllText(work_address + "main.zip") == "no") { }
                                                     else
                                                     {
-                                                        Directory.Delete(Home_Address, true);
+                                                        Kernel.SafeDeleteDirectory(Home_Address);
                                                         Directory.Move(Default_Address + @"Backup\Home" + a + @"\", Home_Address);
                                                     }
                                                     if (Directory.Exists(work_address))
@@ -457,13 +457,13 @@ namespace CludeCoreOS
                                                 else
                                                 {
                                                     Error.RestorePointBroken();
-                                                    Directory.Delete(work_address, true);
+                                                    Kernel.SafeDeleteDirectory(work_address);
                                                 }
                                             }
                                             else
                                             {
                                                 Error.RestorePointBroken();
-                                                Directory.Delete(work_address, true);
+                                                Kernel.SafeDeleteDirectory(work_address);
                                             }
                                         }
                                         catch (Exception)
@@ -471,26 +471,26 @@ namespace CludeCoreOS
                                             Error.RestorePointBroken();
                                             if (Directory.Exists(work_address))
                                             {
-                                                Directory.Delete(work_address, true);
+                                                Kernel.SafeDeleteDirectory(work_address);
                                             }
                                         }
                                     }
                                     else
                                     {
                                         Error.RestorePointNotCompatible();
-                                        Directory.Delete(work_address, true);
+                                        Kernel.SafeDeleteDirectory(work_address);
                                     }
                                 }
                                 else
                                 {
                                     Error.RestorePointBroken();
-                                    Directory.Delete(work_address, true);
+                                    Kernel.SafeDeleteDirectory(work_address);
                                 }
                             }
                             catch (IndexOutOfRangeException)
                             {
                                 Error.RestorePointBroken();
-                                Directory.Delete(work_address, true);
+                                Kernel.SafeDeleteDirectory(work_address);
                             }
                         }
                         else
@@ -677,11 +677,7 @@ namespace CludeCoreOS
                         {
                             string extract = (address + name_withzip).Replace(".zip", "");
                             ZipFile.ExtractToDirectory(address + name_withzip, extract);
-                            foreach (string file in Directory.GetFiles(Home_Address, "*", SearchOption.AllDirectories))
-                            {
-                                File.SetAttributes(file, FileAttributes.Normal);
-                            }
-                            Directory.Delete(Home_Address, true);
+                            Kernel.SafeDeleteDirectory(Home_Address);
                             Directory.Move(extract, Home_Address);
                             File.Move(address + name_withzip, address + name);
                             Console.WriteLine("Backup Restored Successfully.");
