@@ -35,6 +35,14 @@ namespace CludeCoreOS
                     {
                         Error.FileWithSameName();
                     }
+                    catch (OutOfMemoryException)
+                    {
+                        Error.FileIsSoBig();
+                    }
+                    catch (OverflowException)
+                    {
+                        Error.FileIsSoBig();
+                    }
                 }
                 else
                 {

@@ -59,6 +59,9 @@ namespace Torch
             CantCreateMethodInLoop,
             LoopIsTerminateBecauseItertion,
             LoopIsTerminateToPreventInfinite,
+            CantRemoveReadOnlyFile,
+            FileIsSoBig,
+            CantEditReadOnlyFile,
             DebugNotAvailable
         }
         public static void Show(Message message)
@@ -90,6 +93,15 @@ namespace Torch
             string  text = $"Error[{Core.Line}]: ";
             switch (message)
             {
+                case Message.FileIsSoBig:
+                    text += "File Is So Big";
+                    break;
+                case Message.CantEditReadOnlyFile:
+                    text += "Cant Edit This File Because Its ReadOnly";
+                    break;
+                case Message.CantRemoveReadOnlyFile:
+                    text += "Cant Remove ReadOnly File";
+                    break;
                 case Message.LoopIsTerminateToPreventInfinite:
                     text += "Loop Process Is Terminated To Prevent Infinite Loop";
                     break;

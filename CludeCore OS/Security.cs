@@ -169,7 +169,6 @@ namespace CludeCoreOS
                 string name = Console.ReadLine().Trim();
                 CS_Engine_RestoreBackup(name, address);
             }
-
             else
             {
                 Console.WriteLine("No Backup Find In {0}.", address);
@@ -394,10 +393,13 @@ namespace CludeCoreOS
                                                 {
                                                     Registry.Registry_Add(Registry_List[i], reg_in_file[i]);
                                                 }
+                                                Kernel.RemoveReadOnly(breakrc_Address);
                                                 File.Delete(breakrc_Address);
                                                 File.Copy(work_address + "breakrc.tch", breakrc_Address);
+                                                Kernel.RemoveReadOnly(Core_Address + "error.txt");
                                                 File.Delete(Core_Address + "error.txt");
                                                 File.Copy(work_address + "error", Core_Address + "error.txt");
+                                                Kernel.RemoveReadOnly(Core_Address + "history.txt");
                                                 File.Delete(Core_Address + "history.txt");
                                                 File.Copy(work_address + "saved_history", Core_Address + "history.txt");
                                                 History.Clear();
@@ -414,6 +416,7 @@ namespace CludeCoreOS
 
                                                 if (Directory.Exists(Default_Address + @"Backup\")) { }
                                                 else { Directory.CreateDirectory(Default_Address + @"Backup\"); }
+                                                Kernel.RemoveReadOnly(work_address + "main.zip");
                                                 if (File.ReadAllText(work_address + "main.zip") == "no") { }
                                                 else
                                                 {
@@ -587,6 +590,16 @@ namespace CludeCoreOS
                     Error.NamingProblem();
                     Directory.Delete(address, true);
                 }
+                catch (OutOfMemoryException)
+                {
+                    Error.FileIsSoBig();
+                    Directory.Delete(address, true);
+                }
+                catch (OverflowException)
+                {
+                    Error.FileIsSoBig();
+                    Directory.Delete(address, true);
+                }
             }
             else
             {
@@ -630,6 +643,14 @@ namespace CludeCoreOS
                 {
                     Error.NamingProblem();
                 }
+                catch (OutOfMemoryException)
+                {
+                    Error.FileIsSoBig();
+                }
+                catch (OverflowException)
+                {
+                    Error.FileIsSoBig();
+                }
             }
             else
             {
@@ -645,20 +666,31 @@ namespace CludeCoreOS
                 if (File.Exists(address + name))
                 {
                     string name_withzip = name.Replace(".bak", ".zip");
-                    File.Move(address + name, address + name_withzip);
-                    try
+                    if (File.Exists(address + name_withzip))
                     {
-                        string extract = (address + name_withzip).Replace(".zip", "");
-                        ZipFile.ExtractToDirectory(address + name_withzip, extract);
-                        Directory.Delete(Home_Address, true);
-                        Directory.Move(extract, Home_Address);
-                        File.Move(address + name_withzip, address + name);
-                        Console.WriteLine("Backup Restored Successfully.");
-                        Console.WriteLine();
+                        Error.FileWithSameName();
                     }
-                    catch (Exception)
+                    else
                     {
-                        Error.SomethingWrong("cs");
+                        File.Move(address + name, address + name_withzip);
+                        try
+                        {
+                            string extract = (address + name_withzip).Replace(".zip", "");
+                            ZipFile.ExtractToDirectory(address + name_withzip, extract);
+                            foreach (string file in Directory.GetFiles(Home_Address, "*", SearchOption.AllDirectories))
+                            {
+                                File.SetAttributes(file, FileAttributes.Normal);
+                            }
+                            Directory.Delete(Home_Address, true);
+                            Directory.Move(extract, Home_Address);
+                            File.Move(address + name_withzip, address + name);
+                            Console.WriteLine("Backup Restored Successfully.");
+                            Console.WriteLine();
+                        }
+                        catch (Exception)
+                        {
+                            Error.SomethingWrong("cs");
+                        }
                     }
                 }
                 else
@@ -676,16 +708,27 @@ namespace CludeCoreOS
         {
             if (File.Exists(Core_Address + "error.txt") == true)
             {
-                Console.WriteLine();
-                string text = File.ReadAllText(Core_Address + "error.txt");
-                if (text != "")
-                {
-                    Console.WriteLine(text);
-                }
-                else
+                try
                 {
                     Console.WriteLine();
-                    Console.WriteLine("Error History Is Empty.");
+                    string text = File.ReadAllText(Core_Address + "error.txt");
+                    if (text != "")
+                    {
+                        Console.WriteLine(text);
+                    }
+                    else
+                    {
+                        Console.WriteLine();
+                        Console.WriteLine("Error History Is Empty.");
+                    }
+                }
+                catch (OutOfMemoryException)
+                {
+                    Error.FileIsSoBig();
+                }
+                catch (OverflowException)
+                {
+                    Error.FileIsSoBig();
                 }
             }
             else
@@ -699,16 +742,27 @@ namespace CludeCoreOS
         {
             if (File.Exists(Core_Address + "history.txt") == true)
             {
-                Console.WriteLine();
-                string text = File.ReadAllText(Core_Address + "history.txt");
-                if (text != "")
-                {
-                    Console.WriteLine(text);
-                }
-                else
+                try
                 {
                     Console.WriteLine();
-                    Console.WriteLine("Saved History Is Empty.");
+                    string text = File.ReadAllText(Core_Address + "history.txt");
+                    if (text != "")
+                    {
+                        Console.WriteLine(text);
+                    }
+                    else
+                    {
+                        Console.WriteLine();
+                        Console.WriteLine("Saved History Is Empty.");
+                    }
+                }
+                catch (OutOfMemoryException)
+                {
+                    Error.FileIsSoBig();
+                }
+                catch (OverflowException)
+                {
+                    Error.FileIsSoBig();
                 }
             }
             else
@@ -733,13 +787,13 @@ namespace CludeCoreOS
             }
             if (History.Max() == null)
             {
-                Console.WriteLine("Error Not Found, Last Command(?), Time: {0}, Info: {1}", DateTime.Now.ToLongTimeString(), error_text);
-                File.AppendAllText(Core_Address + "error.txt", "Error Not Found, Last Command(?), Time: " + DateTime.Now.ToLongTimeString() + ", Info: " + error_text + "\n" + "\n");
+                Console.WriteLine("Error Not Supported, Last Command(?), Time: {0}, Info: {1}", DateTime.Now.ToLongTimeString(), error_text);
+                File.AppendAllText(Core_Address + "error.txt", "Error Not Supported, Last Command(?), Time: " + DateTime.Now.ToLongTimeString() + ", Info: " + error_text + "\n" + "\n");
             }
             else
             {
-                Console.WriteLine("Error Not Found, Last Command({0}), Time: {1}, Info: {2}", History.Max(), DateTime.Now.ToLongTimeString(), error_text);
-                File.AppendAllText(Core_Address + "error.txt", "Error Not Found, Last Command(" + History.Max() + "), Time: " + DateTime.Now.ToLongTimeString() + ", Info: " + error_text + "\n" + "\n");
+                Console.WriteLine("Error Not Supported, Last Command({0}), Time: {1}, Info: {2}", History.Max(), DateTime.Now.ToLongTimeString(), error_text);
+                File.AppendAllText(Core_Address + "error.txt", "Error Not Supported, Last Command(" + History.Max() + "), Time: " + DateTime.Now.ToLongTimeString() + ", Info: " + error_text + "\n" + "\n");
             }
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine();
@@ -754,12 +808,14 @@ namespace CludeCoreOS
             }
             if (input == ConsoleKey.D2.ToString())
             {
+                Kernel.RemoveReadOnly(breakrc_Address);
                 File.Delete(breakrc_Address);
                 File.WriteAllText(breakrc_Address, "");
             }
             if (input == ConsoleKey.D3.ToString())
             {
                 Registry.Registry_AllDefaultTool();
+                Kernel.RemoveReadOnly(breakrc_Address);
                 File.Delete(breakrc_Address);
                 File.WriteAllText(breakrc_Address, "");
             }
@@ -777,18 +833,25 @@ namespace CludeCoreOS
         }
         public static bool CS_IsSpecialResources(string input)
         {
-            input = input.Trim().ToLower();
-            if (input.EndsWith(@"\") == true)
+            if (input.EndsWith(@"\"))
             {
-                for (int i = 0; i < input.Length; i++)
+                DirectoryInfo info = new DirectoryInfo(input.Trim());
+                if (info.FullName.EndsWith(@"\"))
                 {
-                    if (input.EndsWith(@"\") == true)
-                    {
-                        input = input.Remove(input.Length - 1);
-                    }
+                    input = info.FullName;
                 }
-                input = input + @"\";
+                else
+                {
+                    input = info.FullName + @"\";
+                }
             }
+            else
+            {
+                FileInfo info = new FileInfo(input.Trim());
+
+                input = info.FullName;
+            }
+
             int check = 0;
             if (string.Equals(input, Default_Address, StringComparison.OrdinalIgnoreCase)) { check++; }
             if (string.Equals(input, Home_Address, StringComparison.OrdinalIgnoreCase)) { check++; }
@@ -810,6 +873,7 @@ namespace CludeCoreOS
             }
             else
             {
+                Kernel.RemoveReadOnly(path);
                 File.WriteAllText(path, "");
             }
         }
@@ -1428,6 +1492,56 @@ namespace CludeCoreOS
             {
                 redcolor();
                 Console.WriteLine(" CludeCore: Only Number Option Work With Ranged Arg, Cant Mix Options!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
+        }
+        public static void CantKillThisProcess()
+        {
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: This Process Is Protected By System And Cannot Be Kill!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
+        }
+        public static void CantSolveThisMathFunction()
+        {
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Cant Solve This Math Function!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
+        }
+        public static void FileIsReadOnly()
+        {
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Cant Edit This File Because Its ReadOnly!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
+        }
+        public static void CantRemoveReadOnlyFile()
+        {
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Cant Remove ReadOnly File!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
+        }
+        public static void BrixCantRunReadOnlyScripts()
+        {
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Brix Cant Run ReadOnly Scripts!");
                 Console.ForegroundColor = ConsoleColor.White;
                 Console.WriteLine();
             }

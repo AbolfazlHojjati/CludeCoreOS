@@ -14,7 +14,7 @@ namespace Torch
             {
                 try
                 {
-                    string foldername = Kernel.Address + Replace_Variable_With_Value(value).Trim() + @"\";
+                    string foldername = AddressGenerator(value + @"\");
                     if (Directory.Exists(foldername))
                     {
                         Error.Show(Error.Message.FolderAlreadyExist);
@@ -42,7 +42,7 @@ namespace Torch
                 string[] parts = value.Split(',');
                 if (parts.Length == 2)
                 {
-                    string address = Kernel.Address + Replace_Variable_With_Value(parts[0]).Trim() + @"\";
+                    string address = AddressGenerator(parts[0] + @"\");
                     string key = Replace_Variable_With_Value(parts[1]).Trim();
                     if (Directory.Exists(address))
                     {
@@ -87,7 +87,7 @@ namespace Torch
                 }
                 else if (parts.Length == 1)
                 {
-                    string address = Kernel.Address + Replace_Variable_With_Value(parts[0]).Trim() + @"\";
+                    string address = AddressGenerator(parts[0] + @"\");
                     if (Directory.Exists(address))
                     {
                         try
@@ -126,8 +126,8 @@ namespace Torch
                 string[] parts = value.Split(',');
                 if (parts.Length == 2)
                 {
-                    string old_address = Kernel.Address + Replace_Variable_With_Value(parts[0]).Trim() + @"\";
-                    string new_address = Replace_Variable_With_Value(parts[1]).Trim() + @"\";
+                    string old_address = AddressGenerator(parts[0] + @"\");
+                    string new_address = AddressGenerator(parts[1] + @"\");
                     if (old_address != "" && new_address != "")
                     {
                         try
@@ -190,7 +190,7 @@ namespace Torch
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "false"; }
             else
             {
-                if (Directory.Exists(Kernel.Address + Replace_Variable_With_Value(value).Trim() + @"\"))
+                if (Directory.Exists(AddressGenerator(value + @"\")))
                 {
                     return "true";
                 }
@@ -205,7 +205,7 @@ namespace Torch
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "0"; }
             else
             {
-                string address = Kernel.Address + Replace_Variable_With_Value(value).Trim() + @"\";
+                string address = AddressGenerator(value + @"\");
                 if (Directory.Exists(address))
                 {
                     DirectoryInfo info = new DirectoryInfo(address);
@@ -223,7 +223,7 @@ namespace Torch
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
-                string address = Kernel.Address + Replace_Variable_With_Value(value).Trim() + @"\";
+                string address = AddressGenerator(value + @"\");
                 if (Directory.Exists(address))
                 {
                     DirectoryInfo info = new DirectoryInfo(address);
@@ -241,7 +241,7 @@ namespace Torch
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
-                string address = Kernel.Address + Replace_Variable_With_Value(value).Trim() + @"\";
+                string address = AddressGenerator(value + @"\");
                 if (Directory.Exists(address))
                 {
                     DirectoryInfo info = new DirectoryInfo(address);
@@ -259,7 +259,7 @@ namespace Torch
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
-                string address = Kernel.Address + Replace_Variable_With_Value(value).Trim() + @"\";
+                string address = AddressGenerator(value + @"\");
                 if (Directory.Exists(address))
                 {
                     DirectoryInfo info = new DirectoryInfo(address);

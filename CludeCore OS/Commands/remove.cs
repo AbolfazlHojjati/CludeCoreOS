@@ -19,7 +19,14 @@ namespace CludeCoreOS
                     {
                         if (Security.CS_IsSpecialResources(path) == false)
                         {
-                            File.Delete(path);
+                            try
+                            {
+                                File.Delete(path);
+                            }
+                            catch(UnauthorizedAccessException)
+                            {
+                                Error.CantRemoveReadOnlyFile();
+                            }
                         }
                         else
                         {

@@ -21,53 +21,92 @@ namespace CludeCoreOS
         {
             History.Add("sha1x");
             filename = filename.Trim();
-            if (File.Exists(Address + filename))
+            try
             {
-                if (filename.EndsWith(".sha1x"))
+                if (File.Exists(Address + filename))
                 {
-                    string[] files = Directory.GetFiles(Address);
-                    string orginalFileAddress = "";
-                    foreach (string file in files)
+                    if (filename.EndsWith(".sha1x"))
                     {
-                        if (Path.GetFileName(file).Equals(filename.Replace(".sha1x", "")))
+                        string[] files = Directory.GetFiles(Address);
+                        string orginalFileAddress = "";
+                        foreach (string file in files)
                         {
-                            orginalFileAddress = file;
+                            if (Path.GetFileName(file).Equals(filename.Replace(".sha1x", "")))
+                            {
+                                orginalFileAddress = file;
+                            }
                         }
-                    }
-                    if (orginalFileAddress.Trim() != "")
-                    {
-                        string savedHash = File.ReadAllText(Address + filename).Trim();
-                        string currentHash = sha1x_hash(orginalFileAddress).Trim();
-                        if (savedHash == currentHash)
+                        if (orginalFileAddress.Trim() != "")
                         {
-                            Console.WriteLine("Verified");
+                            string savedHash = File.ReadAllText(Address + filename).Trim();
+                            string currentHash = sha1x_hash(orginalFileAddress).Trim();
+                            if (savedHash == currentHash)
+                            {
+                                Console.WriteLine("Verified");
+                            }
+                            else
+                            {
+                                Console.WriteLine("Verification Failed");
+                            }
                         }
                         else
                         {
-                            Console.WriteLine("Verification Failed");
+                            Error.HashFileNotFound();
                         }
                     }
                     else
                     {
-                        Error.HashFileNotFound();
+                        if (!File.Exists(Address + filename + ".sha1x"))
+                        {
+                            File.WriteAllText(Address + filename + ".sha1x", sha1x_hash(Address + filename));
+                        }
+                        else
+                        {
+                            Error.FileWithSameName();
+                        }
                     }
                 }
                 else
                 {
-                    if (!File.Exists(Address + filename + ".sha1x"))
-                    {
-                        File.WriteAllText(Address + filename + ".sha1x", sha1x_hash(Address + filename));
-                    }
-                    else
-                    {
-                        Error.FileWithSameName();
-                    }
+                    Error.FileNotFound(filename);
                 }
             }
-            else
+            catch (IOException)
             {
-                Error.FileNotFound(filename);
+                Error.EnterFilenameNotDirectory();
+            }
+            catch (UnauthorizedAccessException)
+            {
+                if (Directory.Exists(Address + filename + @"\"))
+                {
+                    Error.CantEditDirectory();
+                }
+                else
+                {
+                    Error.FileIsReadOnly();
+                }
+            }
+            catch (NotSupportedException)
+            {
+                Error.NamingProblem();
+            }
+            catch (ArgumentException)
+            {
+                Error.NamingProblem();
+            }
+            catch (OutOfMemoryException)
+            {
+                Error.FileIsSoBig();
+            }
+            catch (OverflowException)
+            {
+                Error.FileIsSoBig();
             }
         }
+
+
+
+
+
     }
 }

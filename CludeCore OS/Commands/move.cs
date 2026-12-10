@@ -84,6 +84,14 @@ namespace CludeCoreOS
                                 {
                                     Error.CantMoveFolderInSameFolder();
                                 }
+                                catch (OutOfMemoryException)
+                                {
+                                    Error.FileIsSoBig();
+                                }
+                                catch (OverflowException)
+                                {
+                                    Error.FileIsSoBig();
+                                }
                             }
                         }
                         else

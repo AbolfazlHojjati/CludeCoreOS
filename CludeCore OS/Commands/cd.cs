@@ -48,9 +48,13 @@ namespace CludeCoreOS
                     }
                 }
             }
-            catch(ArgumentException)
+            catch (ArgumentException)
             {
                 Error.SomethingWrong("cd");
+            }
+            catch (NotSupportedException)
+            {
+                Error.AddressNotFound();
             }
         }
         public static void cd()

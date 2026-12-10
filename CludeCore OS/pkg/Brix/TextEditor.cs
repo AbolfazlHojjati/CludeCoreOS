@@ -74,6 +74,10 @@ namespace Brix
             {
                 CludeCoreOS.Error.NamingProblem();
             }
+            catch (OutOfMemoryException)
+            {
+                CludeCoreOS.Error.FileIsSoBig();
+            }
         }
     }
 
@@ -130,7 +134,8 @@ namespace Brix
                         }
                         break;
                     case ".s":
-                        try {
+                        try 
+                        {
                             if (Directory.Exists(Kernel.Address))
                             {
                                 File.WriteAllText(Address + filename, "");
@@ -152,6 +157,18 @@ namespace Brix
                         catch (ArgumentException)
                         {
                             CludeCoreOS.Error.NamingProblem();
+                        }
+                        catch(UnauthorizedAccessException)
+                        {
+                            CludeCoreOS.Error.FileIsReadOnly();
+                        }
+                        catch (OutOfMemoryException)
+                        {
+                            CludeCoreOS.Error.FileIsSoBig();
+                        }
+                        catch (OverflowException)
+                        {
+                            CludeCoreOS.Error.FileIsSoBig();
                         }
                         break;
                     case ".se":
@@ -180,6 +197,21 @@ namespace Brix
                         catch (ArgumentException)
                         {
                             CludeCoreOS.Error.NamingProblem();
+                            loop_on = false;
+                        }
+                        catch (UnauthorizedAccessException)
+                        {
+                            CludeCoreOS.Error.FileIsReadOnly();
+                            loop_on = false;
+                        }
+                        catch (OutOfMemoryException)
+                        {
+                            CludeCoreOS.Error.FileIsSoBig();
+                            loop_on = false;
+                        }
+                        catch (OverflowException)
+                        {
+                            CludeCoreOS.Error.FileIsSoBig();
                             loop_on = false;
                         }
                         break;
@@ -467,13 +499,29 @@ namespace Brix
         {
             Console.ResetColor();
             Console.WriteLine();
-            File.WriteAllText(Address + filename, "");
-            for (int i = 1; i <= pointer_cache; i++)
+            try
             {
-                File.AppendAllText(Address + filename, text_list[i] + "\n");
+                File.WriteAllText(Address + filename, "");
+                for (int i = 1; i <= pointer_cache; i++)
+                {
+                    File.AppendAllText(Address + filename, text_list[i] + "\n");
+                }
+                Torch.Core.Start(filename, false);
+                Console.WriteLine();
             }
-            Torch.Core.Start(filename,false);
-            Console.WriteLine();
+            catch (UnauthorizedAccessException)
+            {
+                CludeCoreOS.Error.BrixCantRunReadOnlyScripts();
+            }
+            catch (OutOfMemoryException)
+            {
+                CludeCoreOS.Error.FileIsSoBig();
+            }
+            catch (OverflowException)
+            {
+                CludeCoreOS.Error.FileIsSoBig();
+            }
+
         }
       
 

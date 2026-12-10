@@ -23,114 +23,122 @@ namespace Torch
 
         public static void Start(string filename, bool startup)
         {
-            string address = "";
-            if (startup == true)
+            try
             {
-                address = Kernel.breakrc_Address;
-                filename = "breakrc.tch";
-            }
-            else
-            {
-                address = Kernel.Address + filename.Trim();
-            }
-            string[] args = filename.Trim().Split(' ');
-            if (args.Length == 1)
-            {
-                if (filename.Trim().ToLower() == "new")
+                string address = "";
+                if (startup == true)
                 {
-                    Torch_init();
-                }
-                else if (File.Exists(address))
-                {
-                    if (filename.Trim().EndsWith(Extention))
-                    {
-                        List<string> code = new List<string>();
-                        code.AddRange(File.ReadAllLines(address));
-                        if (high_security_switch == "on")
-                        {
-                            string scan = Torch.Security.Torch_SecurityScan(filename, startup);
-                            string[] parts = scan.Split('|');
-                            int securityLevel = Convert.ToInt32(parts[0]);
-                            if (securityLevel == 0)
-                            {
-                                Torch_init();
-                                RunTimeEnvironment.BeforRun(code.Count, code, false, filename.Trim(), address);
-                            }
-                            else
-                            {
-                                string result_text = "";
-                                result_text = parts[1].Trim();
-                                int index = result_text.Trim().LastIndexOf(",");
-                                result_text = result_text.Remove(index);
-                                result_text += ".";
-                                CludeCoreOS.Error.ScriptHighSecurityError(result_text);
-                            }
-                        }
-                        else
-                        {
-                            Torch_init();
-                            RunTimeEnvironment.BeforRun(code.Count, code, false, filename.Trim(), address);
-                        }
-                    }
-                    else
-                    {
-                        CludeCoreOS.Error.FormatNotSupported();
-                    }
+                    address = Kernel.breakrc_Address;
+                    filename = "breakrc.tch";
                 }
                 else
                 {
-                    CludeCoreOS.Error.FileNotFound(filename.Trim());
+                    address = Kernel.Address + filename.Trim();
                 }
-            }
-            else if (args.Length == 2)
-            {
-                if (args[0].Trim().ToLower() == "help")
+                string[] args = filename.Trim().Split(' ');
+                if (args.Length == 1)
                 {
-                    switch (args[1].Trim().ToLower())
+                    if (filename.Trim().ToLower() == "new")
                     {
-                        default:
-                            Help.Show_Method(args[1].Trim().ToLower());
-                            break;
-                        case "byname":
-                            Help.Show_All_Method_ByName();
-                            break;
-                        case "bygroup":
-                            Help.Show_All_Method_ByGroup();
-                            break;
+                        Torch_init();
                     }
-                }
-                else if (args[0].Trim().ToLower() == "startup")
-                {
-                    if (args[1].Trim().ToLower() == "reset")
+                    else if (File.Exists(address))
                     {
-                        File.Delete(breakrc_Address);
-                        File.WriteAllText(breakrc_Address, "");
-                    }
-                    else
-                    {
-                        if (File.Exists(Kernel.Address + args[1].Trim()))
+                        if (filename.Trim().EndsWith(Extention))
                         {
-                            if (args[1].Trim().EndsWith(Extention))
+                            List<string> code = new List<string>();
+                            code.AddRange(File.ReadAllLines(address));
+                            if (high_security_switch == "on")
                             {
-                                File.WriteAllText(breakrc_Address, "");
-                                List<string> text = new List<string>();
-                                text.AddRange(File.ReadAllLines(Kernel.Address + args[1].Trim()));
-                                int length = text.Count;
-                                for (int i = 0; i < length; i++)
+                                string scan = Torch.Security.Torch_SecurityScan(filename, startup);
+                                string[] parts = scan.Split('|');
+                                int securityLevel = Convert.ToInt32(parts[0]);
+                                if (securityLevel == 0)
                                 {
-                                    File.AppendAllText(breakrc_Address, text[i] + "\n");
+                                    Torch_init();
+                                    RunTimeEnvironment.BeforRun(code.Count, code, false, filename.Trim(), address);
+                                }
+                                else
+                                {
+                                    string result_text = "";
+                                    result_text = parts[1].Trim();
+                                    int index = result_text.Trim().LastIndexOf(",");
+                                    result_text = result_text.Remove(index);
+                                    result_text += ".";
+                                    CludeCoreOS.Error.ScriptHighSecurityError(result_text);
                                 }
                             }
                             else
                             {
-                                CludeCoreOS.Error.FormatNotSupported();
+                                Torch_init();
+                                RunTimeEnvironment.BeforRun(code.Count, code, false, filename.Trim(), address);
                             }
-
                         }
                         else
                         {
-                            CludeCoreOS.Error.FileNotFound(args[1].Trim());
+                            CludeCoreOS.Error.FormatNotSupported();
                         }
+                    }
+                    else
+                    {
+                        CludeCoreOS.Error.FileNotFound(filename.Trim());
+                    }
+                }
+                else if (args.Length == 2)
+                {
+                    if (args[0].Trim().ToLower() == "help")
+                    {
+                        switch (args[1].Trim().ToLower())
+                        {
+                            default:
+                                Help.Show_Method(args[1].Trim().ToLower());
+                                break;
+                            case "byname":
+                                Help.Show_All_Method_ByName();
+                                break;
+                            case "bygroup":
+                                Help.Show_All_Method_ByGroup();
+                                break;
+                        }
+                    }
+                    else if (args[0].Trim().ToLower() == "startup")
+                    {
+                        if (args[1].Trim().ToLower() == "reset")
+                        {
+                            Kernel.RemoveReadOnly(breakrc_Address);
+                            File.Delete(breakrc_Address);
+                            File.WriteAllText(breakrc_Address, "");
+                        }
+                        else
+                        {
+                            if (File.Exists(Kernel.Address + args[1].Trim()))
+                            {
+                                if (args[1].Trim().EndsWith(Extention))
+                                {
+                                    Kernel.RemoveReadOnly(breakrc_Address);
+                                    File.WriteAllText(breakrc_Address, "");
+                                    List<string> text = new List<string>();
+                                    text.AddRange(File.ReadAllLines(Kernel.Address + args[1].Trim()));
+                                    int length = text.Count;
+                                    for (int i = 0; i < length; i++)
+                                    {
+                                        File.AppendAllText(breakrc_Address, text[i] + "\n");
+                                    }
+                                }
+                                else
+                                {
+                                    CludeCoreOS.Error.FormatNotSupported();
+                                }
+                            }
+                            else
+                            {
+                                CludeCoreOS.Error.FileNotFound(args[1].Trim());
+                            }
+                        }
+                    }
+                    else
+                    {
+                        CludeCoreOS.Error.BadUsage("Torch");
                     }
                 }
                 else
@@ -138,9 +146,13 @@ namespace Torch
                     CludeCoreOS.Error.BadUsage("Torch");
                 }
             }
-            else
+            catch (OutOfMemoryException)
             {
-                CludeCoreOS.Error.BadUsage("Torch");
+                CludeCoreOS.Error.FileIsSoBig();
+            }
+            catch (OverflowException)
+            {
+                CludeCoreOS.Error.FileIsSoBig();
             }
         }
 
@@ -264,8 +276,19 @@ namespace Torch
 
             if (check == 0) { return false; } else { return true; }
         }
-      
 
+        public static string AddressGenerator(string name)
+        {
+            name = Replace_Variable_With_Value(name.Trim());
+            if (Path.IsPathRooted(name))
+            {
+                return Path.GetFullPath(name).Trim();
+            }
+            else
+            {
+                return Path.GetFullPath(Path.Combine(Kernel.Address, name)).Trim();
+            }
+        }
        
 
 

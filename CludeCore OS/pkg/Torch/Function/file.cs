@@ -11,9 +11,8 @@ namespace Torch
         {
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); }
             else
-            {
-                string filename =  Kernel.Address + Replace_Variable_With_Value(value).Trim();
-
+            {               
+                string filename = AddressGenerator(value);
                 if (File.Exists(filename))
                 {
                     Error.Show(Error.Message.FileAlreadyExist);
@@ -48,12 +47,19 @@ namespace Torch
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg);  }
             else
             {
-                string filename = Kernel.Address + Replace_Variable_With_Value(value).Trim();
+                string filename = AddressGenerator(value);
                 if (File.Exists(filename))
                 {
                     if (CludeCoreOS.Security.CS_IsSpecialResources(filename) == false)
                     {
-                        File.Delete(filename);
+                        try
+                        {
+                            File.Delete(filename);
+                        }
+                        catch(UnauthorizedAccessException)
+                        {
+                            Error.Show(Error.Message.CantRemoveReadOnlyFile);
+                        }
                     }
                     else
                     {
@@ -71,7 +77,7 @@ namespace Torch
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); }
             else
             {
-                string old_address = Kernel.Address + Replace_Variable_With_Value(value).Trim();
+                string old_address = AddressGenerator(value);
                 if (File.Exists(old_address) && !old_address.EndsWith(@"\"))
                 {
                     FileInfo info = new FileInfo(old_address);
@@ -99,6 +105,14 @@ namespace Torch
                     {
                         Error.Show(Error.Message.ThereIsFileWithSameName);
                     }
+                    catch (OutOfMemoryException)
+                    {
+                        Error.Show(Error.Message.FileIsSoBig);
+                    }
+                    catch (OverflowException)
+                    {
+                        Error.Show(Error.Message.FileIsSoBig);
+                    }
                 }
                 else
                 {
@@ -114,8 +128,8 @@ namespace Torch
                 string[] parts = value.Split(',');
                 if (parts.Length == 2)
                 {
-                    string old_address = Kernel.Address + Replace_Variable_With_Value(parts[0]).Trim();
-                    string new_address = Replace_Variable_With_Value(parts[1]).Trim();
+                    string old_address = AddressGenerator(parts[0]);
+                    string new_address = AddressGenerator(parts[1]);
                     if (old_address != "" && new_address != "")
                     {
                         if (File.Exists(old_address))
@@ -128,7 +142,22 @@ namespace Torch
                                     {
                                         if (CludeCoreOS.Security.CS_IsSpecialResources(old_address) == false)
                                         {
-                                            File.Move(old_address, new_address);
+                                            try
+                                            {
+                                                File.Move(old_address, new_address);
+                                            }
+                                            catch (IOException)
+                                            {
+                                                Error.Show(Error.Message.ThereIsFileWithSameName);
+                                            }
+                                            catch (OutOfMemoryException)
+                                            {
+                                                Error.Show(Error.Message.FileIsSoBig);
+                                            }
+                                            catch (OverflowException)
+                                            {
+                                                Error.Show(Error.Message.FileIsSoBig);
+                                            }
                                         }
                                         else
                                         {
@@ -172,7 +201,7 @@ namespace Torch
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "false"; }
             else
             {
-                if (File.Exists(Kernel.Address + Replace_Variable_With_Value(value).Trim()))
+                if (File.Exists(AddressGenerator(value)))
                 {
                     return "true";
                 }
@@ -187,7 +216,7 @@ namespace Torch
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "0"; }
             else
             {
-                string address = Kernel.Address + Replace_Variable_With_Value(value).Trim();
+                string address = AddressGenerator(value);
                 if (File.Exists(address))
                 {
                     FileInfo info = new FileInfo(address);
@@ -205,7 +234,7 @@ namespace Torch
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "0"; }
             else
             {
-                string address = Kernel.Address + Replace_Variable_With_Value(value).Trim();
+                string address = AddressGenerator(value);
                 if (File.Exists(address))
                 {
                     FileInfo info = new FileInfo(address);
@@ -223,7 +252,7 @@ namespace Torch
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
-                string address = Kernel.Address + Replace_Variable_With_Value(value).Trim();
+                string address = AddressGenerator(value);
                 if (File.Exists(address))
                 {
                     FileInfo info = new FileInfo(address);
@@ -242,7 +271,7 @@ namespace Torch
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "."; }
             else
             {
-                string address = Kernel.Address + Replace_Variable_With_Value(value).Trim();
+                string address = AddressGenerator(value);
                 if (File.Exists(address))
                 {
                     FileInfo info = new FileInfo(address);
@@ -260,7 +289,7 @@ namespace Torch
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
-                string address = Kernel.Address + Replace_Variable_With_Value(value).Trim();
+                string address = AddressGenerator(value);
                 if (File.Exists(address))
                 {
                     FileInfo info = new FileInfo(address);
@@ -278,10 +307,23 @@ namespace Torch
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
             else
             {
-                string address = Kernel.Address + Replace_Variable_With_Value(value).Trim();
+                string address = AddressGenerator(value);
                 if (File.Exists(address))
                 {
-                    return File.ReadAllText(address);
+                    try
+                    {
+                        return File.ReadAllText(address);
+                    }
+                    catch (OutOfMemoryException)
+                    {
+                        Error.Show(Error.Message.FileIsSoBig);
+                        return value;
+                    }
+                    catch (OverflowException)
+                    {
+                        Error.Show(Error.Message.FileIsSoBig);
+                        return value;
+                    }
                 }
                 else
                 {
@@ -301,20 +343,33 @@ namespace Torch
                     try
                     {
                         double line = Convert.ToDouble(Replace_Variable_With_Value(parts[0]));
-                        string address = Kernel.Address + Replace_Variable_With_Value(parts[1]).Trim();
+                        string address = AddressGenerator(parts[1]);
                         if (line.ToString().Trim() != "" && address != "")
                         {
                             if (File.Exists(address))
                             {
-                                string[] texts = File.ReadAllText(address).Split('\n');
-                                if ((int)line >= 1 && (int)line <= texts.Length)
+                                try
                                 {
-                                    return texts[(int)line - 1];
+                                    string[] texts = File.ReadAllText(address).Split('\n');
+                                    if ((int)line >= 1 && (int)line <= texts.Length)
+                                    {
+                                        return texts[(int)line - 1];
+                                    }
+                                    else
+                                    {
+                                        Error.Show(Error.Message.NumberLimit);
+                                        return "?";
+                                    }
                                 }
-                                else
+                                catch (OutOfMemoryException)
                                 {
-                                    Error.Show(Error.Message.NumberLimit);
+                                    Error.Show(Error.Message.FileIsSoBig);
                                     return "?";
+                                }
+                                catch (OverflowException)
+                                {
+                                    Error.Show(Error.Message.FileIsSoBig);
+                                    return "?"; 
                                 }
                             }
                             else
@@ -351,17 +406,44 @@ namespace Torch
                 string[] arg = value.Trim().Split(',');
                 if (arg.Length == 2)
                 {
-                    string address = Kernel.Address + Replace_Variable_With_Value(arg[0].Trim());
+                    string address = AddressGenerator(arg[0]);
                     arg[1] = Replace_Variable_With_Value(arg[1].Trim());
                     if (!Is_Value_Empty(address) && !Is_Value_Empty(arg[1]))
                     {
-                        if (File.Exists(address))
+                        try
                         {
-                            File.AppendAllText(address, arg[1]);
+                            if (File.Exists(address))
+                            {
+                                File.AppendAllText(address, arg[1]);
+                            }
+                            else
+                            {
+                                Error.Show(Error.Message.FileNotFound);
+                            }
                         }
-                        else
+                        catch (IOException)
                         {
-                            Error.Show(Error.Message.FileNotFound);
+                            Error.Show(Error.Message.EnterFilenameNotFoldername);
+                        }
+                        catch(ArgumentException)
+                        {
+                            Error.Show(Error.Message.NamingProblem);
+                        }
+                        catch (NotSupportedException)
+                        {
+                            Error.Show(Error.Message.NamingProblem);
+                        }
+                        catch (UnauthorizedAccessException)
+                        {
+                            Error.Show(Error.Message.CantEditReadOnlyFile);
+                        }
+                        catch (OutOfMemoryException)
+                        {
+                            Error.Show(Error.Message.FileIsSoBig);
+                        }
+                        catch (OverflowException)
+                        {
+                            Error.Show(Error.Message.FileIsSoBig);
                         }
                     }
                     else
@@ -383,17 +465,44 @@ namespace Torch
                 string[] arg = value.Trim().Split(',');
                 if (arg.Length == 2)
                 {
-                    string address = Kernel.Address + Replace_Variable_With_Value(arg[0].Trim());
+                    string address = AddressGenerator(arg[0]);
                     arg[1] = Replace_Variable_With_Value(arg[1].Trim());
                     if (!Is_Value_Empty(address) && !Is_Value_Empty(arg[1]))
                     {
-                        if (File.Exists(address))
+                        try
                         {
-                            File.WriteAllText(address, arg[1]);
+                            if (File.Exists(address))
+                            {
+                                File.WriteAllText(address, arg[1]);
+                            }
+                            else
+                            {
+                                Error.Show(Error.Message.FileNotFound);
+                            }
                         }
-                        else
+                        catch (IOException)
                         {
-                            Error.Show(Error.Message.FileNotFound);
+                            Error.Show(Error.Message.EnterFilenameNotFoldername);
+                        }
+                        catch (ArgumentException)
+                        {
+                            Error.Show(Error.Message.NamingProblem);
+                        }
+                        catch (NotSupportedException)
+                        {
+                            Error.Show(Error.Message.NamingProblem);
+                        }
+                        catch (UnauthorizedAccessException)
+                        {
+                            Error.Show(Error.Message.CantEditReadOnlyFile);
+                        }
+                        catch (OutOfMemoryException)
+                        {
+                            Error.Show(Error.Message.FileIsSoBig);
+                        }
+                        catch (OverflowException)
+                        {
+                            Error.Show(Error.Message.FileIsSoBig);
                         }
                     }
                     else
@@ -413,16 +522,43 @@ namespace Torch
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); }
             else
             {
-                value = Kernel.Address + Replace_Variable_With_Value(value.Trim());
+                value = AddressGenerator(value);
                 if (!Is_Value_Empty(value))
                 {
-                    if (File.Exists(value))
+                    try
                     {
-                        File.WriteAllText(value, "");
+                        if (File.Exists(value))
+                        {
+                            File.WriteAllText(value, "");
+                        }
+                        else
+                        {
+                            Error.Show(Error.Message.FileNotFound);
+                        }
                     }
-                    else
+                    catch (IOException)
                     {
-                        Error.Show(Error.Message.FileNotFound);
+                        Error.Show(Error.Message.EnterFilenameNotFoldername);
+                    }
+                    catch (ArgumentException)
+                    {
+                        Error.Show(Error.Message.NamingProblem);
+                    }
+                    catch (NotSupportedException)
+                    {
+                        Error.Show(Error.Message.NamingProblem);
+                    }
+                    catch (UnauthorizedAccessException)
+                    {
+                        Error.Show(Error.Message.CantEditReadOnlyFile);
+                    }
+                    catch (OutOfMemoryException)
+                    {
+                        Error.Show(Error.Message.FileIsSoBig);
+                    }
+                    catch (OverflowException)
+                    {
+                        Error.Show(Error.Message.FileIsSoBig);
                     }
                 }
                 else

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Diagnostics;
+using System.Reflection;
 
 namespace CludeCoreOS
 {
@@ -14,7 +15,14 @@ namespace CludeCoreOS
                 appname = appname.Trim();
                 if (appname.Trim() == "new")
                 {
-                    Process.Start("cludecoreos.exe");
+                    try
+                    {
+                        Process.Start(Assembly.GetExecutingAssembly().Location);
+                    }
+                    catch (Exception)
+                    {
+                        Error.SomethingWrong("run");
+                    }                   
                 }
                 else
                 {

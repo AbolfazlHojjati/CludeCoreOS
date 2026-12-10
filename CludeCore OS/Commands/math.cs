@@ -22,7 +22,15 @@ namespace CludeCoreOS
             catch(OverflowException)
             {
                 Error.SomethingWrong("math");
-            }           
+            } 
+            catch(InvalidCastException)
+            {
+               Error.CantSolveThisMathFunction();
+            }
+            catch(SyntaxErrorException)
+            {
+                Error.CantSolveThisMathFunction();
+            }
         }
         public static void math_avg(string input)
         {

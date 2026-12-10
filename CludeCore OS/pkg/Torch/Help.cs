@@ -781,7 +781,7 @@ num",
                 Group = "File",
                 Info = "Create A File In System",
                 Syntax = "file.make(value)",
-                Value = "string{file name}",
+                Value = "string{address}",
                 Return = ""
             },
             new HelpEntry // file.remove
@@ -790,7 +790,7 @@ num",
                 Group = "File",
                 Info = "Remove A File From System",
                 Syntax = "file.remove(value)",
-                Value = "string{file name}",
+                Value = "string{address}",
                 Return = ""
             },
             new HelpEntry // file.copy
@@ -799,7 +799,7 @@ num",
                 Group = "File",
                 Info = "Copy A File In System",
                 Syntax = "file.copy(value)",
-                Value = "string{file name}",
+                Value = "string{address}",
                 Return = ""
             },
             new HelpEntry // file.move
@@ -808,7 +808,7 @@ num",
                 Group = "File",
                 Info = "Move A File From System",
                 Syntax = "file.move(value1,value2)",
-                Value = @"string{file name}
+                Value = @"string{address}
 string{address}",
                 Return = ""
             },
@@ -818,7 +818,7 @@ string{address}",
                 Group = "File",
                 Info = "Add Text To File",
                 Syntax = "file.addtext(value1,value2)",
-                Value = @"string{file name}
+                Value = @"string{address}
 object{text}",
                 Return = ""
             },
@@ -828,7 +828,7 @@ object{text}",
                 Group = "File",
                 Info = "Write Text To File",
                 Syntax = "file.writetext(value1,value2)",
-                Value = @"string{file name}
+                Value = @"string{address}
 object{text}",
                 Return = ""
             },
@@ -838,7 +838,7 @@ object{text}",
                 Group = "File",
                 Info = "Clear Text Of File",
                 Syntax = "file.cleartext(value1)",
-                Value = @"string{file name}",
+                Value = @"string{address}",
                 Return = ""
             },
             new HelpEntry // file.exist
@@ -847,7 +847,7 @@ object{text}",
                 Group = "File",
                 Info = "Check If File Exists",
                 Syntax = "file.exist(value)",
-                Value = "string{file name}",
+                Value = "string{address}",
                 Return = "bool"
             },
             new HelpEntry // file.read
@@ -856,7 +856,7 @@ object{text}",
                 Group = "File",
                 Info = "Read Content Of File",
                 Syntax = "file.read(value)",
-                Value = "string{file name}",
+                Value = "string{address}",
                 Return = "object"
             },
             new HelpEntry // file.read.byline
@@ -866,7 +866,7 @@ object{text}",
                 Info = "Read Specific Line From File",
                 Syntax = "file.read.byline(value1,value2)",
                 Value = @"num{line}
-string{file name}",
+string{address}",
                 Return = "object"
             },
             new HelpEntry // file.info.size
@@ -875,7 +875,7 @@ string{file name}",
                 Group = "File",
                 Info = "Get Size Of File",
                 Syntax = "file.info.size(value)",
-                Value = "string{file name}",
+                Value = "string{address}",
                 Return = "num"
             },
             new HelpEntry // file.info.creationtime
@@ -884,7 +884,7 @@ string{file name}",
                 Group = "File",
                 Info = "Get Creation Time Of File",
                 Syntax = "file.info.creationtime(value)",
-                Value = "string{file name}",
+                Value = "string{address}",
                 Return = "string"
             },
             new HelpEntry // file.info.foldername
@@ -893,7 +893,7 @@ string{file name}",
                 Group = "File",
                 Info = "Get Folder Name Of File",
                 Syntax = "file.info.foldername(value)",
-                Value = "string{file name}",
+                Value = "string{address}",
                 Return = "object"
             },
             new HelpEntry // file.info.extension
@@ -902,7 +902,7 @@ string{file name}",
                 Group = "File",
                 Info = "Get Extension Of File",
                 Syntax = "file.info.extension(value)",
-                Value = "string{file name}",
+                Value = "string{address}",
                 Return = "string"
             },
             new HelpEntry // file.info.name
@@ -911,7 +911,7 @@ string{file name}",
                 Group = "File",
                 Info = "Get Name Of File",
                 Syntax = "file.info.name(value)",
-                Value = "string{file name}",
+                Value = "string{address}",
                 Return = "object"
             },
             new HelpEntry // folder.make
@@ -920,7 +920,7 @@ string{file name}",
                 Group = "Folder",
                 Info = "Create A Folder In System",
                 Syntax = "folder.make(value)",
-                Value = "string{folder name}",
+                Value = "string{address}",
                 Return = ""
             },
             new HelpEntry // folder.remove
@@ -930,7 +930,7 @@ string{file name}",
                 Info = "Remove A Folder From System",
                 Syntax = @"folder.remove(value1,value2)
 folder.remove(value1)",
-                Value = @"string{folder name}
+                Value = @"string{address}
 bool{key}",
                 Return = ""
             },
@@ -940,7 +940,7 @@ bool{key}",
                 Group = "Folder",
                 Info = "Move A Folder From System",
                 Syntax = "folder.move(value1,value2)",
-                Value = @"string{folder name}
+                Value = @"string{address}
 string{address}",
                 Return = ""
             },
@@ -950,7 +950,7 @@ string{address}",
                 Group = "Folder",
                 Info = "Check If Folder Exists",
                 Syntax = "folder.exist(value)",
-                Value = "string{folder name}",
+                Value = "string{address}",
                 Return = "bool"
             },
             new HelpEntry // folder.info.creationtime
@@ -959,7 +959,7 @@ string{address}",
                 Group = "Folder",
                 Info = "Get Creation Time Of Folder",
                 Syntax = "file.info.creationtime(value)",
-                Value = "string{folder name}",
+                Value = "string{address}",
                 Return = "string"
             },
             new HelpEntry // folder.info.name
@@ -968,7 +968,7 @@ string{address}",
                 Group = "Folder",
                 Info = "Get Name Of Folder",
                 Syntax = "file.info.name(value)",
-                Value = "string{folder name}",
+                Value = "string{address}",
                 Return = "string"
             },
             new HelpEntry // folder.info.parentname
@@ -977,7 +977,7 @@ string{address}",
                 Group = "Folder",
                 Info = "Get Parent Name Of Folder",
                 Syntax = "file.info.parentname(value)",
-                Value = "string{folder name}",
+                Value = "string{address}",
                 Return = "string"
             },
             new HelpEntry // folder.info.drivename
@@ -986,7 +986,7 @@ string{address}",
                 Group = "Folder",
                 Info = "Get Drive Name Of Folder",
                 Syntax = "file.info.drivename(value)",
-                Value = "string{folder name}",
+                Value = "string{address}",
                 Return = "string"
             },
             new HelpEntry // open.link

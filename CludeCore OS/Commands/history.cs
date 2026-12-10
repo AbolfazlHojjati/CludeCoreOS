@@ -25,14 +25,29 @@ namespace CludeCoreOS
         {
             int i = 1;
             string text = "";
-            File.WriteAllText(Core_Address + "history.txt", "");
-            foreach (var item in History)
+            try
             {
-                File.AppendAllText(Core_Address + "history.txt", i + " -" + item + "\n");
-                text += item + "\n";
-                i++;
+                File.WriteAllText(Core_Address + "history.txt", "");
+                foreach (var item in History)
+                {
+                    File.AppendAllText(Core_Address + "history.txt", i + " -" + item + "\n");
+                    text += item + "\n";
+                    i++;
+                }
+                Result = text;
             }
-            Result = text;
+            catch(UnauthorizedAccessException)
+            {
+                Kernel.RemoveReadOnly(Core_Address + "history.txt");
+                File.WriteAllText(Core_Address + "history.txt", "");
+                foreach (var item in History)
+                {
+                    File.AppendAllText(Core_Address + "history.txt", i + " -" + item + "\n");
+                    text += item + "\n";
+                    i++;
+                }
+                Result = text;
+            }
         }
     }
 }

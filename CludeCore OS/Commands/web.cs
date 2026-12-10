@@ -11,7 +11,14 @@ namespace CludeCoreOS
             else
             {
                 History.Add("web");
-                Process.Start("chrome.exe", link.Trim());
+                try
+                {
+                    Process.Start("chrome.exe", link.Trim());
+                }
+                catch(Exception)
+                {
+                    Error.SomethingWrong("web");
+                }
             }
         }
     }

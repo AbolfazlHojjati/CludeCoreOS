@@ -56,6 +56,7 @@ namespace CludeCoreOS
                 }
                 catch (IndexOutOfRangeException) { }
                 catch (OverflowException) { Error.FileIsSoBig(); }
+                catch (OutOfMemoryException) { Error.FileIsSoBig(); }
             }
             else
             {
@@ -80,6 +81,7 @@ namespace CludeCoreOS
             }
             catch (IndexOutOfRangeException) { }
             catch (OverflowException) { Error.FileIsSoBig(); }
+            catch (OutOfMemoryException) { Error.FileIsSoBig(); }
         }
     }
 }

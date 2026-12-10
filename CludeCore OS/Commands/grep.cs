@@ -1,5 +1,6 @@
 ﻿using System;
 using System.IO;
+using System.Net;
 using System.Text.RegularExpressions;
 
 namespace CludeCoreOS
@@ -14,41 +15,52 @@ namespace CludeCoreOS
             {
                 string key = arg[1].Trim();
                 string filename = arg[0].Trim();
-                if (File.Exists(Address + filename))
+                try
                 {
-                    string text = File.ReadAllText(Address + filename);
-                    int index = 0;
-                    int keyline = key.Length;
-                    while (index < text.Length)
+                    if (File.Exists(Address + filename))
                     {
-                        int nextindex = text.IndexOf(key, index);
-                        if (nextindex == -1)
+                        string text = File.ReadAllText(Address + filename);
+                        int index = 0;
+                        int keyline = key.Length;
+                        while (index < text.Length)
                         {
-                            Console.ForegroundColor = ConsoleColor.White;
-                            Console.Write(text.Substring(index));
-                            break;
-                        }
+                            int nextindex = text.IndexOf(key, index);
+                            if (nextindex == -1)
+                            {
+                                Console.ForegroundColor = ConsoleColor.White;
+                                Console.Write(text.Substring(index));
+                                break;
+                            }
 
-                        Console.Write(text.Substring(index, nextindex - index));
-                        switch (ColorCH)
-                        {
-                            case "red":
-                                Console.ForegroundColor = ConsoleColor.DarkRed;
-                                break;
-                            default:
-                                Console.ForegroundColor = ConsoleColor.Red;
-                                break;
+                            Console.Write(text.Substring(index, nextindex - index));
+                            switch (ColorCH)
+                            {
+                                case "red":
+                                    Console.ForegroundColor = ConsoleColor.DarkRed;
+                                    break;
+                                default:
+                                    Console.ForegroundColor = ConsoleColor.Red;
+                                    break;
+                            }
+                            Console.Write(text.Substring(nextindex, keyline));
+                            Console.ForegroundColor = ConsoleColor.White;
+                            index = nextindex + keyline;
                         }
-                        Console.Write(text.Substring(nextindex, keyline));
+                        Result = text;
                         Console.ForegroundColor = ConsoleColor.White;
-                        index = nextindex + keyline;
                     }
-                    Result = text;
-                    Console.ForegroundColor = ConsoleColor.White;
+                    else
+                    {
+                        Error.FileNotFound(filename);
+                    }
                 }
-                else
+                catch (OutOfMemoryException)
                 {
-                    Error.FileNotFound(filename);
+                    Error.FileIsSoBig();
+                }
+                catch (OverflowException)
+                {
+                    Error.FileIsSoBig();
                 }
             }
             else
@@ -64,23 +76,34 @@ namespace CludeCoreOS
             {
                 string key = arg[1].Trim();
                 string filename = arg[0].Trim();
-                if (File.Exists(Address + filename))
+                try
                 {
-                    string text = File.ReadAllText(Address + filename);
-                    if (text.Contains(key))
+                    if (File.Exists(Address + filename))
                     {
-                        Console.WriteLine("{0} Found In File {1}.", key, filename);
-                        Result = "true";
+                        string text = File.ReadAllText(Address + filename);
+                        if (text.Contains(key))
+                        {
+                            Console.WriteLine("{0} Found In File {1}.", key, filename);
+                            Result = "true";
+                        }
+                        else
+                        {
+                            Console.WriteLine("{0} Not Found In File {1}.", key, filename);
+                            Result = "false";
+                        }
                     }
                     else
                     {
-                        Console.WriteLine("{0} Not Found In File {1}.", key, filename);
-                        Result = "false";
+                        Error.FileNotFound(filename);
                     }
                 }
-                else
+                catch (OutOfMemoryException)
                 {
-                    Error.FileNotFound(filename);
+                    Error.FileIsSoBig();
+                }
+                catch (OverflowException)
+                {
+                    Error.FileIsSoBig();
                 }
             }
             else
@@ -100,45 +123,56 @@ namespace CludeCoreOS
                 if (File.Exists(Address + filename))
                 {
                     string[] lines = File.ReadAllLines(Address + filename);
-                    EmptyResultPipe();
-                    for (int i = 0; i < lines.Length; i++)
+                    try
                     {
-                        string line = lines[i];
-                        int index = 0;
-                        bool found = false;
-                        while (index < line.Length)
+                        EmptyResultPipe();
+                        for (int i = 0; i < lines.Length; i++)
                         {
-                            int nextindex = line.IndexOf(key, index);
-                            if (nextindex == -1) { break; }
-                            found = true;
-                            Console.ForegroundColor = ConsoleColor.White;
-                            if (index == 0)
+                            string line = lines[i];
+                            int index = 0;
+                            bool found = false;
+                            while (index < line.Length)
                             {
-                                Console.Write(i + 1 + ": ");
-                                Result += i + 1 + ": ";
+                                int nextindex = line.IndexOf(key, index);
+                                if (nextindex == -1) { break; }
+                                found = true;
+                                Console.ForegroundColor = ConsoleColor.White;
+                                if (index == 0)
+                                {
+                                    Console.Write(i + 1 + ": ");
+                                    Result += i + 1 + ": ";
+                                }
+                                Console.Write(line.Substring(index, nextindex - index));
+                                Result += line.Substring(index, nextindex - index);
+                                switch (ColorCH)
+                                {
+                                    case "red":
+                                        Console.ForegroundColor = ConsoleColor.DarkRed;
+                                        break;
+                                    default:
+                                        Console.ForegroundColor = ConsoleColor.Red;
+                                        break;
+                                }
+                                Console.Write(line.Substring(nextindex, key.Length));
+                                Result += line.Substring(nextindex, key.Length);
+                                index = nextindex + key.Length;
                             }
-                            Console.Write(line.Substring(index, nextindex - index));
-                            Result += line.Substring(index, nextindex - index);
-                            switch (ColorCH)
+                            if (found)
                             {
-                                case "red":
-                                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                                    break;
-                                default:
-                                    Console.ForegroundColor = ConsoleColor.Red;
-                                    break;
+                                Console.ForegroundColor = ConsoleColor.White;
+                                Console.WriteLine(line.Substring(index));
+                                Result += line.Substring(index) + "\n";
                             }
-                            Console.Write(line.Substring(nextindex, key.Length));
-                            Result += line.Substring(nextindex, key.Length);
-                            index = nextindex + key.Length;
-                        }
-                        if (found)
-                        {
                             Console.ForegroundColor = ConsoleColor.White;
-                            Console.WriteLine(line.Substring(index));
-                            Result += line.Substring(index)+ "\n";
                         }
-                        Console.ForegroundColor = ConsoleColor.White;
+                    }
+                    catch (OutOfMemoryException)
+                    {
+                        Error.FileIsSoBig();
+                    }
+                    catch (OverflowException)
+                    {
+                        Error.FileIsSoBig();
                     }
                 }
                 else
@@ -159,24 +193,35 @@ namespace CludeCoreOS
             {
                 string key = arg[1].Trim();
                 string filename = arg[0].Trim();
-                if (File.Exists(Address + filename))
+                try
                 {
-                    string text = File.ReadAllText(Address + filename);
-                    int count = Regex.Matches(text, Regex.Escape(key)).Count;
-                    if (count == 0)
+                    if (File.Exists(Address + filename))
                     {
-                        Console.WriteLine("{0} Not Found In File {1}.", key, filename);
-                        Result = "0";
+                        string text = File.ReadAllText(Address + filename);
+                        int count = Regex.Matches(text, Regex.Escape(key)).Count;
+                        if (count == 0)
+                        {
+                            Console.WriteLine("{0} Not Found In File {1}.", key, filename);
+                            Result = "0";
+                        }
+                        else
+                        {
+                            Console.WriteLine("Find {0} In File {1} {2} Times.", key, filename, count);
+                            Result = count.ToString();
+                        }
                     }
                     else
                     {
-                        Console.WriteLine("Find {0} In File {1} {2} Times.", key, filename, count);
-                        Result = count.ToString();
+                        Error.FileNotFound(filename);
                     }
                 }
-                else
+                catch (OutOfMemoryException)
                 {
-                    Error.FileNotFound(filename);
+                    Error.FileIsSoBig();
+                }
+                catch (OverflowException)
+                {
+                    Error.FileIsSoBig();
                 }
             }
             else

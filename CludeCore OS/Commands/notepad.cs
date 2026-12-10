@@ -42,9 +42,18 @@ namespace CludeCoreOS
                         }
                         catch (UnauthorizedAccessException)
                         {
-                            Error.CantEditDirectory();
-                            exit = true;
-                            break;
+                            if (Directory.Exists(Address + filename + @"\"))
+                            {
+                                Error.CantEditDirectory();
+                                exit = true;
+                                break;
+                            }
+                            else
+                            {
+                                Error.FileIsReadOnly();
+                                exit = true;
+                                break;
+                            }
                         }
                         catch (NotSupportedException)
                         {
@@ -55,6 +64,18 @@ namespace CludeCoreOS
                         catch (ArgumentException)
                         {
                             Error.NamingProblem();
+                            exit = true;
+                            break;
+                        }
+                        catch (OutOfMemoryException)
+                        {
+                            Error.FileIsSoBig();
+                            exit = true;
+                            break;
+                        }
+                        catch (OverflowException)
+                        {
+                            Error.FileIsSoBig();
                             exit = true;
                             break;
                         }
@@ -122,7 +143,14 @@ namespace CludeCoreOS
                 }
                 catch (UnauthorizedAccessException)
                 {
-                    Error.CantEditDirectory();
+                    if (Directory.Exists(Address + filename + @"\"))
+                    {
+                        Error.CantEditDirectory();
+                    }
+                    else
+                    {
+                        Error.FileIsReadOnly();
+                    }
                 }
                 catch (NotSupportedException)
                 {
@@ -131,6 +159,14 @@ namespace CludeCoreOS
                 catch (ArgumentException)
                 {
                     Error.NamingProblem();
+                }
+                catch (OutOfMemoryException)
+                {
+                    Error.FileIsSoBig();
+                }
+                catch (OverflowException)
+                {
+                    Error.FileIsSoBig();
                 }
             }
             else

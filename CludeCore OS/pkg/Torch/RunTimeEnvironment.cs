@@ -130,15 +130,15 @@ namespace Torch
                                 }
                                 else if (input.StartsWith("string "))
                                 {
-                                    VariableEngine.MakeVariable(input.Substring(7), "string");
+                                    VariableEngine.MakeVariable(input.Substring(7), "string", false);
                                 }
                                 else if (input.StartsWith("num "))
                                 {
-                                    VariableEngine.MakeVariable(input.Substring(4), "num");
+                                    VariableEngine.MakeVariable(input.Substring(4), "num", false);
                                 }
                                 else if (input.StartsWith("bool "))
                                 {
-                                    VariableEngine.MakeVariable(input.Substring(5), "bool");
+                                    VariableEngine.MakeVariable(input.Substring(5), "bool", false);
                                 }
                                 else
                                 {
@@ -224,7 +224,7 @@ namespace Torch
                 {
                     if (!OffSystem)
                     {
-                        program_name_ = program_name;                      
+                        program_name_ = program_name;
                         if (program_name_ == "shell")
                         {
                             Core.Line = program_name;
@@ -267,32 +267,32 @@ namespace Torch
                             default:
                                 if (input.StartsWith("string "))
                                 {
-                                    VariableEngine.MakeVariable(input.Substring(7), "string");
-                                    input = input.Replace("string", "");
+                                    VariableEngine.MakeVariable(input.Substring(7), "string", true);
+                                    input = input.Trim().Remove(0, 6);
                                     string[] vars = input.Split(' ');
                                     foreach (var item in vars)
                                     {
-                                        cache_varname.Add(item);
-                                    }                                  
+                                        cache_varname.Add(item.Trim());
+                                    }
                                 }
                                 else if (input.StartsWith("num "))
                                 {
-                                    VariableEngine.MakeVariable(input.Substring(4), "num");
-                                    input = input.Replace("num", "");
+                                    VariableEngine.MakeVariable(input.Substring(4), "num", true);
+                                    input = input.Trim().Remove(0, 3);
                                     string[] vars = input.Split(' ');
                                     foreach (var item in vars)
                                     {
-                                        cache_varname.Add(item);
+                                        cache_varname.Add(item.Trim());
                                     }
                                 }
                                 else if (input.StartsWith("bool "))
                                 {
-                                    VariableEngine.MakeVariable(input.Substring(5), "bool");
-                                    input = input.Replace("bool", "");
+                                    VariableEngine.MakeVariable(input.Substring(5), "bool", true);
+                                    input = input.Trim().Remove(0, 4);
                                     string[] vars = input.Split(' ');
                                     foreach (var item in vars)
                                     {
-                                        cache_varname.Add(item);
+                                        cache_varname.Add(item.Trim());
                                     }
                                 }
                                 else if (input.StartsWith("fn "))
@@ -412,15 +412,15 @@ namespace Torch
                             }
                             else if (input.StartsWith("string "))
                             {
-                                VariableEngine.MakeVariable(input.Substring(7), "string");
+                                VariableEngine.MakeVariable(input.Substring(7), "string", false);
                             }
                             else if (input.StartsWith("num "))
                             {
-                                VariableEngine.MakeVariable(input.Substring(4), "num");
+                                VariableEngine.MakeVariable(input.Substring(4), "num", false);
                             }
                             else if (input.StartsWith("bool "))
                             {
-                                VariableEngine.MakeVariable(input.Substring(5), "bool");
+                                VariableEngine.MakeVariable(input.Substring(5), "bool", false);
                             }
                             else
                             {
@@ -468,7 +468,6 @@ namespace Torch
                 else
                 {
                     i = max_length;
-
                     break;
                 }
             }
