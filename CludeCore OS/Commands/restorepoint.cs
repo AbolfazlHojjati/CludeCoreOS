@@ -39,7 +39,7 @@ namespace CludeCoreOS
                     }
                     if (backup == "y" || backup == "n")
                     {
-                        Security.CS_Engine_SaveRestorePoint(args[2], backup);
+                        Security.CS_API_SaveRestorePoint(args[2], backup);
                     }
                 }
                 else
@@ -51,7 +51,7 @@ namespace CludeCoreOS
             {
                 if (args[0].Trim().ToLower() == "load")
                 {
-                    Security.CS_Engine_LoadRestorePoint(args[1].Trim());
+                    Security.CS_API_LoadRestorePoint(args[1].Trim());
                 }
                 else
                 {

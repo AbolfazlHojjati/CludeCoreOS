@@ -1,4 +1,5 @@
-﻿using System;
+﻿using CludeCoreOS;
+using System;
 using System.Linq;
 
 namespace Torch
@@ -7,10 +8,22 @@ namespace Torch
     {
         public static void shell(string input)
         {
-            input = Replace_Variable_With_Value(input);  
-            
-            bool found = CludeCoreOS.Kernel.torch_shell_not_run_commands.Any(cmd => input.Trim().ToLower().StartsWith(cmd));
-            if (found)
+            input = Replace_Variable_With_Value(input);
+            string[] Parts = input.TrimStart().Split('&');
+            uint check = 0;
+            for (int i = 0; i < Parts.Length; i++)
+            {
+                Parts[i] = Parts[i].Trim();
+
+                if (torch_shell_not_run_commands.Any(cmd => Parts[i].Trim().ToLower().StartsWith(cmd)))
+                {
+                    check++;
+                }
+
+
+
+            }
+            if (check != 0)
             {
                 Error.Show(Error.Message.CommandNotSupported);
             }

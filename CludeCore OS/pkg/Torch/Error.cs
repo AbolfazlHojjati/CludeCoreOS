@@ -127,7 +127,7 @@ namespace Torch
                     text += "File Format Not Sopported";
                     break;
                 case Message.CommandNotSupported:
-                    text += "Command Not Sopported In Torch";
+                    text += "Command Not Supported In Torch";
                     break;
                 case Message.FileNotFound:
                     text += "File Not Found";

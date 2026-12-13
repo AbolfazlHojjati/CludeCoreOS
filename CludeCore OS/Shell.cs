@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Net;
+using System.Security.Cryptography;
 using Torch;
 
 namespace CludeCoreOS
@@ -284,6 +286,10 @@ namespace CludeCoreOS
                     {
                         Torch.Core.Start(input.Remove(0, 1), false);
                     }
+                    else if (input.Trim().StartsWith(">"))
+                    {
+                        Error.SyntaxError();
+                    }
                     else
                     {
                         string[] Parts = input.TrimStart().Split('&');
@@ -291,7 +297,16 @@ namespace CludeCoreOS
                         {
                             for (int i = 0; i < Parts.Length; i++)
                             {
-                                Shell.Break(Parts[i]);
+                                Parts[i] = Parts[i].Trim();
+                                if (string.IsNullOrWhiteSpace(Parts[i]))
+                                {
+                                    Error.SyntaxError();
+                                    break;
+                                }
+                                else
+                                {
+                                    Shell.Break(Parts[i]);
+                                }
                             }
                         }
                         else
