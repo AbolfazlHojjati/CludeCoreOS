@@ -415,7 +415,7 @@ namespace CludeCoreOS
                                 Action<string> handler;
                                 if (commands.TryGetValue(command, out handler))
                                 {
-                                    handler(Shell_Variable(args));
+                                    handler(Shell_Variable_Set(args));
                                 }
                                 else
                                 {
@@ -440,8 +440,7 @@ namespace CludeCoreOS
                 if (isDownloading == false)
                 {
                     Before_Shell_Run();
-                    string input = (Console.ReadLine() ?? "").TrimStart();
-                    Break(input);
+                    Break((Console.ReadLine() ?? "").TrimStart());
                 }
             }
         }
@@ -759,40 +758,9 @@ namespace CludeCoreOS
                 buffer.Clear();
                 if (input.Trim().ToLower() == "buffer")
                 {
-                    #region buffer system
-                    string tInput = "";
-                    while (tInput.ToLower() != ".exit;")
-                    {
-                        tInput = Console.ReadLine().Trim();
-                        if (tInput.ToLower() == ".run;")
-                        {
-                            Torch.RunTimeEnvironment.BeforRun(buffer.Count, buffer, false, "shell", "");
-                            break;
-                        }
-                        else if (tInput.ToLower() == ".clear;")
-                        {
-                            buffer.Clear();
-                        }
-                        else if (tInput.ToLower() == ".exit;")
-                        {
-                            break;
-                        }
-                        else if (tInput.ToLower() == ".list;")
-                        {
-                            for (int i = 1; i <= buffer.Count; i++)
-                            {
-                                Console.WriteLine(i + ": " + buffer[i - 1]);
-                            }
-                        }
-                        else
-                        {
-                            buffer.Add(tInput);
-                        }
-                    }
-                    #endregion
+                    Buffer();
                     suggestions.Clear();
                 }
-                else if (input.Trim().StartsWith("fn")) { Error.Command_Not_Found(input.Trim()); }
                 else
                 {
                     buffer.Add(input);
@@ -801,7 +769,7 @@ namespace CludeCoreOS
                 }
             }
         }
-        private static string Shell_Variable(string value)
+        private static string Shell_Variable_Set(string value)
         {
             for (int i = 0; i < Torch.Core.List_Var.Count; i++)
             {
@@ -854,8 +822,38 @@ namespace CludeCoreOS
                 Shell.Break(ShellLastInput);
             }
         }
-
-
+        public static void Buffer()
+        {
+            string tInput = "";
+            while (tInput.ToLower() != ".exit;")
+            {
+                tInput = Console.ReadLine().Trim();
+                if (tInput.ToLower() == ".run;")
+                {
+                    Torch.RunTimeEnvironment.BeforRun(buffer.Count, buffer, false, "shell", "");
+                    break;
+                }
+                else if (tInput.ToLower() == ".clear;")
+                {
+                    buffer.Clear();
+                }
+                else if (tInput.ToLower() == ".exit;")
+                {
+                    break;
+                }
+                else if (tInput.ToLower() == ".list;")
+                {
+                    for (int i = 1; i <= buffer.Count; i++)
+                    {
+                        Console.WriteLine(i + ": " + buffer[i - 1]);
+                    }
+                }
+                else
+                {
+                    buffer.Add(tInput);
+                }
+            }
+        }
 
     }
 }

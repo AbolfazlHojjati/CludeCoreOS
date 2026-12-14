@@ -230,7 +230,7 @@ namespace Torch
             else
             {
                 if (IsVariableTypeCorrect(type, value, name) == true)
-                {
+                {                   
                     Variable var = Variable_Memory[name];
                     var.IsSet = true;
                 }

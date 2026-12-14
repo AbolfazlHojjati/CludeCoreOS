@@ -5,6 +5,7 @@ namespace Torch
 {
     public class Loop : Core
     {
+        public static Dictionary<string, string> UsedVariable = new Dictionary<string, string>();
         private static int Max_Iteration = 100_000_000;
         public static void MakeLoop(string input, int loop_start, List<string> code, int max_length, string program_name)
         {
@@ -32,14 +33,23 @@ namespace Torch
                                     if ((int)adder_num != 0)
                                     {
                                         bool found = false;
+                                        uint depth = 0;
                                         for (int i = loop_start; i < max_length; i++)
-                                        {
+                                        {                                           
+                                            if (code[i].Trim().StartsWith("loop("))
+                                            {
+                                                depth++;
+                                            }
                                             if (code[i].Trim() == "end.loop")
+                                            {
+                                                depth--;
+                                            }
+                                            if (depth == 0)
                                             {
                                                 loop_end = i;
                                                 found = true;
                                                 break;
-                                            }
+                                            }    
                                         }
                                         if (found)
                                         {
@@ -49,6 +59,7 @@ namespace Torch
                                             {
                                                 if (code[t].TrimStart().StartsWith("fn"))
                                                 {
+                                                    UsedVariable.Clear();
                                                     Error.Show(Error.Message.CantCreateMethodInLoop);
                                                     break;
                                                 }
@@ -57,46 +68,53 @@ namespace Torch
                                                     loop_code.Add(code[t].TrimStart() + "\n");
                                                 }
                                             }
-                                            SetUp_Loop_RunTime(variable, (int)range, (int)adder_num, loop_code, "loop-" + program_name);
+                                            SetUp_Loop_RunTime(variable, (int)range, (int)adder_num, loop_code, "loop-" + program_name);                                            
                                         }
                                         else
                                         {
+                                            UsedVariable.Clear();
                                             Error.Show(Error.Message.LoopDontHaveEnd);
-
                                         }
                                     }
                                     else
                                     {
+                                        UsedVariable.Clear();
                                         Error.Show(Error.Message.NumberLimit);
                                     }
                                 }
                                 else
                                 {
+                                    UsedVariable.Clear();
                                     Error.Show(Error.Message.VariableNotFound);
                                 }
                             }
                             else
                             {
+                                UsedVariable.Clear();
                                 Error.Show(Error.Message.EnterVariableForLoop);
                             }
                         }
                         else
                         {
+                            UsedVariable.Clear();
                             Error.Show(Error.Message.NotEnoughArgEntered);
                         }
                     }
                     else
                     {
+                        UsedVariable.Clear();
                         Error.Show(Error.Message.Syntax);
                     }
                 }
                 else
                 {
+                    UsedVariable.Clear();
                     Error.Show(Error.Message.Syntax);
                 }
             }
             catch (FormatException)
             {
+                UsedVariable.Clear();
                 Error.Show(Error.Message.EnterNumber);
             }
             RunTimeEnvironment.line_cache = loop_end;
@@ -107,22 +125,31 @@ namespace Torch
         private static void SetUp_Loop_RunTime(string var_name, int range, int adder, List<string> loop_code, string program_name)
         {
             double start_number = Convert.ToDouble(Replace_Variable_With_Value("$" + var_name));
+            if (UsedVariable.ContainsKey(var_name)) { }
+            else
+            {
+                UsedVariable.Add(var_name, range.ToString());
+            }
+            loop_code.Add("");
+            Variable var = VariableEngine.Variable_Memory[var_name];
             int i = (int)start_number;
             long iteration = 0;
             if (i == range)
             {
-                loop_code[0] = ("$" + var_name + " = " + i);
+                var.Value = i.ToString();
                 RunTimeEnvironment.Loop_RunTime(loop_code.Count, loop_code, program_name);
-                loop_code[0] = "";
+                var.Value = start_number.ToString();
             }
             else
             {
                 if (i < range && adder <= 0)
                 {
+                    UsedVariable.Clear();
                     Error.Show(Error.Message.LoopIsTerminateToPreventInfinite);
                 }
                 else if (i > range && adder >= 0)
                 {
+                    UsedVariable.Clear();
                     Error.Show(Error.Message.LoopIsTerminateToPreventInfinite);
                 }
                 else
@@ -134,12 +161,13 @@ namespace Torch
                             iteration++;
                             if (iteration > Max_Iteration)
                             {
-                                Error.Show(Error.Message.LoopIsTerminateBecauseItertion);
+                                UsedVariable.Clear();
+                                Error.Show(Error.Message.LoopIsTerminateBecauseItertion);                               
                                 return;
                             }
-                            loop_code[0] = ("$" + var_name + " = " + i);
+                            var.Value = i.ToString();
                             RunTimeEnvironment.Loop_RunTime(loop_code.Count, loop_code, program_name);
-                            loop_code[0] = "";
+                            var.Value = start_number.ToString();
                         }
                     }
                     else
@@ -149,20 +177,29 @@ namespace Torch
                             iteration++;
                             if (iteration > Max_Iteration)
                             {
-                                Error.Show(Error.Message.LoopIsTerminateBecauseItertion);
+                                UsedVariable.Clear();
+                                Error.Show(Error.Message.LoopIsTerminateBecauseItertion);                             
                                 return;
                             }
-                            loop_code[0] = ("$" + var_name + " = " + i);
+                            var.Value = i.ToString();
                             RunTimeEnvironment.Loop_RunTime(loop_code.Count, loop_code, program_name);
-                            loop_code[0] = "";
+                            var.Value = start_number.ToString();
                         }
-                    }
+                    }                    
                 }
             }
         }
 
 
-
+        public static void ResetUsedVariable()
+        {
+            foreach (var variable in Loop.UsedVariable)
+            {
+                Variable var = VariableEngine.Variable_Memory[variable.Key];
+                var.Value = variable.Value;
+            }
+            Loop.UsedVariable.Clear();
+        }
 
 
 

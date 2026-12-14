@@ -16,8 +16,8 @@ namespace CludeCoreOS
     public class Kernel
     {
         public const string CludeCore_Version = "2.0";
-        public const string Torch_Version = "0.9.5";
-        public const string Break_Version = "2.0.1";
+        public const string Torch_Version = "0.9.8";
+        public const string Break_Version = "2.0.2";
         public const string Patch_Version = "27";
         //compatibility check for restorepoint, for multipe version use >> "ver1|ver2|ver3"
         public static string RestorePoint_Compatibility_Version = "26|27";

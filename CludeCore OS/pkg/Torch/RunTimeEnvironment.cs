@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
+using System.Xml.Linq;
 
 namespace Torch
 { 
@@ -93,17 +94,6 @@ namespace Torch
                             case "bool":
                                 break;
 
-                            case "fn":
-                                if (program_name == "shell")
-                                {
-                                    CludeCoreOS.Error.Command_Not_Found(input);
-                                }
-                                else
-                                {
-                                    Error.Show(Error.Message.Syntax);
-                                }
-                                break;
-
                             default:
                                 if (input.StartsWith("#")) { }
                                 else if (input.StartsWith("$"))
@@ -126,6 +116,7 @@ namespace Torch
                                 else if (input.StartsWith("loop("))
                                 {
                                     Loop.MakeLoop(input.Substring(5), i, code, max_length, program_name);
+                                    Loop.ResetUsedVariable();
                                     i = line_cache;
                                 }
                                 else if (input.StartsWith("string "))
@@ -246,7 +237,6 @@ namespace Torch
                             case "string":
                             case "num":
                             case "bool":
-                            case "fn":
                                 if (program_name == "shell")
                                 {
                                     CludeCoreOS.Error.Command_Not_Found(input);
@@ -385,7 +375,6 @@ namespace Torch
                         case "string":
                         case "num":
                         case "bool":
-                        case "fn":
                             if (program_name == "shell")
                             {
                                 CludeCoreOS.Error.Command_Not_Found(input);
@@ -409,6 +398,11 @@ namespace Torch
                             else if (input.StartsWith(">"))
                             {
                                 RunTimeEnvironment.Shell_RunTime(input, program_name);
+                            }
+                            else if (input.StartsWith("loop("))
+                            {
+                                Loop.MakeLoop(input.Substring(5), i, code, max_length, program_name);
+                                i = line_cache;
                             }
                             else if (input.StartsWith("string "))
                             {
