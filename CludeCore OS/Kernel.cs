@@ -140,10 +140,10 @@ namespace CludeCoreOS
             //}
         }
         public const string ver_brix = "1.8.1";
-        public const string ver_backup = "1.0";
+        public const string ver_backup = "1.1";
         public const string ver_beep = "1.0";
 
-        public const string ver_cs = "1.2";
+        public const string ver_cs = "1.3";
         public const string ver_cal = "1.2.AI";
         public const string ver_cd = "1.4";
         public const string ver_chdrive = "1.0";

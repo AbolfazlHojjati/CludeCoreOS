@@ -233,6 +233,9 @@ namespace CludeCoreOS
                 case "restorepoint":
                     Command.restorepoint();
                     break;
+                case "backup":
+                    Command.backup();
+                    break;
                 case "color":
                     Command.color();
                     break;
@@ -360,7 +363,6 @@ namespace CludeCoreOS
                 case "filetext.write":
                 case "filetext.clear":
                 case "highsecurity":
-                case "backup":
                 case "backup.save":
                 case "backup.restore":
                 case "restorebackup":

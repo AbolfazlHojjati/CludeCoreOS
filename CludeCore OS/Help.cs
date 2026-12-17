@@ -63,7 +63,8 @@ stat <foldername>",
             new HelpEntry
             {
                 Name = "backup",
-                Usage = @"backup.save <name>
+                Usage = @"backup
+backup.save <name>
 backup.restore <name>",
                 Work = "Backup And RestoreBackup",
                 Extra = @"",
@@ -72,7 +73,8 @@ backup.restore <name>",
             new HelpEntry
             {
                 Name = "restorepoint",
-                Usage = @"restorepoint save <on off> <name>
+                Usage = @"restorepoint
+restorepoint save <on off> <name>
 restorepoint load <name>",
                 Work = "Save Or Load Restorepoint",
                 Extra = @"",
