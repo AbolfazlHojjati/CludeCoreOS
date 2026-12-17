@@ -78,7 +78,7 @@ namespace CludeCoreOS
         public static string ColorCH;
         public static string[] Color_List = new string[] { "darkblue", "darkcyan", "darkgray", "darkgreen", "darkmagenta", "darkred", "darkyellow", "blue", "cyan", "gray", "green", "magenta", "red", "white", "yellow", "random" };
 
-        public static List<string> Command_List = Help.Entries.Select(q => q.Name).ToList();
+        public static List<string> Command_List = Help.Entries.Select(cmd => cmd.Name).ToList();
 
         //exeption command for loop and torch
         public static string[] loop_not_run_commands = { "prompt", "reboot", "exit", "cs", "reg", "registry", "notepad", "brix", "kill", "run", "web", "buffer" ,"restart", "restorepoint" ,"backup", "highsecurity" };
@@ -150,18 +150,19 @@ namespace CludeCoreOS
         public const string ver_clear = "1.0";
         public const string ver_color = "1.2";
         public const string ver_copy = "1.2";
-        public const string ver_count = "2.0";
+        public const string ver_count = "3.0";
         
         public const string ver_date = "1.1";
         public const string ver_devlist = "1.0.AI";
         public const string ver_dns = "1.0.AI";
 
-        public const string ver_echo = "2.3";
+        public const string ver_echo = "3.0";
         public const string ver_exit = "1.0";
         public const string ver_errorlog = "1.0";
 
         public const string ver_figlet = "1.2";
         public const string ver_filetext = "1.1";
+        public const string ver_find = "1.0";
 
         public const string ver_gc = "1.0";
         public const string ver_grep = "1.0.AI";
@@ -177,7 +178,7 @@ namespace CludeCoreOS
 
         public const string ver_kill = "1.1.AI";
 
-        public const string ver_ls = "1.4";
+        public const string ver_ls = "1.5";
         public const string ver_loop = "1.3";
 
         public const string ver_makedir = "1.1";
@@ -203,15 +204,12 @@ namespace CludeCoreOS
         public const string ver_restart = "1.0";
         public const string ver_repairnow = "0.1";
         public const string ver_restorepoint = "1.0";
-        public const string ver_reverse = "1.0";
         public const string ver_run = "1.1";
         public const string ver_registry = "1.4";
 
         public const string ver_scannow = "1.0";
         public const string ver_stat = "1.1";
         public const string ver_sha1x = "1.0";
-        public const string ver_space = "1.1";
-        public const string ver_spell = "1.1";
         public const string ver_sleep = "1.0";
 
 
@@ -237,6 +235,19 @@ namespace CludeCoreOS
 
         #region System Functions
 
+        public static bool IsFileSizeValid(string address, double sizeMB)
+        {
+            FileInfo info = new FileInfo(address);
+            long size = info.Length;
+            if (size > sizeMB * 1024 * 1024)
+            {
+                return false;
+            }
+            else
+            {
+                return true;
+            }
+        }
         public static void SafeDeleteDirectory(string path)
         {
             foreach (string file in Directory.GetFiles(path.Trim(), "*", SearchOption.AllDirectories))
@@ -402,7 +413,7 @@ namespace CludeCoreOS
         #endregion
     }
     public class Registry : Kernel
-    {
+    {      
         public static void Registry_Load()
         {
             //registry load set this registry value after every changes
@@ -410,10 +421,10 @@ namespace CludeCoreOS
             try
             {
                 #region prompt
-                Shell_Prompt = File.ReadAllText(Registry_Address + "prompt");
+                Shell_Prompt = Registry_Read("prompt");
                 #endregion
                 #region prompt color
-                Shell_Prompt_Color = File.ReadAllText(Registry_Address + "prompt_color").Trim().ToLower();
+                Shell_Prompt_Color = Registry_Read("prompt_color").Trim().ToLower();
                 switch (Shell_Prompt_Color)
                 {
                     #region colors
@@ -489,13 +500,13 @@ namespace CludeCoreOS
                 #region screen
                 try
                 {
-                    Screen_w = Convert.ToInt32(File.ReadAllText(Registry_Address + "screen_w").Trim());
+                    Screen_w = Convert.ToInt32(Registry_Read("screen_w").Trim());
                 }
                 catch (FormatException) { Registry_SetRegDefault("screen_w"); Screen_w = Convert.ToInt32(File.ReadAllText(Registry_Address + "screen_w")); }
                 catch (OverflowException) { Registry_SetRegDefault("screen_w"); Screen_w = Convert.ToInt32(File.ReadAllText(Registry_Address + "screen_w")); }
                 try
                 {
-                    Screen_h = Convert.ToInt32(File.ReadAllText(Registry_Address + "screen_h").Trim());
+                    Screen_h = Convert.ToInt32(Registry_Read("screen_h").Trim());
                 }
                 catch (FormatException) { Registry_SetRegDefault("screen_h"); Screen_h = Convert.ToInt32(File.ReadAllText(Registry_Address + "screen_h")); }
                 catch (OverflowException) { Registry_SetRegDefault("screen_h"); Screen_h = Convert.ToInt32(File.ReadAllText(Registry_Address + "screen_h")); }
@@ -506,10 +517,10 @@ namespace CludeCoreOS
                 Console.WindowHeight = Screen_h;
                 #endregion
                 #region tag
-                Console.Title = File.ReadAllText(Registry_Address + "tag");
+                Console.Title = Registry_Read("tag");
                 #endregion
                 #region color
-                ColorCH = File.ReadAllText(Registry_Address + "color").Trim().ToLower();
+                ColorCH = Registry_Read("color").Trim().ToLower();
                 switch (ColorCH)
                 {
                     #region colors
@@ -589,14 +600,14 @@ namespace CludeCoreOS
                 #region cursor size
                 try
                 {
-                    cursor_size = Convert.ToInt32(File.ReadAllText(Registry_Address + "cursor_size").Trim());
+                    cursor_size = Convert.ToInt32(Registry_Read("cursor_size").Trim());
                 }
                 catch (FormatException) { Registry_SetRegDefault("cursor_size"); cursor_size = Convert.ToInt32(File.ReadAllText(Registry_Address + "cursor_size")); }
                 catch (OverflowException) { Registry_SetRegDefault("cursor_size"); cursor_size = Convert.ToInt32(File.ReadAllText(Registry_Address + "cursor_size")); }
                 if (cursor_size >= 1 && cursor_size <= 100) { } else { Registry_SetRegDefault("cursor_size"); cursor_size = Convert.ToInt32(File.ReadAllText(Registry_Address + "cursor_size")); }
                 #endregion
                 #region cursor show
-                cursor_show = File.ReadAllText(Registry_Address + "cursor_show").Trim().ToLower();
+                cursor_show = Registry_Read("cursor_show").Trim().ToLower();
                 switch (cursor_show)
                 {
                     case "on":
@@ -623,7 +634,7 @@ namespace CludeCoreOS
                 Console.CursorVisible = Convert.ToBoolean(cursor_show);
                 #endregion
                 #region high security
-                high_security_switch = File.ReadAllText(Registry_Address + "high_security").Trim().ToLower();
+                high_security_switch = Registry_Read("high_security").Trim().ToLower();
                 switch (high_security_switch)
                 {
                     case "on":
@@ -649,7 +660,7 @@ namespace CludeCoreOS
 
                 #endregion
                 #region error_show
-                error_show_switch = File.ReadAllText(Registry_Address + "error_show").Trim().ToLower();
+                error_show_switch = Registry_Read("error_show").Trim().ToLower();
                 switch (error_show_switch)
                 {
                     case "on":
@@ -683,12 +694,12 @@ namespace CludeCoreOS
             //all regisrty added need to register in 'load' or 'onetimeload'
             try
             {
-                #region address
-                Address = File.ReadAllText(Registry_Address + "start_address").Trim();
+                #region start_address
+                Address = Registry_Read("start_address").Trim();
                 if (Directory.Exists(Address) == true && Address != "") { } else { Registry_SetRegDefault("start_address"); Address = File.ReadAllText(Registry_Address + "start_address"); }
                 #endregion
                 #region startup
-                startup_switch = File.ReadAllText(Registry_Address + "startup").Trim().ToLower();
+                startup_switch = Registry_Read("startup").Trim().ToLower();
                 switch (startup_switch)
                 {
                     case "on":
@@ -716,7 +727,19 @@ namespace CludeCoreOS
             catch (OverflowException) { }
             catch (OutOfMemoryException) { }
         }
+        private static string Registry_Read(string regName)
+        {
+            if (IsFileSizeValid(Registry_Address + regName, 0.125))
+            {
+                return File.ReadAllText(Registry_Address + regName);
+            }
+            else
+            {
+                Registry_SetRegDefault(regName);
 
+                return Registry_Default_Value_List[Array.IndexOf(Registry_List, regName)];
+            }
+        }
         public static void Registry_Create()
         {
             //checking all registry file is exist or not
@@ -909,19 +932,26 @@ namespace CludeCoreOS
                                 {
                                     if (value.EndsWith(".creg"))
                                     {
-                                        List<string> reg_in_file = new List<string>();
-                                        reg_in_file.AddRange(File.ReadAllLines(Address + value));
-                                        if (reg_in_file.Count == Registry_List.Length)
+                                        if (IsFileSizeValid(Address + value, 0.125))
                                         {
-                                            for (int i = 0; i < reg_in_file.Count; i++)
+                                            List<string> reg_in_file = new List<string>();
+                                            reg_in_file.AddRange(File.ReadAllLines(Address + value));
+                                            if (reg_in_file.Count == Registry_List.Length)
                                             {
-                                                Registry_Add(Registry_List[i], reg_in_file[i]);
+                                                for (int i = 0; i < reg_in_file.Count; i++)
+                                                {
+                                                    Registry_Add(Registry_List[i], reg_in_file[i]);
+                                                }
+                                                Registry_Load();
                                             }
-                                            Registry_Load();
+                                            else
+                                            {
+                                                Error.RegistryIsBroken();
+                                            }
                                         }
                                         else
                                         {
-                                            Error.RegistryIsBroken();
+                                            Error.FileIsSoBig();
                                         }
                                     }
                                     else
@@ -958,11 +988,11 @@ namespace CludeCoreOS
             //interactive menu for registry like grub
             Console.ResetColor();
             History.Add("registry");
-            Registry_Create();
-            Registry_Load();
             on_off = false;
             while (on_off == false)
             {
+                Registry_Create();
+                Registry_Load();
                 //banners system
                 banner_registry();
                 Console.WriteLine("Name                   Type                Value     ");
@@ -1201,19 +1231,30 @@ namespace CludeCoreOS
                                 {
                                     if (ex_name.EndsWith(".creg"))
                                     {
-                                        List<string> reg_in_file = new List<string>();
-                                        reg_in_file.AddRange(File.ReadAllLines(Address + ex_name));
-                                        if (reg_in_file.Count == Registry_List.Length)
+                                        if (IsFileSizeValid(Address + ex_name, 0.125))
                                         {
-                                            Registry_Create();
-                                            for (int i = 0; i < reg_in_file.Count; i++)
+                                            List<string> reg_in_file = new List<string>();
+                                            reg_in_file.AddRange(File.ReadAllLines(Address + ex_name));
+                                            if (reg_in_file.Count == Registry_List.Length)
                                             {
-                                                Registry_Add(Registry_List[i], reg_in_file[i]);
+                                                Registry_Create();
+                                                for (int i = 0; i < reg_in_file.Count; i++)
+                                                {
+                                                    Registry_Add(Registry_List[i], reg_in_file[i]);
+                                                }
+                                                on_off = true;
+                                                Console.Clear();
+                                                Console.WriteLine();
+                                                Registry_Load();
                                             }
-                                            on_off = true;
-                                            Console.Clear();
-                                            Console.WriteLine();
-                                            Registry_Load();
+                                            else
+                                            {
+                                                on_off = true;
+                                                Console.Clear();
+                                                Console.WriteLine();
+                                                Registry_Load();
+                                                Error.RegistryIsBroken();
+                                            }
                                         }
                                         else
                                         {
@@ -1221,7 +1262,7 @@ namespace CludeCoreOS
                                             Console.Clear();
                                             Console.WriteLine();
                                             Registry_Load();
-                                            Error.RegistryIsBroken();
+                                            Error.FileIsSoBig();
                                         }
                                     }
                                     else

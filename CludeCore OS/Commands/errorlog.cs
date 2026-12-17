@@ -12,11 +12,18 @@ namespace CludeCoreOS
             {
                 try
                 {
-                    string text = File.ReadAllText(Core_Address + "error.txt");
-                    if (text != "")
+                    if (IsFileSizeValid(Core_Address + "error.txt",2))
                     {
-                        Console.WriteLine(text);
-                        Result = text;
+                        string text = File.ReadAllText(Core_Address + "error.txt");
+                        if (text != "")
+                        {
+                            Console.WriteLine(text);
+                            Result = text;
+                        }
+                    }
+                    else
+                    {
+                        Error.FileIsSoBig();
                     }
                 }
                 catch (OutOfMemoryException)

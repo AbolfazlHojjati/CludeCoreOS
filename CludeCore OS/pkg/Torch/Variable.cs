@@ -128,7 +128,7 @@ namespace Torch
                 return "false";
             }
         }
-        public static bool IsVariableTypeCorrect(string type, string value, string name)
+        private static bool IsVariableTypeCorrect(string type, string value, string name)
         {
             switch (type.Trim().ToLower())
             {

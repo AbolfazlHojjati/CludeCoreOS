@@ -312,7 +312,15 @@ namespace Torch
                 {
                     try
                     {
-                        return File.ReadAllText(address);
+                        if (Kernel.IsFileSizeValid(address, 4))
+                        {
+                            return File.ReadAllText(address);
+                        }
+                        else
+                        {
+                            Error.Show(Error.Message.FileIsSoBig);
+                            return value;
+                        }
                     }
                     catch (OutOfMemoryException)
                     {
@@ -350,14 +358,22 @@ namespace Torch
                             {
                                 try
                                 {
-                                    string[] texts = File.ReadAllText(address).Split('\n');
-                                    if ((int)line >= 1 && (int)line <= texts.Length)
+                                    if (Kernel.IsFileSizeValid(address, 4))
                                     {
-                                        return texts[(int)line - 1];
+                                        string[] texts = File.ReadAllText(address).Split('\n');
+                                        if ((int)line >= 1 && (int)line <= texts.Length)
+                                        {
+                                            return texts[(int)line - 1];
+                                        }
+                                        else
+                                        {
+                                            Error.Show(Error.Message.NumberLimit);
+                                            return "?";
+                                        }
                                     }
                                     else
                                     {
-                                        Error.Show(Error.Message.NumberLimit);
+                                        Error.Show(Error.Message.FileIsSoBig);
                                         return "?";
                                     }
                                 }

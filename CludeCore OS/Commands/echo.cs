@@ -5,7 +5,14 @@ namespace CludeCoreOS
 {
     public partial class Command : Kernel
     {
-        public static void echo(string text)
+        public enum echoMode
+        {
+            reverse,
+            tochar,
+            nospace,
+            normal
+        };
+        public static void echo(string text, echoMode mode)
         {
             History.Add("echo");
 
@@ -375,6 +382,10 @@ namespace CludeCoreOS
             {
                 text = text.Replace("@pastepath", Paste);
             }
+            if (text.Trim().ToLower().Contains("@screen.max"))
+            {
+                text = text.Replace("@screen.max", Console.LargestWindowWidth + "," + Console.LargestWindowHeight);
+            }
             if (text.Trim().ToLower().Contains("@screen"))
             {
                 text = text.Replace("@screen", Console.WindowWidth + "," + Console.WindowHeight);
@@ -411,15 +422,43 @@ namespace CludeCoreOS
             {
                 text = text.Replace("@cursor.size", Console.CursorSize.ToString());
             }
-            if (text.Trim().ToLower().Contains("@screen.max"))
-            {
-                text = text.Replace("@screen.max", Console.LargestWindowWidth + "," + Console.LargestWindowHeight);
-            }
+            
             if (text.Trim() == "") { Result = ""; }
             else
             {
-                Console.WriteLine(text);
-                Result = text;
+                switch(mode)
+                {
+                    case echoMode.normal:
+                        Console.WriteLine(text);
+                        Result = text;
+                        break;
+                    case echoMode.reverse:
+                        char[] words1 = text.ToCharArray();                       
+                        string text_reverse = "";
+                        for (int i = text.Length; i > 0; i--)
+                        {
+                            text_reverse += words1[i - 1];
+                        }
+                        Console.WriteLine(text_reverse);
+                        Result = text_reverse;
+                        break;
+                    case echoMode.tochar:
+                        string text_tochar = "";                       
+                        char[] words2 = text.ToCharArray();
+                        foreach (var ch in words2)
+                        {
+                            text_tochar += ch + "\n";
+                        }
+                        Console.WriteLine(text_tochar);
+                        Result = text_tochar;
+                        break;
+                    case echoMode.nospace:
+                        Console.WriteLine(text.Replace(" ",""));
+                        Result = text.Replace(" ", "");
+                        break;
+                }
+                
+                
             }
             Console.ForegroundColor = ConsoleColor.White;
         }

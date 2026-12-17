@@ -13,50 +13,57 @@ namespace CludeCoreOS
             filename = filename.Trim();
             if (File.Exists(Address + filename))
             {
-                Console.ForegroundColor = ConsoleColor.White;
-                try
+                if (IsFileSizeValid(Address + filename, 4))
                 {
-                    if (start_end == "start")
+                    Console.ForegroundColor = ConsoleColor.White;
+                    try
                     {
-                        List<string> text = new List<string>();
-                        text.AddRange(File.ReadAllLines(Address + filename));
-                        int text_length = Convert.ToInt32(text.Count / 2);
-                        string for_result = "";
-                        for (int i = 0; i < text_length; i++)
+                        if (start_end == "start")
                         {
-                            Console.WriteLine(text[i]);
-                            for_result += text[i] + "\n";
+                            List<string> text = new List<string>();
+                            text.AddRange(File.ReadAllLines(Address + filename));
+                            int text_length = Convert.ToInt32(text.Count / 2);
+                            string for_result = "";
+                            for (int i = 0; i < text_length; i++)
+                            {
+                                Console.WriteLine(text[i]);
+                                for_result += text[i] + "\n";
+                            }
+                            Result = for_result;
                         }
-                        Result = for_result;
-                    }
-                    else if (start_end == "end")
-                    {
-                        List<string> text = new List<string>();
-                        text.AddRange(File.ReadAllLines(Address + filename));
-                        int text_length = Convert.ToInt32(text.Count / 2);
-                        string for_result = "";
-                        if (text_length < 1) { text_length = 0; }
-                        for (int i = text_length; i < text.Count; i++)
+                        else if (start_end == "end")
                         {
-                            Console.WriteLine(text[i]);
-                            for_result += text[i] + "\n";
+                            List<string> text = new List<string>();
+                            text.AddRange(File.ReadAllLines(Address + filename));
+                            int text_length = Convert.ToInt32(text.Count / 2);
+                            string for_result = "";
+                            if (text_length < 1) { text_length = 0; }
+                            for (int i = text_length; i < text.Count; i++)
+                            {
+                                Console.WriteLine(text[i]);
+                                for_result += text[i] + "\n";
+                            }
+                            Result = for_result;
                         }
-                        Result = for_result;
-                    }
-                    else
-                    {
-                        string text = File.ReadAllText(Address + filename);
-                        if (text.Trim() == "") { }
                         else
                         {
-                            Console.WriteLine(text);
-                            Result = text;
+                            string text = File.ReadAllText(Address + filename);
+                            if (text.Trim() == "") { }
+                            else
+                            {
+                                Console.WriteLine(text);
+                                Result = text;
+                            }
                         }
                     }
+                    catch (IndexOutOfRangeException) { }
+                    catch (OverflowException) { Error.FileIsSoBig(); }
+                    catch (OutOfMemoryException) { Error.FileIsSoBig(); }
                 }
-                catch (IndexOutOfRangeException) { }
-                catch (OverflowException) { Error.FileIsSoBig(); }
-                catch (OutOfMemoryException) { Error.FileIsSoBig(); }
+                else
+                {
+                    Error.FileIsSoBig();
+                }
             }
             else
             {
@@ -71,7 +78,7 @@ namespace CludeCoreOS
                 if (File.Exists(Address + filename.Trim()))
                 {
                     int lines = File.ReadAllLines(Address + filename.Trim()).Count();
-                    Console.WriteLine("File {0} Have {1} Lines.",filename.Trim(), lines);
+                    Console.WriteLine("File '{0}' Have {1} Lines.",filename.Trim(), lines);
                     Result = lines.ToString();
                 }
                 else

@@ -98,7 +98,7 @@ namespace CludeCoreOS
                             break;
                     }
                     string space = "";
-                    for (int i = 1; i <= size_of_space - Path.GetFileName(folder).ToString().Length; i++)
+                    for (int i = 1; i <= size_of_space - Path.GetFileName(folder).ToString().Length + 24; i++)
                     {
                         space += " ";
                     }
@@ -106,7 +106,7 @@ namespace CludeCoreOS
                     Console.ForegroundColor = ConsoleColor.White;
                     Console.Write(info.CreationTime);
                     Console.WriteLine();
-                    text += Path.GetFileName(folder) + space + info.CreationTime + "\n";
+                    text += Path.GetFileName(folder)+"\n";
                 }
                 foreach (var file in files)
                 {
@@ -116,19 +116,19 @@ namespace CludeCoreOS
                     if (filesize > 1024 && filesize < 1000000)
                     {
                         filesize = filesize / 1024;
-                        size_formate = " kilobyte ";
+                        size_formate = " KB ";
                     }
                     if (filesize >= 1000000)
                     {
                         filesize = filesize / (1024 * 1024);
-                        size_formate = " megabyte ";
+                        size_formate = " MB ";
                     }
                     string space1 = "", space2 = "";
                     for (int i = 1; i <= size_of_space - Path.GetFileName(file).Length; i++)
                     {
                         space1 += " ";
                     }
-                    for (int i = 1; i <= size_of_space - info.Length.ToString().Length; i++)
+                    for (int i = 1; i <= size_of_space - (filesize.ToString().Length+size_formate.Length); i++)
                     {
                         space2 += " ";
                     }
@@ -153,7 +153,7 @@ namespace CludeCoreOS
                         Console.WriteLine(Path.GetFileName(file) + space1 + filesize + size_formate + space2 + info.CreationTime);
                         Console.ForegroundColor = ConsoleColor.White;
                     }
-                    text += Path.GetFileName(file) + space1 + filesize + size_formate + space2 + info.CreationTime + "\n";
+                    text += Path.GetFileName(file) + "\n";
                 }
                 Result = text;
             }

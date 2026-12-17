@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Net;
-using System.Security.Cryptography;
 using Torch;
 
 namespace CludeCoreOS
@@ -11,6 +9,105 @@ namespace CludeCoreOS
     {
         public static List<string> suggestions = new List<string>();
         public static List<string> buffer = new List<string>();
+
+        private static Dictionary<string, Action<string>> Commands = new Dictionary<string, Action<string>>
+        { 
+             { "echo", arg => Command.echo(arg,Command.echoMode.normal) },
+             { "echo.reverse", arg => Command.echo(arg, Command.echoMode.reverse) },
+             { "echo.tochar", arg => Command.echo(arg, Command.echoMode.tochar) },
+             { "echo.nospace", arg => Command.echo(arg, Command.echoMode.nospace) },
+             { "torch", arg => Torch.Core.Start(arg,false) },
+             { "find", arg => Command.find(arg) },
+             { "cd", arg => Command.cd(arg) },
+             { "touch", arg => Command.touch(arg) },
+             { "copy", arg => Command.copy(arg) },
+             { "figlet", arg => Command.figlet(arg) },
+             { "remove", arg => Command.remove(arg) },
+             { "removedir", arg => Command.removedir(arg) },
+             { "removedir.all", arg => Command.removedir_all(arg) },
+             { "chdrive", arg => Command.chdrive(arg) },
+             { "math", arg => Command.math(arg) },
+             { "math.avg", arg => Command.math_avg(arg) },
+             { "math.bmi", arg => Command.math_bmi(arg) },
+             { "math.parity", arg => Command.math_parity(arg) },
+             { "math.round", arg => Command.math_round(arg) },
+             { "math.sqrt", arg => Command.math_sqrt(arg) },
+             { "math.abs", arg => Command.math_abs(arg) },
+             { "math.sort", arg => Command.math_sort(arg) },
+             { "math.sum", arg => Command.math_sum(arg) },
+             { "count.bylength", arg => Command.count(arg,Command.countMode.byLength) },
+             { "count.byparts", arg => Command.count(arg,Command.countMode.byParts) },
+             { "rename", arg => Command.rename(arg) },
+             { "renamedir", arg => Command.renamedir(arg) },
+             { "makedir", arg => Command.makedir(arg) },
+             { "ishere", arg => Command.ishere(arg) },
+             { "tag", arg => Command.tag(arg) },
+             { "read", arg => Command.read(arg,"not") },
+             { "read.start", arg => Command.read(arg,"start") },
+             { "read.end", arg => Command.read(arg,"end") },
+             { "read.line", arg => Command.read_line(arg) },
+             { "beep", arg => Command.beep(arg) },
+             { "random", arg => Command.random(arg) },
+             { "random.text", arg => Command.random(arg,true,false,false) },
+             { "random.number", arg => Command.random(arg, false, true, false) },
+             { "random.char", arg => Command.random(arg,false,false,true) },
+             { "random.text.number", arg => Command.random(arg,true,true,false) },
+             { "random.number.text", arg => Command.random(arg,true,true,false) },
+             { "random.text.char", arg => Command.random(arg,true,false,true) },
+             { "random.char.text", arg => Command.random(arg, true, false, true) },
+             { "random.number.char", arg => Command.random(arg,false,true,true) },
+             { "random.char.number", arg => Command.random(arg,false,true,true) },
+             { "random.text.number.char", arg => Command.random(arg, true, true, true) },
+             { "random.text.char.number", arg => Command.random(arg, true, true, true) },
+             { "random.number.text.char", arg => Command.random(arg, true, true, true) },
+             { "random.number.char.text", arg => Command.random(arg, true, true, true) },
+             { "random.char.text.number", arg => Command.random(arg, true, true, true) },
+             { "random.char.number.text", arg => Command.random(arg, true, true, true) },
+             { "move", arg => Command.move(arg) },
+             { "sleep", arg => Command.sleep(arg) },
+             { "run", arg => Command.run(arg) },
+             { "web", arg => Command.web(arg) },
+             { "notepad", arg => Command.notepad(arg) },
+             { "ping", arg => Command.ping(arg) },
+             { "version", arg => Help.Help_Show_Command_Version(arg) },
+             { "ver", arg =>  Help.Help_Show_Command_Version(arg) },
+             { "brix", arg => Brix.TextEditor.new_file_setup(arg) },
+             { "help.version", arg => Help.Help_Show_Command_Version(arg) },
+             { "help.ver", arg =>  Help.Help_Show_Command_Version(arg) },            
+             { "help", arg => Help.Help_Show_Command_Full(arg) },
+             { "help.work", arg => Help.Help_Show_Command_Work(arg) },
+             { "help.usage", arg => Help.Help_Show_Command_Usage(arg) },
+             { "ls", arg => Command.ls(arg,"arg") },
+             { "ls.info", arg => Command.ls_info(arg,"arg") },
+             { "tput", arg => Command.tput(arg) },
+             { "time", arg => Command.time(arg) },
+             { "date", arg => Command.date(arg) },
+             { "cal", arg => Command.cal(arg) },
+             { "grep", arg => Command.grep(arg) },
+             { "grep.outbool", arg => Command.grep_outbool(arg) },
+             { "grep.outline", arg => Command.grep_outline(arg) },
+             { "grep.outcount", arg => Command.grep_outcount(arg) },
+             { "zip", arg => Command.zip(arg) },
+             { "unzip", arg => Command.unzip(arg) },
+             { "reg", arg => Registry.Registry_Editor(arg) },
+             { "registry", arg => Registry.Registry_Editor(arg) },
+             { "loop", arg => Command.loop(arg) },
+             { "wget", arg => Command.wget(arg) },
+             { "kill", arg => Command.kill(arg) },
+             { "nslookup", arg => Command.nslookup(arg) },
+             { "wssv", arg => Command.wssv(arg) },
+             { "cs", arg => Security.CS_Shortcut(arg) },
+             { "filetext.add", arg => Command.filetext_add(arg) },
+             { "filetext.write", arg => Command.filetext_write(arg) },
+             { "filetext.clear", arg => Command.filetext_clear(arg) },
+             { "highsecurity", arg => Command.highsecurity(arg) },
+             { "restorepoint", arg => Command.restorepoint(arg) },
+             { "backup.save", arg => Command.backup_save(arg) },
+             { "backup.restore", arg => Command.backup_restore(arg) },
+             { "stat", arg => Command.stat(arg) },
+             { "sha1x", arg => Command.sha1x(arg) },
+             { "color", arg => Command.color(arg) }
+        };
 
         public static void Break(string input)
         {
@@ -69,6 +166,9 @@ namespace CludeCoreOS
                     Command.version();
                     break;
                 case "echo":
+                case "echo.reverse":
+                case "echo.tochar":
+                case "echo.nospace":
                     Command.echo();
                     break;
                 case "time":
@@ -211,7 +311,8 @@ namespace CludeCoreOS
                 case "math.abs":
                 case "math.sort":
                 case "math.sum":
-                case "count":
+                case "count.bylength":
+                case "count.byparts":
                 case "rename":
                 case "makedir":
                 case "ishere":
@@ -232,9 +333,6 @@ namespace CludeCoreOS
                 case "random.number.char.text":
                 case "random.char.text.number":
                 case "random.char.number.text":
-                case "space":
-                case "spell":
-                case "reverse":
                 case "move":
                 case "sleep":
                 case "run":
@@ -272,6 +370,7 @@ namespace CludeCoreOS
                 case "help.ver":
                 case "help.version":
                 case "help.usage":
+                case "find":
                     Error.BadUsage(input.ToLower().Trim());
                     break;
 
@@ -315,105 +414,9 @@ namespace CludeCoreOS
                             if (parser.Length >= 2)
                             {
                                 string command = parser[0].Trim().ToLower();
-                                string args = parser[1];
-                                var commands = new Dictionary<string, Action<string>>
-                             {
-                             { "echo", arg => Command.echo(arg) },
-                             { "torch", arg => Torch.Core.Start(arg,false) },
-                             { "cd", arg => Command.cd(arg) },
-                             { "touch", arg => Command.touch(arg) },
-                             { "copy", arg => Command.copy(arg) },
-                             { "figlet", arg => Command.figlet(arg) },
-                             { "remove", arg => Command.remove(arg) },
-                             { "removedir", arg => Command.removedir(arg) },
-                             { "removedir.all", arg => Command.removedir_all(arg) },
-                             { "chdrive", arg => Command.chdrive(arg) },
-                             { "math", arg => Command.math(arg) },
-                             { "math.avg", arg => Command.math_avg(arg) },
-                             { "math.bmi", arg => Command.math_bmi(arg) },
-                             { "math.parity", arg => Command.math_parity(arg) },
-                             { "math.round", arg => Command.math_round(arg) },
-                             { "math.sqrt", arg => Command.math_sqrt(arg) },
-                             { "math.abs", arg => Command.math_abs(arg) },
-                             { "math.sort", arg => Command.math_sort(arg) },
-                             { "math.sum", arg => Command.math_sum(arg) },
-                             { "count", arg => Command.count(arg) },
-                             { "rename", arg => Command.rename(arg) },
-                             { "renamedir", arg => Command.renamedir(arg) },
-                             { "makedir", arg => Command.makedir(arg) },
-                             { "ishere", arg => Command.ishere(arg) },
-                             { "tag", arg => Command.tag(arg) },
-                             { "read", arg => Command.read(arg,"not") },
-                             { "read.start", arg => Command.read(arg,"start") },
-                             { "read.end", arg => Command.read(arg,"end") },
-                             { "read.line", arg => Command.read_line(arg) },
-                             { "beep", arg => Command.beep(arg) },
-                             { "random", arg => Command.random(arg) },
-                             { "random.text", arg => Command.random(arg,true,false,false) },
-                             { "random.number", arg => Command.random(arg, false, true, false) },
-                             { "random.char", arg => Command.random(arg,false,false,true) },
-                             { "random.text.number", arg => Command.random(arg,true,true,false) },
-                             { "random.number.text", arg => Command.random(arg,true,true,false) },
-                             { "random.text.char", arg => Command.random(arg,true,false,true) },
-                             { "random.char.text", arg => Command.random(arg, true, false, true) },
-                             { "random.number.char", arg => Command.random(arg,false,true,true) },
-                             { "random.char.number", arg => Command.random(arg,false,true,true) },
-                             { "random.text.number.char", arg => Command.random(arg, true, true, true) },
-                             { "random.text.char.number", arg => Command.random(arg, true, true, true) },
-                             { "random.number.text.char", arg => Command.random(arg, true, true, true) },
-                             { "random.number.char.text", arg => Command.random(arg, true, true, true) },
-                             { "random.char.text.number", arg => Command.random(arg, true, true, true) },
-                             { "random.char.number.text", arg => Command.random(arg, true, true, true) },
-                             { "space", arg => Command.space(arg) },
-                             { "spell", arg => Command.spell(arg) },
-                             { "reverse", arg => Command.reverse(arg) },
-                             { "move", arg => Command.move(arg) },
-                             { "sleep", arg => Command.sleep(arg) },
-                             { "run", arg => Command.run(arg) },
-                             { "web", arg => Command.web(arg) },
-                             { "notepad", arg => Command.notepad(arg) },
-                             { "ping", arg => Command.ping(arg) },
-                             { "version", arg => Help.Help_Show_Command_Version(arg) },
-                             { "ver", arg =>  Help.Help_Show_Command_Version(arg) },
-                             { "help.version", arg => Help.Help_Show_Command_Version(arg) },
-                             { "help.ver", arg =>  Help.Help_Show_Command_Version(arg) },
-                             { "brix", arg => Brix.TextEditor.new_file_setup(arg) },
-                             { "help", arg => Help.Help_Show_Command_Full(arg) },
-                             { "help.work", arg => Help.Help_Show_Command_Work(arg) },
-                             { "help.usage", arg => Help.Help_Show_Command_Usage(arg) },
-                             { "ls", arg => Command.ls(arg,"arg") },
-                             { "ls.info", arg => Command.ls_info(arg,"arg") },
-                             { "tput", arg => Command.tput(arg) },
-                             { "time", arg => Command.time(arg) },
-                             { "date", arg => Command.date(arg) },
-                             { "cal", arg => Command.cal(arg) },
-                             { "grep", arg => Command.grep(arg) },
-                             { "grep.outbool", arg => Command.grep_outbool(arg) },
-                             { "grep.outline", arg => Command.grep_outline(arg) },
-                             { "grep.outcount", arg => Command.grep_outcount(arg) },
-                             { "zip", arg => Command.zip(arg) },
-                             { "unzip", arg => Command.unzip(arg) },
-                             { "reg", arg => Registry.Registry_Editor(arg) },
-                             { "registry", arg => Registry.Registry_Editor(arg) },
-                             { "loop", arg => Command.loop(arg) },
-                             { "wget", arg => Command.wget(arg) },
-                             { "kill", arg => Command.kill(arg) },
-                             { "nslookup", arg => Command.nslookup(arg) },
-                             { "wssv", arg => Command.wssv(arg) },
-                             { "cs", arg => Security.CS_Shortcut(arg) },
-                             { "filetext.add", arg => Command.filetext_add(arg) },
-                             { "filetext.write", arg => Command.filetext_write(arg) },
-                             { "filetext.clear", arg => Command.filetext_clear(arg) },
-                             { "highsecurity", arg => Command.highsecurity(arg) },
-                             { "restorepoint", arg => Command.restorepoint(arg) },
-                             { "backup.save", arg => Command.backup_save(arg) },
-                             { "backup.restore", arg => Command.backup_restore(arg) },
-                             { "stat", arg => Command.stat(arg) },
-                             { "sha1x", arg => Command.sha1x(arg) },
-                             { "color", arg => Command.color(arg) }
-                             };
+                                string args = parser[1];                             
                                 Action<string> handler;
-                                if (commands.TryGetValue(command, out handler))
+                                if (Shell.Commands.TryGetValue(command, out handler))
                                 {
                                     handler(Shell_Variable_Set(args));
                                 }

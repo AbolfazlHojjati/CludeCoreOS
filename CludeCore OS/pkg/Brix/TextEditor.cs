@@ -37,17 +37,24 @@ namespace Brix
                     }
                     else
                     {
-                        List<string> text = new List<string>();
-                        text.AddRange(File.ReadAllLines(Address + filename));
-                        int length = text.Count;
-                        for (int i = 0; i < length; i++)
+                        if (IsFileSizeValid(Address + filename, 4))
                         {
-                            text_list[pointer] = text[i];
-                            pointer++;
+                            List<string> text = new List<string>();
+                            text.AddRange(File.ReadAllLines(Address + filename));
+                            int length = text.Count;
+                            for (int i = 0; i < length; i++)
+                            {
+                                text_list[pointer] = text[i];
+                                pointer++;
+                            }
+                            pointer_cache = pointer;
+                            EditorPackage.list_for_textedfile_cmd();
+                            EditorPackage.Edit(input, filename);
                         }
-                        pointer_cache = pointer;
-                        EditorPackage.list_for_textedfile_cmd();
-                        EditorPackage.Edit(input, filename);
+                        else
+                        {
+                            Error.FileIsSoBig();
+                        }
                     }
                 }
                 else
@@ -143,7 +150,7 @@ namespace Brix
                                 {
                                     File.AppendAllText(Address + filename, text_list[i] + "\n");
                                 }
-                                Console.WriteLine("File {0} Saved.", filename.Trim());
+                                Console.WriteLine("File '{0}' Saved.", filename.Trim());
                             }
                             else
                             {
@@ -181,7 +188,7 @@ namespace Brix
                                 {
                                     File.AppendAllText(Address + filename, text_list[i] + "\n");
                                 }
-                                Console.WriteLine("File {0} Saved.", filename.Trim());
+                                Console.WriteLine("File '{0}' Saved.", filename.Trim());
                                 loop_on = false;
                             }
                             else

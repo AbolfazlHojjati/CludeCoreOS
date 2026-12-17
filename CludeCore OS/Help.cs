@@ -26,6 +26,15 @@ namespace CludeCoreOS
             //},
             new HelpEntry
             {
+                Name = "find",
+                Usage = @"find <address> <option>
+find <address> <option> <value>",
+                Work = "Search Files By Filter",
+                Extra = @"Option: all|*|empty|name|extension|content|size>|size<|size=|size>=|size<=",
+                Version = Kernel.ver_find,
+            },
+            new HelpEntry
+            {
                 Name = "help",
                 Usage = @"help
 help <commandname>",
@@ -375,22 +384,6 @@ tag <text>",
             },
             new HelpEntry
             {
-                Name = "spell",
-                Usage = @"spell <text>",
-                Work = "Spelling Text And Show Text Length",
-                Extra = @"",
-                Version = Kernel.ver_spell,
-            },
-            new HelpEntry
-            {
-                Name = "space",
-                Usage = @"space <line>",
-                Work = "Print Empty Line",
-                Extra = @"",
-                Version = Kernel.ver_space,
-            },
-            new HelpEntry
-            {
                 Name = "sleep",
                 Usage = @"sleep <second>",
                 Work = "Sleep System By Second",
@@ -405,14 +398,6 @@ run new",
                 Work = "Run System App",
                 Extra = @"",
                 Version = Kernel.ver_run,
-            },
-            new HelpEntry
-            {
-                Name = "reverse",
-                Usage = @"reverse <text>",
-                Work = "Show Reverse Text",
-                Extra = @"",
-                Version = Kernel.ver_reverse,
             },
             new HelpEntry
             {
@@ -605,9 +590,11 @@ ls <address>",
                 Usage = @"echo <text>
 echo @<color> <text>",
                 Work = "Type Text And Vars",
-                Extra = @"Var: @list.color|@time|@date|@shell|@user|@list.comment|@list.command|@tag|@system.version|@color|@drive|@t|@n|@prompt.color|@prompt|@runpath|@pastepath|@errorpath|@system.name|@breakrcpath|@screen|@historypath|@az|@za|@cursor.size|@screen.max|@cursor.position|@list.reg|@pid|@line
+                Extra = @"Var: @time|@date|@shell|@user|@list.comment|@list.command|@list.color|@list.reg|@tag|@system.version|@color|@drive|@t|@n|@prompt.color|@prompt|@runpath|@pastepath|@errorpath|@breakrcpath|@historypath|@system.name|@screen|@screen.max|@az|@za|@cursor.size|@cursor.position|@pid|@line
 
-Colors: random|red|blue|cyan|gray|green|yellow|magenta|white|darkred|darkblue|darkgreen|darkgray|darkyellow|darkcyan|darkmagenta",
+Colors: random|red|blue|cyan|gray|green|yellow|magenta|white|darkred|darkblue|darkgreen|darkgray|darkyellow|darkcyan|darkmagenta
+
+Options: .reverse|.tochar|.nospace",
                 Version = Kernel.ver_echo,
             },
             new HelpEntry
@@ -622,9 +609,9 @@ date <var>",
             new HelpEntry
             {
                 Name = "count",
-                Usage = @"count <range1> <range2>
-count <range1> <range2> <jump>",
-                Work = "Type Numbers Between 2 Ranges",
+                Usage = @"count.bylength <text>
+count.byparts <N*text> ",
+                Work = "Counting Base On Input",
                 Extra = @"",
                 Version = Kernel.ver_count,
             },
@@ -822,7 +809,11 @@ Buffer Commands: .run;|.exit;|.clear;|.list;",
                 {
                     space += " ";
                 }
-                Console.WriteLine(name+space+entry.Work);
+                if (name == "ver" || name == "reg") { }
+                else
+                {
+                    Console.WriteLine(name + space + entry.Work);
+                }
             }
             Console.WriteLine();
             Console.WriteLine("Enter 'help <commandname>' To Show More About Command.");

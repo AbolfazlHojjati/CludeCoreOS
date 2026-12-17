@@ -114,28 +114,35 @@ namespace CludeCoreOS
                     filename = filename.Trim();                   
                     if (File.Exists(Address + filename)) { }
                     else { File.WriteAllText(Address + filename, ""); }
-                    Console.WriteLine("Enter '.exit' To End.");
-                    Console.WriteLine();
-                    string old_text = File.ReadAllText(Address + filename);
-                    if (old_text.Trim() == "") { }
-                    else { Console.WriteLine(old_text); }
-                    string textforresult = "";
-                    string text = "";
-                    uint i = 0;
-                    while (text.ToLower().Trim() != ".exit")
+                    if (IsFileSizeValid(Address + filename, 4))
                     {
-                        if (i >= 1)
+                        Console.WriteLine("Enter '.exit' To End.");
+                        Console.WriteLine();
+                        string old_text = File.ReadAllText(Address + filename);
+                        if (old_text.Trim() == "") { }
+                        else { Console.WriteLine(old_text); }
+                        string textforresult = "";
+                        string text = "";
+                        uint i = 0;
+                        while (text.ToLower().Trim() != ".exit")
                         {
-                            File.AppendAllText(Address + filename, text + "\n");
+                            if (i >= 1)
+                            {
+                                File.AppendAllText(Address + filename, text + "\n");
+                            }
+                            text = Console.ReadLine();
+                            i++;
+                            if (text.ToLower().Trim() != ".exit")
+                            {
+                                textforresult += text + "\n";
+                            }
                         }
-                        text = Console.ReadLine();
-                        i++;
-                        if (text.ToLower().Trim() != ".exit")
-                        {
-                            textforresult += text + "\n";
-                        }
+                        Result = textforresult;
                     }
-                    Result = textforresult;
+                    else
+                    {
+                        Error.FileIsSoBig();
+                    }
                 }
                 catch (IOException)
                 {
