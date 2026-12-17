@@ -11,7 +11,7 @@ namespace CludeCoreOS
             else
             {
                 History.Add("remove");
-                string[] arg = input.Trim().Split(' ');
+                string[] arg = input.Trim().Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
                 for (int i = 0; i < arg.Length; i++)
                 {
                     string path = Address + arg[i].Trim();

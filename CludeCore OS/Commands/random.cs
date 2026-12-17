@@ -8,7 +8,7 @@ namespace CludeCoreOS
         public static void random(string input)
         {
             History.Add("random");
-            string[] arg = input.Trim().Split(' ');           
+            string[] arg = input.Trim().Split(new char[] {' '},StringSplitOptions.RemoveEmptyEntries);           
             int number = Kernel.RandomNumberGeneratorSystem(0,arg.Length-1);
             Console.WriteLine(arg[number]);
             Result = arg[number];
@@ -19,7 +19,7 @@ namespace CludeCoreOS
         {
             History.Add("random");
             input = input.Trim().ToLower();
-            string[] arg = input.Split(' ');
+            string[] arg = input.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
             if (arg.Length == 1)
             {
                 try

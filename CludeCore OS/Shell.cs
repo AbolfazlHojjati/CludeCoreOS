@@ -98,6 +98,7 @@ namespace CludeCoreOS
              { "wssv", arg => Command.wssv(arg) },
              { "cs", arg => Security.CS_Shortcut(arg) },
              { "filetext.add", arg => Command.filetext_add(arg) },
+             { "filetext.append", arg => Command.filetext_append(arg) },
              { "filetext.write", arg => Command.filetext_write(arg) },
              { "filetext.clear", arg => Command.filetext_clear(arg) },
              { "highsecurity", arg => Command.highsecurity(arg) },
@@ -360,6 +361,7 @@ namespace CludeCoreOS
                 case "wssv":
                 case "filetext":
                 case "filetext.add":
+                case "filetext.append":
                 case "filetext.write":
                 case "filetext.clear":
                 case "highsecurity":

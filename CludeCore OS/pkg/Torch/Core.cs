@@ -35,7 +35,7 @@ namespace Torch
                 {
                     address = Kernel.Address + filename.Trim();
                 }
-                string[] args = filename.Trim().Split(' ');
+                string[] args = filename.Trim().Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
                 if (args.Length == 1)
                 {
                     if (filename.Trim().ToLower() == "new")

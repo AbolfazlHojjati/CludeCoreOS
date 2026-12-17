@@ -148,6 +148,7 @@ restorepoint load <name>",
             {
                 Name = "filetext",
                 Usage = @"filetext.add <filename> <text>
+filetext.append <filename> <text>
 filetext.write <filename> <text>
 filetext.clear <filename>",
                 Work = "Edit File Text Content",

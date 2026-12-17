@@ -152,7 +152,7 @@ namespace CludeCoreOS
         public const string ver_copy = "1.2";
         public const string ver_count = "3.0";
         
-        public const string ver_date = "1.1";
+        public const string ver_date = "1.2";
         public const string ver_devlist = "1.0.AI";
         public const string ver_dns = "1.0.AI";
 
@@ -161,7 +161,7 @@ namespace CludeCoreOS
         public const string ver_errorlog = "1.0";
 
         public const string ver_figlet = "1.2";
-        public const string ver_filetext = "1.1";
+        public const string ver_filetext = "1.2";
         public const string ver_find = "1.0";
 
         public const string ver_gc = "1.0";
@@ -174,7 +174,7 @@ namespace CludeCoreOS
 
         public const string ver_info = "1.0";
         public const string ver_ip = "1.0.AI";
-        public const string ver_ishere = "1.1";
+        public const string ver_ishere = "1.2";
 
         public const string ver_kill = "1.1.AI";
 

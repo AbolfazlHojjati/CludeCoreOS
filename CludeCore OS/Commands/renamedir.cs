@@ -12,7 +12,7 @@ namespace CludeCoreOS
             {
                 History.Add("renamedir");
                 input = input.Trim();
-                string[] arg = input.Split(' ');
+                string[] arg = input.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
                 if (arg.Length == 2)
                 {
                     string oldname = arg[0];

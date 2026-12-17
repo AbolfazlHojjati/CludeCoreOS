@@ -149,7 +149,7 @@ namespace CludeCoreOS
         public static void loop(string input)
         {
             History.Add("loop");
-            string[] arg = input.Trim().Split(' ');
+            string[] arg = input.Trim().Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
             if (arg.Length == 4)
             {
                 try

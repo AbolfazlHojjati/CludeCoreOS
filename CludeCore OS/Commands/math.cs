@@ -37,7 +37,7 @@ namespace CludeCoreOS
             History.Add("math");
             try
             {
-                string[] arg = input.Trim().Split(' ');
+                string[] arg = input.Trim().Split(new char[] {' '}, StringSplitOptions.RemoveEmptyEntries);
                 double num = 0;
                 for (int i = 0; i < arg.Length; i++)
                 {
@@ -61,7 +61,7 @@ namespace CludeCoreOS
             History.Add("math");
             try
             {
-                string[] arg = input.Trim().Split(' ');
+                string[] arg = input.Trim().Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
                 if (arg.Length == 2)
                 {
                     double height = Convert.ToDouble(arg[0].Trim()) / 100;
@@ -186,7 +186,7 @@ namespace CludeCoreOS
             try
             {
                 string text = "";
-                string[] str_num = input.Trim().Split(' ');
+                string[] str_num = input.Trim().Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
                 double[] num = Array.ConvertAll(str_num, double.Parse);
                 Array.Sort(num);
                 foreach (var item in num)
@@ -211,7 +211,7 @@ namespace CludeCoreOS
             History.Add("math");
             try
             {
-                string[] arg = input.Trim().Split(' ');
+                string[] arg = input.Trim().Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
                 double num = 0;
                 for (int i = 0; i < arg.Length; i++)
                 {

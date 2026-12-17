@@ -8,7 +8,7 @@ namespace CludeCoreOS
         public static void makedir(string input)
         {
             History.Add("makedir");
-            string[] arg = input.Trim().Split(' ');
+            string[] arg = input.Trim().Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
             for (int i = 0; i < arg.Length; i++)
             {
                 if (arg[i].Trim() != "")

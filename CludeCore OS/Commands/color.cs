@@ -8,14 +8,15 @@ namespace CludeCoreOS
         {
             History.Add("color");
             Registry.Registry_Create();
-            string[] arg = input.Trim().ToLower().Split(' ');
+            string[] arg = input.Trim().ToLower().Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
             if (arg.Length == 2)
             {
                 if (arg[0].Trim().ToLower() == "f")
                 {
+                    Console.Clear();
                     color_engine(arg[1]);
                     Registry.Registry_Load();
-                    Console.Clear();
+                    
                 }
                 else
                 {

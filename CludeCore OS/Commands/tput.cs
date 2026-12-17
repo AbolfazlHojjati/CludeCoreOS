@@ -9,7 +9,7 @@ namespace CludeCoreOS
             History.Add("tput");
             input = input.Trim();
             int check = 0;
-            string[] arg = input.Split(' ');
+            string[] arg = input.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
             switch (arg[0].ToLower().Trim())
             {
                 case "cup":

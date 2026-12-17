@@ -13,7 +13,7 @@ namespace CludeCoreOS
             else
             {
                 History.Add("wget");
-                string[] arg = input.Trim().Split(' ');
+                string[] arg = input.Trim().Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
                 if (arg.Length == 2)
                 {
                     if (File.Exists(Address + arg[1].Trim()) || Directory.Exists(Address + arg[1].Trim()))

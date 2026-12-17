@@ -16,7 +16,7 @@ namespace CludeCoreOS
         public static void time(string mode)
         {
             History.Add("time");
-            string[] arg = mode.Trim().ToLower().Split(' ');
+            string[] arg = mode.Trim().ToLower().Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
             if (arg.Length == 1)
             {
                 switch (arg[0].Trim().ToLower())

@@ -1,5 +1,4 @@
 ﻿using System;
-using System.IO;
 
 namespace CludeCoreOS
 {
@@ -8,7 +7,7 @@ namespace CludeCoreOS
         public static void restorepoint(string input)
         {
             History.Add("restorepoint");
-            string[] args = input.Trim().Split(' ');
+            string[] args = input.Trim().Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
             if (args.Length == 3)
             {
                 if (args[0].Trim().ToLower() == "save")

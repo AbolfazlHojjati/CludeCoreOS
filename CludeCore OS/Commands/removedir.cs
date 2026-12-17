@@ -11,7 +11,7 @@ namespace CludeCoreOS
             else
             {
                 History.Add("removedir");
-                string[] arg = input.Trim().Split(' ');
+                string[] arg = input.Trim().Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
                 for (int i = 0; i < arg.Length; i++)
                 {
                     if (arg[i].Trim() != "")
@@ -56,7 +56,7 @@ namespace CludeCoreOS
             else
             {
                 History.Add("removedir");
-                string[] arg = input.Trim().Split(' ');
+                string[] arg = input.Trim().Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
                 for (int i = 0; i < arg.Length; i++)
                 {
                     if (arg[i].Trim() != "")
