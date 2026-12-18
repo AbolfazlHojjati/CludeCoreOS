@@ -7,7 +7,7 @@ namespace Torch
     {      
         public static string math_sqrt(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 try
@@ -16,7 +16,7 @@ namespace Torch
                     if (Convert.ToInt32(value) < 0)
                     {
                         Error.Show(Error.Message.NumberLimit);
-                        return value;
+                        return "?";
                     }
                     else
                     {
@@ -26,13 +26,13 @@ namespace Torch
                 catch (FormatException)
                 {
                     Error.Show(Error.Message.EnterNumber);
-                    return value;
+                    return "?";
                 }
             }
         }
         public static string math_pow(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 try
@@ -47,19 +47,19 @@ namespace Torch
                     else
                     {
                         Error.Show(Error.Message.NotEnoughArgEntered);
-                        return value;
+                        return "?";
                     }
                 }
                 catch (FormatException)
                 {
                     Error.Show(Error.Message.EnterNumber);
-                    return value;
+                    return "?";
                 }
             }
         }
         public static string math_abs(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 try
@@ -70,13 +70,13 @@ namespace Torch
                 catch (FormatException)
                 {
                     Error.Show(Error.Message.EnterNumber);
-                    return value;
+                    return "?";
                 }
             }
         }
         public static string math_round(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 try
@@ -87,13 +87,13 @@ namespace Torch
                 catch (FormatException)
                 {
                     Error.Show(Error.Message.EnterNumber);
-                    return value;
+                    return "?";
                 }
             }
         }
         public static string math_avg(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 try
@@ -113,14 +113,14 @@ namespace Torch
                 catch (FormatException)
                 {
                     Error.Show(Error.Message.EnterNumber);
-                    return value;
+                    return "?";
                 }
             }
         }
 
         public static string math_sum(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 try
@@ -140,14 +140,14 @@ namespace Torch
                 catch (FormatException)
                 {
                     Error.Show(Error.Message.EnterNumber);
-                    return value;
+                    return "?";
                 }
             }
         }
 
         public static string math_getbiggest(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 try
@@ -164,13 +164,13 @@ namespace Torch
                 catch (FormatException)
                 {
                     Error.Show(Error.Message.EnterNumber);
-                    return value;
+                    return "?";
                 }
             }
         }
         public static string math_getsmallest(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 try
@@ -187,14 +187,14 @@ namespace Torch
                 catch (FormatException)
                 {
                     Error.Show(Error.Message.EnterNumber);
-                    return value;
+                    return "?";
                 }
             }
         }
 
         public static string math_toint(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 try
@@ -207,13 +207,13 @@ namespace Torch
                 catch (FormatException)
                 {
                     Error.Show(Error.Message.EnterNumber);
-                    return value;
+                    return "?";
                 }
             }
         }
         public static string isdecimal(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "false"; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 try
@@ -233,13 +233,13 @@ namespace Torch
                 catch (FormatException)
                 {
                     Error.Show(Error.Message.EnterNumber);
-                    return value;
+                    return "?";
                 }
             }
         }
         public static string compare(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 try
@@ -358,25 +358,25 @@ namespace Torch
                         catch (Exception)
                         {
                             Error.Show(Error.Message.EnterNumber);
-                            return value;
+                            return "?";
                         }
                     }
                     else
                     {
                         Error.Show(Error.Message.NotEnoughArgEntered);
-                        return value;
+                        return "?";
                     }
                 }
                 catch (Exception)
                 {
                     Error.Show(Error.Message.EnterNumber);
-                    return value;
+                    return "?";
                 }
             }
         }
         public static string math_sin(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 try
@@ -387,13 +387,13 @@ namespace Torch
                 catch (FormatException)
                 {
                     Error.Show(Error.Message.EnterNumber);
-                    return value;
+                    return "?";
                 }
             }
         }
         public static string math_cos(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 try
@@ -404,13 +404,13 @@ namespace Torch
                 catch (FormatException)
                 {
                     Error.Show(Error.Message.EnterNumber);
-                    return value;
+                    return "?";
                 }
             }
         }
         public static string math_tan(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 try
@@ -421,7 +421,7 @@ namespace Torch
                     if (Math.Abs(d - 90) < 1e-10 || Math.Abs(d + 90) < 1e-10)
                     {
                         Error.Show(Error.Message.NumberLimit);
-                        return value;
+                        return "?";
                     }
                     else
                     {
@@ -431,13 +431,13 @@ namespace Torch
                 catch (FormatException)
                 {
                     Error.Show(Error.Message.EnterNumber);
-                    return value;
+                    return "?";
                 }
             }
         }
         public static string math_cot(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 try
@@ -447,7 +447,7 @@ namespace Torch
                     if (Math.Abs(deg % 180) < 1e-10)
                     {
                         Error.Show(Error.Message.NumberLimit);
-                        return value;
+                        return "?";
                     }
                     else
                     {
@@ -457,14 +457,14 @@ namespace Torch
                 catch (FormatException)
                 {
                     Error.Show(Error.Message.EnterNumber);
-                    return value;
+                    return "?";
                 }
             }
         }
 
         public static string math_pi(string value)
         {
-            if (!Is_Value_Empty(value)) { Error.Show(Error.Message.MethodDontNeedArgButEntered); return "0"; }
+            if (!Is_Value_Empty(value)) { Error.Show(Error.Message.MethodDontNeedArgButEntered); return "?"; }
             else
             {
                 return Math.PI.ToString();
@@ -474,7 +474,7 @@ namespace Torch
 
         public static string biggerthanzero(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "false"; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 try
@@ -493,13 +493,13 @@ namespace Torch
                 catch (FormatException)
                 {
                     Error.Show(Error.Message.EnterNumber);
-                    return value;
+                    return "?";
                 }
             }
         }
         public static string lessthanzero(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "false"; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 try
@@ -518,7 +518,7 @@ namespace Torch
                 catch (FormatException)
                 {
                     Error.Show(Error.Message.EnterNumber);
-                    return value;
+                    return "?";
                 }
             }
         }

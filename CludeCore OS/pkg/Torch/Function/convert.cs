@@ -150,7 +150,7 @@ namespace Torch
         }
         public static string isnum_variable(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "false"; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 if (value.Trim().StartsWith("$"))
@@ -170,19 +170,19 @@ namespace Torch
                     else
                     {
                         Error.Show(Error.Message.VariableNotFound);
-                        return "false";
+                        return "?";
                     }
                 }
                 else
                 {
                     Error.Show(Error.Message.EnterVariableForMethod);
-                    return "false";
+                    return "?";
                 }
             }
         }
         public static string isbool_variable(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "false"; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 if (value.Trim().StartsWith("$"))
@@ -202,13 +202,13 @@ namespace Torch
                     else
                     {
                         Error.Show(Error.Message.VariableNotFound);
-                        return "false";
+                        return "?";
                     }
                 }
                 else
                 {
                     Error.Show(Error.Message.EnterVariableForMethod);
-                    return "false";
+                    return "?";
                 }
             }
         }

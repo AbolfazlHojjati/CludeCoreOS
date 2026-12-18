@@ -34,7 +34,7 @@ namespace Torch
         {
             value = Replace_Variable_With_Value(value);
             value = value.Trim();
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "false"; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 if (value.Length == 1)
@@ -52,7 +52,7 @@ namespace Torch
                 else
                 {
                     Error.Show(Error.Message.EnterKey);
-                    return "false";
+                    return "?";
                 }
             }
         }

@@ -41,7 +41,7 @@ namespace Torch
 
         public static string random_number(string ranges)
         {
-            if (Is_Value_Empty(ranges)) { Error.Show(Error.Message.WSLMethodNeedArg); return "0"; }
+            if (Is_Value_Empty(ranges)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 try
@@ -67,13 +67,13 @@ namespace Torch
                     else
                     {
                         Error.Show(Error.Message.NotEnoughArgEntered);
-                        return "0";
+                        return "?";
                     }
                 }
                 catch (Exception)
                 {
                     Error.Show(Error.Message.EnterNumber);
-                    return "0";
+                    return "?";
                 }
             }
         }

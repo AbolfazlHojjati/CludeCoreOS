@@ -5,7 +5,12 @@ namespace CludeCoreOS
 {
     public partial class Command : Kernel
     {
-        public static void removedir(string input)
+        public enum removedirMode
+        {
+            normal,
+            all
+        };
+        public static void removedir(string input, removedirMode mode)
         {
             if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
             else
@@ -22,22 +27,29 @@ namespace CludeCoreOS
                             {
                                 if (Security.CS_IsSpecialResources(Address + arg[i].Trim() + @"\") == false)
                                 {
-                                    Directory.Delete(Address + arg[i].Trim());
-                                    Result = input.Trim();
+                                    switch (mode)
+                                    {
+                                        case removedirMode.normal:
+                                            Directory.Delete(Address + arg[i].Trim());
+                                            break;
+                                        case removedirMode.all:
+                                            Kernel.SafeDeleteDirectory(Address + arg[i]);
+                                            break;
+                                    }
                                 }
                                 else
                                 {
                                     Error.CSCantRemoveThisDirectory();
                                 }
                             }
-                            catch (Exception)
+                            catch (IOException)
                             {
                                 Error.DirectoryIsNotEmpty(arg[i].Trim());
                             }
                         }
                         else
                         {
-                            if (File.Exists(Address + arg[i].Trim()) == true)
+                            if (File.Exists(Address + arg[i].Trim()))
                             {
                                 Error.CantRemoveFile();
                             }
@@ -50,42 +62,7 @@ namespace CludeCoreOS
                 }
             }
         }
-        public static void removedir_all(string input)
-        {
-            if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
-            else
-            {
-                History.Add("removedir");
-                string[] arg = input.Trim().Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-                for (int i = 0; i < arg.Length; i++)
-                {
-                    if (arg[i].Trim() != "")
-                    {
-                        if (Directory.Exists(Address + arg[i].Trim() + @"\"))
-                        {
-                            if (Security.CS_IsSpecialResources(Address + arg[i].Trim() + @"\") == false)
-                            {
-                                Kernel.SafeDeleteDirectory(Address + arg[i]);
-                            }
-                            else
-                            {
-                                Error.CSCantRemoveThisDirectory();
-                            }
-                        }
-                        else
-                        {
-                            if (File.Exists(Address + arg[i].Trim()) == true)
-                            {
-                                Error.CantRemoveFile();
-                            }
-                            else
-                            {
-                                Error.DirectoryNotFound(arg[i].Trim());
-                            }
-                        }
-                    }
-                }
-            }
-        }
+        
+        
     }
 }

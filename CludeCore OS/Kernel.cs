@@ -139,7 +139,7 @@ namespace CludeCoreOS
             //    Security.RealTime_Protection(e.Message);
             //}
         }
-        public const string ver_brix = "1.8.1";
+        public const string ver_brix = "1.8.2";
         public const string ver_backup = "1.1";
         public const string ver_beep = "1.0";
 
@@ -149,7 +149,7 @@ namespace CludeCoreOS
         public const string ver_chdrive = "1.0";
         public const string ver_clear = "1.0";
         public const string ver_color = "1.2";
-        public const string ver_copy = "1.2";
+        public const string ver_copy = "1.3";
         public const string ver_count = "3.0";
         
         public const string ver_date = "1.2";
@@ -197,7 +197,7 @@ namespace CludeCoreOS
         public const string ver_random = "1.6";
         public const string ver_read = "1.8";
         public const string ver_remove = "1.2";
-        public const string ver_removedir = "1.3";
+        public const string ver_removedir = "1.4";
         public const string ver_rename = "1.2";
         public const string ver_renamedir = "1.0";
         public const string ver_reboot = "1.8";
@@ -234,7 +234,7 @@ namespace CludeCoreOS
         public const string ver_zip = "1.1";
 
         #region System Functions
-
+      
         public static bool IsFileSizeValid(string address, double sizeMB)
         {
             FileInfo info = new FileInfo(address);

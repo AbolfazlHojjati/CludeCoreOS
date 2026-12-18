@@ -297,7 +297,7 @@ namespace CludeCoreOS
                                                     Result = "";
                                                 }
                                                 DateTime time;
-                                                if (IsFileSizeValid(work_address + "time", 0.000030))
+                                                if (IsFileSizeValid(work_address + "time", 0.1))
                                                 {
                                                     time = Convert.ToDateTime(File.ReadAllText(work_address + "time"));
                                                 }
@@ -306,7 +306,7 @@ namespace CludeCoreOS
                                                     time = DateTime.Now;
                                                 }
                                                 string ver = Patch_Version;
-                                                if (IsFileSizeValid(work_address + "ver", 0.000002))
+                                                if (IsFileSizeValid(work_address + "ver", 0.1))
                                                 {
                                                     ver = File.ReadAllText(work_address + "ver");
                                                 }

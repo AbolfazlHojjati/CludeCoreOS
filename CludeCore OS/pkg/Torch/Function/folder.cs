@@ -187,7 +187,7 @@ namespace Torch
         }
         public static string folder_exist(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "false"; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 if (Directory.Exists(AddressGenerator(value + @"\")))

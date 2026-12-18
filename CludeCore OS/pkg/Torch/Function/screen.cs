@@ -97,7 +97,7 @@ namespace Torch
             else
             {
                 Error.Show(Error.Message.MethodDontNeedArgButEntered);
-                return "false";
+                return "?";
             }
         }
         public static string screen_get_cursor_size(string input)
@@ -109,7 +109,7 @@ namespace Torch
             else
             {
                 Error.Show(Error.Message.MethodDontNeedArgButEntered);
-                return "1";
+                return "?";
             }
         }
         public static string screen_get_cursor_posx(string input)
@@ -121,7 +121,7 @@ namespace Torch
             else
             {
                 Error.Show(Error.Message.MethodDontNeedArgButEntered);
-                return "0";
+                return "?";
             }
         }
         public static string screen_get_cursor_posy(string input)
@@ -133,7 +133,7 @@ namespace Torch
             else
             {
                 Error.Show(Error.Message.MethodDontNeedArgButEntered);
-                return "0";
+                return "?";
             }
         }
         public static void screen_window_tag(string input)
@@ -194,7 +194,7 @@ namespace Torch
             else
             {
                 Error.Show(Error.Message.MethodDontNeedArgButEntered);
-                return "1";
+                return "?";
             }
         }
         public static string screen_get_window_sizey(string input)
@@ -206,7 +206,7 @@ namespace Torch
             else
             {
                 Error.Show(Error.Message.MethodDontNeedArgButEntered);
-                return "1";
+                return "?";
             }
         }
         public static string screen_get_window_max_sizex(string input)
@@ -218,7 +218,7 @@ namespace Torch
             else
             {
                 Error.Show(Error.Message.MethodDontNeedArgButEntered);
-                return "1";
+                return "?";
             }
         }
         public static string screen_get_window_max_sizey(string input)
@@ -230,7 +230,7 @@ namespace Torch
             else
             {
                 Error.Show(Error.Message.MethodDontNeedArgButEntered);
-                return "1";
+                return "?";
             }
         }
 

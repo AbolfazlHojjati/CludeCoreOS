@@ -10,8 +10,6 @@ namespace Torch
         private static bool shell_isused = false;
         public static int line_cache;
 
-
-
         private static Dictionary<string, Action<string>> Methods = new Dictionary<string, Action<string>>
         { 
             { "echo", arg => function_class.echo(arg) },
@@ -21,6 +19,7 @@ namespace Torch
             { "file.copy", arg => function_class.file_copy(arg) },
             { "file.move", arg => function_class.file_move(arg) },
             { "file.addtext", arg => function_class.file_addtext(arg) },
+            { "file.appendtext", arg => function_class.file_appendtext(arg) },
             { "file.writetext", arg => function_class.file_writetext(arg) },
             { "file.cleartext", arg => function_class.file_cleartext(arg) },
             { "folder.make", arg => function_class.folder_make(arg) },

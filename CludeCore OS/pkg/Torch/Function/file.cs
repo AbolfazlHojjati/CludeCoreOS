@@ -83,13 +83,14 @@ namespace Torch
                     FileInfo info = new FileInfo(old_address);
                     string address = info.DirectoryName + @"\";
                     string name = info.Name;
-                    string[] files = Directory.GetFiles(address);
-                    string[] folders = Directory.GetDirectories(address);
-                    int length = folders.Length + files.Length;
+                    int filesLength = Directory.GetFiles(address).Length;
+                    int foldersLength = Directory.GetDirectories(address).Length;
+                    int length = foldersLength + filesLength;
                     int num = 0;
                     for (int i = 1; i < length+1; i++)
                     {
-                        if (File.Exists(address + "(" + i + ")" + name)) { }
+                        FileInfo info2 = new FileInfo(address + name);
+                        if (File.Exists(address + name.Remove(name.Length - info.Extension.Length, info.Extension.Length) + "(" + i + ")" + info.Extension)) { }
                         else
                         {
                             num = i;
@@ -99,7 +100,7 @@ namespace Torch
                     }
                     try
                     {
-                        File.Copy(old_address, address + "(" + num + ")" + name);
+                        File.Copy(old_address, address + name.Remove(name.Length - info.Extension.Length, info.Extension.Length) + "(" + num + ")" + info.Extension);
                     }
                     catch (IOException)
                     {
@@ -198,7 +199,7 @@ namespace Torch
         }
         public static string file_exist(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "false"; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 if (File.Exists(AddressGenerator(value)))
@@ -213,7 +214,7 @@ namespace Torch
         }
         public static string file_info_size(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "0"; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 string address = AddressGenerator(value);
@@ -225,7 +226,7 @@ namespace Torch
                 else
                 {
                     Error.Show(Error.Message.FileNotFound);
-                    return "0";
+                    return "?";
                 }
             }
         }
@@ -430,7 +431,7 @@ namespace Torch
                         {
                             if (File.Exists(address))
                             {
-                                File.AppendAllText(address, arg[1]);
+                                File.AppendAllText(address, arg[1] + "\n");
                             }
                             else
                             {
@@ -442,6 +443,65 @@ namespace Torch
                             Error.Show(Error.Message.EnterFilenameNotFoldername);
                         }
                         catch(ArgumentException)
+                        {
+                            Error.Show(Error.Message.NamingProblem);
+                        }
+                        catch (NotSupportedException)
+                        {
+                            Error.Show(Error.Message.NamingProblem);
+                        }
+                        catch (UnauthorizedAccessException)
+                        {
+                            Error.Show(Error.Message.CantEditReadOnlyFile);
+                        }
+                        catch (OutOfMemoryException)
+                        {
+                            Error.Show(Error.Message.FileIsSoBig);
+                        }
+                        catch (OverflowException)
+                        {
+                            Error.Show(Error.Message.FileIsSoBig);
+                        }
+                    }
+                    else
+                    {
+                        Error.Show(Error.Message.ValueIsEmpty);
+                    }
+                }
+                else
+                {
+                    Error.Show(Error.Message.NotEnoughArgEntered);
+                }
+            }
+        }
+        public static void file_appendtext(string value)
+        {
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); }
+            else
+            {
+                string[] arg = value.Trim().Split(',');
+                if (arg.Length == 2)
+                {
+                    string address = AddressGenerator(arg[0]);
+                    arg[1] = Replace_Variable_With_Value(arg[1].Trim());
+                    if (!Is_Value_Empty(address) && !Is_Value_Empty(arg[1]))
+                    {
+                        try
+                        {
+                            if (File.Exists(address))
+                            {
+                                File.AppendAllText(address, arg[1]);
+                            }
+                            else
+                            {
+                                Error.Show(Error.Message.FileNotFound);
+                            }
+                        }
+                        catch (IOException)
+                        {
+                            Error.Show(Error.Message.EnterFilenameNotFoldername);
+                        }
+                        catch (ArgumentException)
                         {
                             Error.Show(Error.Message.NamingProblem);
                         }

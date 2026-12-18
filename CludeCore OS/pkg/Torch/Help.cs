@@ -784,6 +784,24 @@ operation{<,>,==,>=,<=,!=}
 num",
                 Return = "bool"
             },
+            new HelpEntry // biggerthanzero
+            {
+                Name = "biggerthanzero",
+                Group = "Math",
+                Info = "Check If Value Is Bigger Than Zero",
+                Syntax = "biggerthanzero(value)",
+                Value = "num",
+                Return = "bool"
+            },
+            new HelpEntry // lessthanzero
+            {
+                Name = "lessthanzero",
+                Group = "Math",
+                Info = "Check If Value Is Less Than Zero",
+                Syntax = "lessthanzero(value)",
+                Value = "num",
+                Return = "bool"
+            },
             new HelpEntry // file.make
             {
                 Name = "file.make",
@@ -827,6 +845,16 @@ string{address}",
                 Group = "File",
                 Info = "Add Text To File",
                 Syntax = "file.addtext(value1,value2)",
+                Value = @"string{address}
+object{text}",
+                Return = ""
+            },
+            new HelpEntry // file.appendtext
+            {
+                Name = "file.appendtext",
+                Group = "File",
+                Info = "Append Text To File",
+                Syntax = "file.appendtext(value1,value2)",
                 Value = @"string{address}
 object{text}",
                 Return = ""
@@ -1354,7 +1382,7 @@ object{value}",
                 Info = "Draw A Horizontal Line Using Char",
                 Syntax = "string.line(value)",
                 Value = "object{char}",
-                Return = "string, num"
+                Return = "string"
             },
             new HelpEntry // string.startedchar
             {
@@ -1363,7 +1391,7 @@ object{value}",
                 Info = "Get First Character Of Value",
                 Syntax = "string.startedchar(value)",
                 Value = "object",
-                Return = "string, num"
+                Return = "string"
             },
             new HelpEntry // string.endedchar
             {
@@ -1372,7 +1400,7 @@ object{value}",
                 Info = "Get Last Character Of Value",
                 Syntax = "string.endedchar(value)",
                 Value = "object",
-                Return = "string, num"
+                Return = "string"
             },
             new HelpEntry // string.getbyline
             {
@@ -1383,24 +1411,6 @@ object{value}",
                 Value = @"num{line}
 object{text}",
                 Return = "object"
-            },
-            new HelpEntry // biggerthanzero
-            {
-                Name = "biggerthanzero",
-                Group = "Math",
-                Info = "Check If Value Is Bigger Than Zero",
-                Syntax = "biggerthanzero(value)",
-                Value = "num",
-                Return = "bool"
-            },
-            new HelpEntry // lessthanzero
-            {
-                Name = "lessthanzero",
-                Group = "Math",
-                Info = "Check If Value Is Less Than Zero",
-                Syntax = "lessthanzero(value)",
-                Value = "num",
-                Return = "bool"
             },
         };
     }

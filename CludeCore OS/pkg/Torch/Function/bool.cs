@@ -8,7 +8,7 @@ namespace Torch
 
         public static string equal_type(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "false"; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 string[] arg = value.Trim().Split(',');
@@ -31,25 +31,25 @@ namespace Torch
                         else
                         {
                             Error.Show(Error.Message.VariableNotFound);
-                            return "false";
+                            return "?";
                         }
                     }
                     else
                     {
                          Error.Show(Error.Message.EnterVariableForMethod);
-                        return "false";
+                        return "?";
                     }
                 }
                 else
                 {
                     Error.Show(Error.Message.NotEnoughArgEntered);
-                    return "false";
+                    return "?";
                 }
             }
         }
         public static string equal_ignorecase(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "false"; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 string[] arg = value.Trim().Split(',');
@@ -60,7 +60,7 @@ namespace Torch
                     if (arg[0].Trim() == "" || arg[1].Trim() == "")
                     {
                         Error.Show(Error.Message.ValueIsEmpty);
-                        return "false";
+                        return "?";
                     }
                     else
                     {
@@ -77,13 +77,13 @@ namespace Torch
                 else
                 {
                     Error.Show(Error.Message.NotEnoughArgEntered);
-                    return "false";
+                    return "?";
                 }
             }
         }
         public static string equal(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "false"; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 string[] arg = value.Trim().Split(',');
@@ -94,7 +94,7 @@ namespace Torch
                     if (arg[0].Trim() == "" || arg[1].Trim() == "")
                     {
                         Error.Show(Error.Message.ValueIsEmpty);
-                        return "false";
+                        return "?";
                     }
                     else
                     {
@@ -111,14 +111,14 @@ namespace Torch
                 else
                 {
                     Error.Show(Error.Message.NotEnoughArgEntered);
-                    return "false";
+                    return "?";
                 }
             }
         }
 
         public static string and(string arg)
         {
-            if (Is_Value_Empty(arg)) { Error.Show(Error.Message.WSLMethodNeedArg); return "false"; }
+            if (Is_Value_Empty(arg)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 string[] bools = arg.Trim().Split(',');
@@ -155,13 +155,13 @@ namespace Torch
                 else
                 {
                     Error.Show(Error.Message.NotEnoughArgEntered);
-                    return "false";
+                    return "?";
                 }
             }
         }
         public static string or(string arg)
         {
-            if (Is_Value_Empty(arg)) { Error.Show(Error.Message.WSLMethodNeedArg); return "false"; }
+            if (Is_Value_Empty(arg)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 string[] bools = arg.Trim().Split(',');
@@ -198,7 +198,7 @@ namespace Torch
                 else
                 {
                     Error.Show(Error.Message.NotEnoughArgEntered);
-                    return "false";
+                    return "?";
                 }
             }
         }
@@ -206,7 +206,7 @@ namespace Torch
 
         public static string not(string arg)
         {
-            if (Is_Value_Empty(arg)) { Error.Show(Error.Message.WSLMethodNeedArg); return "false"; }
+            if (Is_Value_Empty(arg)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 arg = Replace_Variable_With_Value(arg);
@@ -221,14 +221,14 @@ namespace Torch
                 else
                 {
                     Error.Show(Error.Message.VariableFormat);
-                    return "false";
+                    return "?";
                 }
             }
         }
 
         public static string xor(string arg)
         {
-            if (Is_Value_Empty(arg)) { Error.Show(Error.Message.WSLMethodNeedArg); return "false"; }
+            if (Is_Value_Empty(arg)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 string[] bools = arg.Trim().Split(',');
@@ -269,7 +269,7 @@ namespace Torch
                 else
                 {
                     Error.Show(Error.Message.NotEnoughArgEntered);
-                    return "false";
+                    return "?";
                 }
             }
         }
@@ -278,7 +278,7 @@ namespace Torch
 
         public static string nand(string arg)
         {
-            if (Is_Value_Empty(arg)) { Error.Show(Error.Message.WSLMethodNeedArg); return "false"; }
+            if (Is_Value_Empty(arg)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 string[] bools = arg.Trim().Split(',');
@@ -315,7 +315,7 @@ namespace Torch
                 else
                 {
                     Error.Show(Error.Message.NotEnoughArgEntered);
-                    return "false";
+                    return "?";
                 }
             }
         }
@@ -323,7 +323,7 @@ namespace Torch
 
         public static string nor(string arg)
         {
-            if (Is_Value_Empty(arg)) { Error.Show(Error.Message.WSLMethodNeedArg); return "false"; }
+            if (Is_Value_Empty(arg)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 string[] bools = arg.Trim().Split(',');
@@ -360,7 +360,7 @@ namespace Torch
                 else
                 {
                     Error.Show(Error.Message.NotEnoughArgEntered);
-                    return "false";
+                    return "?";
                 }
             }
         }
@@ -368,7 +368,7 @@ namespace Torch
 
         public static string xnor(string arg)
         {
-            if (Is_Value_Empty(arg)) { Error.Show(Error.Message.WSLMethodNeedArg); return "false"; }
+            if (Is_Value_Empty(arg)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 string[] bools = arg.Trim().Split(',');
@@ -409,7 +409,7 @@ namespace Torch
                 else
                 {
                     Error.Show(Error.Message.NotEnoughArgEntered);
-                    return "false";
+                    return "?";
                 }
             }
         }

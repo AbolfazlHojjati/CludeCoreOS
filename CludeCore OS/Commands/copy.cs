@@ -13,13 +13,14 @@ namespace CludeCoreOS
             {
                 if (File.Exists(Address + arg[j].Trim()))
                 {
-                    string[] files = Directory.GetFiles(Address);
-                    string[] folders = Directory.GetDirectories(Address);
-                    int length = folders.Length + files.Length;
-                    int num = 0;
+                    int filesLength = Directory.GetFiles(Address).Length;
+                    int foldersLength = Directory.GetDirectories(Address).Length;                 
+                    int length = foldersLength + filesLength;
+                    int num = 0;                  
                     for (int i = 1; i < length+1; i++)
                     {
-                        if (File.Exists(Address + "(" + i + ")" + arg[j].Trim())) { }
+                        FileInfo info = new FileInfo(Address + arg[j].Trim());
+                        if (File.Exists(Address + info.Name.Remove(info.Name.Length - info.Extension.Length, info.Extension.Length) + "(" + i + ")" + info.Extension)) { }
                         else
                         {
                             num = i;
@@ -29,7 +30,8 @@ namespace CludeCoreOS
                     }
                     try
                     {
-                        File.Copy(Address + arg[j].Trim(), Address + "(" + num + ")" + arg[j].Trim());
+                        FileInfo info = new FileInfo(Address + arg[j].Trim());
+                        File.Copy(Address + arg[j].Trim(), Address + info.Name.Remove(info.Name.Length - info.Extension.Length, info.Extension.Length) + "(" + num + ")" + info.Extension);
                     }
                     catch (IOException)
                     {
