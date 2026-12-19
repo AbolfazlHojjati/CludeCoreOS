@@ -17,7 +17,7 @@ namespace Torch
         public static Dictionary<string, Variable> Variable_Memory;        
 
        
-        public static void MakeVariable(string name, string type, bool BeforeRun)
+        public static void MakeVariable(string name, string type)
         {
             string[] names = name.Trim().Split(' ');
             foreach (var var_name in names)
@@ -57,11 +57,7 @@ namespace Torch
                                         IsSet = false
                                     };
                                     Variable_Memory[var_name.Trim()] = var;
-                                    if (BeforeRun == true) { }
-                                    else
-                                    {
-                                        List_Var.Add(var_name.Trim());
-                                    }
+                                    List_Var.Add(var_name.Trim());                                    
                                     Sort_List_Variable();
                                 }
                             }

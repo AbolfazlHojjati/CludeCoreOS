@@ -162,7 +162,7 @@ namespace Torch
                             if (iteration > Max_Iteration)
                             {
                                 UsedVariable.Clear();
-                                Error.Show(Error.Message.LoopIsTerminateBecauseItertion);                               
+                                Error.Show(Error.Message.LoopIsTerminateBecauseItertion);
                                 return;
                             }
                             var.Value = i.ToString();
@@ -178,14 +178,14 @@ namespace Torch
                             if (iteration > Max_Iteration)
                             {
                                 UsedVariable.Clear();
-                                Error.Show(Error.Message.LoopIsTerminateBecauseItertion);                             
+                                Error.Show(Error.Message.LoopIsTerminateBecauseItertion);
                                 return;
                             }
                             var.Value = i.ToString();
                             RunTimeEnvironment.Loop_RunTime(loop_code.Count, loop_code, program_name);
                             var.Value = start_number.ToString();
                         }
-                    }                    
+                    }
                 }
             }
         }
@@ -195,8 +195,11 @@ namespace Torch
         {
             foreach (var variable in Loop.UsedVariable)
             {
-                Variable var = VariableEngine.Variable_Memory[variable.Key];
-                var.Value = variable.Value;
+                if (VariableEngine.Variable_Memory.ContainsKey(variable.Key))
+                {
+                    Variable var = VariableEngine.Variable_Memory[variable.Key];
+                    var.Value = variable.Value;
+                }
             }
             Loop.UsedVariable.Clear();
         }
