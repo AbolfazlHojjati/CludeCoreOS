@@ -1,36 +1,38 @@
-﻿using CludeCoreOS;
-using System;
+﻿using System;
 using System.Linq;
 
 namespace Torch
 {
     public partial class function_class : RunTimeEnvironment
     {
-        public static void shell(string input)
+        public static void shell(string input, string program_name)
         {
-            input = Replace_Variable_With_Value(input);
-            string[] Parts = input.TrimStart().Split('&');
-            uint check = 0;
-            for (int i = 0; i < Parts.Length; i++)
+            if (program_name != "shell")
             {
-                Parts[i] = Parts[i].Trim();
-
-                if (torch_shell_not_run_commands.Any(cmd => Parts[i].Trim().ToLower().StartsWith(cmd)))
+                input = Replace_Variable_With_Value(input);
+                string[] Parts = input.TrimStart().Split('&');
+                uint check = 0;
+                for (int i = 0; i < Parts.Length; i++)
                 {
-                    check++;
+                    Parts[i] = Parts[i].Trim();
+                    if (torch_shell_not_run_commands.Any(cmd => Parts[i].Trim().ToLower().StartsWith(cmd)))
+                    {
+                        check++;
+                    }
                 }
-
-
-
-            }
-            if (check != 0)
-            {
-                Error.Show(Error.Message.CommandNotSupported);
+                if (check != 0)
+                {
+                    Error.Show(Error.Message.CommandNotSupported);
+                }
+                else
+                {
+                    CludeCoreOS.Shell.Break(input);
+                }
             }
             else
             {
-                CludeCoreOS.Shell.Break(input);
-            }        
+                Error.Show(Error.Message.Syntax);
+            }
         }
     }
 }

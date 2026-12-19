@@ -15,7 +15,6 @@ namespace Torch
     public class VariableEngine : Core
     {
         public static Dictionary<string, Variable> Variable_Memory;        
-
        
         public static void MakeVariable(string name, string type)
         {

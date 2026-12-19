@@ -132,7 +132,7 @@ namespace CludeCoreOS
                                 Error.CommandNotSupportedInLoop(command);
                             }
                             else
-                            {
+                            {                                
                                 Shell.Break(command);
                             }
                         }

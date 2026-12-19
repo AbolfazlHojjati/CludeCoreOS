@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Net;
 using Torch;
 
@@ -778,44 +779,44 @@ namespace CludeCoreOS
         }
         private static string Shell_Variable_Set(string value)
         {
-            //for (int i = 0; i < Torch.Core.List_Var.Count; i++)
-            //{
-            //    if (value.Contains("$" + Torch.Core.List_Var[i]))
-            //    {
-            //        Variable var = VariableEngine.Variable_Memory[Torch.Core.List_Var[i]];
-            //        if (var.IsSet == false)
-            //        {
-            //            value = value.Replace("$" + Torch.Core.List_Var[i], "$" +var.Name);
-            //        }
-            //        else
-            //        {
-            //            value = value.Replace("$" + Torch.Core.List_Var[i], var.Value);
-            //        }
-            //    }
-            //}
-            //if (value.Contains(@"$pwd"))
-            //{
-            //    value = value.Replace(@"$pwd", Kernel.Address);
-            //}
-            //if (value.Contains(@"$home"))
-            //{
-            //    value = value.Replace(@"$home", Kernel.Home_Address);
-            //}
-            //if (value.Contains(@"$desktop"))
-            //{
-            //    value = value.Replace(@"$desktop", @"C:\Users\" + Environment.UserName + @"\Desktop\");
-            //}
-            //if (value.Contains(@"$result"))
-            //{
-            //    if (Kernel.Result.Trim() != "")
-            //    {
-            //        value = value.Replace(@"$result", Kernel.Result);
-            //    }
-            //    else
-            //    {
-            //        Error.ResultIsEmpty();
-            //    }
-            //}
+            foreach (var variable in VariableEngine.Variable_Memory.OrderByDescending(p => p.Key.Length))
+            {
+                if (value.Contains("$" + variable.Key))
+                {
+                    Variable var = variable.Value;
+                    if (!var.IsSet)
+                    {
+                        value = value.Replace("$" + variable.Key, "$" + var.Name);
+                    }
+                    else
+                    {
+                        value = value.Replace("$" + variable.Key, var.Value);
+                    }
+                }
+            }            
+            if (value.Contains(@"$pwd"))
+            {
+                value = value.Replace(@"$pwd", Kernel.Address);
+            }
+            if (value.Contains(@"$home"))
+            {
+                value = value.Replace(@"$home", Kernel.Home_Address);
+            }
+            if (value.Contains(@"$desktop"))
+            {
+                value = value.Replace(@"$desktop", @"C:\Users\" + Environment.UserName + @"\Desktop\");
+            }
+            if (value.Contains(@"$result"))
+            {
+                if (Kernel.Result.Trim() != "")
+                {
+                    value = value.Replace(@"$result", Kernel.Result);
+                }
+                else
+                {
+                    Error.ResultIsEmpty();
+                }
+            }
             return value;
         }
         private static void RunLastCommand()

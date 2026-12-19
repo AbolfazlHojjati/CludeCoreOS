@@ -224,7 +224,6 @@ namespace Torch
                 if (value.Contains("$" + variable.Key))
                 {
                     Variable var = variable.Value;
-
                     if (!var.IsSet)
                     {
                         Error.Show(Error.Message.NotSetVariableIsUsed);

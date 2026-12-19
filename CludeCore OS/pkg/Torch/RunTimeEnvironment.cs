@@ -322,7 +322,7 @@ namespace Torch
             if (shell_isused == false)
             {
                 shell_isused = true;
-                function_class.shell(input.Remove(0, 1));
+                function_class.shell(input.Remove(0, 1), program_name);
                 shell_isused = false;
             }
             else
