@@ -19,7 +19,7 @@ namespace Torch
        
         public static void MakeVariable(string name, string type)
         {
-            string[] names = name.Trim().Split(' ');
+            string[] names = name.Trim().Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
             foreach (var var_name in names)
             {
                 if (var_name.Trim() == "") { }
@@ -57,8 +57,6 @@ namespace Torch
                                         IsSet = false
                                     };
                                     Variable_Memory[var_name.Trim()] = var;
-                                    List_Var.Add(var_name.Trim());                                    
-                                    Sort_List_Variable();
                                 }
                             }
                         }
@@ -70,7 +68,7 @@ namespace Torch
         public static void UseVariable_RunTime(string input)
         {
             input = input.Substring(1);
-            string var_name = List_Var.FirstOrDefault(p => input.StartsWith(p));
+            string var_name = VariableEngine.Variable_Memory.Keys.OrderByDescending(p => p.Length).FirstOrDefault(p => input.StartsWith(p));
             if (var_name != null)
             {
                 if (input.Length <= var_name.Length)

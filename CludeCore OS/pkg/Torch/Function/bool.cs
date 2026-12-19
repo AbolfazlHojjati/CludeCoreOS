@@ -17,7 +17,7 @@ namespace Torch
                     if (arg[0].Trim().StartsWith("$") && arg[1].Trim().StartsWith("$"))
                     {
                         arg[0] = arg[0].Substring(1); arg[1] = arg[1].Substring(1);
-                        if (List_Var.Contains(arg[0].Trim()) && List_Var.Contains(arg[1].Trim()))
+                        if (VariableEngine.Variable_Memory.ContainsKey(arg[0].Trim()) && VariableEngine.Variable_Memory.ContainsKey(arg[1].Trim()))
                         {
                             if (GetVariableType(arg[0].Trim()).Equals(GetVariableType(arg[1].Trim())))
                             {

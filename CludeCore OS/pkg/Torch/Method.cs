@@ -86,7 +86,7 @@ namespace Torch
                                         if (item.StartsWith("$"))
                                         {
                                             string var_name = item.Substring(1);
-                                            if (List_Var.Contains(var_name))
+                                            if (VariableEngine.Variable_Memory.ContainsKey(var_name))
                                             {
                                                 ok_args++;
                                             }

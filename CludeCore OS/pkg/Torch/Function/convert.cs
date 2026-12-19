@@ -1,5 +1,4 @@
 ﻿using System;
-using System.IO;
 
 namespace Torch
 {
@@ -13,8 +12,7 @@ namespace Torch
                 if (value.Trim().StartsWith("$"))
                 {
                     value = value.Substring(1);
-                    Sort_List_Variable();
-                    if (List_Var.Contains(value.Trim()))
+                    if (VariableEngine.Variable_Memory.ContainsKey(value.Trim()))
                     {
                         string type = GetVariableType(value.Trim());
                         if (type == "bool") { }
@@ -35,7 +33,6 @@ namespace Torch
                         {
                             Error.Show(Error.Message.CantConvertNumToBool);
                         }
-                        Sort_List_Variable();
                     }
                     else
                     {
@@ -56,8 +53,7 @@ namespace Torch
                 if (value.Trim().StartsWith("$"))
                 {
                     value = value.Substring(1);
-                    Sort_List_Variable();
-                    if (List_Var.Contains(value.Trim()))
+                    if (VariableEngine.Variable_Memory.ContainsKey(value.Trim()))
                     {
                         string type = GetVariableType(value.Trim());
                         if (type == "num") { }
@@ -78,7 +74,6 @@ namespace Torch
                         {
                             Error.Show(Error.Message.CantConvertBoolToNum);
                         }
-                        Sort_List_Variable();
                     }
                     else
                     {
@@ -99,8 +94,7 @@ namespace Torch
                 if (value.Trim().StartsWith("$"))
                 {
                     value = value.Substring(1);
-                    Sort_List_Variable();
-                    if (List_Var.Contains(value.Trim()))
+                    if (VariableEngine.Variable_Memory.ContainsKey(value.Trim()))
                     {
                         string type = GetVariableType(value.Trim());
                         if (type == "string") { }
@@ -109,7 +103,6 @@ namespace Torch
                             Variable var = VariableEngine.Variable_Memory[value.Trim()];
                             var.Type = "string";
                         }
-                        Sort_List_Variable();
                     }
                     else
                     {
@@ -131,7 +124,7 @@ namespace Torch
                 if (value.Trim().StartsWith("$"))
                 {
                     value = value.Substring(1);
-                    if (List_Var.Contains(value.Trim()))
+                    if (VariableEngine.Variable_Memory.ContainsKey(value.Trim()))
                     {
                         return GetVariableType(value.Trim());
                     }
@@ -156,7 +149,7 @@ namespace Torch
                 if (value.Trim().StartsWith("$"))
                 {
                     value = value.Substring(1);
-                    if (List_Var.Contains(value.Trim()))
+                    if (VariableEngine.Variable_Memory.ContainsKey(value.Trim()))
                     {
                         if (GetVariableType(value.Trim()) == "num")
                         {
@@ -188,7 +181,7 @@ namespace Torch
                 if (value.Trim().StartsWith("$"))
                 {
                     value = value.Substring(1);
-                    if (List_Var.Contains(value.Trim()))
+                    if (VariableEngine.Variable_Memory.ContainsKey(value.Trim()))
                     {
                         if (GetVariableType(value.Trim()) == "bool")
                         {

@@ -24,7 +24,7 @@ namespace Torch
                             if (args[0].Trim().StartsWith("$"))
                             {
                                 args[0] = args[0].Substring(1);
-                                if (List_Var.Contains(args[0].Trim()))
+                                if (VariableEngine.Variable_Memory.ContainsKey(args[0].Trim()))
                                 {
                                     string variable = args[0].Trim();
                                     string check_for_set_variable = Replace_Variable_With_Value("$" + variable);

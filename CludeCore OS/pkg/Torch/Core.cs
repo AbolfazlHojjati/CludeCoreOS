@@ -1,14 +1,13 @@
-﻿using System;
-using System.IO;
+﻿using CludeCoreOS;
+using System;
 using System.Collections.Generic;
-
-using CludeCoreOS;
+using System.IO;
+using System.Linq;
 
 namespace Torch
 {
     public class Core : Kernel
     {
-        public static List<string> List_Var = new List<string>();
         public static Stack<string> MethodRunTime_Stack = new Stack<string>();
         public static string Line = "0";
         public static bool OffSystem = false;
@@ -183,7 +182,6 @@ namespace Torch
         {
             VariableEngine.Variable_Memory = new Dictionary<string, Variable>();
             MethodEngine.Method_Memory = new Dictionary<string, Method>();
-            List_Var.Clear();
         }
         public static void Exit_Protecol()
         {
@@ -221,19 +219,20 @@ namespace Torch
         }
         public static string Replace_Variable_With_Value(string value)//RVWV
         {
-            for (int i = 0; i < List_Var.Count; i++)
+            foreach (var variable in VariableEngine.Variable_Memory.OrderByDescending(p => p.Key.Length))
             {
-                if (value.Contains("$" + List_Var[i]))
+                if (value.Contains("$" + variable.Key))
                 {
-                    Variable var = VariableEngine.Variable_Memory[List_Var[i]];
-                    if (var.IsSet == false)
+                    Variable var = variable.Value;
+
+                    if (!var.IsSet)
                     {
                         Error.Show(Error.Message.NotSetVariableIsUsed);
                         break;
                     }
                     else
                     {
-                        value = value.Replace("$" + List_Var[i], var.Value);
+                        value = value.Replace("$" + variable.Key, var.Value);
                     }
                 }
             }
@@ -251,10 +250,7 @@ namespace Torch
         {
             if (value.Trim() == "") { return true; } else { return false; }
         }
-        public static void Sort_List_Variable()
-        {
-           List_Var.Sort((x, y) => y.Length.CompareTo(x.Length));
-        }
+
         public static string GetVariableType(string name)
         {
             Variable var = VariableEngine.Variable_Memory[name];
