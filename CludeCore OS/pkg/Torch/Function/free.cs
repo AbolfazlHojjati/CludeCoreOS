@@ -15,8 +15,6 @@ namespace Torch
                     if (VariableEngine.Variable_Memory.ContainsKey(value.Trim()))
                     {
                         VariableEngine.Variable_Memory.Remove(value.Trim());
-                       // List_Var.Remove(value.Trim());
-                        //Sort_List_Variable();
                     }
                     else
                     {
