@@ -166,7 +166,6 @@
     <Compile Include="pkg\Torch\Debug.cs" />
     <Compile Include="pkg\Torch\Security.cs" />
     <Compile Include="pkg\Torch\Variable.cs" />
-    <Compile Include="pkg\Torch\VariableRunTime.cs" />
     <Compile Include="Security.cs" />
     <Compile Include="Help.cs" />
     <Compile Include="Kernel.cs" />

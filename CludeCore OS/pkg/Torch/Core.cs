@@ -201,22 +201,7 @@ namespace Torch
             color_fg_is_random = false;
             color_bg_is_random = false;
         }
-        public static bool IsNumber(string value)
-        {
-            try
-            {
-                double num = Convert.ToDouble(value);
-                return true;
-            }
-            catch(FormatException)
-            {
-                return false;
-            }
-            catch(ArgumentNullException)
-            {
-                return false;
-            }
-        }
+        
         public static string Replace_Variable_With_Value(string value)//RVWV
         {
             foreach (var variable in VariableEngine.Variable_Memory.OrderByDescending(p => p.Key.Length))
