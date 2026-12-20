@@ -74,14 +74,7 @@ namespace Torch
                         }
                         else
                         {
-                            if (inMethod)
-                            {
-                                Core.Line = i.ToString() + "][" + program_name;
-                            }
-                            else
-                            {
-                                Core.Line = (i + 1).ToString() + "][" + program_name;
-                            }
+                            Core.Line = (i + 1).ToString() + "][" + program_name;
                         }
 
                         //loop here/////////////////////////////////////////
@@ -242,7 +235,6 @@ namespace Torch
                     }
                     else
                     {
-                        //check this stuff
                         Core.Line = (i + 1).ToString() + "][" + program_name;
                     }
                     string input = code[i].Trim();
@@ -319,7 +311,6 @@ namespace Torch
                     break;
                 }
             }
-            Core.Line = "0";
             foreach (string key in cache_varname)
             {
                 VariableEngine.Variable_Memory.Remove(key);
