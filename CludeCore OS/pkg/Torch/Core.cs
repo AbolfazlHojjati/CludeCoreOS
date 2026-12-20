@@ -57,7 +57,7 @@ namespace Torch
                                     if (securityLevel == 0)
                                     {
                                         Torch_init();
-                                        RunTimeEnvironment.Run(code.Count, code, false, filename.Trim(), address);
+                                        RunTimeEnvironment.Run(code.Count, code, false, filename.Trim(), address, 0);
                                     }
                                     else
                                     {
@@ -72,7 +72,7 @@ namespace Torch
                                 else
                                 {
                                     Torch_init();
-                                    RunTimeEnvironment.Run(code.Count, code, false, filename.Trim(), address);
+                                    RunTimeEnvironment.Run(code.Count, code, false, filename.Trim(), address, 0);
                                 }
                             }
                             else

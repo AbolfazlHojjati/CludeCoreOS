@@ -34,6 +34,10 @@ namespace Torch
                     arg = match.Groups[2].Value.Trim();
                     is_get_arg = true;
                     args = arg.Split(',');
+                    for (int w = 0; w < args.Length; w++)
+                    {
+                        args[w] = args[w].Trim();
+                    }
                 }
                 if (Scan_Name_For_Special_Char(name) == false && name.Contains(" ") == false && Is_Value_Empty(name) == false)
                 {
@@ -190,11 +194,11 @@ namespace Torch
                                         MethodRunTime_Stack.Push(method.Name.Trim());
                                         if (RunTimeEnvironment.program_name_ == "shell")
                                         {
-                                            RunTimeEnvironment.Run(codes.Count, codes, true, "shell", program_address);
+                                            RunTimeEnvironment.Run(codes.Count, codes, true, "shell", program_address, method.ArgsCount);
                                         }
                                         else
                                         {
-                                            RunTimeEnvironment.Run(codes.Count, codes, true, method.Name.Trim(), program_address);
+                                            RunTimeEnvironment.Run(codes.Count, codes, true, method.Name.Trim(), program_address, method.ArgsCount);
                                         }
                                     }
                                 }
@@ -219,11 +223,11 @@ namespace Torch
                                 MethodRunTime_Stack.Push(method.Name.Trim());
                                 if (RunTimeEnvironment.program_name_ == "shell")
                                 {
-                                    RunTimeEnvironment.Run(method.Codes.Count, method.Codes, true, "shell", program_address);
+                                    RunTimeEnvironment.Run(method.Codes.Count, method.Codes, true, "shell", program_address, 0);
                                 }
                                 else
                                 {
-                                    RunTimeEnvironment.Run(method.Codes.Count, method.Codes, true, method.Name.Trim(), program_address);
+                                    RunTimeEnvironment.Run(method.Codes.Count, method.Codes, true, method.Name.Trim(), program_address, 0);
                                 }
                             }
                         }

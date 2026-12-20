@@ -45,7 +45,7 @@ namespace Torch
             { "sleep", arg => function_class.sleep(arg) }
         };
 
-        public static void Run(int max_length, List<string> code, bool inMethod, string program_name, string program_address)
+        public static void Run(int max_length, List<string> code, bool inMethod, string program_name, string program_address, int startNumberFotCoreLine)
         {
             if (program_name == "shell")
             {
@@ -74,7 +74,12 @@ namespace Torch
                         }
                         else
                         {
-                            Core.Line = (i + 1).ToString() + "][" + program_name;
+                            int line_result = (i - startNumberFotCoreLine) + 1;
+                            if (line_result <= 0)
+                            {
+                                line_result = i-1; 
+                            }
+                            Core.Line = line_result.ToString() + "][" + program_name;
                         }
 
                         //loop here/////////////////////////////////////////
