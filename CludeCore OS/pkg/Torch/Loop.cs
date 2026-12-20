@@ -7,7 +7,7 @@ namespace Torch
     {
         public static Dictionary<string, string> UsedVariable = new Dictionary<string, string>();
         private static int Max_Iteration = 100_000_000;
-        public static void MakeLoop(string input, int loop_start, List<string> code, int max_length, string program_name)
+        public static void MakeLoop(string input, int loop_start, List<string> code, int max_length, string program_name, string program_address)
         {
             int loop_end = 0;
             try
@@ -68,7 +68,7 @@ namespace Torch
                                                     loop_code.Add(code[t].TrimStart() + "\n");
                                                 }
                                             }
-                                            SetUp_Loop_RunTime(variable, (int)range, (int)adder_num, loop_code, "loop-" + program_name);                                            
+                                            SetUp_Loop_RunTime(variable, (int)range, (int)adder_num, loop_code, "loop-" + program_name, program_address);                                            
                                         }
                                         else
                                         {
@@ -122,7 +122,7 @@ namespace Torch
 
 
 
-        private static void SetUp_Loop_RunTime(string var_name, int range, int adder, List<string> loop_code, string program_name)
+        private static void SetUp_Loop_RunTime(string var_name, int range, int adder, List<string> loop_code, string program_name, string program_address)
         {
             double start_number = Convert.ToDouble(Replace_Variable_With_Value("$" + var_name));
             if (UsedVariable.ContainsKey(var_name)) { }
@@ -137,7 +137,7 @@ namespace Torch
             if (i == range)
             {
                 var.Value = i.ToString();
-                RunTimeEnvironment.Loop_RunTime(loop_code.Count, loop_code, program_name);
+                RunTimeEnvironment.Loop_RunTime(loop_code.Count, loop_code, program_name, program_address);
                 var.Value = start_number.ToString();
             }
             else
@@ -166,7 +166,7 @@ namespace Torch
                                 return;
                             }
                             var.Value = i.ToString();
-                            RunTimeEnvironment.Loop_RunTime(loop_code.Count, loop_code, program_name);
+                            RunTimeEnvironment.Loop_RunTime(loop_code.Count, loop_code, program_name, program_address);
                             var.Value = start_number.ToString();
                         }
                     }
@@ -182,7 +182,7 @@ namespace Torch
                                 return;
                             }
                             var.Value = i.ToString();
-                            RunTimeEnvironment.Loop_RunTime(loop_code.Count, loop_code, program_name);
+                            RunTimeEnvironment.Loop_RunTime(loop_code.Count, loop_code, program_name, program_address);
                             var.Value = start_number.ToString();
                         }
                     }

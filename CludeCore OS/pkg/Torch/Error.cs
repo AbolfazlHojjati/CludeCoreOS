@@ -65,31 +65,8 @@ namespace Torch
             DebugNotAvailable
         }
         public static void Show(Message message)
-        {           
-            if (RunTimeEnvironment.program_name_ == "shell")
-            {
-                switch (CludeCoreOS.Kernel.ColorCH)
-                {
-                    case "red":
-                        Console.ForegroundColor = ConsoleColor.DarkRed;
-                        break;
-                    default:
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        break;
-                }
-            }
-            else
-            {
-                switch (Core.color_bg_value)
-                {
-                    case "red":
-                        Console.ForegroundColor = ConsoleColor.DarkRed;
-                        break;
-                    default:
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        break;
-                }
-            }
+        {
+            RedColor();
             string  text = $"Error[{Core.Line}]: ";
             switch (message)
             {
@@ -279,15 +256,7 @@ namespace Torch
         }
         public static void NotSupportedError(string message)
         {
-            switch (Core.color_bg_value)
-            {
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.DarkRed;
-                    break;
-                default:
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
+            RedColor();
             Console.WriteLine($"Error[{Core.Line}]: Not Supported Error Happend, More Info: "+message);
             Console.ResetColor();
             Core.OffSystem = true;
@@ -295,7 +264,33 @@ namespace Torch
 
 
 
-
+        private static void RedColor()
+        {
+            if (RunTimeEnvironment.program_name_ == "shell")
+            {
+                switch (CludeCoreOS.Kernel.ColorCH)
+                {
+                    case "red":
+                        Console.ForegroundColor = ConsoleColor.DarkRed;
+                        break;
+                    default:
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        break;
+                }
+            }
+            else
+            {
+                switch (Core.color_bg_value)
+                {
+                    case "red":
+                        Console.ForegroundColor = ConsoleColor.DarkRed;
+                        break;
+                    default:
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        break;
+                }
+            }
+        }
 
 
 

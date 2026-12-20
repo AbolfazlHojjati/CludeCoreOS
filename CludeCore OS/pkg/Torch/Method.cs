@@ -144,7 +144,7 @@ namespace Torch
             RunTimeEnvironment.line_cache = method_end;
         }
 
-        public static void UseMethod_RunTime(string input)
+        public static void UseMethod_RunTime(string input, string program_address)
         {
             input = input.Substring(1);
             var match = Regex.Match(input.Trim(), @"^([a-zA-Z]+(?:\.[a-zA-Z]+)*)\((.*)\)$");
@@ -190,11 +190,11 @@ namespace Torch
                                         MethodRunTime_Stack.Push(method.Name.Trim());
                                         if (RunTimeEnvironment.program_name_ == "shell")
                                         {
-                                            RunTimeEnvironment.Run(codes.Count, codes, true, "shell");
+                                            RunTimeEnvironment.Run(codes.Count, codes, true, "shell", program_address);
                                         }
                                         else
                                         {
-                                            RunTimeEnvironment.Run(codes.Count, codes, true, method.Name.Trim());
+                                            RunTimeEnvironment.Run(codes.Count, codes, true, method.Name.Trim(), program_address);
                                         }
                                     }
                                 }
@@ -219,11 +219,11 @@ namespace Torch
                                 MethodRunTime_Stack.Push(method.Name.Trim());
                                 if (RunTimeEnvironment.program_name_ == "shell")
                                 {
-                                    RunTimeEnvironment.Run(method.Codes.Count, method.Codes, true, "shell");
+                                    RunTimeEnvironment.Run(method.Codes.Count, method.Codes, true, "shell", program_address);
                                 }
                                 else
                                 {
-                                    RunTimeEnvironment.Run(method.Codes.Count, method.Codes, true, method.Name.Trim());
+                                    RunTimeEnvironment.Run(method.Codes.Count, method.Codes, true, method.Name.Trim(), program_address);
                                 }
                             }
                         }

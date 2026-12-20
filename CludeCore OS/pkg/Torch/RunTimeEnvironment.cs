@@ -45,7 +45,7 @@ namespace Torch
             { "sleep", arg => function_class.sleep(arg) }
         };
 
-        public static void Run(int max_length, List<string> code, bool inMethod, string program_name)
+        public static void Run(int max_length, List<string> code, bool inMethod, string program_name, string program_address)
         {
             for (int i = 0; i < max_length; i++)
             {
@@ -56,23 +56,10 @@ namespace Torch
                         function_class.color_bg_set();
                         function_class.color_fg_set();
 
+                        Set_LineNumberAndProgramName(program_name, inMethod, i);
+
                         //loop here/////////////////////////////////////////
-                        program_name_ = program_name;
-                        if (program_name_ == "shell")
-                        {
-                            Core.Line = program_name;
-                        }
-                        else
-                        {
-                            if (inMethod)
-                            {
-                                Core.Line = i.ToString() + "][" + program_name;
-                            }
-                            else
-                            {
-                                Core.Line = (i + 1).ToString() + "][" + program_name;
-                            }
-                        }
+
                         //loop here/////////////////////////////////////////
 
                         string input = code[i].TrimStart();
@@ -84,7 +71,14 @@ namespace Torch
                                 i = max_length;
                                 break;
                             case ".debug;":
-                                Debug.debug(max_length);
+                                if (program_address == breakrc_Address)
+                                {
+                                    Error.Show(Error.Message.DebugNotAvailable);
+                                }
+                                else
+                                {
+                                    Debug.debug(max_length);
+                                }
                                 break;
 
                             case "string":
@@ -100,7 +94,7 @@ namespace Torch
                                 }
                                 else if (input.StartsWith("@"))
                                 {
-                                    MethodEngine.UseMethod_RunTime(input);
+                                    MethodEngine.UseMethod_RunTime(input, program_address);
                                 }
                                 else if (input.StartsWith(">"))
                                 {
@@ -113,7 +107,7 @@ namespace Torch
                                 }
                                 else if (input.StartsWith("loop("))
                                 {
-                                    Loop.MakeLoop(input.Substring(5), i, code, max_length, program_name);
+                                    Loop.MakeLoop(input.Substring(5), i, code, max_length, program_name, program_address);
                                     Loop.ResetUsedVariable();
                                     i = line_cache;
                                 }
@@ -213,22 +207,7 @@ namespace Torch
                 {
                     if (!OffSystem)
                     {
-                        program_name_ = program_name;
-                        if (program_name_ == "shell")
-                        {
-                            Core.Line = program_name;
-                        }
-                        else
-                        {
-                            if (inMethod)
-                            {
-                                Core.Line = i.ToString() + "][" + program_name;
-                            }
-                            else
-                            {
-                                Core.Line = (i + 1).ToString() + "][" + program_name;
-                            }
-                        }
+                        Set_LineNumberAndProgramName(program_name, inMethod, i);
                         string input = code[i].TrimStart();
                         switch (input.Trim())
                         {
@@ -246,18 +225,12 @@ namespace Torch
                                 break;
                             case "":
                                 break;
-                            case ".debug;":
-                                if (program_address == breakrc_Address)
-                                {
-                                    Error.Show(Error.Message.DebugNotAvailable);
-                                }
-                                break;
                             default:
                                 if (input.StartsWith("string "))
                                 {
                                     VariableEngine.MakeVariable(input.Substring(7), "string");
                                     input = input.Trim().Remove(0, 6);
-                                    string[] vars = input.Split(' ');
+                                    string[] vars = input.Split(new char[] { ' ' } , StringSplitOptions.RemoveEmptyEntries);
                                     foreach (var item in vars)
                                     {
                                         cache_varname.Add(item.Trim());
@@ -267,7 +240,7 @@ namespace Torch
                                 {
                                     VariableEngine.MakeVariable(input.Substring(4), "num");
                                     input = input.Trim().Remove(0, 3);
-                                    string[] vars = input.Split(' ');
+                                    string[] vars = input.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
                                     foreach (var item in vars)
                                     {
                                         cache_varname.Add(item.Trim());
@@ -277,7 +250,7 @@ namespace Torch
                                 {
                                     VariableEngine.MakeVariable(input.Substring(5), "bool");
                                     input = input.Trim().Remove(0, 4);
-                                    string[] vars = input.Split(' ');
+                                    string[] vars = input.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
                                     foreach (var item in vars)
                                     {
                                         cache_varname.Add(item.Trim());
@@ -312,7 +285,7 @@ namespace Torch
                     VariableEngine.Variable_Memory.Remove(key);
                 }
                 cache_varname.Clear();
-                Run(max_length, code, inMethod, program_name);                
+                Run(max_length, code, inMethod, program_name, program_address);                
             }
         }
 
@@ -339,7 +312,7 @@ namespace Torch
         }
 
 
-        public static void Loop_RunTime(int max_length, List<string> code, string program_name)
+        public static void Loop_RunTime(int max_length, List<string> code, string program_name, string program_address)
         {
             for (int i = 0; i < max_length; i++)
             {
@@ -391,7 +364,7 @@ namespace Torch
                             }
                             else if (input.StartsWith("@"))
                             {
-                                MethodEngine.UseMethod_RunTime(input);
+                                MethodEngine.UseMethod_RunTime(input, program_address);
                             }
                             else if (input.StartsWith(">"))
                             {
@@ -399,7 +372,7 @@ namespace Torch
                             }
                             else if (input.StartsWith("loop("))
                             {
-                                Loop.MakeLoop(input.Substring(5), i, code, max_length, program_name);
+                                Loop.MakeLoop(input.Substring(5), i, code, max_length, program_name, program_address);
                                 i = line_cache;
                             }
                             else if (input.StartsWith("string "))

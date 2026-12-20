@@ -277,7 +277,25 @@ namespace Torch
             }
         }
        
-
+        public static void Set_LineNumberAndProgramName(string program_name, bool inMethod, int line)
+        {
+            RunTimeEnvironment.program_name_ = program_name;
+            if (RunTimeEnvironment.program_name_ == "shell")
+            {
+                Core.Line = program_name;
+            }
+            else
+            {
+                if (inMethod)
+                {
+                    Core.Line = line.ToString() + "][" + program_name;
+                }
+                else
+                {
+                    Core.Line = (line + 1).ToString() + "][" + program_name;
+                }
+            }
+        }
 
 
     }
