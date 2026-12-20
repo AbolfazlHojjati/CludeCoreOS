@@ -14,15 +14,15 @@ namespace Torch
                     value = value.Substring(1);
                     if (VariableEngine.Variable_Memory.ContainsKey(value.Trim()))
                     {
-                        string type = GetVariableType(value.Trim());
-                        if (type == "bool") { }
-                        else if (type == "string")
+                        Variable.Types type = GetVariableType(value.Trim());
+                        if (type == Variable.Types.Bool) { }
+                        else if (type == Variable.Types.String)
                         {
                             Variable var = VariableEngine.Variable_Memory[value.Trim()];
                             string value_ = var.Value.Trim();
                             if (value_ == "true" || value_ == "false")
                             {
-                                var.Type = "bool";
+                                var.Type = Variable.Types.Bool;
                             }
                             else
                             {
@@ -55,15 +55,15 @@ namespace Torch
                     value = value.Substring(1);
                     if (VariableEngine.Variable_Memory.ContainsKey(value.Trim()))
                     {
-                        string type = GetVariableType(value.Trim());
-                        if (type == "num") { }
-                        else if (type == "string")
+                        Variable.Types type = GetVariableType(value.Trim());
+                        if (type == Variable.Types.Num) { }
+                        else if (type == Variable.Types.String)
                         {
                             try
                             {
                                 Variable var = VariableEngine.Variable_Memory[value.Trim()];
                                 double value_ = Convert.ToDouble(var.Value.Trim());
-                                var.Type = "num";
+                                var.Type = Variable.Types.Num;
                             }
                             catch (FormatException)
                             {
@@ -96,12 +96,12 @@ namespace Torch
                     value = value.Substring(1);
                     if (VariableEngine.Variable_Memory.ContainsKey(value.Trim()))
                     {
-                        string type = GetVariableType(value.Trim());
-                        if (type == "string") { }
+                        Variable.Types type = GetVariableType(value.Trim());
+                        if (type == Variable.Types.String) { }
                         else
                         {
                             Variable var = VariableEngine.Variable_Memory[value.Trim()];
-                            var.Type = "string";
+                            var.Type = Variable.Types.String;
                         }
                     }
                     else
@@ -126,7 +126,7 @@ namespace Torch
                     value = value.Substring(1);
                     if (VariableEngine.Variable_Memory.ContainsKey(value.Trim()))
                     {
-                        return GetVariableType(value.Trim());
+                        return GetVariableType(value.Trim()).ToString().ToLower();
                     }
                     else
                     {
@@ -151,7 +151,7 @@ namespace Torch
                     value = value.Substring(1);
                     if (VariableEngine.Variable_Memory.ContainsKey(value.Trim()))
                     {
-                        if (GetVariableType(value.Trim()) == "num")
+                        if (GetVariableType(value.Trim()) == Variable.Types.Num)
                         {
                             return "true";
                         }
@@ -183,7 +183,7 @@ namespace Torch
                     value = value.Substring(1);
                     if (VariableEngine.Variable_Memory.ContainsKey(value.Trim()))
                     {
-                        if (GetVariableType(value.Trim()) == "bool")
+                        if (GetVariableType(value.Trim()) == Variable.Types.Bool)
                         {
                             return "true";
                         }

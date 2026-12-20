@@ -57,7 +57,7 @@ namespace Torch
                                     if (securityLevel == 0)
                                     {
                                         Torch_init();
-                                        RunTimeEnvironment.BeforRun(code.Count, code, false, filename.Trim(), address);
+                                        RunTimeEnvironment.Run(code.Count, code, false, filename.Trim(), address);
                                     }
                                     else
                                     {
@@ -72,7 +72,7 @@ namespace Torch
                                 else
                                 {
                                     Torch_init();
-                                    RunTimeEnvironment.BeforRun(code.Count, code, false, filename.Trim(), address);
+                                    RunTimeEnvironment.Run(code.Count, code, false, filename.Trim(), address);
                                 }
                             }
                             else
@@ -235,7 +235,7 @@ namespace Torch
             if (value.Trim() == "") { return true; } else { return false; }
         }
 
-        public static string GetVariableType(string name)
+        public static Variable.Types GetVariableType(string name)
         {
             Variable var = VariableEngine.Variable_Memory[name];
             return var.Type;
@@ -277,25 +277,6 @@ namespace Torch
             }
         }
        
-        public static void Set_LineNumberAndProgramName(string program_name, bool inMethod, int line)
-        {
-            RunTimeEnvironment.program_name_ = program_name;
-            if (RunTimeEnvironment.program_name_ == "shell")
-            {
-                Core.Line = program_name;
-            }
-            else
-            {
-                if (inMethod)
-                {
-                    Core.Line = line.ToString() + "][" + program_name;
-                }
-                else
-                {
-                    Core.Line = (line + 1).ToString() + "][" + program_name;
-                }
-            }
-        }
 
 
     }

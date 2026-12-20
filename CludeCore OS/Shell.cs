@@ -772,7 +772,7 @@ namespace CludeCoreOS
                 else
                 {
                     buffer.Add(input);
-                    Torch.RunTimeEnvironment.BeforRun(1, buffer, false, "shell", Address);
+                    Torch.RunTimeEnvironment.Run(1, buffer, false, "shell", Address);
                     suggestions.Clear();
                 }
             }
@@ -838,7 +838,7 @@ namespace CludeCoreOS
                 tInput = Console.ReadLine().Trim();
                 if (tInput.ToLower() == ".run;")
                 {
-                    Torch.RunTimeEnvironment.BeforRun(buffer.Count, buffer, false, "shell", "");
+                    Torch.RunTimeEnvironment.Run(buffer.Count, buffer, false, "shell", Address);
                     break;
                 }
                 else if (tInput.ToLower() == ".clear;")

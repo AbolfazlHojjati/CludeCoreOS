@@ -7,8 +7,8 @@ namespace Torch
     public class RunTimeEnvironment : Core
     {
         public static string program_name_;
-        private static bool shell_isused = false;
         public static int line_cache;
+        public static bool shellGetError = false;
 
         private static Dictionary<string, Action<string>> Methods = new Dictionary<string, Action<string>>
         { 
@@ -47,8 +47,19 @@ namespace Torch
 
         public static void Run(int max_length, List<string> code, bool inMethod, string program_name, string program_address)
         {
-            for (int i = 0; i < max_length; i++)
+            if (program_name == "shell")
             {
+                if (OffSystem == true)
+                {
+                    OffSystem = false;
+                }
+            }
+            if (!inMethod)
+            {
+                GetAllMethods(max_length, code, program_name);
+            }
+            for (int i = 0; i < max_length; i++)
+            {                
                 try
                 {
                     if (!OffSystem)
@@ -56,7 +67,22 @@ namespace Torch
                         function_class.color_bg_set();
                         function_class.color_fg_set();
 
-                        Set_LineNumberAndProgramName(program_name, inMethod, i);
+                        program_name_ = program_name;
+                        if (program_name_ == "shell")
+                        {
+                            Core.Line = program_name;
+                        }
+                        else
+                        {
+                            if (inMethod)
+                            {
+                                Core.Line = i.ToString() + "][" + program_name;
+                            }
+                            else
+                            {
+                                Core.Line = (i + 1).ToString() + "][" + program_name;
+                            }
+                        }
 
                         //loop here/////////////////////////////////////////
 
@@ -81,11 +107,6 @@ namespace Torch
                                 }
                                 break;
 
-                            case "string":
-                            case "num":
-                            case "bool":
-                                break;
-
                             default:
                                 if (input.StartsWith("#")) { }
                                 else if (input.StartsWith("$"))
@@ -98,7 +119,7 @@ namespace Torch
                                 }
                                 else if (input.StartsWith(">"))
                                 {
-                                    RunTimeEnvironment.Shell_RunTime(input, program_name);
+                                    function_class.shell(input.Remove(0, 1), program_name);
                                 }
                                 else if (input.StartsWith("fn "))
                                 {
@@ -113,15 +134,15 @@ namespace Torch
                                 }
                                 else if (input.StartsWith("string "))
                                 {
-                                    VariableEngine.MakeVariable(input.Substring(7), "string");
+                                    VariableEngine.MakeVariable(input.Substring(7), Variable.Types.String);
                                 }
                                 else if (input.StartsWith("num "))
                                 {
-                                    VariableEngine.MakeVariable(input.Substring(4), "num");
+                                    VariableEngine.MakeVariable(input.Substring(4), Variable.Types.Num);
                                 }
                                 else if (input.StartsWith("bool "))
                                 {
-                                    VariableEngine.MakeVariable(input.Substring(5), "bool");
+                                    VariableEngine.MakeVariable(input.Substring(5), Variable.Types.Bool);
                                 }
                                 else
                                 {
@@ -172,7 +193,14 @@ namespace Torch
                     else
                     {
                         i = max_length;
-                        Core.Exit_Protecol();
+                        if (program_name == "shell") { }
+                        else
+                        {
+                            if (!inMethod)
+                            {
+                                Core.Exit_Protecol();
+                            }
+                        }
                         break;
                     }
                 }
@@ -184,11 +212,12 @@ namespace Torch
                     break;
                 }
             }
-            if (inMethod == true)
+
+            if (inMethod)
             {
-                MethodRunTime_Stack.Pop();
+                MethodRunTime_Stack.Pop();                
             }
-            if (inMethod == false)
+            else
             {
                 if (program_name == "shell") { }
                 else
@@ -197,119 +226,107 @@ namespace Torch
                 }
             }
         }
-
-        public static void BeforRun(int max_length, List<string> code, bool inMethod, string program_name, string program_address)
+        
+        public static void GetAllMethods(int max_length, List<string> code, string program_name)
         {
+            shellGetError = false;
             List<string> cache_varname = new List<string>();
             for (int i = 0; i < max_length; i++)
             {
-                try
+                if (!shellGetError)
                 {
-                    if (!OffSystem)
+                    program_name_ = program_name;
+                    if (program_name_ == "shell")
                     {
-                        Set_LineNumberAndProgramName(program_name, inMethod, i);
-                        string input = code[i].TrimStart();
-                        switch (input.Trim())
-                        {
-                            case "string":
-                            case "num":
-                            case "bool":
-                                if (program_name == "shell")
-                                {
-                                    CludeCoreOS.Error.Command_Not_Found(input);
-                                }
-                                else
-                                {
-                                    Error.Show(Error.Message.Syntax);
-                                }
-                                break;
-                            case "":
-                                break;
-                            default:
-                                if (input.StartsWith("string "))
-                                {
-                                    VariableEngine.MakeVariable(input.Substring(7), "string");
-                                    input = input.Trim().Remove(0, 6);
-                                    string[] vars = input.Split(new char[] { ' ' } , StringSplitOptions.RemoveEmptyEntries);
-                                    foreach (var item in vars)
-                                    {
-                                        cache_varname.Add(item.Trim());
-                                    }
-                                }
-                                else if (input.StartsWith("num "))
-                                {
-                                    VariableEngine.MakeVariable(input.Substring(4), "num");
-                                    input = input.Trim().Remove(0, 3);
-                                    string[] vars = input.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-                                    foreach (var item in vars)
-                                    {
-                                        cache_varname.Add(item.Trim());
-                                    }
-                                }
-                                else if (input.StartsWith("bool "))
-                                {
-                                    VariableEngine.MakeVariable(input.Substring(5), "bool");
-                                    input = input.Trim().Remove(0, 4);
-                                    string[] vars = input.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-                                    foreach (var item in vars)
-                                    {
-                                        cache_varname.Add(item.Trim());
-                                    }
-                                }
-                                else if (input.StartsWith("fn "))
-                                {
-                                    MethodEngine.MakeMethod(input, code, i, max_length);
-                                    i = line_cache;
-                                }
-                                break;
-                        }
+                        Core.Line = program_name;
                     }
                     else
                     {
-                        i = max_length;
-                        break;
+                        //check this stuff
+                        Core.Line = (i + 1).ToString() + "][" + program_name;
                     }
+                    string input = code[i].Trim();
+                    if (input.StartsWith("fn "))
+                    {
+                        MethodEngine.MakeMethod(input, code, i, max_length);
+                        i = line_cache;
+                    }
+                    else if (input.StartsWith("string "))
+                    {                        
+                        input = input.Trim().Remove(0, 6);
+                        string[] vars = input.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                        foreach (var item in vars)
+                        {
+                            if (!VariableEngine.Variable_Memory.ContainsKey(item.Trim()))
+                            {
+                                cache_varname.Add(item.Trim());
+                            }
+                        }
+                        VariableEngine.MakeVariable(input, Variable.Types.String);
+                        foreach (var item in vars)
+                        {
+                            if (!VariableEngine.Variable_Memory.ContainsKey(item.Trim()))
+                            {
+                                cache_varname.Add(item.Trim());
+                            }
+                        }
+                    }
+                    else if (input.StartsWith("num "))
+                    {
+                        input = input.Trim().Remove(0, 3);
+                        string[] vars = input.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                        foreach (var item in vars)
+                        {
+                            if (!VariableEngine.Variable_Memory.ContainsKey(item.Trim()))
+                            {
+                                cache_varname.Add(item.Trim());
+                            }
+                        }
+                        VariableEngine.MakeVariable(input, Variable.Types.Num);
+                        foreach (var item in vars)
+                        {
+                            if (!VariableEngine.Variable_Memory.ContainsKey(item.Trim()))
+                            {
+                                cache_varname.Add(item.Trim());
+                            }
+                        }
+                    }
+                    else if (input.StartsWith("bool "))
+                    {
+                        input = input.Trim().Remove(0, 4);
+                        string[] vars = input.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                        foreach (var item in vars)
+                        {
+                            if (!VariableEngine.Variable_Memory.ContainsKey(item.Trim()))
+                            {
+                                cache_varname.Add(item.Trim());
+                            }
+                        }
+                        VariableEngine.MakeVariable(input, Variable.Types.Bool);
+                        foreach (var item in vars)
+                        {
+                            if (!VariableEngine.Variable_Memory.ContainsKey(item.Trim()))
+                            {
+                                cache_varname.Add(item.Trim());
+                            }
+                        }
+                    }                    
+                    else { }
                 }
-                catch (Exception ex)
+                else
                 {
-                    Error.NotSupportedError(ex.Message);
                     i = max_length;
                     break;
                 }
             }
-            if (OffSystem == false)
+            Core.Line = "0";
+            foreach (string key in cache_varname)
             {
-                Core.Line = "0";
-                foreach (string key in cache_varname)
-                {
-                    VariableEngine.Variable_Memory.Remove(key);
-                }
-                cache_varname.Clear();
-                Run(max_length, code, inMethod, program_name, program_address);                
+                VariableEngine.Variable_Memory.Remove(key);
             }
+            cache_varname.Clear();
         }
-
-
-        public static void Shell_RunTime(string input, string program_name)
-        {
-            if (shell_isused == false)
-            {
-                shell_isused = true;
-                function_class.shell(input.Remove(0, 1), program_name);
-                shell_isused = false;
-            }
-            else
-            {
-                if (program_name == "shell")
-                {
-                    CludeCoreOS.Error.Command_Not_Found(input);
-                }
-                else
-                {
-                    Error.Show(Error.Message.Syntax);
-                }
-            }
-        }
+     
 
 
         public static void Loop_RunTime(int max_length, List<string> code, string program_name, string program_address)
@@ -368,7 +385,7 @@ namespace Torch
                             }
                             else if (input.StartsWith(">"))
                             {
-                                RunTimeEnvironment.Shell_RunTime(input, program_name);
+                                function_class.shell(input.Remove(0, 1), program_name);
                             }
                             else if (input.StartsWith("loop("))
                             {
@@ -377,15 +394,15 @@ namespace Torch
                             }
                             else if (input.StartsWith("string "))
                             {
-                                VariableEngine.MakeVariable(input.Substring(7), "string");
+                                VariableEngine.MakeVariable(input.Substring(7), Variable.Types.String);
                             }
                             else if (input.StartsWith("num "))
                             {
-                                VariableEngine.MakeVariable(input.Substring(4), "num");
+                                VariableEngine.MakeVariable(input.Substring(4), Variable.Types.Num);
                             }
                             else if (input.StartsWith("bool "))
                             {
-                                VariableEngine.MakeVariable(input.Substring(5), "bool");
+                                VariableEngine.MakeVariable(input.Substring(5), Variable.Types.Bool);
                             }
                             else
                             {

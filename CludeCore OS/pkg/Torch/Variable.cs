@@ -9,9 +9,16 @@ namespace Torch
     public class Variable
     {
         public string Name;
-        public string Type;
+        public Types  Type;
         public string Value;
-        public bool IsSet;
+        public bool   IsSet;
+
+        public enum Types
+        {
+            String,
+            Num,
+            Bool
+        };
     }
     public class VariableEngine : RunTimeEnvironment
     {
@@ -109,7 +116,7 @@ namespace Torch
         };
 
 
-        private static void GetVariableValueByMethods(string name, string value, bool add, string type)
+        private static void GetVariableValueByMethods(string name, string value, bool add, Variable.Types type)
         {
             var match = Regex.Match(value.Trim(), @"^([a-zA-Z]+(?:\.[a-zA-Z]+)*)\((.*)\)$");
             if (match.Success)
@@ -149,7 +156,7 @@ namespace Torch
                 }
             }
         }
-        public static void MakeVariable(string name, string type)
+        public static void MakeVariable(string name, Variable.Types type)
         {
             string[] names = name.Trim().Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
             foreach (var var_name in names)
@@ -218,7 +225,7 @@ namespace Torch
                     }
                     else if (value.StartsWith("+= "))
                     {
-                        if (GetVariableType(var_name) == "bool")
+                        if (GetVariableType(var_name) == Variable.Types.Bool)
                         {
                             Error.Show(Error.Message.VariableFormat);
                         }
@@ -239,13 +246,13 @@ namespace Torch
                 Error.Show(Error.Message.VariableNotFound);
             }
         }
-        private static string GetDefaultValue(string type)
+        private static string GetDefaultValue(Variable.Types type)
         {
-            if (type == "string")
+            if (type == Variable.Types.String)
             {
                 return "";
             }
-            else if (type == "num")
+            else if (type == Variable.Types.Num)
             {
                 return "0";
             }
@@ -254,11 +261,11 @@ namespace Torch
                 return "false";
             }
         }
-        private static bool IsVariableTypeCorrect(string type, string value, string name)
+        private static bool IsVariableTypeCorrect(Variable.Types type, string value, string name)
         {
-            switch (type.Trim().ToLower())
+            switch (type)
             {
-                case "num":
+                case Variable.Types.Num:
                     try
                     {
                         DataTable table = new DataTable();
@@ -279,7 +286,7 @@ namespace Torch
                     {
                         return false;
                     }
-                case "bool":
+                case Variable.Types.Bool:
                     if (value.Trim() == "true" || value.Trim() == "false")
                     {
                         Variable var2 = Variable_Memory[name];
@@ -291,21 +298,21 @@ namespace Torch
                         return false;
                     }
                 default:
-                case "string":
+                case Variable.Types.String:
                     Variable var3 = Variable_Memory[name];
                     var3.Value = value;
                     return true;
             }
         }
 
-        private static void Set_Value_For_Variable(string name, string type, string value, bool add)
+        private static void Set_Value_For_Variable(string name, Variable.Types type, string value, bool add)
         {
             if (add == true)
             {
                 Variable var1 = Variable_Memory[name];
                 if (IsVariableTypeCorrect(type, var1.Value, name) == true)
                 {
-                    if (GetVariableType(name) == "num")
+                    if (GetVariableType(name) == Variable.Types.Num)
                     {
                         if (var1.IsSet == true)
                         {

@@ -91,16 +91,19 @@ namespace Torch
                 catch (Exception) { }
             }
             Console.WriteLine("variable_counts=" + VariableEngine.Variable_Memory.Count);
-            Console.WriteLine();
-            string space = "";
-            foreach (var var in VariableEngine.Variable_Memory)
+            if (VariableEngine.Variable_Memory.Count != 0)
             {
-                for (int i = 0; i < 18 - (var.Value.Type.Length + var.Value.IsSet.ToString().Length + 4); i++)
+                Console.WriteLine();
+                string space = "";
+                foreach (var var in VariableEngine.Variable_Memory)
                 {
-                    space += " ";
+                    for (int i = 0; i < 18 - (var.Value.Type.ToString().Length + var.Value.IsSet.ToString().Length + 4); i++)
+                    {
+                        space += " ";
+                    }
+                    Console.WriteLine("variable=[" + var.Value.Type.ToString().ToLower() + "][" + var.Value.IsSet + "]" + space + var.Value.Name + "=" + var.Value.Value);
+                    space = "";
                 }
-                Console.WriteLine("variable=[" + var.Value.Type + "][" + var.Value.IsSet + "]" + space + var.Value.Name + "=" + var.Value.Value);
-                space = "";
             }
             Console.ResetColor();
             Console.WriteLine();

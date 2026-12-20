@@ -66,7 +66,6 @@ namespace Torch
         }
         public static void Show(Message message)
         {
-            RedColor();
             string  text = $"Error[{Core.Line}]: ";
             switch (message)
             {
@@ -245,10 +244,15 @@ namespace Torch
             if (CludeCoreOS.Kernel.error_show_switch == "off") { }
             else
             {
+                RedColor();
                 Console.WriteLine(text + ".");
+                Console.ResetColor();
+            }               
+            if (RunTimeEnvironment.program_name_ == "shell") 
+            {
+                RunTimeEnvironment.shellGetError = true;
+                Core.OffSystem = true;
             }
-            Console.ResetColor();           
-            if (RunTimeEnvironment.program_name_ == "shell") { }
             else
             {
                 Core.OffSystem = true;
