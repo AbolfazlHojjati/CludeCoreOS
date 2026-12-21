@@ -272,8 +272,9 @@ namespace Torch
             {
                 Name = "debug",
                 Group = "Core",
-                Info = "Debug Menu",
-                Syntax = ".debug;",
+                Info = "Show Debug Menu",
+                Syntax = @".debug;
+.debug.<methodname>;",
                 Value = "",
                 Return = ""
             },

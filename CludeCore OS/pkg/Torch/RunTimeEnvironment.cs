@@ -150,6 +150,10 @@ namespace Torch
                                 {
                                     VariableEngine.MakeVariable(input.Substring(5), Variable.Types.Bool);
                                 }
+                                else if (input.StartsWith(".debug."))
+                                {
+                                    Debug.Debug_ForMethodCode(input);
+                                }
                                 else
                                 {
                                     var match = Regex.Match(input.Trim(), @"^([a-zA-Z]+(?:\.[a-zA-Z]+)*)\((.*)\)$");
