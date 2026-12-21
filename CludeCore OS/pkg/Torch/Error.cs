@@ -62,6 +62,7 @@ namespace Torch
             CantRemoveReadOnlyFile,
             FileIsSoBig,
             CantEditReadOnlyFile,
+            MethodNameIsReserved,
             DebugNotAvailable
         }
         public static void Show(Message message)
@@ -69,6 +70,9 @@ namespace Torch
             string  text = $"Error[{Core.Line}]: ";
             switch (message)
             {
+                case Message.MethodNameIsReserved:
+                    text += "This Method Name Is Reserved By System";
+                    break;
                 case Message.FileIsSoBig:
                     text += "File Is So Big";
                     break;

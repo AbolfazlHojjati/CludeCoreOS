@@ -1,10 +1,45 @@
 ﻿using System;
+using System.Data;
 using System.Text.RegularExpressions;
 
 namespace Torch
 {
     public partial class function_class : RunTimeEnvironment
-    {      
+    {
+        public static string math_set(string value)
+        {
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
+            else
+            {
+                try
+                {
+                    DataTable table = new DataTable();
+                    value = Replace_Variable_With_Value(value).Trim();                   
+                    double result = Convert.ToDouble(table.Compute(value, string.Empty));
+                    return result.ToString();                   
+                }
+                catch (FormatException)
+                {
+                    Error.Show(Error.Message.EnterNumber);
+                    return "?";
+                }
+                catch (EvaluateException)
+                {
+                    Error.Show(Error.Message.EnterNumber);
+                    return "?";
+                }
+                catch (SyntaxErrorException)
+                {
+                    Error.Show(Error.Message.EnterNumber);
+                    return "?";
+                }
+                catch (InvalidCastException)
+                {
+                    Error.Show(Error.Message.EnterNumber);
+                    return "?";
+                }
+            }
+        }
         public static string math_sqrt(string value)
         {
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }

@@ -20,8 +20,8 @@ namespace Torch
         public static void MakeMethod(string input, List<string> code, int i, int max_length)
         {
             int method_end = 0;
-            input = input.Trim().Substring(3);
-            var match = Regex.Match(input.Trim(), @"^([a-zA-Z]+(?:\.[a-zA-Z]+)*)\((.*)\)$");
+            input = input.Trim().Substring(3);    
+            var match = Regex.Match(input.Trim(), @"^([a-zA-Z_]+(?:\.[a-zA-Z_]+)*)\((.*)\)$");
             if (match.Success)
             {
                 string name = match.Groups[1].Value.Trim();
@@ -47,92 +47,99 @@ namespace Torch
                     }
                     else
                     {
-                        int method_start = i;
-                        int check = 0;
-                        for (int j = i; j < max_length; j++)
+                        if (!RunTimeEnvironment.ReservedMethods.Contains(name))
                         {
-                            if (code[j].Trim() == "end.fn")
+                            int method_start = i;
+                            int check = 0;
+                            for (int j = i; j < max_length; j++)
                             {
-                                method_end = j;
-                                check++;
-                                break;
-                            }
-                        }
-                        if (check == 1)
-                        {
-                            List<string> method_code = new List<string>();
-                            for (int t = method_start + 1; t < method_end; t++)
-                            {
-                                if (code[t].TrimStart().StartsWith("fn"))
+                                if (code[j].Trim() == "end.fn")
                                 {
-                                    Error.Show(Error.Message.CantCreateMethodInMethod);
+                                    method_end = j;
                                     check++;
                                     break;
-                                }
-                                else if (code[t].TrimStart().StartsWith(@"@" + name + "("))
-                                {
-                                    Error.Show(Error.Message.MethodSelfInvocation);
-                                    check++;
-                                    break;
-                                }
-                                else
-                                {
-                                    method_code.Add(code[t].TrimStart() + "\n");
                                 }
                             }
                             if (check == 1)
                             {
-                                if (is_get_arg == true)
+                                List<string> method_code = new List<string>();
+                                for (int t = method_start + 1; t < method_end; t++)
                                 {
-                                    int ok_args = 0;
-                                    foreach (var item in args)
+                                    if (code[t].TrimStart().StartsWith("fn"))
                                     {
-                                        if (item.StartsWith("$"))
+                                        Error.Show(Error.Message.CantCreateMethodInMethod);
+                                        check++;
+                                        break;
+                                    }
+                                    else if (code[t].TrimStart().StartsWith(@"@" + name + "("))
+                                    {
+                                        Error.Show(Error.Message.MethodSelfInvocation);
+                                        check++;
+                                        break;
+                                    }
+                                    else
+                                    {
+                                        method_code.Add(code[t].TrimStart() + "\n");
+                                    }
+                                }
+                                if (check == 1)
+                                {
+                                    if (is_get_arg == true)
+                                    {
+                                        int ok_args = 0;
+                                        foreach (var item in args)
                                         {
-                                            string var_name = item.Substring(1);
-                                            if (VariableEngine.Variable_Memory.ContainsKey(var_name))
+                                            if (item.StartsWith("$"))
                                             {
-                                                ok_args++;
+                                                string var_name = item.Substring(1);
+                                                if (VariableEngine.Variable_Memory.ContainsKey(var_name))
+                                                {
+                                                    ok_args++;
+                                                }
+                                                else
+                                                {
+                                                    Error.Show(Error.Message.VariableNotFound);
+                                                    break;
+                                                }
                                             }
                                             else
                                             {
-                                                Error.Show(Error.Message.VariableNotFound);
+                                                Error.Show(Error.Message.EnterVariableForMethod);
                                                 break;
                                             }
                                         }
-                                        else
+                                        if (ok_args == args.Length)
                                         {
-                                            Error.Show(Error.Message.EnterVariableForMethod);
-                                            break;
+                                            Method method = new Method
+                                            {
+                                                Name = name,
+                                                Codes = method_code,
+                                                IsGetArg = true,
+                                                ArgsCount = ok_args,
+                                                Args = args
+                                            };
+                                            Method_Memory[name] = method;
                                         }
                                     }
-                                    if (ok_args == args.Length)
+                                    else
                                     {
                                         Method method = new Method
                                         {
                                             Name = name,
                                             Codes = method_code,
-                                            IsGetArg = true,
-                                            ArgsCount = ok_args,
-                                            Args = args
                                         };
                                         Method_Memory[name] = method;
                                     }
                                 }
-                                else
-                                {
-                                    Method method = new Method
-                                    {
-                                        Name = name,
-                                        Codes = method_code,
-                                    };
-                                    Method_Memory[name] = method;
-                                }
+                            }
+                            else
+                            {
+                                Error.Show(Error.Message.MethodDontHaveEnd);
                             }
                         }
                         else
                         {
-                            Error.Show(Error.Message.MethodDontHaveEnd);
+                            Error.Show(Error.Message.MethodNameIsReserved);
                         }
                     }
                 }
@@ -150,8 +157,7 @@ namespace Torch
 
         public static void UseMethod_RunTime(string input, string program_address)
         {
-            input = input.Substring(1);
-            var match = Regex.Match(input.Trim(), @"^([a-zA-Z]+(?:\.[a-zA-Z]+)*)\((.*)\)$");
+            var match = Regex.Match(input.Trim(), @"^([a-zA-Z_]+(?:\.[a-zA-Z_]+)*)\((.*)\)$");
             if (match.Success)
             {
                 string name = match.Groups[1].Value.Trim();

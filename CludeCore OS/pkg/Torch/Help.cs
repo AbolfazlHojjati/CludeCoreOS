@@ -186,9 +186,9 @@ namespace Torch
             Console.WriteLine();
             Console.WriteLine("End: end.fn");
             Console.WriteLine();
-            Console.WriteLine("Use{For Syntax1}: @<name>(N*args)");
+            Console.WriteLine("Use{For Syntax1}: <name>(N*args)");
             Console.WriteLine();
-            Console.WriteLine("Use{For Syntax2}: @<name>()");
+            Console.WriteLine("Use{For Syntax2}: <name>()");
             Console.WriteLine();
             Console.WriteLine("Args: object");
         }
@@ -636,6 +636,15 @@ input(value)",
                 Syntax = "random.number(value1,value2)",
                 Value = @"num{range1}
 num{range2}",
+                Return = "num"
+            },
+            new HelpEntry // math
+            {
+                Name = "math",
+                Group = "Math",
+                Info = "Calculate Math Formula",
+                Syntax = "math(value)",
+                Value = "num{formula}",
                 Return = "num"
             },
             new HelpEntry // math.sqrt

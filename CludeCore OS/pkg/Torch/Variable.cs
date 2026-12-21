@@ -61,6 +61,7 @@ namespace Torch
                     { "folder.info.drivename", function_class.folder_info_drivename },
                     { "input.keypressed", function_class.input_keypressed },
                     { "input", function_class.input },
+                    { "math", function_class.math_set },
                     { "math.sqrt", function_class.math_sqrt },
                     { "math.pow", function_class.math_pow },
                     { "math.abs", function_class.math_abs },
@@ -118,7 +119,7 @@ namespace Torch
 
         private static void GetVariableValueByMethods(string name, string value, bool add, Variable.Types type)
         {
-            var match = Regex.Match(value.Trim(), @"^([a-zA-Z]+(?:\.[a-zA-Z]+)*)\((.*)\)$");
+            var match = Regex.Match(value.Trim(), @"^([a-zA-Z_]+(?:\.[a-zA-Z_]+)*)\((.*)\)$");
             if (match.Success)
             {
                 string function = match.Groups[1].Value;
@@ -127,8 +128,12 @@ namespace Torch
                 if (VariableMethods.TryGetValue(function, out handler))
                 {
                     value = handler(arg);
-                    value = Replace_Variable_With_Value(value);
-                    VariableEngine.Set_Value_For_Variable(name, type, value, add);
+                    if (value.Trim() == "?" && Core.OffSystem == true) { }
+                    else
+                    {
+                        value = Replace_Variable_With_Value(value);
+                        VariableEngine.Set_Value_For_Variable(name, type, value, add);
+                    }
                 }
                 else
                 {

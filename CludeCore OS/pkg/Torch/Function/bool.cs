@@ -141,6 +141,7 @@ namespace Torch
                         else
                         {
                             Error.Show(Error.Message.VariableFormat);
+                            return "?";
                         }
                     }
                     if (check == bools.Length)
@@ -184,6 +185,7 @@ namespace Torch
                         else
                         {
                             Error.Show(Error.Message.VariableFormat);
+                            return "?";
                         }
                     }
                     if (check >= 1)
@@ -255,6 +257,7 @@ namespace Torch
                         else
                         {
                             Error.Show(Error.Message.VariableFormat);
+                            return "?";
                         }
                     }
                     if (check == bools.Length || check == bools.Length * 2)
@@ -300,7 +303,8 @@ namespace Torch
                         }
                         else
                         {
-                            Error.Show(Error.Message.VariableFormat); 
+                            Error.Show(Error.Message.VariableFormat);
+                            return "?";
                         }
                     }
                     if (check == bools.Length)
@@ -346,6 +350,7 @@ namespace Torch
                         else
                         {
                             Error.Show(Error.Message.VariableFormat);
+                            return "?";
                         }
                     }
                     if (check == bools.Length)
@@ -395,6 +400,7 @@ namespace Torch
                         else
                         {
                             Error.Show(Error.Message.VariableFormat);
+                            return "?";
                         }
                     }
                     if (check == bools.Length || check == bools.Length * 2)

@@ -9,7 +9,9 @@ namespace Torch
         public static string program_name_;
         public static int line_cache;
 
-        private static Dictionary<string, Action<string>> Methods = new Dictionary<string, Action<string>>
+        public static string[] ReservedMethods = { "free", "sleep", "screen.clear", "tostring", "tonum", "tobool", "beep", "input.anykey", "screen.cursor.visible", "screen.cursor.size", "screen.cursor.pos", "screen.window.tag", "screen.window.size", "folder.make", "folder.remove", "folder.move", "open.app", "open.link", "color.fg", "color.bg", "color.clear", "echo", "echow", "file.make", "file.remove", "file.copy", "file.move", "file.addtext", "file.appendtext", "file.cleartext", "file.writetext" };
+
+        public static Dictionary<string, Action<string>> Methods = new Dictionary<string, Action<string>>
         { 
             { "echo", arg => function_class.echo(arg) },
             { "echow", arg => function_class.echow(arg) },
@@ -45,7 +47,7 @@ namespace Torch
         };
 
         public static void Run(int max_length, List<string> code, bool inMethod, string program_name, string program_address, int startNumberFotCoreLine)
-        {
+        {           
             if (program_name == "shell")
             {
                 if (OffSystem == true)
@@ -55,10 +57,10 @@ namespace Torch
             }
             if (!inMethod)
             {
-                GetAllMethods(max_length, code, program_name, startNumberFotCoreLine);
+                GetAllMethods(max_length, code, program_name, program_address, startNumberFotCoreLine);
             }
             for (int i = 0; i < max_length; i++)
-            {                
+            {
                 try
                 {
                     if (!OffSystem)
@@ -76,7 +78,7 @@ namespace Torch
                             int line_result = (i - startNumberFotCoreLine) + 1;
                             if (line_result <= 0)
                             {
-                                line_result = i-1; 
+                                line_result = i - 1;
                             }
                             if (line_result <= 0)
                             {
@@ -119,10 +121,6 @@ namespace Torch
                                 {
                                     VariableEngine.UseVariable_RunTime(input);
                                 }
-                                else if (input.StartsWith("@"))
-                                {
-                                    MethodEngine.UseMethod_RunTime(input, program_address);
-                                }
                                 else if (input.StartsWith(">"))
                                 {
                                     function_class.shell(input.Remove(0, 1), program_name);
@@ -152,11 +150,18 @@ namespace Torch
                                 }
                                 else if (input.StartsWith(".debug."))
                                 {
-                                    Debug.Debug_ForMethodCode(input);
+                                    if (program_address == breakrc_Address)
+                                    {
+                                        Error.Show(Error.Message.DebugNotAvailable);
+                                    }
+                                    else
+                                    {
+                                        Debug.Debug_ForMethodCode(input);
+                                    }
                                 }
                                 else
                                 {
-                                    var match = Regex.Match(input.Trim(), @"^([a-zA-Z]+(?:\.[a-zA-Z]+)*)\((.*)\)$");
+                                    var match = Regex.Match(input.Trim(), @"^([a-zA-Z_]+(?:\.[a-zA-Z_]+)*)\((.*)\)$");
                                     if (match.Success)
                                     {
                                         string function = match.Groups[1].Value;
@@ -204,14 +209,21 @@ namespace Torch
                 {
                     Error.NotSupportedError(ex.Message);
                     i = max_length;
-                    Core.Exit_Protecol();
+                    if (program_name == "shell") { }
+                    else
+                    {
+                        if (!inMethod)
+                        {
+                            Core.Exit_Protecol();
+                        }
+                    }
                     break;
                 }
             }
 
             if (inMethod)
             {
-                MethodRunTime_Stack.Pop();                
+                MethodRunTime_Stack.Pop();
             }
             else
             {
@@ -223,7 +235,7 @@ namespace Torch
             }
         }
         
-        private static void GetAllMethods(int max_length, List<string> code, string program_name, int startNumberFotCoreLine)
+        private static void GetAllMethods(int max_length, List<string> code, string program_name, string program_address, int startNumberFotCoreLine)
         {
             List<string> cache_varname = new List<string>();
             for (int i = 0; i < max_length; i++)
@@ -327,6 +339,13 @@ namespace Torch
                 VariableEngine.Variable_Memory.Remove(key);
             }
             cache_varname.Clear();
+            foreach (var method in MethodEngine.Method_Memory)
+            {
+                if (!Methods.ContainsKey(method.Value.Name))
+                {
+                    Methods.Add(method.Value.Name, arg => MethodEngine.UseMethod_RunTime(method.Value.Name + "(" + arg + ")", program_address));
+                }
+            }
         }
 
 
@@ -383,10 +402,6 @@ namespace Torch
                             {
                                 VariableEngine.UseVariable_RunTime(input);
                             }
-                            else if (input.StartsWith("@"))
-                            {
-                                MethodEngine.UseMethod_RunTime(input, program_address);
-                            }
                             else if (input.StartsWith(">"))
                             {
                                 function_class.shell(input.Remove(0, 1), program_name);
@@ -408,9 +423,20 @@ namespace Torch
                             {
                                 VariableEngine.MakeVariable(input.Substring(5), Variable.Types.Bool);
                             }
+                            else if (input.StartsWith(".debug."))
+                            {
+                                if (program_address == breakrc_Address)
+                                {
+                                    Error.Show(Error.Message.DebugNotAvailable);
+                                }
+                                else
+                                {
+                                    Debug.Debug_ForMethodCode(input);
+                                }
+                            }
                             else
                             {
-                                var match = Regex.Match(input.Trim(), @"^([a-zA-Z]+(?:\.[a-zA-Z]+)*)\((.*)\)$");
+                                var match = Regex.Match(input.Trim(), @"^([a-zA-Z_]+(?:\.[a-zA-Z_]+)*)\((.*)\)$");
                                 if (match.Success)
                                 {
                                     string function = match.Groups[1].Value;

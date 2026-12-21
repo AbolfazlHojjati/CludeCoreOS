@@ -232,7 +232,7 @@ namespace Torch
         }
         public static string file_info_creationtime(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "0"; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 string address = AddressGenerator(value);
@@ -244,13 +244,13 @@ namespace Torch
                 else
                 {
                     Error.Show(Error.Message.FileNotFound);
-                    return "0";
+                    return "?";
                 }
             }
         }
         public static string file_info_foldername(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 string address = AddressGenerator(value);
@@ -262,14 +262,14 @@ namespace Torch
                 else
                 {
                     Error.Show(Error.Message.FileNotFound);
-                    return value;
+                    return "?";
                 }
             }
         }
 
         public static string file_info_extension(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "."; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 string address = AddressGenerator(value);
@@ -281,13 +281,13 @@ namespace Torch
                 else
                 {
                     Error.Show(Error.Message.FileNotFound);
-                    return ".";
+                    return "?";
                 }
             }
         }
         public static string file_info_name(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 string address = AddressGenerator(value);
@@ -299,13 +299,13 @@ namespace Torch
                 else
                 {
                     Error.Show(Error.Message.FileNotFound);
-                    return value;
+                    return "?";
                 }
             }
         }
         public static string file_read(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 string address = AddressGenerator(value);
@@ -320,24 +320,24 @@ namespace Torch
                         else
                         {
                             Error.Show(Error.Message.FileIsSoBig);
-                            return value;
+                            return "?";
                         }
                     }
                     catch (OutOfMemoryException)
                     {
                         Error.Show(Error.Message.FileIsSoBig);
-                        return value;
+                        return "?";
                     }
                     catch (OverflowException)
                     {
                         Error.Show(Error.Message.FileIsSoBig);
-                        return value;
+                        return "?";
                     }
                 }
                 else
                 {
                     Error.Show(Error.Message.FileNotFound);
-                    return value;
+                    return "?";
                 }
             }
         }

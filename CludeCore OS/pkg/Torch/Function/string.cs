@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Text;
 
 namespace Torch
 {
@@ -7,7 +6,7 @@ namespace Torch
     {
         public static string string_set(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 value = Replace_Variable_With_Value(value);
@@ -16,7 +15,7 @@ namespace Torch
         }
         public static string string_lower(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 value = Replace_Variable_With_Value(value);
@@ -25,7 +24,7 @@ namespace Torch
         }
         public static string string_upper(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 value = Replace_Variable_With_Value(value);
@@ -34,7 +33,7 @@ namespace Torch
         }
         public static string string_trim(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 value = Replace_Variable_With_Value(value);
@@ -43,7 +42,7 @@ namespace Torch
         }
         public static string string_trimstart(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 value = Replace_Variable_With_Value(value);
@@ -52,7 +51,7 @@ namespace Torch
         }
         public static string string_trimend(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 value = Replace_Variable_With_Value(value);
@@ -61,7 +60,7 @@ namespace Torch
         }
         public static string string_reverse(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 value = Replace_Variable_With_Value(value);
@@ -178,7 +177,7 @@ namespace Torch
         }
         public static string string_replace(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 string[] parts = value.Split(',');
@@ -194,19 +193,19 @@ namespace Torch
                     else
                     {
                         Error.Show(Error.Message.ValueIsEmpty);
-                        return value;
+                        return "?";
                     }
                 }
                 else
                 {
                     Error.Show(Error.Message.NotEnoughArgEntered);
-                    return value;
+                    return "?";
                 }
             }
         }
         public static string string_remove(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 string[] parts = value.Split(',');
@@ -224,13 +223,13 @@ namespace Torch
                         else
                         {
                             Error.Show(Error.Message.NumberLimit);
-                            return value;
+                            return "?";
                         }
                     }
                     catch(Exception)
                     {
                         Error.Show(Error.Message.EnterNumber);
-                        return value;
+                        return "?";
                     }
                 }
                 else if (parts.Length == 2)
@@ -246,25 +245,25 @@ namespace Torch
                         else
                         {
                             Error.Show(Error.Message.NumberLimit);
-                            return value;
+                            return "?";
                         }
                     }
                     catch (Exception)
                     {
                         Error.Show(Error.Message.EnterNumber);
-                        return value;
+                        return "?";
                     }
                 }
                 else
                 {
                     Error.Show(Error.Message.NotEnoughArgEntered);
-                    return value;
+                    return "?";
                 }
             }
         }
         public static string string_removeindex(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 string[] parts = value.Split(',');
@@ -282,13 +281,13 @@ namespace Torch
                         else
                         {
                             Error.Show(Error.Message.NumberLimit);
-                            return value;
+                            return "?";
                         }
                     }
                     catch (Exception)
                     {
                         Error.Show(Error.Message.EnterNumber);
-                        return value;
+                        return "?";
                     }
                 }
                 else if (parts.Length == 2)
@@ -304,19 +303,19 @@ namespace Torch
                         else
                         {
                             Error.Show(Error.Message.NumberLimit);
-                            return value;
+                            return "?";
                         }
                     }
                     catch (Exception)
                     {
                         Error.Show(Error.Message.EnterNumber);
-                        return value;
+                        return "?";
                     }
                 }
                 else
                 {
                     Error.Show(Error.Message.NotEnoughArgEntered);
-                    return value;
+                    return "?";
                 }
             }
         }
@@ -375,7 +374,7 @@ namespace Torch
 
         public static string string_startedchar(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 value = Replace_Variable_With_Value(value);
@@ -387,13 +386,13 @@ namespace Torch
                 else
                 {
                     Error.Show(Error.Message.ValueIsEmpty);
-                    return value;
+                    return "?";
                 }
             }
         }
         public static string string_endedchar(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 value = Replace_Variable_With_Value(value);
@@ -405,7 +404,7 @@ namespace Torch
                 else
                 {
                     Error.Show(Error.Message.ValueIsEmpty);
-                    return value;
+                    return "?";
                 }
             }
         }

@@ -80,7 +80,7 @@ namespace Torch
 
         public static string random_take(string input)
         {
-            if (Is_Value_Empty(input)) { Error.Show(Error.Message.WSLMethodNeedArg); return input; }
+            if (Is_Value_Empty(input)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 int check = 0;
@@ -100,7 +100,7 @@ namespace Torch
                 else
                 {
                     Error.Show(Error.Message.ValueIsEmpty);
-                    return input;
+                    return "?";
                 }
             }
         }

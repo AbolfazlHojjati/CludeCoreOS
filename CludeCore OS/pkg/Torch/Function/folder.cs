@@ -202,7 +202,7 @@ namespace Torch
         }
         public static string folder_info_creationtime(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "0"; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 string address = AddressGenerator(value + @"\");
@@ -214,13 +214,13 @@ namespace Torch
                 else
                 {
                     Error.Show(Error.Message.FolderNotFound);
-                    return "0";
+                    return "?";
                 }
             }
         }
         public static string folder_info_name(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 string address = AddressGenerator(value + @"\");
@@ -232,13 +232,13 @@ namespace Torch
                 else
                 {
                     Error.Show(Error.Message.FolderNotFound);
-                    return value;
+                    return "?";
                 }
             }
         }
         public static string folder_info_parentname(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 string address = AddressGenerator(value + @"\");
@@ -250,13 +250,13 @@ namespace Torch
                 else
                 {
                     Error.Show(Error.Message.FolderNotFound);
-                    return value;
+                    return "?";
                 }
             }
         }
         public static string folder_info_drivename(string value)
         {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return value; }
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
             else
             {
                 string address = AddressGenerator(value + @"\");
@@ -268,7 +268,7 @@ namespace Torch
                 else
                 {
                     Error.Show(Error.Message.FolderNotFound);
-                    return value;
+                    return "?";
                 }
             }
         }

@@ -181,10 +181,17 @@ namespace Torch
         public static void MemoryReset()
         {
             VariableEngine.Variable_Memory = new Dictionary<string, Variable>();
-            MethodEngine.Method_Memory = new Dictionary<string, Method>();
+            MethodEngine.Method_Memory = new Dictionary<string, Method>();          
         }
         public static void Exit_Protecol()
         {
+            foreach (var method in MethodEngine.Method_Memory)
+            {
+                if (RunTimeEnvironment.Methods.ContainsKey(method.Value.Name))
+                {
+                    RunTimeEnvironment.Methods.Remove(method.Value.Name);
+                }
+            }
             function_class.color_clear("");
             MemoryReset();
             OffSystem = false;

@@ -20,9 +20,5 @@ namespace Torch
         {
             Console.Write(Replace_Variable_With_Value(arg));
         }
-        public static void echo()
-        {
-            Console.WriteLine();
-        }
     }
 }
