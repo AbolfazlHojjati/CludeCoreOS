@@ -208,7 +208,7 @@ nslookup <hostname>",
             {
                 Name = "wget",
                 Usage = @"wget <link> <filename>",
-                Work = "Download A File",
+                Work = "Download A File From Web",
                 Extra = @"",
                 Version = Kernel.ver_wget,
             },
@@ -711,7 +711,7 @@ buffer",
 
 Startup: Run Torch Script Before System Boot 
 
-Buffer Commands: .run;|.exit;|.clear;|.list;",
+Buffer Commands: .run;|.exit;|.new;|.list;",
                 Version = Kernel.Torch_Version,
             },
         };

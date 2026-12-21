@@ -841,7 +841,7 @@ namespace CludeCoreOS
                     Torch.RunTimeEnvironment.Run(buffer.Count, buffer, false, "shell", Address, 0);
                     break;
                 }
-                else if (tInput.ToLower() == ".clear;")
+                else if (tInput.ToLower() == ".new;")
                 {
                     buffer.Clear();
                 }

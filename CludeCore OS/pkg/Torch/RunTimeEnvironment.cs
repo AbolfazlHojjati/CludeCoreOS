@@ -8,7 +8,6 @@ namespace Torch
     {
         public static string program_name_;
         public static int line_cache;
-        public static bool shellGetError = false;
 
         private static Dictionary<string, Action<string>> Methods = new Dictionary<string, Action<string>>
         { 
@@ -56,7 +55,7 @@ namespace Torch
             }
             if (!inMethod)
             {
-                GetAllMethods(max_length, code, program_name);
+                GetAllMethods(max_length, code, program_name, startNumberFotCoreLine);
             }
             for (int i = 0; i < max_length; i++)
             {                
@@ -78,6 +77,10 @@ namespace Torch
                             if (line_result <= 0)
                             {
                                 line_result = i-1; 
+                            }
+                            if (line_result <= 0)
+                            {
+                                line_result = i;
                             }
                             Core.Line = line_result.ToString() + "][" + program_name;
                         }
@@ -104,7 +107,12 @@ namespace Torch
                                     Debug.debug(max_length);
                                 }
                                 break;
-
+                            case "fn":
+                            case "string":
+                            case "num":
+                            case "bool":
+                                GetNotFoundError(program_name, input);
+                                break;
                             default:
                                 if (input.StartsWith("#")) { }
                                 else if (input.StartsWith("$"))
@@ -126,7 +134,7 @@ namespace Torch
                                 }
                                 else if (input.StartsWith("loop("))
                                 {
-                                    Loop.MakeLoop(input.Substring(5), i, code, max_length, program_name, program_address);
+                                    Loop.MakeLoop(input.Substring(5), i, code, max_length, program_name, program_address, startNumberFotCoreLine);
                                     Loop.ResetUsedVariable();
                                     i = line_cache;
                                 }
@@ -156,28 +164,14 @@ namespace Torch
                                         }
                                         else
                                         {
-                                            if (program_name == "shell")
-                                            {
-                                                CludeCoreOS.Error.Command_Not_Found(input);
-                                            }
-                                            else
-                                            {
-                                                Error.Show(Error.Message.Syntax);
-                                            }
+                                            GetNotFoundError(program_name, input);
                                             i = max_length;
                                             break;
                                         }
                                     }
                                     else
                                     {
-                                        if (program_name == "shell")
-                                        {
-                                            CludeCoreOS.Error.Command_Not_Found(input);
-                                        }
-                                        else
-                                        {
-                                            Error.Show(Error.Message.Syntax);
-                                        }
+                                        GetNotFoundError(program_name, input);
                                         i = max_length;
                                         break;
                                     }
@@ -225,13 +219,12 @@ namespace Torch
             }
         }
         
-        public static void GetAllMethods(int max_length, List<string> code, string program_name)
+        private static void GetAllMethods(int max_length, List<string> code, string program_name, int startNumberFotCoreLine)
         {
-            shellGetError = false;
             List<string> cache_varname = new List<string>();
             for (int i = 0; i < max_length; i++)
             {
-                if (!shellGetError)
+                if (!OffSystem)
                 {
                     program_name_ = program_name;
                     if (program_name_ == "shell")
@@ -240,7 +233,16 @@ namespace Torch
                     }
                     else
                     {
-                        Core.Line = (i + 1).ToString() + "][" + program_name;
+                        int line_result = (i - startNumberFotCoreLine) + 1;
+                        if (line_result <= 0)
+                        {
+                            line_result = i - 1;
+                        }
+                        if (line_result <= 0)
+                        {
+                            line_result = i;
+                        }
+                        Core.Line = line_result.ToString() + "][" + program_name;
                     }
                     string input = code[i].Trim();
                     if (input.StartsWith("fn "))
@@ -322,10 +324,10 @@ namespace Torch
             }
             cache_varname.Clear();
         }
-     
 
 
-        public static void Loop_RunTime(int max_length, List<string> code, string program_name, string program_address)
+
+        public static void SmallCode_RunTime(int max_length, List<string> code, string program_name, string program_address, int startNumberFotCoreLine)
         {
             for (int i = 0; i < max_length; i++)
             {
@@ -333,7 +335,6 @@ namespace Torch
                 {
                     function_class.color_bg_set();
                     function_class.color_fg_set();
-
                     program_name_ = program_name;
                     if (program_name_ == "shell")
                     {
@@ -341,9 +342,13 @@ namespace Torch
                     }
                     else
                     {
-                        Core.Line = i.ToString() + "][" + program_name;
+                        int line_result = (i - startNumberFotCoreLine);
+                        if (line_result <= 0)
+                        {
+                            line_result = i;
+                        }
+                        Core.Line = line_result.ToString() + "][" + program_name;
                     }
-
                     string input = code[i].TrimStart();
                     switch (input.Trim())
                     {
@@ -353,22 +358,21 @@ namespace Torch
                             i = max_length;
                             break;
                         case ".debug;":
-                            Debug.debug(max_length);
-                            break;
-
-                        case "string":
-                        case "num":
-                        case "bool":
-                            if (program_name == "shell")
+                            if (program_address == breakrc_Address)
                             {
-                                CludeCoreOS.Error.Command_Not_Found(input);
+                                Error.Show(Error.Message.DebugNotAvailable);
                             }
                             else
                             {
-                                Error.Show(Error.Message.Syntax);
+                                Debug.debug(max_length);
                             }
                             break;
-
+                        case "fn":
+                        case "string":
+                        case "num":
+                        case "bool":
+                            GetNotFoundError(program_name, input);
+                            break;
                         default:
                             if (input.StartsWith("#")) { }
                             else if (input.StartsWith("$"))
@@ -385,7 +389,7 @@ namespace Torch
                             }
                             else if (input.StartsWith("loop("))
                             {
-                                Loop.MakeLoop(input.Substring(5), i, code, max_length, program_name, program_address);
+                                Loop.MakeLoop(input.Substring(5), i, code, max_length, program_name, program_address, startNumberFotCoreLine);
                                 i = line_cache;
                             }
                             else if (input.StartsWith("string "))
@@ -414,28 +418,14 @@ namespace Torch
                                     }
                                     else
                                     {
-                                        if (program_name == "shell")
-                                        {
-                                            CludeCoreOS.Error.Command_Not_Found(input);
-                                        }
-                                        else
-                                        {
-                                            Error.Show(Error.Message.Syntax);
-                                        }
+                                        GetNotFoundError(program_name, input);
                                         i = max_length;
                                         break;
                                     }
                                 }
                                 else
                                 {
-                                    if (program_name == "shell")
-                                    {
-                                        CludeCoreOS.Error.Command_Not_Found(input);
-                                    }
-                                    else
-                                    {
-                                        Error.Show(Error.Message.Syntax);
-                                    }
+                                    GetNotFoundError(program_name, input);
                                     i = max_length;
                                     break;
                                 }
@@ -448,6 +438,18 @@ namespace Torch
                     i = max_length;
                     break;
                 }
+            }
+        }
+
+        private static void GetNotFoundError(string program_name, string input)
+        {
+            if (program_name == "shell")
+            {
+                CludeCoreOS.Error.Command_Not_Found(input);
+            }
+            else
+            {
+                Error.Show(Error.Message.Syntax);
             }
         }
 

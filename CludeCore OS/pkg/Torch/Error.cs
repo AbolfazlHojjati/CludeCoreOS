@@ -247,21 +247,13 @@ namespace Torch
                 RedColor();
                 Console.WriteLine(text + ".");
                 Console.ResetColor();
-            }               
-            if (RunTimeEnvironment.program_name_ == "shell") 
-            {
-                RunTimeEnvironment.shellGetError = true;
-                Core.OffSystem = true;
             }
-            else
-            {
-                Core.OffSystem = true;
-            }
+            Core.OffSystem = true;
         }
         public static void NotSupportedError(string message)
         {
             RedColor();
-            Console.WriteLine($"Error[{Core.Line}]: Not Supported Error Happend, More Info: "+message);
+            Console.WriteLine($"Error[{Core.Line}]: Not Supported Error Happend, More Info: " + message);
             Console.ResetColor();
             Core.OffSystem = true;
         }
