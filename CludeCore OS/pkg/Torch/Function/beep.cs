@@ -10,32 +10,22 @@ namespace Torch
             if (Is_Value_Empty(input)) { Error.Show(Error.Message.WSLMethodNeedArg); }
             else
             {
-                string[] arg = input.Trim().Split(',');
-                if (arg.Length == 2)
+                try
                 {
-                    try
+                    input = Replace_Variable_With_Value(input.Trim());
+                    double freq = Convert.ToDouble(input);
+                    if (freq >= 100 && freq <= 4000)
                     {
-                        arg[0] = Replace_Variable_With_Value(arg[0].Trim());
-                        arg[1] = Replace_Variable_With_Value(arg[1].Trim());
-                        double freq = Convert.ToDouble(arg[0]);
-                        double time = Convert.ToDouble(arg[1]);
-                        if (freq >= 100 && freq <= 4000 && time >= 50 && time <= 2000)
-                        {
-                            Console.Beep((int)freq, (int)time);
-                        }
-                        else
-                        {
-                            Error.Show(Error.Message.NumberLimit);
-                        }
+                        Console.Beep((int)freq, 100);
                     }
-                    catch(Exception)
+                    else
                     {
-                        Error.Show(Error.Message.EnterNumber);
+                        Error.Show(Error.Message.NumberLimit);
                     }
                 }
-                else
+                catch (Exception)
                 {
-                    Error.Show(Error.Message.NotEnoughArgEntered);
+                    Error.Show(Error.Message.EnterNumber);
                 }
             }
         }

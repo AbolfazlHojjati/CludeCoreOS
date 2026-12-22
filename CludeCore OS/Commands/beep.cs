@@ -186,7 +186,7 @@ namespace CludeCoreOS
             try
             {
                 double number = Convert.ToDouble(num);
-                Console.Beep((int)number, 50);
+                Console.Beep((int)number, 100);
                 Result = ((int)number).ToString();
             }
             catch (FormatException)

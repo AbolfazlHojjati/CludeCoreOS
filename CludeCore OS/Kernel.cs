@@ -93,8 +93,8 @@ namespace CludeCoreOS
         }
         private static void Boot()
         {
-            //try
-            //{
+            try
+            {
                 //Boot System, reset every thing for successful start, use this pipeline
 
                 //make on_off = ture ,for looping shell
@@ -133,15 +133,15 @@ namespace CludeCoreOS
                     Torch.Core.Startup_Load();
                 }
                 Shell.Shell_Loop();
-            //}
-            //catch (Exception e)
-            //{
-            //    Security.RealTime_Protection(e.Message);
-            //}
+            }
+            catch (Exception e)
+            {
+                Security.RealTime_Protection(e.Message);
+            }
         }
         public const string ver_brix = "1.8.2";
         public const string ver_backup = "1.1";
-        public const string ver_beep = "1.0";
+        public const string ver_beep = "1.1";
 
         public const string ver_cs = "1.3";
         public const string ver_cal = "1.2.AI";
@@ -389,7 +389,37 @@ namespace CludeCoreOS
             Console.WriteLine();
             Console.WriteLine("Version Notes: ");
             Console.WriteLine();
-            Console.WriteLine("-.");
+            Console.WriteLine("-Fix All File/IO Bugs Such As OutOfMemory,ReadOnly And BigFiles.");
+            Console.WriteLine("-Recreate RunTime From Scratch, Fix A Lot Of Bugs And Boost Performance.");
+            Console.WriteLine("-Fix Variable RunTime Returns Curropted Value To Variable Bug.");
+            Console.WriteLine("-Rewrite Torch Loop System Add Loop In Loop Support Also Optimized And Fix Bugs.");
+            Console.WriteLine("-Torch Now Support Universal Address System.");
+            Console.WriteLine("-Recreate Variable System,Sorting And Making.");
+            Console.WriteLine("-Fix Shell System In Torch To Counter Policy Violating Behaviors.");
+            Console.WriteLine("-Fix All Shell-Split Parser Bugs.");
+            Console.WriteLine("-Update UseMethod In Torch, Now No Additional Syntax Needed Just Method Name.");
+            Console.WriteLine("-Fix Variable And Variable Memory Bugs In Torch.");
+            Console.WriteLine("-Fix So Much Bug In Kernel,Commands,Security,Restorepoint And Registry From Not Get Big Files.");
+            Console.WriteLine("-New Command find Added.");
+            Console.WriteLine("-Rewrite count Command, New Usage And Options Added.");
+            Console.WriteLine("-Add 3 New Options To echo Command Also Fix Bugs.");
+            Console.WriteLine("-Remove Command reverse,space,spell.");
+            Console.WriteLine("-Fix Shell And& System Bugs.");
+            Console.WriteLine("-Make kill Command More Safe To Use Also Fix Bugs.");
+            Console.WriteLine("-New Backup Interactive Menu.");
+            Console.WriteLine("-New Option Add To filetext Command Also Optimized.");
+            Console.WriteLine("-Fix Registry Load Bug On int Format.");
+            Console.WriteLine("-Add Sum Option To math Command.");
+            Console.WriteLine("-Optimize Kernel And Shell.");
+            Console.WriteLine("-Fix math,cd,backup Command Bug And Crash.");
+            Console.WriteLine("-Update ishere,date,removedir,filetext Command.");
+            Console.WriteLine("-Update Copy Style In Torch And CludeCore.");
+            Console.WriteLine("-Better ls.info Design.");
+            Console.WriteLine("-New Info To Show In stat Command.");
+            Console.WriteLine("-Fix Help Main Menu Bugs.");
+            Console.WriteLine("-Add New Method file.appendtext,math,math.sum To Torch.");             
+            Console.WriteLine("-New Debug Menu Also Add New Debug Features.");          
+            Console.WriteLine("-Update beep Method In Torch.");
             Console.WriteLine();
         }
         public static void ver()

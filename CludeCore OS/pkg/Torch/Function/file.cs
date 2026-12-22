@@ -415,7 +415,7 @@ namespace Torch
             }
         }
 
-        public static void file_addtext(string value)
+        public static void file_add_append_write_text(string value, string mode)
         {
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); }
             else
@@ -431,12 +431,26 @@ namespace Torch
                         {
                             if (File.Exists(address))
                             {
-                                File.AppendAllText(address, arg[1] + "\n");
+                                switch (mode)
+                                {
+                                    case "add":
+                                        File.AppendAllText(address, arg[1] + "\n");
+                                        break;
+                                    case "append":
+                                        File.AppendAllText(address, arg[1]);
+                                        break;
+                                    case "write":
+                                        File.WriteAllText(address, arg[1]);
+                                        break;
+                                    default:
+                                        break;
+                                }
                             }
                             else
                             {
                                 Error.Show(Error.Message.FileNotFound);
                             }
+                            
                         }
                         catch (IOException)
                         {
@@ -473,125 +487,7 @@ namespace Torch
                     Error.Show(Error.Message.NotEnoughArgEntered);
                 }
             }
-        }
-        public static void file_appendtext(string value)
-        {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); }
-            else
-            {
-                string[] arg = value.Trim().Split(',');
-                if (arg.Length == 2)
-                {
-                    string address = AddressGenerator(arg[0]);
-                    arg[1] = Replace_Variable_With_Value(arg[1].Trim());
-                    if (!Is_Value_Empty(address) && !Is_Value_Empty(arg[1]))
-                    {
-                        try
-                        {
-                            if (File.Exists(address))
-                            {
-                                File.AppendAllText(address, arg[1]);
-                            }
-                            else
-                            {
-                                Error.Show(Error.Message.FileNotFound);
-                            }
-                        }
-                        catch (IOException)
-                        {
-                            Error.Show(Error.Message.EnterFilenameNotFoldername);
-                        }
-                        catch (ArgumentException)
-                        {
-                            Error.Show(Error.Message.NamingProblem);
-                        }
-                        catch (NotSupportedException)
-                        {
-                            Error.Show(Error.Message.NamingProblem);
-                        }
-                        catch (UnauthorizedAccessException)
-                        {
-                            Error.Show(Error.Message.CantEditReadOnlyFile);
-                        }
-                        catch (OutOfMemoryException)
-                        {
-                            Error.Show(Error.Message.FileIsSoBig);
-                        }
-                        catch (OverflowException)
-                        {
-                            Error.Show(Error.Message.FileIsSoBig);
-                        }
-                    }
-                    else
-                    {
-                        Error.Show(Error.Message.ValueIsEmpty);
-                    }
-                }
-                else
-                {
-                    Error.Show(Error.Message.NotEnoughArgEntered);
-                }
-            }
-        }
-        public static void file_writetext(string value)
-        {
-            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); }
-            else
-            {
-                string[] arg = value.Trim().Split(',');
-                if (arg.Length == 2)
-                {
-                    string address = AddressGenerator(arg[0]);
-                    arg[1] = Replace_Variable_With_Value(arg[1].Trim());
-                    if (!Is_Value_Empty(address) && !Is_Value_Empty(arg[1]))
-                    {
-                        try
-                        {
-                            if (File.Exists(address))
-                            {
-                                File.WriteAllText(address, arg[1]);
-                            }
-                            else
-                            {
-                                Error.Show(Error.Message.FileNotFound);
-                            }
-                        }
-                        catch (IOException)
-                        {
-                            Error.Show(Error.Message.EnterFilenameNotFoldername);
-                        }
-                        catch (ArgumentException)
-                        {
-                            Error.Show(Error.Message.NamingProblem);
-                        }
-                        catch (NotSupportedException)
-                        {
-                            Error.Show(Error.Message.NamingProblem);
-                        }
-                        catch (UnauthorizedAccessException)
-                        {
-                            Error.Show(Error.Message.CantEditReadOnlyFile);
-                        }
-                        catch (OutOfMemoryException)
-                        {
-                            Error.Show(Error.Message.FileIsSoBig);
-                        }
-                        catch (OverflowException)
-                        {
-                            Error.Show(Error.Message.FileIsSoBig);
-                        }
-                    }
-                    else
-                    {
-                        Error.Show(Error.Message.ValueIsEmpty);
-                    }
-                }
-                else
-                {
-                    Error.Show(Error.Message.NotEnoughArgEntered);
-                }
-            }
-        }
+        }     
 
         public static void file_cleartext(string value)
         {

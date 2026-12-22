@@ -238,8 +238,41 @@
 -Torch Update, Add Loop System, Fix Bugs, Clean And Optimize Code In RunTime.
 -Rewrite Pipe System, Remove Old Pipe, Change Result System For Better Use.
 -Deleted CludeOS Alpha.
--Add New And System To Shell For Use Many Command In One Line.
+-Add New And& System To Shell For Use Many Command In One Line.
 -Kernel Optimization.
 -Fix Bugs Of Command cd And RunLastCommand System.
 -Remove Command cboot,pipe.
 -Update Help System Of Brix.
+
+2.0 >> Patch 27
+-Fix All File/IO Bugs Such As OutOfMemory,ReadOnly And BigFiles.
+-Recreate RunTime From Scratch, Fix A Lot Of Bugs And Boost Performance.
+-Fix Variable RunTime Returns Curropted Value To Variable Bug.
+-Rewrite Torch Loop System Add Loop In Loop Support Also Optimized And Fix Bugs.
+-Torch Now Support Universal Address System.
+-Recreate Variable System,Sorting And Making.
+-Fix Shell System In Torch To Counter Policy Violating Behaviors.
+-Fix All Shell-Split Parser Bugs.
+-Update UseMethod In Torch, Now No Additional Syntax Needed Just Method Name.
+-Fix Variable And Variable Memory Bugs In Torch.
+-Fix So Much Bug In Kernel,Commands,Security,Restorepoint And Registry From Not Get Big Files.
+-New Command find Added.
+-Rewrite count Command, New Usage And Options Added.
+-Add 3 New Options To echo Command Also Fix Bugs.
+-Remove Command reverse,space,spell.
+-Fix Shell And& System Bugs.
+-Make kill Command More Safe To Use Also Fix Bugs.
+-New Backup Interactive Menu.
+-New Option Add To filetext Command Also Optimized.
+-Fix Registry Load Bug On int Format.
+-Add Sum Option To math Command.
+-Optimize Kernel And Shell.
+-Fix math,cd,backup Command Bug And Crash.
+-Update ishere,date,removedir,filetext Command.
+-Update Copy Style In Torch And CludeCore.
+-Better ls.info Design.
+-New Info To Show In stat Command.
+-Fix Help Main Menu Bugs.
+-Add New Method file.appendtext,math,math.sum To Torch.
+-New Debug Menu Also Add New Debug Features.
+-Update beep Method In Torch.

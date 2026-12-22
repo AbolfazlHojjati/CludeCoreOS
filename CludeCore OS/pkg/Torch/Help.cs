@@ -1068,9 +1068,8 @@ string{address}",
                 Name = "beep",
                 Group = "Core",
                 Info = "Make A Beep Sound With Frequency",
-                Syntax = "beep(value1,value2)",
-                Value = @"num{frequency}
-num{time}",
+                Syntax = "beep(value)",
+                Value = @"num{frequency}",
                 Return = ""
             },
             new HelpEntry // screen.clear
