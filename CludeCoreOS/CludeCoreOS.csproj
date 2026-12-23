@@ -176,6 +176,7 @@
   <ItemGroup>
     <None Include="App.config" />
     <EmbeddedResource Include="pkg\Torch\TorchLanguageSpecification.txt" />
+    <EmbeddedResource Include="pkg\Torch\TorchLanguageSpecification.md" />
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.6">
