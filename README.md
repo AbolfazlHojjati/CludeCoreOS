@@ -73,4 +73,17 @@ For bug reports and project-related inquiries:
 
 ---
 
+## Download & Installation
+
+Download the latest version from [GitHub Releases](https://github.com/AbolfazlHojjati/CludeCoreOS/releases/latest).
+
+**Installation:**
+
+Simply run `CludeCoreOS.exe` to start CludeCore.
+
+## System Requirements
+
+- **Operating System:** Windows 10 / Windows 11
+- **Runtime:** .NET Framework 4.8.1
+
 **CludeCore OS — Independently developed by Abolfazl Hojjati.**
