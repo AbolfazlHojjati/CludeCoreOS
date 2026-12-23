@@ -42,7 +42,7 @@ It features:
 
 **Current version:** 0.9.9
 
-See the Torch language specification in `pkg/Torch/TorchLanguageSpecification.txt`.
+See the Torch language specification in [Torch Language Specification](CludeCoreOS/pkg/Torch/TorchLanguageSpecification.txt).
 
 ## Project Information
 
@@ -63,7 +63,7 @@ CludeCore OS was originally completed on September 26, 2024.
 
 The project has continued to evolve through multiple versions and patches.
 
-See [changelog.txt](CludeCoreOS\changelog.txt) for development history.
+See [Changelog](./CludeCoreOS/changelog.txt) for development history.
 
 ## Contact
 
