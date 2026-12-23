@@ -7,9 +7,7 @@ namespace CludeCoreOS
         public static void info()
         {
             History.Add("info");
-            Console.WriteLine("CludeCore OS, A Open Source Operating System ");
-            Console.WriteLine("Without Need To Boot On System & Can Be Install ");
-            Console.WriteLine("On Other OS Like Windows, Finished On 26 Sep 2024 In C#.");
+            Console.WriteLine("CludeCore OS, A Open Source Operating System Without Need To Boot On System & Can Be Install On Other OS Like Windows, Finished On 26 Sep 2024 In C#.");
             Console.WriteLine();
             Console.WriteLine("Please Report Any Bug To Us.");
             Console.WriteLine("Email: cludeos.reports@gmail.com");

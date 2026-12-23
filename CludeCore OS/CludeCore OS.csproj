@@ -81,7 +81,7 @@
     <Compile Include="Commands\beep.cs" />
     <Compile Include="Commands\cal.cs" />
     <Compile Include="Commands\find.cs" />
-    <Compile Include="Commands\sha1x.cs" />
+    <Compile Include="Commands\hash64.cs" />
     <Compile Include="Commands\stat.cs" />
     <Compile Include="Commands\errorlog.cs" />
     <Compile Include="Commands\gc.cs" />
@@ -175,6 +175,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+    <EmbeddedResource Include="pkg\Torch\TorchLanguageSpecification.txt" />
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.6">

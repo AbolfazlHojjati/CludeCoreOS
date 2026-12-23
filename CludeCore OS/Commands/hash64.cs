@@ -5,7 +5,7 @@ namespace CludeCoreOS
 {
     public partial class Command : Kernel
     {
-        private static string sha1x_hash(string path)
+        private static string hash64_hash(string path)
         {
             ulong hash = 0;
             StreamReader sr = new StreamReader(path);
@@ -17,21 +17,21 @@ namespace CludeCoreOS
             sr.Dispose();
             return hash.ToString("X");
         }
-        public static void sha1x(string filename)
+        public static void hash64(string filename)
         {
-            History.Add("sha1x");
+            History.Add("hash64");
             filename = filename.Trim();
             try
             {
                 if (File.Exists(Address + filename))
                 {
-                    if (filename.EndsWith(".sha1x"))
+                    if (filename.EndsWith(".hash64"))
                     {
                         string[] files = Directory.GetFiles(Address);
                         string orginalFileAddress = "";
                         foreach (string file in files)
                         {
-                            if (Path.GetFileName(file).Equals(filename.Replace(".sha1x", "")))
+                            if (Path.GetFileName(file).Equals(filename.Replace(".hash64", "")))
                             {
                                 orginalFileAddress = file;
                             }
@@ -39,7 +39,7 @@ namespace CludeCoreOS
                         if (orginalFileAddress.Trim() != "")
                         {
                             string savedHash = File.ReadAllText(Address + filename).Trim();
-                            string currentHash = sha1x_hash(orginalFileAddress).Trim();
+                            string currentHash = hash64_hash(orginalFileAddress).Trim();
                             if (savedHash == currentHash)
                             {
                                 Console.WriteLine("Verified");
@@ -56,9 +56,9 @@ namespace CludeCoreOS
                     }
                     else
                     {
-                        if (!File.Exists(Address + filename + ".sha1x"))
+                        if (!File.Exists(Address + filename + ".hash64"))
                         {
-                            File.WriteAllText(Address + filename + ".sha1x", sha1x_hash(Address + filename));
+                            File.WriteAllText(Address + filename + ".hash64", hash64_hash(Address + filename));
                         }
                         else
                         {

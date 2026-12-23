@@ -107,7 +107,7 @@ namespace CludeCoreOS
              { "backup.save", arg => Command.backup_save(arg) },
              { "backup.restore", arg => Command.backup_restore(arg) },
              { "stat", arg => Command.stat(arg) },
-             { "sha1x", arg => Command.sha1x(arg) },
+             { "hash64", arg => Command.hash64(arg) },
              { "color", arg => Command.color(arg) }
         };
 
@@ -132,7 +132,7 @@ namespace CludeCoreOS
                     Command.pwd();
                     break;
                 case "torch":
-                    Torch.Core.Idle();
+                    Torch.Core.DisplayInfo();
                     break;
                 case "clear":
                     Command.clear();
@@ -370,7 +370,7 @@ namespace CludeCoreOS
                 case "backup.restore":
                 case "restorebackup":
                 case "stat":
-                case "sha1x":
+                case "hash64":
                 case "help.work":
                 case "help.ver":
                 case "help.version":
@@ -779,21 +779,6 @@ namespace CludeCoreOS
         }
         private static string Shell_Variable_Set(string value)
         {
-            foreach (var variable in VariableEngine.Variable_Memory.OrderByDescending(p => p.Key.Length))
-            {
-                if (value.Contains("$" + variable.Key))
-                {
-                    Variable var = variable.Value;
-                    if (!var.IsSet)
-                    {
-                        value = value.Replace("$" + variable.Key, "$" + var.Name);
-                    }
-                    else
-                    {
-                        value = value.Replace("$" + variable.Key, var.Value);
-                    }
-                }
-            }            
             if (value.Contains(@"$pwd"))
             {
                 value = value.Replace(@"$pwd", Kernel.Address);
@@ -817,6 +802,21 @@ namespace CludeCoreOS
                     Error.ResultIsEmpty();
                 }
             }
+            foreach (var variable in VariableEngine.Variable_Memory.OrderByDescending(p => p.Key.Length))
+            {
+                if (value.Contains("$" + variable.Key))
+                {
+                    Variable var = variable.Value;
+                    if (!var.IsSet)
+                    {
+                        value = value.Replace("$" + variable.Key, "$" + var.Name);
+                    }
+                    else
+                    {
+                        value = value.Replace("$" + variable.Key, var.Value);
+                    }
+                }
+            }                       
             return value;
         }
         private static void RunLastCommand()

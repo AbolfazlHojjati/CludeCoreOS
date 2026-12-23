@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 
 namespace Torch
 {
@@ -40,6 +41,10 @@ namespace Torch
                     if (filename.Trim().ToLower() == "new")
                     {
                         Torch_init();
+                    }
+                    else if(filename.Trim().ToLower() == "spec")
+                    {
+                        Torch_Specification();
                     }
                     else if (File.Exists(address))
                     {
@@ -174,9 +179,19 @@ namespace Torch
                 CludeCoreOS.Error.FileNotFound(breakrc_Address);
             }
         }
-        public static void Idle()
+        public static void DisplayInfo()
         {
-            Console.WriteLine("Torch Programing Language v{0} For CludeCore Release In 2026/6/1.", Kernel.Torch_Version);            
+            Console.WriteLine("Torch Programing Language v{0} For CludeCore Release In 2026/6/1. For See Torch Language Specification Enter 'torch spec'.", Kernel.Torch_Version);
+        }
+        public static void Torch_Specification()
+        {
+            Assembly assembly = Assembly.GetExecutingAssembly();
+            Stream stream = assembly.GetManifestResourceStream("CludeCoreOS.pkg.Torch.TorchLanguageSpecification.txt");
+            StreamReader reader = new StreamReader(stream);
+            string specification = reader.ReadToEnd();
+            reader.Close();
+            stream.Close();
+            Console.WriteLine(specification);
         }
         public static void MemoryReset()
         {
@@ -211,6 +226,14 @@ namespace Torch
 
         public static string Replace_Variable_With_Value(string value)//RVWV
         {
+            if (value.Contains(@"\n"))
+            {
+                value = value.Replace(@"\n", "\n");
+            }
+            if (value.Contains(@"$pwd"))
+            {
+                value = value.Replace(@"$pwd", Kernel.Address);
+            }
             foreach (var variable in VariableEngine.Variable_Memory.OrderByDescending(p => p.Key.Length))
             {
                 if (value.Contains("$" + variable.Key))
@@ -226,15 +249,7 @@ namespace Torch
                         value = value.Replace("$" + variable.Key, var.Value);
                     }
                 }
-            }
-            if (value.Contains(@"\n"))
-            {
-                value = value.Replace(@"\n", "\n");
-            }
-            if (value.Contains(@"$pwd"))
-            {
-                value = value.Replace(@"$pwd", Kernel.Address);
-            }
+            }          
             return value;
         }
         public static bool Is_Value_Empty(string value)

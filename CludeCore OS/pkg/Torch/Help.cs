@@ -605,7 +605,7 @@ echo()",
                 Name = "input",
                 Group = "Input",
                 Info = "Get Input From User",
-                Syntax = @"input
+                Syntax = @"input()
 input(value)",
                 Value = "object{prompt}",
                 Return = "object"
@@ -668,7 +668,7 @@ num{power}",
             },
             new HelpEntry // math.abs
             {
-                Name = "math.asb",
+                Name = "math.abs",
                 Group = "Math",
                 Info = "Get Abs Of Number",
                 Syntax = "math.abs(value)",
@@ -774,12 +774,12 @@ num{power}",
                 Value = "",
                 Return = "num"
             },
-            new HelpEntry // math.isdecimal
+            new HelpEntry // isdecimal
             {
-                Name = "math.isdecimal",
+                Name = "isdecimal",
                 Group = "Math",
                 Info = "Check If Number Is Decimal",
-                Syntax = "math.isdecimal(value)",
+                Syntax = "isdecimal(value)",
                 Value = "num",
                 Return = "bool"
             },
@@ -1005,7 +1005,7 @@ string{address}",
                 Name = "folder.info.creationtime",
                 Group = "Folder",
                 Info = "Get Creation Time Of Folder",
-                Syntax = "file.info.creationtime(value)",
+                Syntax = "folder.info.creationtime(value)",
                 Value = "string{address}",
                 Return = "string"
             },
@@ -1014,7 +1014,7 @@ string{address}",
                 Name = "folder.info.name",
                 Group = "Folder",
                 Info = "Get Name Of Folder",
-                Syntax = "file.info.name(value)",
+                Syntax = "folder.info.name(value)",
                 Value = "string{address}",
                 Return = "string"
             },
@@ -1023,7 +1023,7 @@ string{address}",
                 Name = "folder.info.parentname",
                 Group = "Folder",
                 Info = "Get Parent Name Of Folder",
-                Syntax = "file.info.parentname(value)",
+                Syntax = "folder.info.parentname(value)",
                 Value = "string{address}",
                 Return = "string"
             },
@@ -1032,7 +1032,7 @@ string{address}",
                 Name = "folder.info.drivename",
                 Group = "Folder",
                 Info = "Get Drive Name Of Folder",
-                Syntax = "file.info.drivename(value)",
+                Syntax = "folder.info.drivename(value)",
                 Value = "string{address}",
                 Return = "string"
             },
@@ -1287,6 +1287,15 @@ num{size y}",
                 Group = "String",
                 Info = "Remove Space From End Of Text",
                 Syntax = "string.trimend(value)",
+                Value = "object",
+                Return = "object"
+            },
+             new HelpEntry // string.reverse
+            {
+                Name = "string.reverse",
+                Group = "String",
+                Info = "Reverse Text",
+                Syntax = "string.reverse(value)",
                 Value = "object",
                 Return = "object"
             },

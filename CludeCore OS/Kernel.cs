@@ -16,14 +16,14 @@ namespace CludeCoreOS
     public class Kernel
     {
         public const string CludeCore_Version = "2.0";
-        public const string Torch_Version = "0.9.8";
+        public const string Torch_Version = "0.9.9";
         public const string Break_Version = "2.0.2";
-        public const string Patch_Version = "27";
-        //compatibility check for restorepoint, for multipe version use >> "ver1|ver2|ver3"
-        public static string RestorePoint_Compatibility_Version = "26|27";
-        //output of command save in this
+        public const string Patch_Version = "28";
+
+        public static string RestorePoint_Compatibility_Version = "26|27|28";
+
         public static string Result = "";
-        //moving file address save in this
+
         public static string Paste = "";
 
         public static string Shell_Prompt;
@@ -33,35 +33,34 @@ namespace CludeCoreOS
         public static List<string> History = new List<string>();
 
         public static List<string> Comment = new List<string>();
-        //used only for !! system in shell
+
         public static string ShellLastInput;
-        //every registry need to add in this lists and load method
+
         public static string[] Registry_List = new string[] { "prompt", "prompt_color", "start_address", "screen_w", "screen_h", "tag", "color", "cursor_size", "cursor_show", "startup", "high_security", "error_show" };
-        public static string[] Registry_Default_Value_List = new string[] { "@pwd-> ", "white", @"D:\CludeCore\Home\", "105", "25", " CludeCore OS", "not", "1", "on", "on", "off", "on" };
+        public static string[] Registry_Default_Value_List = new string[] { "@pwd-> ", "white", @"C:\CludeCore\Home\", "105", "25", " CludeCore OS", "not", "1", "on", "on", "off", "on" };
         public static string[] Registry_Type_List = new string[] { "str", "str", "str", "int", "int", "str", "str", "int", "swt", "swt", "swt", "swt" };
 
         public static string[] Restore_Points_Parts = new string[] { "breakrc.tch", "error", "history", "main.zip", "reg", "result", "saved_history", "time", "ver" };
 
         public static string Address;
-        public static string Default_Address = @"D:\CludeCore\";
+        public static string Default_Address = @"C:\CludeCore\";
         public static string Home_Address = Default_Address + @"Home\";
         public static string Core_Address = Default_Address + @"Core\";
         public static string breakrc_Address = Core_Address + @"breakrc.tch";
         public static string Registry_Address = Core_Address + @"Registry\";
         //for android remove default address and rename this to 'Default_Address' and make sure Security.Repair code is change
         private static string Android_Address = @"/storage/emulated/0/download/CludeCore/";
-        //make system exit
+
         public static bool on_off;
 
         public static int Screen_w;
         public static int Screen_h;
 
-        //old cursor saved for 'tput' command
         public static int old_cursor_x = 0;
         public static int old_cursor_y = 0;
         public static string cursor_show;
         public static int cursor_size;
-        //switchs for registry
+
         public static string startup_switch;
         public static string boot_into_clude_switch;
         public static string high_security_switch;
@@ -69,7 +68,7 @@ namespace CludeCoreOS
         public static string error_show_switch;
 
         public static bool isDownloading;
-        //char used in random methods
+
         public static string char_word = "qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM";
         public static string char_number = "0123456789";
         public static string char_chars = "`~!@#$%^&*()-_=+[]{}|;:',.<>/?";
@@ -88,7 +87,6 @@ namespace CludeCoreOS
 
         private static void Main()
         {
-            //main method for boot
             Kernel.Boot();
         }
         private static void Boot()
@@ -172,7 +170,7 @@ namespace CludeCoreOS
         public const string ver_history = "1.2";
         public const string ver_help = "2.0";
 
-        public const string ver_info = "1.0";
+        public const string ver_info = "1.1";
         public const string ver_ip = "1.0.AI";
         public const string ver_ishere = "1.2";
 
@@ -209,7 +207,7 @@ namespace CludeCoreOS
 
         public const string ver_scannow = "1.0";
         public const string ver_stat = "1.1";
-        public const string ver_sha1x = "1.0";
+        public const string ver_hash64 = "1.0";
         public const string ver_sleep = "1.0";
 
 
@@ -280,14 +278,12 @@ namespace CludeCoreOS
         }
         public static void RunGC()
         {
-            //garbage collector of c#
             GC.Collect();
             GC.WaitForPendingFinalizers();
             GC.Collect();
         }
         public static void Reboot()
         {
-            //reboot
             Kernel.Boot();
         }
         public static void Restart()
@@ -304,15 +300,11 @@ namespace CludeCoreOS
         }        
         public static void exit()
         {
-            //force exit by 2 ways 
             on_off = false;
             Environment.Exit(0);
         }       
         public static int RandomNumberGeneratorSystem(int range1, int range2)
         {
-
-            //this code generate random number not base of cpu speed
-            //even in heavy loops always numbers is random
             if (range1 == range2)
             {
                 return range1;
@@ -340,7 +332,6 @@ namespace CludeCoreOS
         }
         public static string color_random_system()
         {
-            //random color system used in os and torch
             Random rnd = new Random();
             int num = Kernel.RandomNumberGeneratorSystem(0, 13);
             switch (num)
@@ -377,6 +368,19 @@ namespace CludeCoreOS
                     return "not";
             }
         }
+        public static void Repair(string path)
+        {
+            //if (path.EndsWith(@"/") == true)  //for android you need do this;; ANDROID
+            if (path.EndsWith(@"\") == true)
+            {
+                Directory.CreateDirectory(path);
+            }
+            else
+            {
+                Kernel.RemoveReadOnly(path);
+                File.WriteAllText(path, "");
+            }
+        }
         #endregion
         #region Version
 
@@ -389,37 +393,7 @@ namespace CludeCoreOS
             Console.WriteLine();
             Console.WriteLine("Version Notes: ");
             Console.WriteLine();
-            Console.WriteLine("-Fix All File/IO Bugs Such As OutOfMemory,ReadOnly And BigFiles.");
-            Console.WriteLine("-Recreate RunTime From Scratch, Fix A Lot Of Bugs And Boost Performance.");
-            Console.WriteLine("-Fix Variable RunTime Returns Curropted Value To Variable Bug.");
-            Console.WriteLine("-Rewrite Torch Loop System Add Loop In Loop Support Also Optimized And Fix Bugs.");
-            Console.WriteLine("-Torch Now Support Universal Address System.");
-            Console.WriteLine("-Recreate Variable System,Sorting And Making.");
-            Console.WriteLine("-Fix Shell System In Torch To Counter Policy Violating Behaviors.");
-            Console.WriteLine("-Fix All Shell-Split Parser Bugs.");
-            Console.WriteLine("-Update UseMethod In Torch, Now No Additional Syntax Needed Just Method Name.");
-            Console.WriteLine("-Fix Variable And Variable Memory Bugs In Torch.");
-            Console.WriteLine("-Fix So Much Bug In Kernel,Commands,Security,Restorepoint And Registry From Not Get Big Files.");
-            Console.WriteLine("-New Command find Added.");
-            Console.WriteLine("-Rewrite count Command, New Usage And Options Added.");
-            Console.WriteLine("-Add 3 New Options To echo Command Also Fix Bugs.");
-            Console.WriteLine("-Remove Command reverse,space,spell.");
-            Console.WriteLine("-Fix Shell And& System Bugs.");
-            Console.WriteLine("-Make kill Command More Safe To Use Also Fix Bugs.");
-            Console.WriteLine("-New Backup Interactive Menu.");
-            Console.WriteLine("-New Option Add To filetext Command Also Optimized.");
-            Console.WriteLine("-Fix Registry Load Bug On int Format.");
-            Console.WriteLine("-Add Sum Option To math Command.");
-            Console.WriteLine("-Optimize Kernel And Shell.");
-            Console.WriteLine("-Fix math,cd,backup Command Bug And Crash.");
-            Console.WriteLine("-Update ishere,date,removedir,filetext Command.");
-            Console.WriteLine("-Update Copy Style In Torch And CludeCore.");
-            Console.WriteLine("-Better ls.info Design.");
-            Console.WriteLine("-New Info To Show In stat Command.");
-            Console.WriteLine("-Fix Help Main Menu Bugs.");
-            Console.WriteLine("-Add New Method file.appendtext,math,math.sum To Torch.");             
-            Console.WriteLine("-New Debug Menu Also Add New Debug Features.");          
-            Console.WriteLine("-Update beep Method In Torch.");
+            Console.WriteLine("-.");
             Console.WriteLine();
         }
         public static void ver()
@@ -439,6 +413,7 @@ namespace CludeCoreOS
             reader.Close();
             stream.Close();
             Console.WriteLine(changelog);
+            Result = changelog;
         }
         #endregion
     }
@@ -446,8 +421,6 @@ namespace CludeCoreOS
     {      
         public static void Registry_Load()
         {
-            //registry load set this registry value after every changes
-            //all regisrty added need to register in 'load' or 'onetimeload'
             try
             {
                 #region prompt
@@ -720,8 +693,6 @@ namespace CludeCoreOS
         }
         public static void Registry_OneTimeLoad()
         {
-            //registry load set this registry value after boot onetime
-            //all regisrty added need to register in 'load' or 'onetimeload'
             try
             {
                 #region start_address
@@ -772,9 +743,6 @@ namespace CludeCoreOS
         }
         public static void Registry_Create()
         {
-            //checking all registry file is exist or not
-            //if exist pass
-            //if not exist created them with default values located in list
             Registry_Repair();
             foreach (var reg in Registry_List)
             {
@@ -788,10 +756,6 @@ namespace CludeCoreOS
 
         public static void Registry_Repair()
         {
-            //check registry folder is exist or not
-            //if exist pass
-            //if not exist created 
-            //also check on bug exeption
             if (File.Exists(Core_Address + "registry"))
             {
                 Kernel.RemoveReadOnly(Core_Address + "registry");
@@ -802,8 +766,6 @@ namespace CludeCoreOS
         }
         public static void Registry_SetRegDefault(string reg_name)
         {
-            //set default value of entered registry
-            //'Registry_Default_Value_List[Array.IndexOf(Registry_List, reg_name)]' this part get output of default value by only name of registry
             Registry_Repair();
             Kernel.RemoveReadOnly(Registry_Address + reg_name);
             File.WriteAllText(Registry_Address + reg_name, Registry_Default_Value_List[Array.IndexOf(Registry_List, reg_name)]);
@@ -811,13 +773,11 @@ namespace CludeCoreOS
 
         public static void Registry_Add(string reg_name, string value)
         {
-            //for change registry values
             Kernel.RemoveReadOnly(Registry_Address + reg_name.Trim().ToLower());
             File.WriteAllText(Registry_Address + reg_name.Trim().ToLower(), value);
         }
         public static void Registry_AllDefaultTool()
         {
-            //make all registry value to default by list
             for (int i = 0; i < Registry_List.Length; i++)
             {
                 Kernel.RemoveReadOnly(Registry_Address + Registry_List[i]);
@@ -826,7 +786,7 @@ namespace CludeCoreOS
             Registry_Load();
         }
         public static void Registry_EditorDefaultAll()
-        {   //this is only used by shell
+        {   
             History.Add("registry");
             Registry_AllDefaultTool();
         }
@@ -873,7 +833,6 @@ namespace CludeCoreOS
                     string value = arg[1];
                     if (Registry_List.Contains(reg_name) == true)
                     {
-                        //this part just for change value of registry
                         Registry_Add(reg_name, value);
                         Registry_Load();
                     }
@@ -881,7 +840,6 @@ namespace CludeCoreOS
                     {
                         if (reg_name == "default")
                         {
-                            //this part just for set default value for registry
                             #region default
                             reg_name = value.Trim().ToLower();
                             if (Registry_List.Contains(reg_name) == true)
@@ -898,11 +856,8 @@ namespace CludeCoreOS
                         }
                         else if (reg_name == "export")
                         {
-                            //this part just for exporting all regisrty to one single file
                             #region export
                             value = value.Trim();
-                            //make sure name always end with '.creg'
-
                             if (value.EndsWith(".creg")) { }
                             else { value = value + ".creg"; }
                             if (value.Replace(".creg", "") != "")
@@ -953,7 +908,6 @@ namespace CludeCoreOS
                         }
                         else if (reg_name == "import")
                         {
-                            //this part just for import registry file to system
                             #region import
                             value = value.Trim();
                             if (value != "")
@@ -1015,7 +969,6 @@ namespace CludeCoreOS
 
         public static void Registry_Editor(int pointer)
         {
-            //interactive menu for registry like grub
             Console.ResetColor();
             History.Add("registry");
             on_off = false;
@@ -1023,7 +976,6 @@ namespace CludeCoreOS
             {
                 Registry_Create();
                 Registry_Load();
-                //banners system
                 banner_registry();
                 Console.WriteLine("Name                   Type                Value     ");
                 string line = "";
@@ -1072,7 +1024,6 @@ namespace CludeCoreOS
                     string input = Console.ReadKey().Key.ToString().Trim();
                     if (input == ConsoleKey.Enter.ToString())
                     {
-                        //this part just for change value of registry
                         #region set registry
                         Registry_Create();
                         Console.CursorVisible = true;
@@ -1104,7 +1055,6 @@ namespace CludeCoreOS
                     }
                     else if (input == ConsoleKey.F.ToString())
                     {
-                        //this part just for set default value for all registry
                         #region all default
                         Registry_Create();
                         Registry_AllDefaultTool();
@@ -1126,7 +1076,6 @@ namespace CludeCoreOS
                     }
                     else if (input == ConsoleKey.E.ToString())
                     {
-                        //this part just for exporting all regisrty to one single file
                         #region export
                         Registry_Create();
                         Console.CursorVisible = true;
@@ -1227,7 +1176,6 @@ namespace CludeCoreOS
                     }
                     else if (input == ConsoleKey.I.ToString())
                     {
-                        //this part just for import registry file to system
                         #region import
                         Registry_Create();
                         Console.CursorVisible = true;

@@ -930,19 +930,7 @@ namespace CludeCoreOS
                 return false;
             }
         }
-        public static void Repair(string path)
-        {
-            //if (path.EndsWith(@"/") == true)  //for android you need do this;; ANDROID
-            if (path.EndsWith(@"\") == true)
-            {
-                Directory.CreateDirectory(path);
-            }
-            else
-            {
-                Kernel.RemoveReadOnly(path);
-                File.WriteAllText(path, "");
-            }
-        }
+      
 
         // PROGRESS BAR CODE
         //string text = "";

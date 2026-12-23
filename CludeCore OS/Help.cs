@@ -44,12 +44,12 @@ help <commandname>",
             },
             new HelpEntry 
             {
-                Name = "sha1x",
-                Usage = @"sha1x <filename>
-sha1x <hash filename>",
-                Work = "Generate Sha1x Hash From Files",
+                Name = "hash64",
+                Usage = @"hash64 <filename>
+hash64 <hash filename>",
+                Work = "Generate CludeCore Custom Hash64 Hash From Files",
                 Extra = @"",
-                Version = Kernel.ver_sha1x,
+                Version = Kernel.ver_hash64,
             },
             new HelpEntry
             {
@@ -704,6 +704,7 @@ torch startup reset
 torch help <methodname>
 torch help byname
 torch help bygroup
+torch spec
 torch new
 buffer",
                 Work = "Run Torch Language Project",
