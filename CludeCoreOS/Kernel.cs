@@ -207,7 +207,7 @@ namespace CludeCoreOS
 
         public const string ver_scannow = "1.0";
         public const string ver_stat = "1.1";
-        public const string ver_hash64 = "1.0";
+        public const string ver_hash64 = "1.1";
         public const string ver_sleep = "1.0";
 
 
