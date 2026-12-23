@@ -276,3 +276,11 @@
 -Add New Method file.appendtext,math,math.sum To Torch.
 -New Debug Menu Also Add New Debug Features.
 -Update beep Method In Torch.
+
+2.0 >> Patch 28
+-Add Torch Language Specification.
+-Change Default Address For CludeCore From Drive D To E.
+-Fix Variable Replacing Bug In Torch.
+-Change sha1x Command Name To hash64.
+-Fix All Help Entries Bug In Torch.
+-Update info Command.

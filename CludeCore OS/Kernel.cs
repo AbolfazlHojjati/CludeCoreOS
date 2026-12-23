@@ -393,7 +393,12 @@ namespace CludeCoreOS
             Console.WriteLine();
             Console.WriteLine("Version Notes: ");
             Console.WriteLine();
-            Console.WriteLine("-.");
+            Console.WriteLine("-Add Torch Language Specification.");
+            Console.WriteLine("-Change Default Address For CludeCore From Drive D To E.");
+            Console.WriteLine("-Fix Variable Replacing Bug In Torch.");
+            Console.WriteLine("-Change sha1x Command Name To hash64.");
+            Console.WriteLine("-Fix All Help Entries Bug In Torch.");
+            Console.WriteLine("-Update info Command.");
             Console.WriteLine();
         }
         public static void ver()
