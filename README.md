@@ -63,7 +63,7 @@ CludeCore OS was originally completed on September 26, 2024.
 
 The project has continued to evolve through multiple versions and patches.
 
-See [changelog.txt](CludeCoreOS\changelog.txt) for development history.
+See [changelog.txt](CludeCoreOS\CludeCoreOS\changelog.txt) for development history.
 
 ## Contact
 
