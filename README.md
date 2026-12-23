@@ -42,7 +42,7 @@ It features:
 
 **Current version:** 0.9.9
 
-See the Torch language specification in [Torch Language Specification](CludeCoreOS/pkg/Torch/TorchLanguageSpecification.txt).
+See the Torch language specification in [Torch Language Specification](CludeCoreOS/pkg/Torch/TorchLanguageSpecification.md).
 
 ## Project Information
 
