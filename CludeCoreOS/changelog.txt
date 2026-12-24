@@ -291,3 +291,6 @@ Post-Release Changes:
 +New Kernel Function For Render Markdown Resource.
 +Command info Updated And Added info.readme Option.
 +Better View For Torch Language Specification And Readme File.
++Fix Policy Bug On Shell API In Torch.
++Fix Torch Security Bugs Also Update Rules.
++Fix Buffer Bug.

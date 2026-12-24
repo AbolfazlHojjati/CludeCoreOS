@@ -12,7 +12,7 @@ namespace CludeCoreOS
         public static List<string> buffer = new List<string>();
 
         private static Dictionary<string, Action<string>> Commands = new Dictionary<string, Action<string>>
-        { 
+        {
              { "echo", arg => Command.echo(arg,Command.echoMode.normal) },
              { "echo.reverse", arg => Command.echo(arg, Command.echoMode.reverse) },
              { "echo.tochar", arg => Command.echo(arg, Command.echoMode.tochar) },
@@ -74,7 +74,7 @@ namespace CludeCoreOS
              { "ver", arg =>  Help.Help_Show_Command_Version(arg) },
              { "brix", arg => Brix.TextEditor.new_file_setup(arg) },
              { "help.version", arg => Help.Help_Show_Command_Version(arg) },
-             { "help.ver", arg =>  Help.Help_Show_Command_Version(arg) },            
+             { "help.ver", arg =>  Help.Help_Show_Command_Version(arg) },
              { "help", arg => Help.Help_Show_Command_Full(arg) },
              { "help.work", arg => Help.Help_Show_Command_Work(arg) },
              { "help.usage", arg => Help.Help_Show_Command_Usage(arg) },
@@ -184,7 +184,7 @@ namespace CludeCoreOS
                     break;
                 case "cd":
                     Command.cd();
-                    break;            
+                    break;
                 case "color.clear":
                     Command.color_clear();
                     break;
@@ -422,7 +422,7 @@ namespace CludeCoreOS
                             if (parser.Length >= 2)
                             {
                                 string command = parser[0].Trim().ToLower();
-                                string args = parser[1];                             
+                                string args = parser[1];
                                 Action<string> handler;
                                 if (Shell.Commands.TryGetValue(command, out handler))
                                 {
@@ -775,7 +775,7 @@ namespace CludeCoreOS
                 else
                 {
                     buffer.Add(input);
-                    Torch.RunTimeEnvironment.Run(1, buffer, false, "shell", Address,0);
+                    Torch.RunTimeEnvironment.Run(1, buffer, false, "shell", Address, 0);
                     suggestions.Clear();
                 }
             }
@@ -819,7 +819,7 @@ namespace CludeCoreOS
                         value = value.Replace("$" + variable.Key, var.Value);
                     }
                 }
-            }                       
+            }
             return value;
         }
         private static void RunLastCommand()
@@ -838,7 +838,11 @@ namespace CludeCoreOS
             string tInput = "";
             while (tInput.ToLower() != ".exit;")
             {
-                tInput = Console.ReadLine().Trim();
+                tInput = Console.ReadLine();
+                if (tInput == null)
+                {
+                    tInput = "";
+                }
                 if (tInput.ToLower() == ".run;")
                 {
                     Torch.RunTimeEnvironment.Run(buffer.Count, buffer, false, "shell", Address, 0);

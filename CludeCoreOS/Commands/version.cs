@@ -26,6 +26,9 @@ namespace CludeCoreOS
             Console.WriteLine("+New Kernel Function For Render Markdown Resource.");
             Console.WriteLine("+Command info Updated And Added info.readme Option.");
             Console.WriteLine("+Better View For Torch Language Specification And Readme File.");
+            Console.WriteLine("+Fix Policy Bug On Shell API In Torch.");
+            Console.WriteLine("+Fix Torch Security Bugs Also Update Rules.");
+            Console.WriteLine("+Fix Buffer Bug.");
             Console.WriteLine();
         }
 

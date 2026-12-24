@@ -17,7 +17,7 @@ namespace CludeCoreOS
     {
         public const string CludeCore_Version = "2.0";
         public const string Torch_Version = "0.9.9";
-        public const string Break_Version = "2.0.2";
+        public const string Break_Version = "2.0.3";
         public const string Patch_Version = "28";
 
         public static string RestorePoint_Compatibility_Version = "26|27|28";
@@ -80,8 +80,8 @@ namespace CludeCoreOS
         public static List<string> Command_List = Help.Entries.Select(cmd => cmd.Name).ToList();
 
         //exeption command for loop and torch
-        public static string[] loop_not_run_commands = { "prompt", "reboot", "exit", "cs", "reg", "registry", "notepad", "brix", "kill", "run", "web", "buffer" ,"restart", "restorepoint" ,"backup", "highsecurity" };
-        public static string[] torch_shell_not_run_commands = { "cs", "brix", "reg", "registry", "notepad", "kill", "reboot", "torch", ";", "exit", "buffer" ,"restart", "restorepoint", "backup", "highsecurity" };
+        public static string[] loop_not_run_commands = { "prompt", "reboot", "exit", "cs", "reg", "registry", "notepad", "brix", "kill", "run", "web", "buffer" ,"restart", "restorepoint" ,"backup", "highsecurity", "!!" };
+        public static string[] torch_shell_not_run_commands = { "cs", "brix", "reg", "registry", "notepad", "kill", "reboot", "torch", ";", "exit", "buffer" ,"restart", "restorepoint", "backup", "highsecurity", "!!" };
 
         public static string[] System_Variables = new string[] { "pwd" , "home", "desktop", "result" };
 

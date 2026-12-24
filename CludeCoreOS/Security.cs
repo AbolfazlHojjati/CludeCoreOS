@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
+using Torch;
 
 namespace CludeCoreOS
 {
@@ -697,19 +698,14 @@ namespace CludeCoreOS
                 }
                 else
                 {
-                    string output = "";
                     foreach (var file in files)
                     {
                         if (file.EndsWith(".tch") == false) { }
                         else
                         {
-                            if (file.EndsWith(".tch"))
-                            {
-                                output = Torch.Security.Torch_SecurityScan(file, false);
-                            }
-                            string[] arg = output.Split('|');
-                            int securityLevel = Convert.ToInt32(arg[0]);
-                            string result_text = " This File Can Be Dangerous Because: Can " + arg[1];
+                            TorchSecurity security = Torch.TorchSecurity.SecurityScan(Path.GetFileName(file), false);
+                            int securityLevel = security.securityLevel;
+                            string result_text = " This File Can Be Dangerous Because: Can " + security.securityResult;
                             if (securityLevel >= 1)
                             {
                                 if (securityLevel == 1)

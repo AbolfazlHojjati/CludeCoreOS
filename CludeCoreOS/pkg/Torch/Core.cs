@@ -56,9 +56,9 @@ namespace Torch
                                 code.AddRange(File.ReadAllLines(address));
                                 if (high_security_switch == "on")
                                 {
-                                    string scan = Torch.Security.Torch_SecurityScan(filename, startup);
-                                    string[] parts = scan.Split('|');
-                                    int securityLevel = Convert.ToInt32(parts[0]);
+                                    TorchSecurity security = Torch.TorchSecurity.SecurityScan(filename, startup);
+                                    int securityLevel = security.securityLevel;
+                                    string securityResult = security.securityResult;
                                     if (securityLevel == 0)
                                     {
                                         Torch_init();
@@ -66,12 +66,10 @@ namespace Torch
                                     }
                                     else
                                     {
-                                        string result_text = "";
-                                        result_text = parts[1].Trim();
-                                        int index = result_text.Trim().LastIndexOf(",");
-                                        result_text = result_text.Remove(index);
-                                        result_text += ".";
-                                        CludeCoreOS.Error.ScriptHighSecurityError(result_text);
+                                        int index = securityResult.Trim().LastIndexOf(",");
+                                        securityResult = securityResult.Remove(index);
+                                        securityResult += ".";
+                                        CludeCoreOS.Error.ScriptHighSecurityError(securityResult);
                                     }
                                 }
                                 else

@@ -48,14 +48,13 @@ namespace Torch
             else
             {
                 Console.WriteLine("script_lines=" + max_lenght);
-                try {
-                    string output = "";
-                    output = Security.Torch_SecurityScan(name, false);
-                    string[] args = output.Split('|');
-                    string cs_level = args[0];
-                    string cs_result = args[1];
+                try
+                {
+                    TorchSecurity security = TorchSecurity.SecurityScan(name, false);
+                    int cs_level = security.securityLevel;
+                    string cs_result = security.securityResult;
                     Console.WriteLine("security_level=" + cs_level);
-                    if (Convert.ToInt32(cs_level) >= 1)
+                    if (cs_level >= 1)
                     {
                         Console.WriteLine("security_result=This File Can Be Dangerous Because: Can " + cs_result);
                     }
