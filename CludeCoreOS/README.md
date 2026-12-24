@@ -73,7 +73,7 @@ Download the latest version from [GitHub Releases](https://github.com/AbolfazlHo
 
 **Installation:**
 
-Simply run `CludeCoreOS.exe` to start CludeCore.
+Simply run `CludeCoreOS.exe` to start CludeCoreOS.
 
 ## System Requirements
 
