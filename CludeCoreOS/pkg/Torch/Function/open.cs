@@ -1,4 +1,5 @@
 ﻿using System;
+using System.ComponentModel;
 using System.Diagnostics;
 
 namespace Torch
@@ -26,11 +27,23 @@ namespace Torch
             link = Replace_Variable_With_Value(link);
             try
             {
-                Process.Start("chrome.exe",link.Trim());
+                Uri uri;
+
+                if (!Uri.TryCreate(link.Trim(), UriKind.Absolute, out uri) || (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps))
+                {
+                    Error.Show(Error.Message.InvalidLink);
+                    return;
+                }
+
+                Process.Start(new ProcessStartInfo
+                {
+                    FileName = uri.AbsoluteUri,
+                    UseShellExecute = true
+                });
             }
-            catch (Exception)
+            catch (Win32Exception)
             {
-                Error.Show(Error.Message.AppNotFound);
+                Error.Show(Error.Message.NoBrowserFound);
             }
         }
 

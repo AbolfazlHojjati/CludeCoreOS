@@ -1,4 +1,5 @@
 ﻿using System;
+using System.ComponentModel;
 using System.Diagnostics;
 
 namespace CludeCoreOS
@@ -13,9 +14,25 @@ namespace CludeCoreOS
                 History.Add("web");
                 try
                 {
-                    Process.Start("chrome.exe", link.Trim());
+                    Uri uri;
+
+                    if (!Uri.TryCreate(link.Trim(), UriKind.Absolute, out uri) || (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps))
+                    {
+                        Error.InvalidLink();
+                        return;
+                    }
+
+                    Process.Start(new ProcessStartInfo
+                    {
+                        FileName = uri.AbsoluteUri,
+                        UseShellExecute = true
+                    });
                 }
-                catch(Exception)
+                catch (Win32Exception)
+                {
+                   Error.NoBrowserFound();
+                }
+                catch (Exception ex)
                 {
                     Error.SomethingWrong("web");
                 }

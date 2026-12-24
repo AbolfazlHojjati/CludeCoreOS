@@ -1,8 +1,5 @@
 # Torch Language Specification
 
-**Torch 0.9.9**  
-**CludeCore OS 2.0 · Patch 28**
-
 ---
 
 ## Introduction

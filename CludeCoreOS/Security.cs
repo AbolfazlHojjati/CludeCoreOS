@@ -1628,6 +1628,26 @@ namespace CludeCoreOS
                 Console.WriteLine();
             }
         }
+        public static void InvalidLink()
+        {
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: Invalid Link!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
+        }
+        public static void NoBrowserFound()
+        {
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: No Browser Found In This System!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
+        }
     }
 }
 

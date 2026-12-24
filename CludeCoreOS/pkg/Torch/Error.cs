@@ -63,6 +63,8 @@ namespace Torch
             FileIsSoBig,
             CantEditReadOnlyFile,
             MethodNameIsReserved,
+            InvalidLink,
+            NoBrowserFound,
             DebugNotAvailable
         }
         public static void Show(Message message)
@@ -70,6 +72,12 @@ namespace Torch
             string  text = $"Error[{Core.Line}]: ";
             switch (message)
             {
+                case Message.NoBrowserFound:
+                    text += "No Browser Found In This System";
+                    break;
+                case Message.InvalidLink:
+                    text += "Invalid Link";
+                    break;
                 case Message.MethodNameIsReserved:
                     text += "This Method Name Is Reserved By System";
                     break;

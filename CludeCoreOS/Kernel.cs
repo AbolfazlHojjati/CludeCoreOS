@@ -225,7 +225,7 @@ namespace CludeCoreOS
         public const string ver_version = "1.6";
 
         public const string ver_whoami = "1.1";
-        public const string ver_web = "1.0";
+        public const string ver_web = "1.1";
         public const string ver_wget = "1.1";
         public const string ver_wssv = "1.0";
 
@@ -399,6 +399,11 @@ namespace CludeCoreOS
             Console.WriteLine("-Change sha1x Command Name To hash64.");
             Console.WriteLine("-Fix All Help Entries Bug In Torch.");
             Console.WriteLine("-Update info Command.");
+            Console.WriteLine();
+            Console.WriteLine("Post-Release Changes: ");
+            Console.WriteLine();
+            Console.WriteLine("+Update web and open.link method For Better Error Handling.");
+            Console.WriteLine("+New Markdown Renderer For Better View Of Torch Language Specification.");
             Console.WriteLine();
         }
         public static void ver()
@@ -1301,7 +1306,133 @@ namespace CludeCoreOS
             }
         }
     }
+    public class MarkdownRenderer : Kernel
+    {
+        public static void RenderText(string content)
+        {
+            string[] lines = content.Split('\n');
 
+            foreach (string original in lines)
+            {
+                string line = original.Trim();
+
+                if (line.Length == 0)
+                {
+                    Console.WriteLine();
+                    continue;
+                }
+
+                // Main heading
+                if (line.StartsWith("# "))
+                {
+                    Console.WriteLine();
+                    switch (ColorCH)
+                    {
+                        case "cyan":
+                            Console.ForegroundColor = ConsoleColor.DarkCyan;
+                            break;
+                        default:
+                            Console.ForegroundColor = ConsoleColor.Cyan;
+                            break;
+                    }
+                    Console.WriteLine("================================");
+                    Console.WriteLine("  " + line.Substring(2).ToUpper());
+                    Console.WriteLine("================================");
+                    Console.ResetColor();
+                }
+
+                // Secondary heading
+                else if (line.StartsWith("## "))
+                {
+                    Console.WriteLine();
+                    switch (ColorCH)
+                    {
+                        case "yellow":
+                            Console.ForegroundColor = ConsoleColor.DarkYellow;
+                            break;
+                        default:
+                            Console.ForegroundColor = ConsoleColor.Yellow;
+                            break;
+                    }
+                    Console.WriteLine("  " + line.Substring(3));
+                    Console.WriteLine("  --------------------------------");
+                    Console.ResetColor();
+                }
+
+                // Third heading
+                else if (line.StartsWith("### "))
+                {
+                    Console.WriteLine();
+                    switch (ColorCH)
+                    {
+                        case "green":
+                            Console.ForegroundColor = ConsoleColor.DarkGreen;
+                            break;
+                        default:
+                            Console.ForegroundColor = ConsoleColor.Green;
+                            break;
+                    }
+                    Console.WriteLine("    " + line.Substring(4));
+                    Console.ResetColor();
+                }
+
+                // Horizontal separator
+                else if (line == "---" || line == "***" || line == "___")
+                {
+                    Console.WriteLine("--------------------------------");
+                }
+
+                // Bullet list
+                else if (line.StartsWith("- ") || line.StartsWith("* "))
+                {
+                    Console.WriteLine("    > " + FormatInline(line.Substring(2)));
+                }
+
+                // Numbered list
+                else if (line.Length >= 3 && char.IsDigit(line[0]) && line[1] == '.' && line[2] == ' ')
+                {
+                    Console.WriteLine("    " + line[0] + ". " + FormatInline(line.Substring(3)));
+                }
+
+                // Blockquote
+                else if (line.StartsWith("> "))
+                {
+                    switch (Kernel.ColorCH)
+                    {
+                        case "darkgray":
+                            Console.ForegroundColor = ConsoleColor.Gray;
+                            break;
+                        default:
+                            Console.ForegroundColor = ConsoleColor.DarkGray;
+                            break;
+                    }
+                    Console.WriteLine("  | " + FormatInline(line.Substring(2)));
+                    Console.ResetColor();
+                }
+
+                else
+                {
+                    Console.WriteLine(FormatInline(line));
+                }
+            }
+
+            Console.ResetColor();
+        }
+
+        private static string FormatInline(string text)
+        {
+            // Bold
+            text = text.Replace("**", "");
+
+            // Italic
+            text = text.Replace("*", "");
+
+            // Inline code
+            text = text.Replace("`", "'");
+
+            return text;
+        }
+    }
 
 
 
