@@ -28,6 +28,7 @@ Email: cludeos.reports@gmail.com",CludeCore_Version,Patch_Version);
 
         public static void info_readme()
         {
+            History.Add("info");
             MarkdownRenderer.RenderText(ReadResource("CludeCoreOS.README.md"));
         }
     }
