@@ -181,7 +181,7 @@ namespace Torch
         }
         public static void DisplayInfo()
         {
-            Console.WriteLine("Torch Programing Language v{0} For CludeCore Release In 2026/6/1. For See Torch Language Specification Enter 'torch spec'.", Kernel.Torch_Version);
+            Console.WriteLine("Torch Programming Language v{0} For CludeCore Release In 2026/6/1. For See Torch Language Specification Enter 'torch spec'.", Kernel.Torch_Version);
         }
         public static void Torch_Specification()
         {
