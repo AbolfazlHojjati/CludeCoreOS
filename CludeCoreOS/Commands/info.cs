@@ -1,4 +1,6 @@
 ﻿using System;
+using System.IO;
+using System.Reflection;
 
 namespace CludeCoreOS
 {
@@ -7,11 +9,26 @@ namespace CludeCoreOS
         public static void info()
         {
             History.Add("info");
-            Console.WriteLine("CludeCore OS, A Open Source Operating System Without Need To Boot On System & Can Be Install On Other OS Like Windows, Finished On 26 Sep 2024 In C#.");
-            Console.WriteLine();
-            Console.WriteLine("Please Report Any Bug To Us.");
-            Console.WriteLine("Email: cludeos.reports@gmail.com");
-            Result = "CludeCore OS, A Open Source Operating System " + "\n" + "Without Need To Boot On System & Cant Be Install " + "\n" + "On Other OS Like Windows, Finished On 26 Sep 2024 In C#." + "\n" + " " + "\n" + "Please Report Any Bug To Us." + "\n" + "Email: cludeos.reports@gmail.com";
+            Console.WriteLine(@"CludeCore OS
+
+Version: {0} Patch {1}
+
+An open-source operating system that runs as a standalone application without requiring a system boot. It can be installed and executed on other operating systems, such as Windows.
+
+Originally completed on September 26, 2024.
+Developed in C#.
+
+Documentation: 'info.readme'
+GitHub: https://github.com/AbolfazlHojjati/CludeCoreOS
+
+Please report any bugs or issues to us.
+Email: cludeos.reports@gmail.com",CludeCore_Version,Patch_Version);
+        }
+
+
+        public static void info_readme()
+        {
+            MarkdownRenderer.RenderText(ReadResource("CludeCoreOS.README.md"));
         }
     }
 }

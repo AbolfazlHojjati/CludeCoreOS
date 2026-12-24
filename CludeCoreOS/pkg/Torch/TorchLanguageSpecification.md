@@ -1,6 +1,5 @@
 # Torch Language Specification
 
----
 
 ## Introduction
 

@@ -170,7 +170,7 @@ namespace CludeCoreOS
         public const string ver_history = "1.2";
         public const string ver_help = "2.0";
 
-        public const string ver_info = "1.1";
+        public const string ver_info = "1.2";
         public const string ver_ip = "1.0.AI";
         public const string ver_ishere = "1.2";
 
@@ -231,8 +231,17 @@ namespace CludeCoreOS
 
         public const string ver_zip = "1.1";
 
-        #region System Functions
       
+        public static string ReadResource(string address)
+        {
+            Assembly assembly = Assembly.GetExecutingAssembly();
+            Stream stream = assembly.GetManifestResourceStream(address);
+            StreamReader reader = new StreamReader(stream);
+            string text = reader.ReadToEnd();
+            reader.Close();
+            stream.Close();
+            return text;
+        }
         public static bool IsFileSizeValid(string address, double sizeMB)
         {
             FileInfo info = new FileInfo(address);
@@ -381,52 +390,10 @@ namespace CludeCoreOS
                 File.WriteAllText(path, "");
             }
         }
-        #endregion
-        #region Version
-
-        public static void version()
-        {
-            History.Add("version");
-            Console.WriteLine("CludeCore: v{0} Patch {1}", CludeCore_Version, Patch_Version);
-            Console.WriteLine("Torch: v{0}", Torch_Version);
-            Result = CludeCore_Version + " Patch " + Patch_Version + "\n" + Torch_Version;
-            Console.WriteLine();
-            Console.WriteLine("Version Notes: ");
-            Console.WriteLine();
-            Console.WriteLine("-Add Torch Language Specification.");
-            Console.WriteLine("-Change Default Address For CludeCore From Drive D To E.");
-            Console.WriteLine("-Fix Variable Replacing Bug In Torch.");
-            Console.WriteLine("-Change sha1x Command Name To hash64.");
-            Console.WriteLine("-Fix All Help Entries Bug In Torch.");
-            Console.WriteLine("-Update info Command.");
-            Console.WriteLine();
-            Console.WriteLine("Post-Release Changes: ");
-            Console.WriteLine();
-            Console.WriteLine("+Update web and open.link method For Better Error Handling.");
-            Console.WriteLine("+New Markdown Renderer For Better View Of Torch Language Specification.");
-            Console.WriteLine();
-        }
-        public static void ver()
-        {
-            History.Add("version");
-            Console.WriteLine("CludeCore: v{0} Patch {1}", CludeCore_Version, Patch_Version);
-            Console.WriteLine("Torch: v{0}", Torch_Version);
-            Result = CludeCore_Version + " Patch " + Patch_Version + "\n" + Torch_Version;
-        }
-        public static void version_changelog()
-        {
-            History.Add("version");
-            Assembly assembly = Assembly.GetExecutingAssembly();
-            Stream stream = assembly.GetManifestResourceStream("CludeCoreOS.changelog.txt");
-            StreamReader reader = new StreamReader(stream);
-            string changelog = reader.ReadToEnd();
-            reader.Close();
-            stream.Close();
-            Console.WriteLine(changelog);
-            Result = changelog;
-        }
-        #endregion
     }
+
+
+
     public class Registry : Kernel
     {      
         public static void Registry_Load()

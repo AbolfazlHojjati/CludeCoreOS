@@ -284,3 +284,10 @@
 -Change sha1x Command Name To hash64.
 -Fix All Help Entries Bug In Torch.
 -Update info Command.
+
+Post-Release Changes:
+
++Update web and open.link method For Better Error Handling.
++New Kernel Function For Render Markdown Resource.
++Command info Updated And Added info.readme Option.
++Better View For Torch Language Specification And Readme File.

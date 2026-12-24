@@ -93,6 +93,7 @@
     <Compile Include="Commands\tree.cs" />
     <Compile Include="Commands\filetext.cs" />
     <Compile Include="Commands\devlist.cs" />
+    <Compile Include="Commands\version.cs" />
     <Compile Include="Commands\wssv.cs" />
     <Compile Include="Commands\nslookup.cs" />
     <Compile Include="Commands\dns.cs" />
@@ -176,6 +177,7 @@
   <ItemGroup>
     <None Include="App.config" />
     <EmbeddedResource Include="pkg\Torch\TorchLanguageSpecification.md" />
+    <EmbeddedResource Include="README.md" />
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include=".NETFramework,Version=v4.6">

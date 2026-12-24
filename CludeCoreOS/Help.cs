@@ -303,7 +303,8 @@ cs <tool num>",
             new HelpEntry
             {
                 Name = "info",
-                Usage = @"info",
+                Usage = @"info
+info.readme",
                 Work = "Show Information About CludeCore",
                 Extra = @"",
                 Version = Kernel.ver_info,

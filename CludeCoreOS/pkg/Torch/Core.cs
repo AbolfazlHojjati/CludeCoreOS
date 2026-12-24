@@ -185,13 +185,7 @@ namespace Torch
         }
         public static void Torch_Specification()
         {
-            Assembly assembly = Assembly.GetExecutingAssembly();
-            Stream stream = assembly.GetManifestResourceStream("CludeCoreOS.pkg.Torch.TorchLanguageSpecification.md");
-            StreamReader reader = new StreamReader(stream);
-            string specification = reader.ReadToEnd();
-            reader.Close();
-            stream.Close();
-            CludeCoreOS.MarkdownRenderer.RenderText(specification);
+            CludeCoreOS.MarkdownRenderer.RenderText(Kernel.ReadResource("CludeCoreOS.pkg.Torch.TorchLanguageSpecification.md"));
         }
         public static void MemoryReset()
         {

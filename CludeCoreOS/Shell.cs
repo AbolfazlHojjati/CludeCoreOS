@@ -143,6 +143,9 @@ namespace CludeCoreOS
                 case "info":
                     Command.info();
                     break;
+                case "info.readme":
+                    Command.info_readme();
+                    break;
                 case "help":
                     Help.Help_Show_Main();
                     break;
@@ -199,7 +202,7 @@ namespace CludeCoreOS
                     break;
                 case "version.changelog":
                 case "ver.changelog":
-                    Kernel.version_changelog();
+                    Command.version_changelog();
                     break;
                 case "brix.help":
                     Brix.EditorPackage.help();
