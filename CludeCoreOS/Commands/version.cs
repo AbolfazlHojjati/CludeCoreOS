@@ -29,6 +29,7 @@ namespace CludeCoreOS
             Console.WriteLine("+Fix Policy Bug On Shell API In Torch.");
             Console.WriteLine("+Fix Torch Security Bugs Also Update Rules.");
             Console.WriteLine("+Fix Buffer Bug.");
+            Console.WriteLine("+Fix Variable Bugs.");
             Console.WriteLine();
         }
 

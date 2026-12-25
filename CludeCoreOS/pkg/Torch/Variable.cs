@@ -131,7 +131,6 @@ namespace Torch
                     if (value.Trim() == "?" && Core.OffSystem == true) { }
                     else
                     {
-                        value = Replace_Variable_With_Value(value);
                         VariableEngine.Set_Value_For_Variable(name, type, value, add);
                     }
                 }

@@ -263,7 +263,7 @@ namespace Torch
             {
                 Name = "end",
                 Group = "Core",
-                Info = "Force To Stop Program",
+                Info = "Stop Script, Return From Function, Or Skip Current Loop Iteration",
                 Syntax = "end",
                 Value = "",
                 Return = ""
