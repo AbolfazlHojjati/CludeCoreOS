@@ -513,7 +513,7 @@ namespace Brix
                 {
                     File.AppendAllText(Address + filename, text_list[i] + "\n");
                 }
-                Torch.Core.Start(filename, false);
+                Command.Torch_Commands_Managar(filename, false);
                 Console.WriteLine();
             }
             catch (UnauthorizedAccessException)

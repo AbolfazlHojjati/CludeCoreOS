@@ -169,7 +169,7 @@ namespace Torch
         {
             Console.WriteLine();
             string color_text = "Colors: ";
-            foreach (var color in CludeCoreOS.Kernel.Color_List)
+            foreach (var color in Color_List)
             {
                 color_text += color + ", ";
             }
@@ -1052,15 +1052,6 @@ string{address}",
                 Info = "Open A App In System",
                 Syntax = "open.app(value)",
                 Value = "string{app name}",
-                Return = ""
-            },
-            new HelpEntry // shell
-            {
-                Name = "shell",
-                Group = "Core",
-                Info = "Use Break Shell Of CludeCore To Run Command",
-                Syntax = "> value",
-                Value = "object{command}",
                 Return = ""
             },
             new HelpEntry // beep

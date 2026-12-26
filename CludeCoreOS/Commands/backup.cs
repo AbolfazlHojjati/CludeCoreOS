@@ -18,7 +18,7 @@ namespace CludeCoreOS
         public static void backup()
         {
             History.Add("backup");
-            Console.WriteLine("Clude Security v" + Kernel.ver_cs);
+            Console.WriteLine("Clude Security v" + ver_cs);
             Console.WriteLine();
             Console.WriteLine("[1]: Backup");
             Console.WriteLine("[2]: Restore Backup");

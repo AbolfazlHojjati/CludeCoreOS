@@ -16,7 +16,6 @@ namespace CludeCoreOS
     public class Kernel
     {
         public const string CludeCore_Version = "2.0";
-        public const string Torch_Version = "0.9.9";
         public const string Break_Version = "2.0.3";
         public const string Patch_Version = "28";
 
@@ -100,6 +99,8 @@ namespace CludeCoreOS
                 //clean list of history, comment, shell_input, and variable such as paste, result, old_cursor_xy, isdownloading
                 //run garbage collector of system
                 //run service 'Torch_init' to clear memory of torch programing language
+                //run service 'Torch_InitializeTorchCallbacks' to configure the torch runtime.
+                //run command 'Torch_Update' for updating torch to get cludecore specific methods,helps and rules
                 //run service 'RealTime_Scan_Repair' located in 'Security', this is most important, need to be successful or cludecore boot fail,
                 //      this service make sure all system folders and file such as home\ core\ registry\ breakrc.tch\ and all reg is created 
                 //run service 'Registry' such as Create, OneTimeLoad, Load to update system confings, Very Important
@@ -122,13 +123,16 @@ namespace CludeCoreOS
                 Console.WriteLine();
                 Kernel.RunGC();
                 Torch.Core.Torch_init();
+                Command.Torch_InitializeTorchCallbacks();
+                Command.Torch_Update();
                 Security.RealTime_Scan_Repair();
                 Registry.Registry_Create();
                 Registry.Registry_OneTimeLoad();
                 Registry.Registry_Load();
+                
                 if (startup_switch == "on")
                 {
-                    Torch.Core.Startup_Load();
+                    Kernel.Startup_Load();
                 }
                 Shell.Shell_Loop();
             }
@@ -231,7 +235,19 @@ namespace CludeCoreOS
 
         public const string ver_zip = "1.1";
 
-      
+
+        public static void Startup_Load()
+        {
+            if (File.Exists(Kernel.breakrc_Address))
+            {
+                CludeCoreOS.Command.Torch_Commands_Managar(Kernel.breakrc_Address, true);
+                EmptyResultPipe();
+            }
+            else
+            {
+                CludeCoreOS.Error.FileNotFound(Kernel.breakrc_Address);
+            }
+        }
         public static string ReadResource(string address)
         {
             Assembly assembly = Assembly.GetExecutingAssembly();

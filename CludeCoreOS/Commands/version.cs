@@ -8,8 +8,8 @@ namespace CludeCoreOS
         {
             History.Add("version");
             Console.WriteLine("CludeCore: v{0} Patch {1}", CludeCore_Version, Patch_Version);
-            Console.WriteLine("Torch: v{0}", Torch_Version);
-            Result = CludeCore_Version + " Patch " + Patch_Version + "\n" + Torch_Version;
+            Console.WriteLine("Torch: v{0}", Torch.Core.Torch_Version);
+            Result = CludeCore_Version + " Patch " + Patch_Version + "\n" + Torch.Core.Torch_Version;
             Console.WriteLine();
             Console.WriteLine("Version Notes: ");
             Console.WriteLine();
@@ -40,8 +40,8 @@ namespace CludeCoreOS
         {
             History.Add("version");
             Console.WriteLine("CludeCore: v{0} Patch {1}", CludeCore_Version, Patch_Version);
-            Console.WriteLine("Torch: v{0}", Torch_Version);
-            Result = CludeCore_Version + " Patch " + Patch_Version + "\n" + Torch_Version;
+            Console.WriteLine("Torch: v{0}", Torch.Core.Torch_Version);
+            Result = CludeCore_Version + " Patch " + Patch_Version + "\n" + Torch.Core.Torch_Version;
         }
         public static void version_changelog()
         {

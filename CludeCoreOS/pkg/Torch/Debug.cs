@@ -7,7 +7,7 @@ namespace Torch
 {
     public class Debug : Core
     {
-        public static void debug(int max_lenght)
+        public static void debug(int max_lenght, string address)
         {
             Console.WriteLine();
             YellowColor();
@@ -16,16 +16,16 @@ namespace Torch
             if (name == "shell") { }
             else
             {
-                Console.WriteLine("script_runpath=" + Address + name);
+                Console.WriteLine("script_runpath=" + address);
             }
             Console.WriteLine("script_name=" + name);
-            Console.WriteLine("working_address=" + Address);
+            Console.WriteLine("working_address=" + GetCurrentAddress());
             if (name == "shell") { }
             else
             {
                 try
                 {
-                    FileInfo info = new FileInfo(Address + Path.GetFileName(name));
+                    FileInfo info = new FileInfo(GetCurrentAddress() + Path.GetFileName(name));
                     long filesize = info.Length;
                     string size_formate = " Byte";
                     if (filesize > 1024 && filesize < 1000000)
@@ -50,7 +50,7 @@ namespace Torch
                 Console.WriteLine("script_lines=" + max_lenght);
                 try
                 {
-                    TorchSecurity security = TorchSecurity.SecurityScan(name, false);
+                    TorchSecurity security = TorchSecurity.SecurityScan(GetCurrentAddress() + name);
                     int cs_level = security.securityLevel;
                     string cs_result = security.securityResult;
                     Console.WriteLine("security_level=" + cs_level);
@@ -149,29 +149,14 @@ namespace Torch
 
         private static void YellowColor()
         {
-            if (RunTimeEnvironment.program_name_ == "shell")
+            switch (Core.color_bg_value)
             {
-                switch (CludeCoreOS.Kernel.ColorCH)
-                {
-                    case "yellow":
-                        Console.ForegroundColor = ConsoleColor.DarkYellow;
-                        break;
-                    default:
-                        Console.ForegroundColor = ConsoleColor.Yellow;
-                        break;
-                }
-            }
-            else
-            {
-                switch (Core.color_bg_value)
-                {
-                    case "yellow":
-                        Console.ForegroundColor = ConsoleColor.DarkYellow;
-                        break;
-                    default:
-                        Console.ForegroundColor = ConsoleColor.Yellow;
-                        break;
-                }
+                case "yellow":
+                    Console.ForegroundColor = ConsoleColor.DarkYellow;
+                    break;
+                default:
+                    Console.ForegroundColor = ConsoleColor.Yellow;
+                    break;
             }
         }
 

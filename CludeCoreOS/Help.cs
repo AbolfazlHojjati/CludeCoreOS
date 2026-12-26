@@ -714,7 +714,7 @@ buffer",
 Startup: Run Torch Script Before System Boot 
 
 Buffer Commands: .run;|.exit;|.new;|.list;",
-                Version = Kernel.Torch_Version,
+                Version = Torch.Core.Torch_Version,
             },
         };
 

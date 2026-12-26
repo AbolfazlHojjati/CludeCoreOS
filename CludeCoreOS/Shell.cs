@@ -17,7 +17,7 @@ namespace CludeCoreOS
              { "echo.reverse", arg => Command.echo(arg, Command.echoMode.reverse) },
              { "echo.tochar", arg => Command.echo(arg, Command.echoMode.tochar) },
              { "echo.nospace", arg => Command.echo(arg, Command.echoMode.nospace) },
-             { "torch", arg => Torch.Core.Start(arg,false) },
+             { "torch", arg => Command.Torch_Commands_Managar(arg,false) },
              { "find", arg => Command.find(arg) },
              { "cd", arg => Command.cd(arg) },
              { "touch", arg => Command.touch(arg) },
@@ -391,7 +391,7 @@ namespace CludeCoreOS
                     }
                     else if (input.Trim().StartsWith(";")) // torch shortcut
                     {
-                        Torch.Core.Start(input.Remove(0, 1), false);
+                        Command.Torch_Commands_Managar(input.Remove(0, 1), false);
                     }
                     else if (input.Trim().StartsWith(">"))
                     {

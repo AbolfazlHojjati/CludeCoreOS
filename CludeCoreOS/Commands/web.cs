@@ -32,7 +32,7 @@ namespace CludeCoreOS
                 {
                    Error.NoBrowserFound();
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     Error.SomethingWrong("web");
                 }

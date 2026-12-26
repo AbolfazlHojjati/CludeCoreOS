@@ -19,6 +19,10 @@ namespace Torch
             Num,
             Bool
         };
+
+        public const string def_string_value = "";
+        public const string def_num_value = "0";
+        public const string def_bool_value = "false";
     }
     public class VariableEngine : RunTimeEnvironment
     {
@@ -254,15 +258,15 @@ namespace Torch
         {
             if (type == Variable.Types.String)
             {
-                return "";
+                return Variable.def_string_value;
             }
             else if (type == Variable.Types.Num)
             {
-                return "0";
+                return Variable.def_num_value;
             }
             else
             {
-                return "false";
+                return Variable.def_bool_value;
             }
         }
         private static bool IsVariableTypeCorrect(Variable.Types type, string value, string name)

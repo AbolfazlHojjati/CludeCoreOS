@@ -39,7 +39,7 @@ namespace Torch
             CantConvertBoolToNum,
             FileAlreadyExist,
             FolderAlreadyExist,
-            SomethingWrong,
+            SomethingWrongInMethod,
             ThereIsFileWithSameName,
             ThereIsFolderWithSameName,
             AddressNotFound,
@@ -69,7 +69,7 @@ namespace Torch
         }
         public static void Show(Message message)
         {
-            string  text = $"Error[{Core.Line}]: ";
+            string text = $"Error[{Core.Line}]: ";
             switch (message)
             {
                 case Message.NoBrowserFound:
@@ -201,9 +201,6 @@ namespace Torch
                 case Message.FeatureNotAvailableInShell:
                     text += "Feature Is Not Available In Shell";
                     break;
-                case Message.DebugNotAvailable:
-                    text += "Debug Is Not Available In Startup";
-                    break;
                 case Message.CantConvertNumToBool:
                     text += "Cant Convert Num To Bool";
                     break;
@@ -216,7 +213,7 @@ namespace Torch
                 case Message.FolderAlreadyExist:
                     text += "Folder Already Exists";
                     break;
-                case Message.SomethingWrong:
+                case Message.SomethingWrongInMethod:
                     text += "Somethings Wrong In Method";
                     break;
                 case Message.ThereIsFileWithSameName:
@@ -250,16 +247,12 @@ namespace Torch
                     text += "Enter Filename Not Foldername";
                     break;
                 case Message.VariableReservedBySystemCantCreate:
-                    text += "This Variable Is Reserved For System Can Not Created Already Exist";
-                    break;        
+                    text += "This Variable Is Reserved For System Cant Created Already Exist";
+                    break;
             }
-            if (CludeCoreOS.Kernel.error_show_switch == "off") { }
-            else
-            {
-                RedColor();
-                Console.WriteLine(text + ".");
-                Console.ResetColor();
-            }
+            RedColor();
+            Console.WriteLine(text + ".");
+            Console.ResetColor();
             Core.OffSystem = true;
         }
         public static void NotSupportedError(string message)
@@ -270,33 +263,16 @@ namespace Torch
             Core.OffSystem = true;
         }
 
-
-
         private static void RedColor()
         {
-            if (RunTimeEnvironment.program_name_ == "shell")
+            switch (Core.color_bg_value)
             {
-                switch (CludeCoreOS.Kernel.ColorCH)
-                {
-                    case "red":
-                        Console.ForegroundColor = ConsoleColor.DarkRed;
-                        break;
-                    default:
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        break;
-                }
-            }
-            else
-            {
-                switch (Core.color_bg_value)
-                {
-                    case "red":
-                        Console.ForegroundColor = ConsoleColor.DarkRed;
-                        break;
-                    default:
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        break;
-                }
+                case "red":
+                    Console.ForegroundColor = ConsoleColor.DarkRed;
+                    break;
+                default:
+                    Console.ForegroundColor = ConsoleColor.Red;
+                    break;
             }
         }
 

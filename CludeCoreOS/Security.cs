@@ -698,12 +698,12 @@ namespace CludeCoreOS
                 }
                 else
                 {
-                    foreach (var file in files)
+                    foreach (var address in files)
                     {
-                        if (file.EndsWith(".tch") == false) { }
+                        if (address.EndsWith(".tch") == false) { }
                         else
                         {
-                            TorchSecurity security = Torch.TorchSecurity.SecurityScan(Path.GetFileName(file), false);
+                            TorchSecurity security = Torch.TorchSecurity.SecurityScan(address);
                             int securityLevel = security.securityLevel;
                             string result_text = " This File Can Be Dangerous Because: Can " + security.securityResult;
                             if (securityLevel >= 1)
@@ -744,13 +744,13 @@ namespace CludeCoreOS
                                             break;
                                     }
                                 }
-                                Console.Write(Path.GetFileName(file));
+                                Console.Write(Path.GetFileName(address));
                                 Console.ForegroundColor = ConsoleColor.White;
                                 int index = result_text.Trim().LastIndexOf(",");
                                 result_text = result_text.Remove(index + 1);
                                 result_text += ".";
                                 string space = "";
-                                for (int i = 0; i < 10 - Path.GetFileName(file).Length; i++)
+                                for (int i = 0; i < 10 - Path.GetFileName(address).Length; i++)
                                 {
                                     space += " ";
                                 }
@@ -768,9 +768,9 @@ namespace CludeCoreOS
                                         Console.ForegroundColor = ConsoleColor.Green;
                                         break;
                                 }
-                                Console.Write(Path.GetFileName(file));
+                                Console.Write(Path.GetFileName(address));
                                 string space = "";
-                                for (int i = 0; i < 10 - Path.GetFileName(file).Length; i++)
+                                for (int i = 0; i < 10 - Path.GetFileName(address).Length; i++)
                                 {
                                     space += " ";
                                 }

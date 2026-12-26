@@ -10,9 +10,8 @@ namespace Torch
         public int securityLevel;
         public string securityResult;
 
-        private static Dictionary<string, string> rules = new Dictionary<string, string>()
+        public static Dictionary<string, string> Rules = new Dictionary<string, string>()
         {
-             {">", "Use CludeCore Shell And Run Commands, "},
              {"open.app", "Open System App, " },
              {"open.link", "Open Website Link, " },
              {"file.addtext","Add Text To File, " },
@@ -24,23 +23,17 @@ namespace Torch
              {"folder.move","Move A Folder, " },
              {"folder.remove","Remove A Folder, " }
         };        
-        public static TorchSecurity SecurityScan(string filename, bool startup)
+        public static TorchSecurity SecurityScan(string address)
         {           
+            address = address.Trim();
             int securityLevel = 0;
             string result_text = "";
             TorchSecurity security = new TorchSecurity();
             try
             {
                 List<string> text = new List<string>();
-                if (startup)
-                {
-                    text.AddRange(File.ReadAllLines(Core_Address + filename));
-                }
-                else
-                {
-                    text.AddRange(File.ReadAllLines(Address + filename));
-                }
-                foreach (var rule in rules)
+                text.AddRange(File.ReadLines(address));
+                foreach (var rule in Rules)
                 {
                     if (text.Any(x => x.Trim().ToLower().StartsWith(rule.Key)))
                     {
@@ -64,14 +57,14 @@ namespace Torch
             }
             catch (OutOfMemoryException)
             {
-                CludeCoreOS.Error.FileIsSoBig();
+                Error.Show(Error.Message.FileIsSoBig);
                 security.securityLevel = 0;
                 security.securityResult = "";
                 return security;
             }
             catch (OverflowException)
             {
-                CludeCoreOS.Error.FileIsSoBig();
+                Error.Show(Error.Message.FileIsSoBig);
                 security.securityLevel = 0;
                 security.securityResult = "";
                 return security;

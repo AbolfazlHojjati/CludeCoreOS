@@ -54,7 +54,7 @@ namespace CludeCoreOS
                         if (File.Exists(Address + arg[1].Trim()))
                         {
                             Stopwatch sw = Stopwatch.StartNew();
-                            Torch.Core.Start(arg[1].Trim(), false);
+                            Command.Torch_Commands_Managar(arg[1].Trim(), false);
                             sw.Stop();
                             Console.WriteLine();
                             Console.ForegroundColor = ConsoleColor.White;

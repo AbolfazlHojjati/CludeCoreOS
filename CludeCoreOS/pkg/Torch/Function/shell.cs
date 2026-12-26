@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Linq;
+using CludeCoreOS;
 
 namespace Torch
 {
@@ -15,7 +16,7 @@ namespace Torch
                 for (int i = 0; i < Parts.Length; i++)
                 {
                     Parts[i] = Parts[i].Trim();
-                    if (torch_shell_not_run_commands.Any(cmd => Parts[i].Trim().ToLower().StartsWith(cmd)))
+                    if (Kernel.torch_shell_not_run_commands.Any(cmd => Parts[i].Trim().ToLower().StartsWith(cmd)))
                     {
                         check++;
                     }

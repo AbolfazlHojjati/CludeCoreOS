@@ -80,6 +80,7 @@
     <Compile Include="Commands\chdrive.cs" />
     <Compile Include="Commands\beep.cs" />
     <Compile Include="Commands\cal.cs" />
+    <Compile Include="Commands\torch.cs" />
     <Compile Include="Commands\find.cs" />
     <Compile Include="Commands\hash64.cs" />
     <Compile Include="Commands\stat.cs" />

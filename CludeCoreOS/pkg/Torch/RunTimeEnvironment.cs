@@ -100,20 +100,13 @@ namespace Torch
                                 i = max_length;
                                 break;
                             case ".debug;":
-                                if (program_address == breakrc_Address)
-                                {
-                                    Error.Show(Error.Message.DebugNotAvailable);
-                                }
-                                else
-                                {
-                                    Debug.debug(max_length);
-                                }
+                                Debug.debug(max_length, program_address);
                                 break;
                             case "fn":
                             case "string":
                             case "num":
                             case "bool":
-                                GetNotFoundError(program_name, input);
+                                HandleOutputSyntaxErrorMethod(program_name, input);
                                 break;
                             default:
                                 if (input.StartsWith("#")) { }
@@ -150,7 +143,7 @@ namespace Torch
                                 }
                                 else if (input.StartsWith(".debug."))
                                 {
-                                    if (program_address == breakrc_Address)
+                                    if (program_address == CludeCoreOS.Kernel.breakrc_Address)
                                     {
                                         Error.Show(Error.Message.DebugNotAvailable);
                                     }
@@ -173,14 +166,14 @@ namespace Torch
                                         }
                                         else
                                         {
-                                            GetNotFoundError(program_name, input);
+                                            HandleOutputSyntaxErrorMethod(program_name, input);
                                             i = max_length;
                                             break;
                                         }
                                     }
                                     else
                                     {
-                                        GetNotFoundError(program_name, input);
+                                        HandleOutputSyntaxErrorMethod(program_name, input);
                                         i = max_length;
                                         break;
                                     }
@@ -381,20 +374,13 @@ namespace Torch
                             i = max_length;
                             break;
                         case ".debug;":
-                            if (program_address == breakrc_Address)
-                            {
-                                Error.Show(Error.Message.DebugNotAvailable);
-                            }
-                            else
-                            {
-                                Debug.debug(max_length);
-                            }
+                            Debug.debug(max_length, program_address);
                             break;
                         case "fn":
                         case "string":
                         case "num":
                         case "bool":
-                            GetNotFoundError(program_name, input);
+                            HandleOutputSyntaxErrorMethod(program_name, input);
                             break;
                         default:
                             if (input.StartsWith("#")) { }
@@ -425,7 +411,7 @@ namespace Torch
                             }
                             else if (input.StartsWith(".debug."))
                             {
-                                if (program_address == breakrc_Address)
+                                if (program_address == CludeCoreOS.Kernel.breakrc_Address)
                                 {
                                     Error.Show(Error.Message.DebugNotAvailable);
                                 }
@@ -448,14 +434,14 @@ namespace Torch
                                     }
                                     else
                                     {
-                                        GetNotFoundError(program_name, input);
+                                        HandleOutputSyntaxErrorMethod(program_name, input);
                                         i = max_length;
                                         break;
                                     }
                                 }
                                 else
                                 {
-                                    GetNotFoundError(program_name, input);
+                                    HandleOutputSyntaxErrorMethod(program_name, input);
                                     i = max_length;
                                     break;
                                 }
@@ -471,11 +457,11 @@ namespace Torch
             }
         }
 
-        private static void GetNotFoundError(string program_name, string input)
+        private static void HandleOutputSyntaxErrorMethod(string program_name, string input)
         {
             if (program_name == "shell")
             {
-                CludeCoreOS.Error.Command_Not_Found(input);
+                Core.ShellCommandNotFound?.Invoke(input);
             }
             else
             {
