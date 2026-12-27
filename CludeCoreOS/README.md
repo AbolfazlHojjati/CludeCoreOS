@@ -78,6 +78,6 @@ Simply run `CludeCoreOS.exe` to start CludeCoreOS.
 ## System Requirements
 
 - **Operating System:** Windows 10 / Windows 11
-- **Runtime:** .NET Framework 4.8.1
+- **Runtime:** .NET 9
 
 **CludeCore OS — Independently developed by Abolfazl Hojjati.**
