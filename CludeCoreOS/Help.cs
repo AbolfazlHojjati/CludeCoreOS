@@ -397,8 +397,7 @@ tag <text>",
             new HelpEntry
             {
                 Name = "run",
-                Usage = @"run <app>
-run new",
+                Usage = @"run <app>",
                 Work = "Run System App",
                 Extra = @"",
                 Version = Kernel.ver_run,

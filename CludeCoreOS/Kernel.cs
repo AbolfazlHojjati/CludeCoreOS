@@ -206,7 +206,7 @@ namespace CludeCoreOS
         public const string ver_restart = "1.0";
         public const string ver_repairnow = "0.1";
         public const string ver_restorepoint = "1.0";
-        public const string ver_run = "1.1";
+        public const string ver_run = "1.2";
         public const string ver_registry = "1.4";
 
         public const string ver_scannow = "1.0";
