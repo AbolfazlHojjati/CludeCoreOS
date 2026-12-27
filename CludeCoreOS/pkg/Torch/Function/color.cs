@@ -9,7 +9,7 @@ namespace Torch
         {
             if (color_bg_is_random == true)
             {
-                color_bg_value = CludeCoreOS.Kernel.color_random_system();
+                color_bg_value = Core.color_random_system();
             }
             switch (color_bg_value.Trim())
             {
@@ -67,7 +67,7 @@ namespace Torch
         {
             if (color_fg_is_random == true)
             {
-                color_fg_value = CludeCoreOS.Kernel.color_random_system();
+                color_fg_value = Core.color_random_system();
             }
             switch (color_fg_value.Trim())
             {
