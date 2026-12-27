@@ -56,7 +56,7 @@ namespace Torch
             CSCantMoveFolder,
             FeatureNotAvailableInShell,
             EnterFilenameNotFoldername,
-            VariableReservedBySystemCantCreate,
+            VariableReservedBySystem,
             CantCreateMethodInLoop,
             LoopIsTerminateBecauseItertion,
             LoopIsTerminateToPreventInfinite,
@@ -83,7 +83,7 @@ namespace Torch
                     text += "Invalid Link";
                     break;
                 case Message.MethodNameIsReserved:
-                    text += "This Method Name Is Reserved By System";
+                    text += "This Method Name Is Reserved By System Use";
                     break;
                 case Message.FileIsSoBig:
                     text += "File Is So Big";
@@ -250,8 +250,8 @@ namespace Torch
                 case Message.EnterFilenameNotFoldername:
                     text += "Enter Filename Not Foldername";
                     break;
-                case Message.VariableReservedBySystemCantCreate:
-                    text += "This Variable Is Reserved For System Cant Created Already Exist";
+                case Message.VariableReservedBySystem:
+                    text += "This Variable Name Is Reserved For System Use";
                     break;
             }
             RedColor();

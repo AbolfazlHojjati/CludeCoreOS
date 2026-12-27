@@ -9,7 +9,7 @@ namespace Torch
         {
             if (program_name != "shell")
             {
-                if (GetShellRules == null || ExecuteShell == null)
+                if (Required_ExecuteShell == null)
                 {
                     Error.Show(Error.Message.CallbackNotInitialized);
                 }
@@ -21,7 +21,7 @@ namespace Torch
                     for (int i = 0; i < Parts.Length; i++)
                     {
                         Parts[i] = Parts[i].Trim();
-                        if (Core.GetShellRules().Any(cmd => Parts[i].Trim().ToLower().StartsWith(cmd)))
+                        if (Core.Optional_GetShellRules().Any(cmd => Parts[i].Trim().ToLower().StartsWith(cmd)))
                         {
                             check++;
                         }
@@ -32,7 +32,7 @@ namespace Torch
                     }
                     else
                     {
-                        Core.ExecuteShell(input);
+                        Core.Required_ExecuteShell(input);
                     }
                 }
             }

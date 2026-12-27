@@ -78,11 +78,11 @@ namespace CludeCoreOS
 
         public static List<string> Command_List = Help.Entries.Select(cmd => cmd.Name).ToList();
 
-        //exeption command for loop and torch
-        public static string[] loop_not_run_commands = { "prompt", "reboot", "exit", "cs", "reg", "registry", "notepad", "brix", "kill", "run", "web", "buffer" ,"restart", "restorepoint" ,"backup", "highsecurity", "!!" };
+        public static string[] LoopBlockedCommands = { "prompt", "reboot", "exit", "cs", "reg", "registry", "notepad", "brix", "kill", "run", "web", "buffer" ,"restart", "restorepoint" ,"backup", "highsecurity", "!!" };
         public static string[] TorchShellBlockedCommands = { "cs", "brix", "reg", "registry", "notepad", "kill", "reboot", "torch", ";", "exit", "buffer" ,"restart", "restorepoint", "backup", "highsecurity", "!!" };
 
-        public static string[] System_Variables = new string[] { "pwd" , "home", "desktop", "result" };
+        public static string[] Reserved_System_Variables = new string[] { "pwd" , "home", "desktop", "result" };
+        public static string[] ProtectedPath = new string[] { Default_Address, Home_Address, Core_Address, breakrc_Address, Registry_Address, (Core_Address + "error.txt"), (Core_Address + "history.txt")};
 
         private static void Main()
         {
@@ -239,31 +239,27 @@ namespace CludeCoreOS
         
         public static void Torch_InitializeTorchCallbacks()
         {
-            Torch.Core.ShellCommandNotFound = input => Error.Command_Not_Found(input);
-            Torch.Core.GetCurrentAddress = () => Address;
-            Torch.Core.GetShellRules = () => Kernel.TorchShellBlockedCommands;
-            Torch.Core.ExecuteShell = input => CludeCoreOS.Shell.Break(input);
+            Torch.Core.Required_ExecuteShell = input => Shell.Break(input);
+            Torch.Core.Required_GetCurrentAddress = () => Kernel.Address;
+            Torch.Core.Optional_GetShellRules = () => Kernel.TorchShellBlockedCommands;
+            Torch.Core.Optional_ShellCommandNotFoundErrorHandler = input => Error.Command_Not_Found(input);           
+            Torch.Core.Optional_ProtectedPath = () => Kernel.ProtectedPath;
+            Torch.Core.Optional_ReservedVariable = () => Kernel.Reserved_System_Variables;
+            Torch.Core.Optional_ReservedMethod = () => Array.Empty<string>(); 
         }
         public static void Torch_Update()
         {
-            if (!Torch.HelpRegistry.Entries.Any(x => x.Name == "shell"))
+            Torch.HelpEntry help = new Torch.HelpEntry()
             {
-                Torch.HelpRegistry.Entries.Add(new Torch.HelpEntry
-                {
-                    Name = "shell",
-                    Group = "Core",
-                    Info = "Use Break Shell Of CludeCore To Run Command",
-                    Syntax = "> value",
-                    Value = "object{command}",
-                    Return = ""
-                });
-            }
-
-            if (!Torch.TorchSecurity.Rules.ContainsKey(">"))
-            {
-                Torch.TorchSecurity.Rules.Add(">", "Use CludeCore Shell And Run Commands, ");
-            }
-
+                Name = "shell",
+                Group = "Core",
+                Info = "Use Break Shell Of CludeCore To Run Command",
+                Syntax = "> value",
+                Value = "object{command}",
+                Return = ""
+            };
+            Torch.Core.Torch_Add_Help(help);
+            Torch.Core.Torch_Add_SecurityRule(">", "Use CludeCore Shell And Run Commands, ");
         }
         public static void Startup_Load()
         {

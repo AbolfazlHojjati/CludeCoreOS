@@ -46,7 +46,7 @@ namespace Torch
                     {
                         if (key == "true")
                         {
-                            if (CludeCoreOS.Security.CS_IsSpecialResources(address) == false)
+                            if (Core.IsProtectedPath(address) == false)
                             {
                                 Core.SafeDeleteDirectory(address);
                             }
@@ -59,7 +59,7 @@ namespace Torch
                         {
                             try
                             {
-                                if (CludeCoreOS.Security.CS_IsSpecialResources(address) == false)
+                                if (Core.IsProtectedPath(address) == false)
                                 {
                                     Directory.Delete(address);
                                 }
@@ -90,7 +90,7 @@ namespace Torch
                     {
                         try
                         {
-                            if (CludeCoreOS.Security.CS_IsSpecialResources(address) == false)
+                            if (Core.IsProtectedPath(address) == false)
                             {
                                 Directory.Delete(address);
                             }
@@ -138,7 +138,7 @@ namespace Torch
                                     {
                                         if (Path.IsPathRooted(new_address))
                                         {
-                                            if (CludeCoreOS.Security.CS_IsSpecialResources(old_address) == false)
+                                            if (Core.IsProtectedPath(old_address) == false)
                                             {
                                                 Directory.Move(old_address, new_address);
                                             }

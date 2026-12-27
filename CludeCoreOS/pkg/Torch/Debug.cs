@@ -9,7 +9,7 @@ namespace Torch
     {
         public static void debug(int max_lenght, string address)
         {
-            if (GetCurrentAddress == null)
+            if (Required_GetCurrentAddress == null)
             {
                 Error.Show(Error.Message.CallbackNotInitialized);
             }
@@ -25,13 +25,13 @@ namespace Torch
                     Console.WriteLine("script_runpath=" + address);
                 }
                 Console.WriteLine("script_name=" + name);
-                Console.WriteLine("working_address=" + GetCurrentAddress());
+                Console.WriteLine("working_address=" + Required_GetCurrentAddress());
                 if (name == "shell") { }
                 else
                 {
                     try
                     {
-                        FileInfo info = new FileInfo(GetCurrentAddress() + Path.GetFileName(name));
+                        FileInfo info = new FileInfo(Required_GetCurrentAddress() + Path.GetFileName(name));
                         long filesize = info.Length;
                         string size_formate = " Byte";
                         if (filesize > 1024 && filesize < 1000000)
@@ -56,7 +56,7 @@ namespace Torch
                     Console.WriteLine("script_lines=" + max_lenght);
                     try
                     {
-                        TorchSecurity security = TorchSecurity.SecurityScan(GetCurrentAddress() + name);
+                        TorchSecurity security = TorchSecurity.SecurityScan(Required_GetCurrentAddress() + name);
                         int cs_level = security.securityLevel;
                         string cs_result = security.securityResult;
                         Console.WriteLine("security_level=" + cs_level);

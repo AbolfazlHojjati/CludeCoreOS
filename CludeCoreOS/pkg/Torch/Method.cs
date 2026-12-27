@@ -47,7 +47,7 @@ namespace Torch
                     }
                     else
                     {
-                        if (!RunTimeEnvironment.ReservedMethods.Contains(name))
+                        if (!RunTimeEnvironment.ReservedMethods.Contains(name) && !Core.Optional_ReservedMethod().Contains(name))
                         {
                             int method_start = i;
                             int check = 0;

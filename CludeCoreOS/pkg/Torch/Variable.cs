@@ -178,9 +178,9 @@ namespace Torch
                     }
                     else
                     {
-                        if (CludeCoreOS.Kernel.System_Variables.Contains(var_name.Trim().ToLower()))
+                        if (Core.Optional_ReservedVariable().Contains(var_name.Trim().ToLower()) || var_name.Trim().ToLower() == "pwd")
                         {
-                            Error.Show(Error.Message.VariableReservedBySystemCantCreate);
+                            Error.Show(Error.Message.VariableReservedBySystem);
                         }
                         else
                         {

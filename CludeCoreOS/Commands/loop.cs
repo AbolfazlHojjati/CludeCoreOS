@@ -36,7 +36,7 @@ namespace CludeCoreOS
                             {
                                 currentArg = currentArg.Replace("@count", i.ToString());
                             }
-                            bool found = loop_not_run_commands.Any(cmd => command.Trim().ToLower().StartsWith(cmd));
+                            bool found = LoopBlockedCommands.Any(cmd => command.Trim().ToLower().StartsWith(cmd));
                             if (found)
                             {
                                 Error.CommandNotSupportedInLoop(command);
@@ -62,7 +62,7 @@ namespace CludeCoreOS
                             {
                                 currentArg = currentArg.Replace("@count", i.ToString());
                             }
-                            bool found = loop_not_run_commands.Any(cmd => command.Trim().ToLower().StartsWith(cmd));
+                            bool found = LoopBlockedCommands.Any(cmd => command.Trim().ToLower().StartsWith(cmd));
                             if (found)
                             {
                                 Error.CommandNotSupportedInLoop(command);
@@ -105,7 +105,7 @@ namespace CludeCoreOS
                                 Error.LoopIsTerminateBecauseItertion();
                                 return;
                             }
-                            bool found = loop_not_run_commands.Any(cmd => command.Trim().ToLower().StartsWith(cmd));
+                            bool found = LoopBlockedCommands.Any(cmd => command.Trim().ToLower().StartsWith(cmd));
                             if (found)
                             {
                                 Error.CommandNotSupportedInLoop(command);
@@ -126,7 +126,7 @@ namespace CludeCoreOS
                                 Error.LoopIsTerminateBecauseItertion();
                                 return;
                             }
-                            bool found = loop_not_run_commands.Any(cmd => command.Trim().ToLower().StartsWith(cmd));
+                            bool found = LoopBlockedCommands.Any(cmd => command.Trim().ToLower().StartsWith(cmd));
                             if (found)
                             {
                                 Error.CommandNotSupportedInLoop(command);

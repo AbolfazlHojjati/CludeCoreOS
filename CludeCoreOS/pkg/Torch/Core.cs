@@ -24,10 +24,13 @@ namespace Torch
         public static bool color_fg_is_random = false;
         public static bool color_bg_is_random = false;
 
-        public static Func<string> GetCurrentAddress;
-        public static Action<string> ShellCommandNotFound;
-        public static Func<string[]> GetShellRules;
-        public static Action<string> ExecuteShell;
+        public static Func<string>   Required_GetCurrentAddress;
+        public static Action<string> Optional_ShellCommandNotFoundErrorHandler = input => Error.Show(Error.Message.Syntax);
+        public static Func<string[]> Optional_GetShellRules = () => Array.Empty<string>();
+        public static Action<string> Required_ExecuteShell;
+        public static Func<string[]> Optional_ProtectedPath = () => Array.Empty<string>();
+        public static Func<string[]> Optional_ReservedVariable = () => Array.Empty<string>();
+        public static Func<string[]> Optional_ReservedMethod = () => Array.Empty<string>();
 
         public static void Run_File(string address)
         {
@@ -114,13 +117,13 @@ namespace Torch
             }
             if (value.Contains(@"$pwd"))
             {
-                if (GetCurrentAddress == null)
+                if (Required_GetCurrentAddress == null)
                 {
                     Error.Show(Error.Message.CallbackNotInitialized);
                 }
                 else
                 {
-                    value = value.Replace(@"$pwd", GetCurrentAddress());
+                    value = value.Replace(@"$pwd", Required_GetCurrentAddress());
                 }
             }
             foreach (var variable in VariableEngine.Variable_Memory.OrderByDescending(p => p.Key.Length))
@@ -168,8 +171,7 @@ namespace Torch
                 }               
             }
 
-            double num;
-            bool flag = double.TryParse(name, out num);
+            bool flag = double.TryParse(name, out _);
             if (flag == true) { check++; }
 
             if (check == 0) { return false; } else { return true; }
@@ -184,14 +186,14 @@ namespace Torch
             }
             else
             {
-                if (GetCurrentAddress == null)
+                if (Required_GetCurrentAddress == null)
                 {
                     Error.Show(Error.Message.CallbackNotInitialized);
                     return "?";
                 }
                 else
                 {
-                    return Path.GetFullPath(Path.Combine(GetCurrentAddress(), name)).Trim();
+                    return Path.GetFullPath(Path.Combine(Required_GetCurrentAddress(), name)).Trim();
                 }                
             }
         }
@@ -281,5 +283,65 @@ namespace Torch
                     return "not";
             }
         }
+
+        public static bool IsProtectedPath(string input)
+        {
+            if (input.EndsWith(@"\"))
+            {
+                DirectoryInfo info = new DirectoryInfo(input.Trim());
+                if (info.FullName.EndsWith(@"\"))
+                {
+                    input = info.FullName;
+                }
+                else
+                {
+                    input = info.FullName + @"\";
+                }
+            }
+            else
+            {
+                FileInfo info = new FileInfo(input.Trim());
+                input = info.FullName;
+            }
+            int check = 0;
+
+            foreach (var path in Optional_ProtectedPath())
+            {
+                if (string.Equals(input, path, StringComparison.OrdinalIgnoreCase)) { check++; }
+            }
+
+            if (check == 0) { return false; }
+            else { return true; }
+        }
+
+        public static void Torch_Add_Help(HelpEntry help)
+        {
+            if (!HelpRegistry.Entries.Any(x => x.Name == help.Name))
+            {
+                HelpRegistry.Entries.Add(new HelpEntry
+                {
+                    Name = help.Name,
+                    Group = help.Group,
+                    Info = help.Info,
+                    Syntax = help.Syntax,
+                    Value = help.Value,
+                    Return = help.Return
+                });
+            }
+        }
+        public static void Torch_Add_SecurityRule(string name, string reason)
+        {
+            if (!TorchSecurity.Rules.ContainsKey(name))
+            {
+                reason += ", ";
+                TorchSecurity.Rules.Add(name, reason);
+            }
+        }
+
+
+
+
+
+
     }
 }

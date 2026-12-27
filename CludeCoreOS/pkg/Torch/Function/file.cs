@@ -48,7 +48,7 @@ namespace Torch
                 string filename = AddressGenerator(value);
                 if (File.Exists(filename))
                 {
-                    if (CludeCoreOS.Security.CS_IsSpecialResources(filename) == false)
+                    if (Core.IsProtectedPath(filename) == false)
                     {
                         try
                         {
@@ -139,7 +139,7 @@ namespace Torch
                                 {
                                     if (Path.IsPathRooted(new_address))
                                     {
-                                        if (CludeCoreOS.Security.CS_IsSpecialResources(old_address) == false)
+                                        if (Core.IsProtectedPath(old_address) == false)
                                         {
                                             try
                                             {

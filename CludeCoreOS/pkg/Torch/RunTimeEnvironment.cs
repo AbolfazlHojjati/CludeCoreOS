@@ -143,14 +143,7 @@ namespace Torch
                                 }
                                 else if (input.StartsWith(".debug."))
                                 {
-                                    if (program_address == CludeCoreOS.Kernel.breakrc_Address)
-                                    {
-                                        Error.Show(Error.Message.DebugNotAvailable);
-                                    }
-                                    else
-                                    {
-                                        Debug.Debug_ForMethodCode(input);
-                                    }
+                                    Debug.Debug_ForMethodCode(input);
                                 }
                                 else
                                 {
@@ -411,14 +404,7 @@ namespace Torch
                             }
                             else if (input.StartsWith(".debug."))
                             {
-                                if (program_address == CludeCoreOS.Kernel.breakrc_Address)
-                                {
-                                    Error.Show(Error.Message.DebugNotAvailable);
-                                }
-                                else
-                                {
-                                    Debug.Debug_ForMethodCode(input);
-                                }
+                                Debug.Debug_ForMethodCode(input);
                             }
                             else
                             {
@@ -461,14 +447,7 @@ namespace Torch
         {
             if (program_name == "shell")
             {
-                if (ShellCommandNotFound == null)
-                {
-                    Error.Show(Error.Message.CallbackNotInitialized);
-                }
-                else
-                {
-                    ShellCommandNotFound?.Invoke(input);
-                }
+                Optional_ShellCommandNotFoundErrorHandler?.Invoke(input);
             }
             else
             {

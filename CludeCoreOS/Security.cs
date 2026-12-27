@@ -883,18 +883,14 @@ namespace CludeCoreOS
             else
             {
                 FileInfo info = new FileInfo(input.Trim());
-
                 input = info.FullName;
             }
 
             int check = 0;
-            if (string.Equals(input, Default_Address, StringComparison.OrdinalIgnoreCase)) { check++; }
-            if (string.Equals(input, Home_Address, StringComparison.OrdinalIgnoreCase)) { check++; }
-            if (string.Equals(input, Core_Address, StringComparison.OrdinalIgnoreCase)) { check++; }
-            if (string.Equals(input, breakrc_Address, StringComparison.OrdinalIgnoreCase)) { check++; }
-            if (string.Equals(input, Core_Address + @"error.txt", StringComparison.OrdinalIgnoreCase)) { check++; }
-            if (string.Equals(input, Core_Address + @"history.txt", StringComparison.OrdinalIgnoreCase)) { check++; }
-            if (string.Equals(input, Registry_Address, StringComparison.OrdinalIgnoreCase)) { check++; }
+            foreach (var path in Kernel.ProtectedPath)
+            {
+                if (string.Equals(input, path, StringComparison.OrdinalIgnoreCase)) { check++; }
+            }
 
             if (check == 0) { return false; }
             else { return true; }
