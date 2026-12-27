@@ -5,7 +5,6 @@ namespace Torch
 {
     public partial class function_class : RunTimeEnvironment
     {
-
         public static void color_bg_set()
         {
             if (color_bg_is_random == true)

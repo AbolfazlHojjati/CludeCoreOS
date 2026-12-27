@@ -4,8 +4,6 @@ namespace Torch
 {
     public partial class function_class : RunTimeEnvironment
     {
-
-
         public static string equal_type(string value)
         {
             if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }

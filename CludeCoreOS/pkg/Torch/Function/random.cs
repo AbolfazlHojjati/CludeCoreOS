@@ -5,6 +5,7 @@ namespace Torch
 {
     public partial class function_class : RunTimeEnvironment
     {
+        private static string char_word = "qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM";
         public static string random_stringbuilder(string length)
         {
             if (Is_Value_Empty(length)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
@@ -19,8 +20,8 @@ namespace Torch
                         int num;
                         for (int i = 0; i < (int)length1; i++)
                         {
-                            num = CludeCoreOS.Kernel.RandomNumberGeneratorSystem(0, CludeCoreOS.Kernel.char_word.Length - 1); ;
-                            sb.Append(CludeCoreOS.Kernel.char_word[num]);
+                            num = Core.RandomNumberGeneratorSystem(0, char_word.Length - 1); ;
+                            sb.Append(char_word[num]);
                         }
                         return sb.ToString();
                     }
@@ -56,11 +57,11 @@ namespace Torch
                         int num;
                         if (range1 < range2)
                         {
-                            num = CludeCoreOS.Kernel.RandomNumberGeneratorSystem((int)range1,(int)range2);
+                            num = Core.RandomNumberGeneratorSystem((int)range1,(int)range2);
                         }
                         else
                         {
-                            num = CludeCoreOS.Kernel.RandomNumberGeneratorSystem((int)range2, (int)range1);
+                            num = Core.RandomNumberGeneratorSystem((int)range2, (int)range1);
                         }
                         return num.ToString();
                     }
@@ -95,7 +96,7 @@ namespace Torch
                 }
                 if (check == 0)
                 {
-                    return parts[CludeCoreOS.Kernel.RandomNumberGeneratorSystem(0, parts.Length-1)];
+                    return parts[Core.RandomNumberGeneratorSystem(0, parts.Length-1)];
                 }
                 else
                 {

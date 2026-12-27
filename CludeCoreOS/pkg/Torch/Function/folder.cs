@@ -1,8 +1,6 @@
 ﻿using System;
 using System.IO;
 
-using CludeCoreOS;
-
 namespace Torch
 {
     public partial class function_class : RunTimeEnvironment
@@ -50,7 +48,7 @@ namespace Torch
                         {
                             if (CludeCoreOS.Security.CS_IsSpecialResources(address) == false)
                             {
-                                Kernel.SafeDeleteDirectory(address);
+                                Core.SafeDeleteDirectory(address);
                             }
                             else
                             {

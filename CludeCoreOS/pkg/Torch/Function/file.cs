@@ -1,8 +1,6 @@
 ﻿using System;
 using System.IO;
 
-using CludeCoreOS;
-
 namespace Torch
 {
     public partial class function_class : RunTimeEnvironment
@@ -313,7 +311,7 @@ namespace Torch
                 {
                     try
                     {
-                        if (Kernel.IsFileSizeValid(address, 4))
+                        if (Core.IsFileSizeValid(address, 4))
                         {
                             return File.ReadAllText(address);
                         }
@@ -359,7 +357,7 @@ namespace Torch
                             {
                                 try
                                 {
-                                    if (Kernel.IsFileSizeValid(address, 4))
+                                    if (Core.IsFileSizeValid(address, 4))
                                     {
                                         string[] texts = File.ReadAllText(address).Split('\n');
                                         if ((int)line >= 1 && (int)line <= texts.Length)

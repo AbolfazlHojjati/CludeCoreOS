@@ -1,8 +1,10 @@
-﻿using System;
+﻿using CludeCoreOS;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Security.Cryptography;
 
 namespace Torch
 {
@@ -35,10 +37,17 @@ namespace Torch
             {
                 if (address.Trim().EndsWith(Core.Extention))
                 {
-                    List<string> code = new List<string>();
-                    code.AddRange(File.ReadAllLines(address));
-                    Core.Torch_init();
-                    RunTimeEnvironment.Run(code.Count, code, false, Path.GetFileName(address), address, 0);
+                    if (Core.IsFileSizeValid(address, 2))
+                    {
+                        List<string> code = new List<string>();
+                        code.AddRange(File.ReadAllLines(address));
+                        Core.Torch_init();
+                        RunTimeEnvironment.Run(code.Count, code, false, Path.GetFileName(address), address, 0);
+                    }
+                    else
+                    {
+                        Error.Show(Error.Message.FileIsSoBig);
+                    }
                 }
                 else
                 {
@@ -187,8 +196,91 @@ namespace Torch
                 }                
             }
         }
-       
-
-
+        public static bool IsFileSizeValid(string address, double sizeMB)
+        {
+            FileInfo info = new FileInfo(address);
+            long size = info.Length;
+            if (size > sizeMB * 1024 * 1024)
+            {
+                return false;
+            }
+            else
+            {
+                return true;
+            }
+        }
+        public static void SafeDeleteDirectory(string path)
+        {
+            foreach (string file in Directory.GetFiles(path.Trim(), "*", SearchOption.AllDirectories))
+            {
+                File.SetAttributes(file, FileAttributes.Normal);
+            }
+            Directory.Delete(path.Trim(), true);
+        }
+        public static int RandomNumberGeneratorSystem(int range1, int range2)
+        {
+            if (range1 == range2)
+            {
+                return range1;
+            }
+            else
+            {
+                int r1, r2;
+                if (range1 > range2)
+                {
+                    r1 = range2;
+                    r2 = range1;
+                }
+                else
+                {
+                    r1 = range1;
+                    r2 = range2;
+                }
+                int num = 0;
+                byte[] randombyte = new byte[4];
+                RandomNumberGenerator.Create().GetBytes(randombyte);
+                int randomvalue = BitConverter.ToInt32(randombyte, 0) & int.MaxValue;
+                num = r1 + (randomvalue % (r2 + 1 - r1));
+                return num;
+            }
+        }
+        public static string color_random_system()
+        {
+            Random rnd = new Random();
+            int num = RandomNumberGeneratorSystem(0, 13);
+            switch (num)
+            {
+                case 0:
+                    return "blue";
+                case 1:
+                    return "cyan";
+                case 2:
+                    return "darkblue";
+                case 3:
+                    return "darkcyan";
+                case 4:
+                    return "darkgray";
+                case 5:
+                    return "darkgreen";
+                case 6:
+                    return "darkmagenta";
+                case 7:
+                    return "darkred";
+                case 8:
+                    return "darkyellow";
+                case 9:
+                    return "gray";
+                case 10:
+                    return "green";
+                case 11:
+                    return "magenta";
+                case 12:
+                    return "red";
+                case 13:
+                    return "yellow";
+                default:
+                    return "not";
+            }
+        }
     }
 }
