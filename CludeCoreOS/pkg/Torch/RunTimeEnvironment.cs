@@ -461,7 +461,14 @@ namespace Torch
         {
             if (program_name == "shell")
             {
-                Core.ShellCommandNotFound?.Invoke(input);
+                if (ShellCommandNotFound == null)
+                {
+                    Error.Show(Error.Message.CallbackNotInitialized);
+                }
+                else
+                {
+                    ShellCommandNotFound?.Invoke(input);
+                }
             }
             else
             {

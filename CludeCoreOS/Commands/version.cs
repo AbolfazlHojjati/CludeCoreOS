@@ -13,23 +13,13 @@ namespace CludeCoreOS
             Console.WriteLine();
             Console.WriteLine("Version Notes: ");
             Console.WriteLine();
-            Console.WriteLine("-Add Torch Language Specification.");
-            Console.WriteLine("-Change Default Address For CludeCore From Drive D To E.");
-            Console.WriteLine("-Fix Variable Replacing Bug In Torch.");
-            Console.WriteLine("-Change sha1x Command Name To hash64.");
-            Console.WriteLine("-Fix All Help Entries Bug In Torch.");
-            Console.WriteLine("-Update info Command.");
-            Console.WriteLine();
-            Console.WriteLine("Post-Release Changes: ");
-            Console.WriteLine();
-            Console.WriteLine("+Update web and open.link method For Better Error Handling.");
-            Console.WriteLine("+New Kernel Function For Render Markdown Resource.");
-            Console.WriteLine("+Command info Updated And Added info.readme Option.");
-            Console.WriteLine("+Better View For Torch Language Specification And Readme File.");
-            Console.WriteLine("+Fix Policy Bug On Shell API In Torch.");
-            Console.WriteLine("+Fix Torch Security Bugs Also Update Rules.");
-            Console.WriteLine("+Fix Buffer Bug.");
-            Console.WriteLine("+Fix Variable Bugs.");
+            Console.WriteLine("-.");
+
+            //Console.WriteLine();
+            //Console.WriteLine("Post-Release Changes: ");
+            //Console.WriteLine();
+            //Console.WriteLine("+.");
+
             Console.WriteLine();
         }
 

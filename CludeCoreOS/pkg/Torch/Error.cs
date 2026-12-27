@@ -8,7 +8,8 @@ namespace Torch
         {
             Syntax,
             FormatNotSupported,
-            CommandNotSupported,
+            CommandExecutionBlocked,
+            CallbackNotInitialized,
             FileNotFound,
             FolderNotFound,
             MethodNotFound,
@@ -72,6 +73,9 @@ namespace Torch
             string text = $"Error[{Core.Line}]: ";
             switch (message)
             {
+                case Message.CallbackNotInitialized:
+                    text += "Required Torch Callback Is Not Initialized";
+                    break;
                 case Message.NoBrowserFound:
                     text += "No Browser Found In This System";
                     break;
@@ -114,8 +118,8 @@ namespace Torch
                 case Message.FormatNotSupported:
                     text += "File Format Not Sopported";
                     break;
-                case Message.CommandNotSupported:
-                    text += "Command Not Supported In Torch";
+                case Message.CommandExecutionBlocked:
+                    text += "Execution Of This Command Is Blocked";
                     break;
                 case Message.FileNotFound:
                     text += "File Not Found";

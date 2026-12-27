@@ -25,6 +25,8 @@ namespace Torch
 
         public static Func<string> GetCurrentAddress;
         public static Action<string> ShellCommandNotFound;
+        public static Func<string[]> GetShellRules;
+        public static Action<string> ExecuteShell;
 
         public static void Run_File(string address)
         {
@@ -104,7 +106,14 @@ namespace Torch
             }
             if (value.Contains(@"$pwd"))
             {
-                value = value.Replace(@"$pwd", GetCurrentAddress());
+                if (GetCurrentAddress == null)
+                {
+                    Error.Show(Error.Message.CallbackNotInitialized);
+                }
+                else
+                {
+                    value = value.Replace(@"$pwd", GetCurrentAddress());
+                }
             }
             foreach (var variable in VariableEngine.Variable_Memory.OrderByDescending(p => p.Key.Length))
             {
@@ -167,7 +176,15 @@ namespace Torch
             }
             else
             {
-                return Path.GetFullPath(Path.Combine(GetCurrentAddress(), name)).Trim();
+                if (GetCurrentAddress == null)
+                {
+                    Error.Show(Error.Message.CallbackNotInitialized);
+                    return "?";
+                }
+                else
+                {
+                    return Path.GetFullPath(Path.Combine(GetCurrentAddress(), name)).Trim();
+                }                
             }
         }
        

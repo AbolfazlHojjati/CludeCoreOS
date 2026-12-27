@@ -9,95 +9,102 @@ namespace Torch
     {
         public static void debug(int max_lenght, string address)
         {
-            Console.WriteLine();
-            YellowColor();
-            string name = RunTimeEnvironment.program_name_;
-            Console.WriteLine("torch_version=" + Torch_Version);
-            if (name == "shell") { }
-            else
+            if (GetCurrentAddress == null)
             {
-                Console.WriteLine("script_runpath=" + address);
+                Error.Show(Error.Message.CallbackNotInitialized);
             }
-            Console.WriteLine("script_name=" + name);
-            Console.WriteLine("working_address=" + GetCurrentAddress());
-            if (name == "shell") { }
             else
-            {
-                try
-                {
-                    FileInfo info = new FileInfo(GetCurrentAddress() + Path.GetFileName(name));
-                    long filesize = info.Length;
-                    string size_formate = " Byte";
-                    if (filesize > 1024 && filesize < 1000000)
-                    {
-                        filesize = filesize / 1024;
-                        size_formate = " KB";
-                    }
-                    if (filesize >= 1000000)
-                    {
-                        filesize = filesize / (1024 * 1024);
-                        size_formate = " MB";
-                    }
-                    Console.WriteLine("script_size=" + filesize + size_formate);
-                }
-                catch (Exception) { }
-            }
-            long bytes = Process.GetCurrentProcess().WorkingSet64;
-            Console.WriteLine("memory_usage=" + (bytes / 1024 / 1024) + " MB");
-            if (name == "shell") { }
-            else
-            {
-                Console.WriteLine("script_lines=" + max_lenght);
-                try
-                {
-                    TorchSecurity security = TorchSecurity.SecurityScan(GetCurrentAddress() + name);
-                    int cs_level = security.securityLevel;
-                    string cs_result = security.securityResult;
-                    Console.WriteLine("security_level=" + cs_level);
-                    if (cs_level >= 1)
-                    {
-                        Console.WriteLine("security_result=This File Can Be Dangerous Because: Can " + cs_result);
-                    }
-                    else
-                    {
-                        Console.WriteLine("security_result=This File Is Safe.");
-                    }
-                }
-                catch (Exception) { }
-            }
-            Console.WriteLine("variable_counts=" + VariableEngine.Variable_Memory.Count);
-            if (VariableEngine.Variable_Memory.Count != 0)
             {
                 Console.WriteLine();
-                foreach (var var in VariableEngine.Variable_Memory)
+                YellowColor();
+                string name = RunTimeEnvironment.program_name_;
+                Console.WriteLine("torch_version=" + Torch_Version);
+                if (name == "shell") { }
+                else
                 {
-                    Console.WriteLine("variable=[" + var.Value.Name + "=" + var.Value.Value + "][" + var.Value.Type.ToString().ToLower() + "][" + var.Value.IsSet + "]");
+                    Console.WriteLine("script_runpath=" + address);
                 }
-            }
-            if (MethodEngine.Method_Memory.Count != 0)
-            {
-                Console.WriteLine();
-                foreach (var method in MethodEngine.Method_Memory)
+                Console.WriteLine("script_name=" + name);
+                Console.WriteLine("working_address=" + GetCurrentAddress());
+                if (name == "shell") { }
+                else
                 {
-                    if (method.Value.IsGetArg)
+                    try
                     {
-                        string args = "";
-                        foreach (var arg in method.Value.Args)
+                        FileInfo info = new FileInfo(GetCurrentAddress() + Path.GetFileName(name));
+                        long filesize = info.Length;
+                        string size_formate = " Byte";
+                        if (filesize > 1024 && filesize < 1000000)
                         {
-                            args += arg + "|";
+                            filesize = filesize / 1024;
+                            size_formate = " KB";
                         }
-                        args = args.Remove(args.Length - 1, 1);
-                        Console.WriteLine("method=[" + method.Value.Name + "][For See Method Source Use '.debug." + method.Value.Name + ";'][" + args + "]");
-                        
+                        if (filesize >= 1000000)
+                        {
+                            filesize = filesize / (1024 * 1024);
+                            size_formate = " MB";
+                        }
+                        Console.WriteLine("script_size=" + filesize + size_formate);
                     }
-                    else
+                    catch (Exception) { }
+                }
+                long bytes = Process.GetCurrentProcess().WorkingSet64;
+                Console.WriteLine("memory_usage=" + (bytes / 1024 / 1024) + " MB");
+                if (name == "shell") { }
+                else
+                {
+                    Console.WriteLine("script_lines=" + max_lenght);
+                    try
                     {
-                        Console.WriteLine("method=[" + method.Value.Name + "][For See Method Source Use '.debug." + method.Value.Name + ";']");
+                        TorchSecurity security = TorchSecurity.SecurityScan(GetCurrentAddress() + name);
+                        int cs_level = security.securityLevel;
+                        string cs_result = security.securityResult;
+                        Console.WriteLine("security_level=" + cs_level);
+                        if (cs_level >= 1)
+                        {
+                            Console.WriteLine("security_result=This File Can Be Dangerous Because: Can " + cs_result);
+                        }
+                        else
+                        {
+                            Console.WriteLine("security_result=This File Is Safe.");
+                        }
+                    }
+                    catch (Exception) { }
+                }
+                Console.WriteLine("variable_counts=" + VariableEngine.Variable_Memory.Count);
+                if (VariableEngine.Variable_Memory.Count != 0)
+                {
+                    Console.WriteLine();
+                    foreach (var var in VariableEngine.Variable_Memory)
+                    {
+                        Console.WriteLine("variable=[" + var.Value.Name + "=" + var.Value.Value + "][" + var.Value.Type.ToString().ToLower() + "][" + var.Value.IsSet + "]");
                     }
                 }
+                if (MethodEngine.Method_Memory.Count != 0)
+                {
+                    Console.WriteLine();
+                    foreach (var method in MethodEngine.Method_Memory)
+                    {
+                        if (method.Value.IsGetArg)
+                        {
+                            string args = "";
+                            foreach (var arg in method.Value.Args)
+                            {
+                                args += arg + "|";
+                            }
+                            args = args.Remove(args.Length - 1, 1);
+                            Console.WriteLine("method=[" + method.Value.Name + "][For See Method Source Use '.debug." + method.Value.Name + ";'][" + args + "]");
+
+                        }
+                        else
+                        {
+                            Console.WriteLine("method=[" + method.Value.Name + "][For See Method Source Use '.debug." + method.Value.Name + ";']");
+                        }
+                    }
+                }
+                Console.ResetColor();
+                Console.WriteLine();
             }
-            Console.ResetColor();
-            Console.WriteLine();
         }
 
 

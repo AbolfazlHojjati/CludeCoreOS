@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using Torch;
 
 namespace CludeCoreOS
@@ -31,7 +30,7 @@ namespace CludeCoreOS
                     }
                     else if (input.Trim().ToLower() == "spec")
                     {
-                        MarkdownRenderer.RenderText(Core.Torch_Specification("CludeCoreOS.pkg.Torch.TorchLanguageSpecification.md"));
+                        Kernel.RenderMakeDownText(Core.Torch_Specification("CludeCoreOS.pkg.Torch.TorchLanguageSpecification.md"));
                     }
                     else if (File.Exists(address))
                     {
@@ -165,33 +164,7 @@ namespace CludeCoreOS
             }
         }
 
-        public static void Torch_InitializeTorchCallbacks()
-        {
-            Torch.Core.ShellCommandNotFound = input => Error.Command_Not_Found(input);
-            Torch.Core.GetCurrentAddress = () => Address;
-        }
-
-        public static void Torch_Update()
-        {
-            if (!Torch.HelpRegistry.Entries.Any(x => x.Name == "shell"))
-            {
-                Torch.HelpRegistry.Entries.Add(new Torch.HelpEntry
-                {
-                    Name = "shell",
-                    Group = "Core",
-                    Info = "Use Break Shell Of CludeCore To Run Command",
-                    Syntax = "> value",
-                    Value = "object{command}",
-                    Return = ""
-                });
-            }
-
-            if (!Torch.TorchSecurity.Rules.ContainsKey(">"))
-            {
-                Torch.TorchSecurity.Rules.Add(">", "Use CludeCore Shell And Run Commands, ");
-            }
-
-        }
+       
 
 
 
