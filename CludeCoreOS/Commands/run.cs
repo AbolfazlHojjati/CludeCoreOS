@@ -13,27 +13,13 @@ namespace CludeCoreOS
             {
                 History.Add("run");
                 appname = appname.Trim();
-                if (appname.Trim() == "new")
+                try
                 {
-                    try
-                    {
-                        Process.Start(Assembly.GetExecutingAssembly().Location);
-                    }
-                    catch (Exception)
-                    {
-                        Error.SomethingWrong("run");
-                    }                   
+                    Process.Start(appname);
                 }
-                else
+                catch (Exception)
                 {
-                    try
-                    {
-                        Process.Start(appname);
-                    }
-                    catch (Exception)
-                    {
-                        Error.CantFindApp(appname);
-                    }
+                    Error.CantFindApp(appname);
                 }
             }
         }

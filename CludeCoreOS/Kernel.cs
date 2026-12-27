@@ -340,7 +340,7 @@ namespace CludeCoreOS
         {
             try
             {
-                Process.Start(Assembly.GetExecutingAssembly().Location);
+                Process.Start(Environment.ProcessPath);
                 exit();
             }
             catch(Exception)

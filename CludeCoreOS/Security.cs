@@ -836,6 +836,8 @@ namespace CludeCoreOS
             Console.WriteLine("Press '1' To Reset Registry To Default Value And Reboot.");
             Console.WriteLine("Press '2' To Reset Startup File And Reboot.");
             Console.WriteLine("Press '3' To Reset Startup File And Registry To Default Value And Reboot.");
+            Console.WriteLine("Press '4' To Restart CludeCoreOS.");
+
             string input = Console.ReadKey().Key.ToString().Trim();
             if (input == ConsoleKey.D1.ToString())
             {
@@ -853,6 +855,10 @@ namespace CludeCoreOS
                 Kernel.RemoveReadOnly(breakrc_Address);
                 File.Delete(breakrc_Address);
                 File.WriteAllText(breakrc_Address, "");
+            }
+            if (input == ConsoleKey.D4.ToString())
+            {
+                Kernel.Restart();
             }
             Kernel.Reboot();
         }
