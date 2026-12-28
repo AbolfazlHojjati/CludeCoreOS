@@ -12,6 +12,7 @@ namespace Torch
         public string Syntax { get; set; }
         public string Value { get; set; }
         public string Return { get; set; }
+        public string Extra { get; set; }
     }
     public class Help : Core
     {
@@ -70,190 +71,53 @@ namespace Torch
                 Console.WriteLine();
                 Console.WriteLine("Group: " + entry.Group);
                 Console.WriteLine();
-                string[] syntaxs = entry.Syntax.Split('\n');
-                if (syntaxs.Length == 1)
+                int syntaxCount = entry.Syntax.Split('\n').Length;
+                if (syntaxCount == 1)
                 {
                     Console.WriteLine("Syntax: " + entry.Syntax);
-                }
-                else if (syntaxs.Length == 2)
-                {
-                    Console.WriteLine("Syntax1: " + syntaxs[0]);
                     Console.WriteLine();
-                    Console.WriteLine("Syntax2: " + syntaxs[1]);
                 }
                 else
                 {
-                    Console.WriteLine("Syntax1: " + syntaxs[0]);
-                    Console.WriteLine();
-                    Console.WriteLine("Syntax2: " + syntaxs[1]);
-                    Console.WriteLine();
-                    Console.WriteLine("Syntax3: " + syntaxs[2]);
+                    string[] syntaxs = entry.Syntax.Split('\n');
+                    for (int i = 0; i < syntaxCount; i++)
+                    {
+                        Console.WriteLine("Syntax" + (i + 1) + ": " + syntaxs[i]);
+                        Console.WriteLine();
+                    }
                 }
-                Console.WriteLine();
                 if (entry.Value != "")
                 {
-                    string[] values = entry.Value.Split('\n');
-                    if (values.Length == 1)
+                    int valueCount = entry.Value.Split('\n').Length;
+                    if (valueCount == 1)
                     {
                         Console.WriteLine("Value: " + entry.Value);
-                    }
-                    else if (values.Length == 2)
-                    {
-                        Console.WriteLine("Value1: " + values[0]);
                         Console.WriteLine();
-                        Console.WriteLine("Value2: " + values[1]);
                     }
                     else
                     {
-                        Console.WriteLine("Value1: " + values[0]);
-                        Console.WriteLine();
-                        Console.WriteLine("Value2: " + values[1]);
-                        Console.WriteLine();
-                        Console.WriteLine("Value3: " + values[2]);
+                        string[] values = entry.Value.Split('\n');
+                        for (int i = 0; i < valueCount; i++)
+                        {
+                            Console.WriteLine("Value" + (i + 1) + ": " + values[i]);
+                            Console.WriteLine();
+                        }
                     }
-                    Console.WriteLine();
                 }
                 if (entry.Return != "")
                 {
                     Console.WriteLine("Return: " + entry.Return);
                     Console.WriteLine();
-                }
+                }            
                 Console.WriteLine("Info: " + entry.Info + ".");
-                #region ExtraHelp Codes
-                if (entry.Name == "color.fg" || entry.Name == "color.bg") 
+                if (entry.Extra != null)
                 {
-                    ExtraHelp_color();
+                    Console.WriteLine();
+                    Console.WriteLine(entry.Extra);
                 }
-                if (entry.Name == "loop")
-                {
-                    ExtraHelp_loop();
-                }
-                if (entry.Name == "fn")
-                {
-                    ExtraHelp_fn();
-                }
-                if (entry.Name == "and")
-                {
-                    ExtraHelp_and();
-                }
-                if (entry.Name == "or")
-                {
-                    ExtraHelp_or();
-                }
-                if (entry.Name == "not")
-                {
-                    ExtraHelp_not();
-                }
-                if (entry.Name == "xor")
-                {
-                    ExtraHelp_xor();
-                }
-                if (entry.Name == "nand")
-                {
-                    ExtraHelp_nand();
-                }
-                if (entry.Name == "nor")
-                {
-                    ExtraHelp_nor();
-                }
-                if (entry.Name == "xnor")
-                {
-                    ExtraHelp_xnor();
-                }
-#endregion
                 Console.WriteLine(line);
             }
         }
-        #region ExtraHelp Texts
-        private static void ExtraHelp_color()
-        {
-            Console.WriteLine();
-            string color_text = "Colors: ";
-            foreach (var color in Color_List)
-            {
-                color_text += color + ", ";
-            }
-            color_text = color_text.Trim().Remove(color_text.Length - 2);
-            Console.WriteLine(color_text + ".");
-        }
-        private static void ExtraHelp_loop()
-        {
-            Console.WriteLine();
-            Console.WriteLine("End: end.loop");
-        }
-        private static void ExtraHelp_fn()
-        {
-            Console.WriteLine();
-            Console.WriteLine("End: end.fn");
-            Console.WriteLine();
-            Console.WriteLine("Use{For Syntax1}: <name>(N*args)");
-            Console.WriteLine();
-            Console.WriteLine("Use{For Syntax2}: <name>()");
-            Console.WriteLine();
-            Console.WriteLine("Args: object");
-        }
-        private static void ExtraHelp_and()
-        {
-            Console.WriteLine();
-            Console.WriteLine("Table: Value1    Value2    Return");
-            Console.WriteLine("         0         0         0");
-            Console.WriteLine("         1         0         0");
-            Console.WriteLine("         0         1         0");
-            Console.WriteLine("         1         1         1");
-        }
-        private static void ExtraHelp_or()
-        {
-            Console.WriteLine();
-            Console.WriteLine("Table: Value1    Value2    Return");
-            Console.WriteLine("         0         0         0");
-            Console.WriteLine("         1         0         1");
-            Console.WriteLine("         0         1         1");
-            Console.WriteLine("         1         1         1");
-        }
-        private static void ExtraHelp_xor()
-        {
-            Console.WriteLine();
-            Console.WriteLine("Table: Value1    Value2    Return");
-            Console.WriteLine("         0         0         0");
-            Console.WriteLine("         1         0         1");
-            Console.WriteLine("         0         1         1");
-            Console.WriteLine("         1         1         0");
-        }
-        private static void ExtraHelp_nand()
-        {
-            Console.WriteLine();
-            Console.WriteLine("Table: Value1    Value2    Return");
-            Console.WriteLine("         0         0         1");
-            Console.WriteLine("         1         0         1");
-            Console.WriteLine("         0         1         1");
-            Console.WriteLine("         1         1         0");
-        }
-        private static void ExtraHelp_nor()
-        {
-            Console.WriteLine();
-            Console.WriteLine("Table: Value1    Value2    Return");
-            Console.WriteLine("         0         0         1");
-            Console.WriteLine("         1         0         0");
-            Console.WriteLine("         0         1         0");
-            Console.WriteLine("         1         1         0");
-        }
-        private static void ExtraHelp_xnor()
-        {
-            Console.WriteLine();
-            Console.WriteLine("Table: Value1    Value2    Return");
-            Console.WriteLine("         0         0         1");
-            Console.WriteLine("         1         0         0");
-            Console.WriteLine("         0         1         0");
-            Console.WriteLine("         1         1         1");
-        }
-        private static void ExtraHelp_not()
-        {
-            Console.WriteLine();
-            Console.WriteLine("Table: Value1    Return");
-            Console.WriteLine("         0         1");
-            Console.WriteLine("         1         0");
-        }
-        #endregion
     }
     public static class HelpRegistry
     {
@@ -341,7 +205,7 @@ namespace Torch
                 Value = "",
                 Return = ""
             },
-            new HelpEntry // fn + extra
+            new HelpEntry // fn
             {
                 Name = "fn",
                 Group = "Core",
@@ -349,9 +213,16 @@ namespace Torch
                 Syntax = @"fn <name>(N*value)
 fn <name>()",
                 Value = "variable",
-                Return = ""
+                Return = "",
+                Extra = @"End: end.fn
+
+Use{For Syntax1}: <name>(N*args)
+
+Use{For Syntax2}: <name>()
+
+Args: object"
             },
-            new HelpEntry // loop + extra
+            new HelpEntry // loop
             {
                 Name = "loop",
                 Group = "Core",
@@ -360,7 +231,8 @@ fn <name>()",
                 Value = @"variable{num variable}
 num{range}
 num{adder}",
-                Return = ""
+                Return = "",
+                Extra = "End: end.loop"
             },
             new HelpEntry // equal
             {
@@ -411,68 +283,101 @@ echo()",
                 Value = "object",
                 Return = ""
             },
-            new HelpEntry // and + extra
+            new HelpEntry // and
             {
                 Name = "and",
                 Group = "Bool",
                 Info = "Logic Gate",
                 Syntax = "and(N*value)",
                 Value = "bool",
-                Return = "bool"
+                Return = "bool",
+                Extra = @"Table: Value1    Value2    Return
+         0         0         0
+         1         0         0
+         0         1         0
+         1         1         1"
             },
-            new HelpEntry // or + extra
+            new HelpEntry // or
             {
                 Name = "or",
                 Group = "Bool",
                 Info = "Logic Gate",
                 Syntax = "or(N*value)",
                 Value = "bool",
-                Return = "bool"
+                Return = "bool",
+                Extra = @"Table: Value1    Value2    Return
+         0         0         0
+         1         0         1
+         0         1         1
+         1         1         1"
             },
-            new HelpEntry // not + extra
+            new HelpEntry // not
             {
                 Name = "not",
                 Group = "Bool",
                 Info = "Logic Gate",
                 Syntax = "not(value)",
                 Value = "bool",
-                Return = "bool"
+                Return = "bool",
+                Extra = @"Table: Value    Return
+         0        1
+         1        0"
             },
-            new HelpEntry // xor + extra
+            new HelpEntry // xor
             {
                 Name = "xor",
                 Group = "Bool",
                 Info = "Logic Gate",
                 Syntax = "xor(N*value)",
                 Value = "bool",
-                Return = "bool"
+                Return = "bool",
+                Extra = @"Table: Value1    Value2    Return
+         0         0         0
+         1         0         1
+         0         1         1
+         1         1         0"
             },
-            new HelpEntry // nand + extra
+            new HelpEntry // nand
             {
                 Name = "nand",
                 Group = "Bool",
                 Info = "Logic Gate",
                 Syntax = "nand(N*value)",
                 Value = "bool",
-                Return = "bool"
+                Return = "bool",
+                Extra = @"Table: Value1    Value2    Return
+         0         0         1
+         1         0         1
+         0         1         1
+         1         1         0"
             },
-            new HelpEntry // nor + extra
+            new HelpEntry // nor
             {
                 Name = "nor",
                 Group = "Bool",
                 Info = "Logic Gate",
                 Syntax = "nor(N*value)",
                 Value = "bool",
-                Return = "bool"
+                Return = "bool",
+                Extra = @"Table: Value1    Value2    Return
+         0         0         1
+         1         0         0
+         0         1         0
+         1         1         0"
             },
-            new HelpEntry // xnor + extra
+            new HelpEntry // xnor
             {
                 Name = "xnor",
                 Group = "Bool",
                 Info = "Logic Gate",
                 Syntax = "xnor(N*value)",
                 Value = "bool",
-                Return = "bool"
+                Return = "bool",
+                Extra = @"Table: Value1    Value2    Return
+         0         0         1
+         1         0         0
+         0         1         0
+         1         1         1"
             },
             new HelpEntry // datetime.time
             {
@@ -564,23 +469,25 @@ echo()",
                 Value = "",
                 Return = ""
             },
-            new HelpEntry // color.fg + extra
+            new HelpEntry // color.fg
             {
                 Name = "color.fg",
                 Group = "Color",
                 Info = "Change Foreground Color",
                 Syntax = "color.fg(value)",
                 Value = "string{color name}",
-                Return = ""
+                Return = "",
+                Extra = "Colors: darkblue, darkcyan, darkgray, darkgreen, darkmagenta, darkred, darkyellow, blue, cyan, gray, green, magenta, red, white, yellow, random."
             },
-            new HelpEntry // color.bg + extra
+            new HelpEntry // color.bg
             {
                 Name = "color.bg",
                 Group = "Color",
                 Info = "Change Background Color",
                 Syntax = "color.bg(value)",
                 Value = "string{color name}",
-                Return = ""
+                Return = "",
+                Extra = "Colors: darkblue, darkcyan, darkgray, darkgreen, darkmagenta, darkred, darkyellow, blue, cyan, gray, green, magenta, red, white, yellow, random."
             },
             new HelpEntry // input.anykey
             {
