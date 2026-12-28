@@ -19,7 +19,7 @@ namespace CludeCoreOS
         public const string Break_Version = "2.0.3";
         public const string Patch_Version = "29";
 
-        public static string RestorePoint_Compatibility_Version = "26|27|28";
+        public static string RestorePoint_Compatibility_Version = "26|27|28|29";
 
         public static string Result = "";
 
@@ -47,7 +47,6 @@ namespace CludeCoreOS
         public static string Core_Address = Default_Address + @"Core\";
         public static string breakrc_Address = Core_Address + @"breakrc.tch";
         public static string Registry_Address = Core_Address + @"Registry\";
-        //for android remove default address and rename this to 'Default_Address' and make sure Security.Repair code is change
         private static string Android_Address = @"/storage/emulated/0/download/CludeCore/";
 
         public static bool on_off;
@@ -80,7 +79,6 @@ namespace CludeCoreOS
 
         public static string[] LoopBlockedCommands = { "prompt", "reboot", "exit", "cs", "reg", "registry", "notepad", "brix", "kill", "run", "web", "buffer" ,"restart", "restorepoint" ,"backup", "highsecurity", "!!" };
         public static string[] TorchShellBlockedCommands = { "cs", "brix", "reg", "registry", "notepad", "kill", "reboot", "torch", ";", "exit", "buffer" ,"restart", "restorepoint", "backup", "highsecurity", "!!" };
-
         public static string[] Reserved_System_Variables = new string[] { "pwd" , "home", "desktop", "result" };
         public static string[] ProtectedPath = new string[] { Default_Address, Home_Address, Core_Address, breakrc_Address, Registry_Address, (Core_Address + "error.txt"), (Core_Address + "history.txt")};
 
