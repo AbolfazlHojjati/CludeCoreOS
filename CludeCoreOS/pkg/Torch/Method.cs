@@ -90,7 +90,7 @@ namespace Torch
                                         string[] var_name = new string[args.Length];
                                         for (int q = 0; q < args.Length; q++)
                                         {
-                                            string[] parts = args[q].Split(' ');
+                                            string[] parts = args[q].Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
                                             if (parts.Length == 2)
                                             {
                                                 switch(parts[0].Trim())

@@ -12,13 +12,13 @@ namespace Torch
                 if (value.Trim().StartsWith("$"))
                 {
                     value = value.Substring(1);
-                    if (VariableEngine.Variable_Memory.ContainsKey(value.Trim()))
+                    if (VariableEngine.GetVariable(value.Trim()) != null)
                     {
-                        Variable.Types type = GetVariableType(value.Trim());
+                        Variable.Types type = VariableEngine.GetVariableType(value.Trim());
                         if (type == Variable.Types.Bool) { }
                         else if (type == Variable.Types.String)
                         {
-                            Variable var = VariableEngine.Variable_Memory[value.Trim()];
+                            Variable var = VariableEngine.GetVariable(value.Trim());
                             string value_ = var.Value.Trim();
                             if (value_ == "true" || value_ == "false")
                             {
@@ -53,15 +53,15 @@ namespace Torch
                 if (value.Trim().StartsWith("$"))
                 {
                     value = value.Substring(1);
-                    if (VariableEngine.Variable_Memory.ContainsKey(value.Trim()))
+                    if (VariableEngine.GetVariable(value.Trim()) != null)
                     {
-                        Variable.Types type = GetVariableType(value.Trim());
+                        Variable.Types type = VariableEngine.GetVariableType(value.Trim());
                         if (type == Variable.Types.Num) { }
                         else if (type == Variable.Types.String)
                         {
                             try
                             {
-                                Variable var = VariableEngine.Variable_Memory[value.Trim()];
+                                Variable var = VariableEngine.GetVariable(value.Trim());
                                 double value_ = Convert.ToDouble(var.Value.Trim());
                                 var.Type = Variable.Types.Num;
                             }
@@ -94,13 +94,13 @@ namespace Torch
                 if (value.Trim().StartsWith("$"))
                 {
                     value = value.Substring(1);
-                    if (VariableEngine.Variable_Memory.ContainsKey(value.Trim()))
+                    if (VariableEngine.GetVariable(value.Trim()) != null)
                     {
-                        Variable.Types type = GetVariableType(value.Trim());
+                        Variable.Types type = VariableEngine.GetVariableType(value.Trim());
                         if (type == Variable.Types.String) { }
                         else
                         {
-                            Variable var = VariableEngine.Variable_Memory[value.Trim()];
+                            Variable var = VariableEngine.GetVariable(value.Trim());
                             var.Type = Variable.Types.String;
                         }
                     }
@@ -124,9 +124,9 @@ namespace Torch
                 if (value.Trim().StartsWith("$"))
                 {
                     value = value.Substring(1);
-                    if (VariableEngine.Variable_Memory.ContainsKey(value.Trim()))
+                    if (VariableEngine.GetVariable(value.Trim()) != null)
                     {
-                        return GetVariableType(value.Trim()).ToString().ToLower();
+                        return VariableEngine.GetVariableType(value.Trim()).ToString().ToLower();
                     }
                     else
                     {
@@ -149,9 +149,9 @@ namespace Torch
                 if (value.Trim().StartsWith("$"))
                 {
                     value = value.Substring(1);
-                    if (VariableEngine.Variable_Memory.ContainsKey(value.Trim()))
+                    if (VariableEngine.GetVariable(value.Trim()) != null)
                     {
-                        if (GetVariableType(value.Trim()) == Variable.Types.Num)
+                        if (VariableEngine.GetVariableType(value.Trim()) == Variable.Types.Num)
                         {
                             return "true";
                         }
@@ -181,9 +181,9 @@ namespace Torch
                 if (value.Trim().StartsWith("$"))
                 {
                     value = value.Substring(1);
-                    if (VariableEngine.Variable_Memory.ContainsKey(value.Trim()))
+                    if (VariableEngine.GetVariable(value.Trim()) != null)
                     {
-                        if (GetVariableType(value.Trim()) == Variable.Types.Bool)
+                        if (VariableEngine.GetVariableType(value.Trim()) == Variable.Types.Bool)
                         {
                             return "true";
                         }

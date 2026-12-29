@@ -210,9 +210,10 @@ namespace Torch
                 Name = "fn",
                 Group = "Core",
                 Info = "Create New Method",
-                Syntax = @"fn <name>(N*value)
+                Syntax = @"fn <name>(N*value1 N*value2)
 fn <name>()",
-                Value = "variable",
+                Value = @"variable type
+variable name",
                 Return = "",
                 Extra = @"End: end.fn
 

@@ -76,7 +76,7 @@ namespace Torch
         }
         public static void MemoryReset()
         {
-            VariableEngine.Variable_Memory = new Dictionary<string, Variable>();
+            VariableEngine.Global_Variable_Memory = new Dictionary<string, Variable>();
             MethodEngine.Method_Memory = new Dictionary<string, Method>();
             VariableEngine.Local_Variable_Memory.Clear();
             VariableEngine.Local_Variable_Scope_Stack.Clear();
@@ -129,7 +129,7 @@ namespace Torch
             }
             if (RunTimeEnvironment.InMethodStatus)
             {
-                foreach (var variable in VariableEngine.Local_Variable_Memory.OrderByDescending(v => v.Name.Length))
+                foreach (var variable in VariableEngine.Local_Variable_Memory.Concat(VariableEngine.Global_Variable_Memory.Values).OrderByDescending(v => v.Name.Length))
                 {
                     if (value.Contains("$" + variable.Name))
                     {
@@ -144,26 +144,10 @@ namespace Torch
                         }
                     }
                 }
-                foreach (var variable in VariableEngine.Variable_Memory.OrderByDescending(p => p.Key.Length))
-                {
-                    if (value.Contains("$" + variable.Key))
-                    {
-                        Variable var = variable.Value;
-                        if (!var.IsSet)
-                        {
-                            Error.Show(Error.Message.NotSetVariableIsUsed);
-                            break;
-                        }
-                        else
-                        {
-                            value = value.Replace("$" + variable.Key, var.Value);
-                        }
-                    }
-                }
             }
             else
             {
-                foreach (var variable in VariableEngine.Variable_Memory.OrderByDescending(p => p.Key.Length))
+                foreach (var variable in VariableEngine.Global_Variable_Memory.OrderByDescending(p => p.Key.Length))
                 {
                     if (value.Contains("$" + variable.Key))
                     {
@@ -187,19 +171,7 @@ namespace Torch
             if (value.Trim() == "") { return true; } else { return false; }
         }
 
-        public static Variable.Types GetVariableType(string name)
-        {
-            Variable var = null;
-            if (!RunTimeEnvironment.InMethodStatus)
-            {
-                var = VariableEngine.Variable_Memory[name];
-            }
-            else
-            {
-                var = VariableEngine.Local_Variable_Memory.FirstOrDefault(v => v.Name == name);
-            }
-            return var.Type;
-        }       
+       
         public static bool Scan_Name_For_Special_Char(string name)
         {
             int check = 0;

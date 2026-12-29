@@ -19,15 +19,13 @@ namespace Torch
                 YellowColor();
                 string name = RunTimeEnvironment.program_name_;
                 Console.WriteLine("torch_version=" + Torch_Version);
-                if (name == "shell") { }
-                else
+                if (name != "shell")
                 {
                     Console.WriteLine("script_runpath=" + address);
                 }
                 Console.WriteLine("script_name=" + name);
                 Console.WriteLine("working_address=" + Required_GetCurrentAddress());
-                if (name == "shell") { }
-                else
+                if (name != "shell") 
                 {
                     try
                     {
@@ -50,9 +48,8 @@ namespace Torch
                 }
                 long bytes = Process.GetCurrentProcess().WorkingSet64;
                 Console.WriteLine("memory_usage=" + (bytes / 1024 / 1024) + " MB");
-                if (name == "shell") { }
-                else
-                {
+                if (name != "shell")
+                { 
                     Console.WriteLine("script_lines=" + max_lenght);
                     try
                     {
@@ -71,13 +68,42 @@ namespace Torch
                     }
                     catch (Exception) { }
                 }
-                Console.WriteLine("variable_counts=" + VariableEngine.Variable_Memory.Count);
-                if (VariableEngine.Variable_Memory.Count != 0)
+                if (!RunTimeEnvironment.InMethodStatus)
                 {
-                    Console.WriteLine();
-                    foreach (var var in VariableEngine.Variable_Memory)
+                    Console.WriteLine("variable_counts=" + VariableEngine.Global_Variable_Memory.Count);
+                }
+                else
+                {
+                    Console.WriteLine("variable_counts=" + VariableEngine.Global_Variable_Memory.Count + VariableEngine.Local_Variable_Memory.Count);
+                }
+                if (!RunTimeEnvironment.InMethodStatus)
+                {
+                    if (VariableEngine.Global_Variable_Memory.Count != 0)
                     {
-                        Console.WriteLine("variable=[" + var.Value.Name + "=" + var.Value.Value + "][" + var.Value.Type.ToString().ToLower() + "][" + var.Value.IsSet + "]");
+                        Console.WriteLine();
+                        foreach (var var in VariableEngine.Global_Variable_Memory)
+                        {
+                            Console.WriteLine("variable=[global][" + var.Value.Name + "=" + var.Value.Value + "][" + var.Value.Type.ToString().ToLower() + "][" + var.Value.IsSet + "]");
+                        }
+                    }
+                }
+                else
+                {
+                    if (VariableEngine.Global_Variable_Memory.Count != 0)
+                    {
+                        Console.WriteLine();
+                        foreach (var var in VariableEngine.Global_Variable_Memory)
+                        {
+                            Console.WriteLine("variable=[global][" + var.Value.Name + "=" + var.Value.Value + "][" + var.Value.Type.ToString().ToLower() + "][" + var.Value.IsSet + "]");
+                        }
+                    }
+                    if (VariableEngine.Local_Variable_Memory.Count != 0)
+                    {
+                        Console.WriteLine();
+                        foreach (var var in VariableEngine.Local_Variable_Memory)
+                        {
+                            Console.WriteLine("variable=[local][" + var.Name + "=" + var.Value + "][" + var.Type.ToString().ToLower() + "][" + var.IsSet + "]");
+                        }
                     }
                 }
                 if (MethodEngine.Method_Memory.Count != 0)
@@ -129,7 +155,16 @@ namespace Torch
                         args = args.Remove(args.Length - 1, 1); 
                     }
                     List<string> codes = new List<string>();
-                    codes.Add("fn " + method.Name + "(" + args + ")");
+                    string argResult = "";
+                    if (method.ArgsCount != 0)
+                    {
+                        for (int i = 0; i < method.ArgsCount; i++)
+                        {
+                            argResult += method.ArgsType[i] + " " + method.ArgsName[i] + ",";
+                        }
+                        argResult = argResult.Remove(argResult.Length - 1, 1);
+                    }
+                    codes.Add("fn " + method.Name + "(" + argResult + ")");
                     codes.AddRange(method.Codes);
                     codes[codes.Count-1] = codes[codes.Count-1] + "end.fn";                    
                     foreach (var code in codes)

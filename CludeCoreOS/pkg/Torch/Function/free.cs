@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 
 namespace Torch
 {
@@ -11,14 +12,14 @@ namespace Torch
             {
                 if (value.Trim().StartsWith("$"))
                 {
-                    value = value.Substring(1);
-                    if (VariableEngine.Variable_Memory.ContainsKey(value.Trim()))
+                    string name = value.Substring(1).Trim();
+                    if (VariableEngine.Global_Variable_Memory.ContainsKey(name))
                     {
-                        VariableEngine.Variable_Memory.Remove(value.Trim());
+                        VariableEngine.Global_Variable_Memory.Remove(name);
                     }
-                    else
+                    else if (RunTimeEnvironment.InMethodStatus && VariableEngine.Local_Variable_Memory.Any(v => v.Name == name))
                     {
-                        Error.Show(Error.Message.VariableNotFound);
+                        Error.Show(Error.Message.CantFreeLocalVariable);
                     }
                 }
                 else

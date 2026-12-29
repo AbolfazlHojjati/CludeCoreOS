@@ -805,7 +805,7 @@ namespace CludeCoreOS
                     Error.ResultIsEmpty();
                 }
             }
-            foreach (var variable in VariableEngine.Variable_Memory.OrderByDescending(p => p.Key.Length))
+            foreach (var variable in VariableEngine.Global_Variable_Memory.OrderByDescending(p => p.Key.Length))
             {
                 if (value.Contains("$" + variable.Key))
                 {

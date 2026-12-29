@@ -24,7 +24,7 @@ namespace Torch
                             if (args[0].Trim().StartsWith("$"))
                             {
                                 args[0] = args[0].Substring(1);
-                                if (VariableEngine.Variable_Memory.ContainsKey(args[0].Trim()))
+                                if (VariableEngine.GetVariable(args[0].Trim()) != null)
                                 {
                                     string variable = args[0].Trim();
                                     string check_for_set_variable = Replace_Variable_With_Value("$" + variable);
@@ -136,7 +136,7 @@ namespace Torch
                 UsedVariable.Add(var_name, range.ToString());
             }
             loop_code.Add("");
-            Variable var = VariableEngine.Variable_Memory[var_name];
+            Variable var = VariableEngine.GetVariable(var_name);
             int i = (int)start_number;
             long iteration = 0;
             if (i == range)
@@ -198,11 +198,12 @@ namespace Torch
 
         public static void ResetUsedVariable()
         {
+
             foreach (var variable in Loop.UsedVariable)
             {
-                if (VariableEngine.Variable_Memory.ContainsKey(variable.Key))
+                Variable var = VariableEngine.GetVariable(variable.Key);
+                if (var != null)
                 {
-                    Variable var = VariableEngine.Variable_Memory[variable.Key];
                     var.Value = variable.Value;
                 }
             }

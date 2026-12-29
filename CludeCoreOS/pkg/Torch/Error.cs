@@ -66,6 +66,7 @@ namespace Torch
             MethodNameIsReserved,
             InvalidLink,
             NoBrowserFound,
+            CantFreeLocalVariable,
             DebugNotAvailable
         }
         public static void Show(Message message)
@@ -73,6 +74,9 @@ namespace Torch
             string text = $"Error[{Core.Line}]: ";
             switch (message)
             {
+                case Message.CantFreeLocalVariable:
+                    text += "Cant Free Local Variable";
+                    break;
                 case Message.CallbackNotInitialized:
                     text += "Required Torch Callback Is Not Initialized";
                     break;
@@ -252,6 +256,9 @@ namespace Torch
                     break;
                 case Message.VariableReservedBySystem:
                     text += "This Variable Name Is Reserved For System Use";
+                    break;
+                    case Message.DebugNotAvailable:
+                    text += "Debug Is Not Available";
                     break;
             }
             RedColor();

@@ -145,7 +145,14 @@ namespace Torch
                                 }
                                 else if (input.StartsWith(".debug."))
                                 {
-                                    Debug.Debug_ForMethodCode(input);
+                                    if (!inMethod)
+                                    {
+                                        Debug.Debug_ForMethodCode(input);
+                                    }
+                                    else
+                                    {
+                                        Error.Show(Error.Message.DebugNotAvailable);
+                                    }
                                 }
                                 else
                                 {
@@ -334,7 +341,14 @@ namespace Torch
                             }
                             else if (input.StartsWith(".debug."))
                             {
-                                Debug.Debug_ForMethodCode(input);
+                                if (!inMethod)
+                                {
+                                    Debug.Debug_ForMethodCode(input);
+                                }
+                                else
+                                {
+                                    Error.Show(Error.Message.DebugNotAvailable);
+                                }
                             }
                             else
                             {
