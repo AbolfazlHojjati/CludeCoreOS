@@ -162,7 +162,7 @@ namespace Torch
             RunTimeEnvironment.line_cache = method_end;
         }
 
-        public static void UseMethod_RunTime(string input, string program_address)
+        public static void UseMethod(string input, string program_address)
         {
             var match = Regex.Match(input.Trim(), @"^([a-zA-Z_]+(?:\.[a-zA-Z_]+)*)\((.*)\)$");
             if (match.Success)
@@ -206,24 +206,7 @@ namespace Torch
                                     else
                                     {
                                         MethodRunTime_Stack.Push(method.Name.Trim());
-                                        if (RunTimeEnvironment.program_name_ == "shell")
-                                        {
-                                            int localCount = VariableEngine.Local_Variable_Memory.Count;
-                                            RunTimeEnvironment.Run(codes.Count, codes, true, "shell", program_address, method.ArgsCount);
-                                            while (VariableEngine.Local_Variable_Memory.Count > localCount)
-                                            {
-                                                VariableEngine.Local_Variable_Memory.Pop();
-                                            }
-                                        }
-                                        else
-                                        {
-                                            int localCount = VariableEngine.Local_Variable_Memory.Count;
-                                            RunTimeEnvironment.Run(codes.Count, codes, true, method.Name.Trim(), program_address, method.ArgsCount);
-                                            while (VariableEngine.Local_Variable_Memory.Count > localCount)
-                                            {
-                                                VariableEngine.Local_Variable_Memory.Pop();
-                                            }
-                                        }
+                                        RunMethodCode(codes, method.Name.Trim(), program_address, method.ArgsCount);
                                     }
                                 }
                                 else
@@ -245,14 +228,7 @@ namespace Torch
                             else
                             {
                                 MethodRunTime_Stack.Push(method.Name.Trim());
-                                if (RunTimeEnvironment.program_name_ == "shell")
-                                {
-                                    RunTimeEnvironment.Run(method.Codes.Count, method.Codes, true, "shell", program_address, 0);
-                                }
-                                else
-                                {
-                                    RunTimeEnvironment.Run(method.Codes.Count, method.Codes, true, method.Name.Trim(), program_address, 0);
-                                }
+                                RunMethodCode(method.Codes, method.Name.Trim(), program_address, 0);
                             }
                         }
                         else
@@ -271,7 +247,24 @@ namespace Torch
                 Error.Show(Error.Message.Syntax);
             }
         }
-
+        private static void RunMethodCode(List<string> codes, string methodName, string program_address, int argsCount)
+        {
+            int localCount = VariableEngine.Local_Variable_Memory.Count;
+            VariableEngine.Local_Variable_Scope_Stack.Push(localCount);
+            try
+            {
+                string programName = RunTimeEnvironment.program_name_ == "shell" ? "shell" : methodName;
+                RunTimeEnvironment.Run(codes.Count, codes, true, programName, program_address, argsCount);
+            }
+            finally
+            {
+                while (VariableEngine.Local_Variable_Memory.Count > localCount)
+                {
+                    VariableEngine.Local_Variable_Memory.Pop();
+                }
+                VariableEngine.Local_Variable_Scope_Stack.Pop();
+            }
+        }
         public static void ForPassMethod(List<string> code, int i, int max_length)
         {
             int method_end = 0;         

@@ -114,7 +114,7 @@ namespace Torch
                                 if (input.StartsWith("#")) { }
                                 else if (input.StartsWith("$"))
                                 {
-                                    VariableEngine.UseVariable_RunTime(input);
+                                    VariableEngine.UseVariable(input);
                                 }
                                 else if (input.StartsWith(">"))
                                 {
@@ -182,11 +182,7 @@ namespace Torch
                     else
                     {
                         i = max_length;
-                        if (program_name == "shell")
-                        {
-                          //  Core.LocalMemoryReset();
-                        }
-                        else
+                        if (program_name != "shell")
                         {
                             if (!inMethod)
                             {
@@ -200,12 +196,8 @@ namespace Torch
                 {
                     Error.NotSupportedError(ex.Message);
                     i = max_length;
-                    if (program_name == "shell")
+                    if (program_name != "shell")
                     { 
-                        //Core.LocalMemoryReset();
-                    }
-                    else
-                    {
                         if (!inMethod)
                         {
                             Core.Exit_Protecol();
@@ -221,11 +213,7 @@ namespace Torch
             }
             else
             {
-                if (program_name == "shell") 
-                { 
-                    //Core.LocalMemoryReset();
-                }
-                else
+                if (program_name != "shell")
                 {
                     Core.Exit_Protecol();
                 }
@@ -271,7 +259,7 @@ namespace Torch
             }
             foreach (var method in MethodEngine.Method_Memory)
             {
-                Methods.TryAdd(method.Value.Name, arg => MethodEngine.UseMethod_RunTime(method.Value.Name + "(" + arg + ")", program_address));
+                Methods.TryAdd(method.Value.Name, arg => MethodEngine.UseMethod(method.Value.Name + "(" + arg + ")", program_address));
             }
         }
 
@@ -321,7 +309,7 @@ namespace Torch
                             if (input.StartsWith("#")) { }
                             else if (input.StartsWith("$"))
                             {
-                                VariableEngine.UseVariable_RunTime(input);
+                                VariableEngine.UseVariable(input);
                             }
                             else if (input.StartsWith(">"))
                             {

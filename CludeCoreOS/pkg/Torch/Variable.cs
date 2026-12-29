@@ -34,6 +34,7 @@ namespace Torch
     {
         public static Dictionary<string, Variable> Variable_Memory;
         public static Stack<Variable> Local_Variable_Memory = new Stack<Variable>();
+        public static Stack<int> Local_Variable_Scope_Stack = new Stack<int>();
 
         private static Dictionary<string, Func<string, string>> VariableMethods = new Dictionary<string, Func<string, string>>
         {
@@ -126,51 +127,7 @@ namespace Torch
                     { "random.take", function_class.random_take },
                     { "random.number", function_class.random_number }
         };
-
-
-        private static void GetVariableValueByMethods(string name, string value, bool add, Variable.Types type)
-        {
-            var match = Regex.Match(value.Trim(), @"^([a-zA-Z_]+(?:\.[a-zA-Z_]+)*)\((.*)\)$");
-            if (match.Success)
-            {
-                string function = match.Groups[1].Value;
-                string arg = match.Groups[2].Value;
-                Func<string, string> handler;
-                if (VariableMethods.TryGetValue(function, out handler))
-                {
-                    value = handler(arg);
-                    if (value.Trim() == "?" && Core.OffSystem == true) { }
-                    else
-                    {
-                        VariableEngine.Set_Value_For_Variable(name, type, value, add);
-                    }
-                }
-                else
-                {
-                    value = Replace_Variable_With_Value(value);
-                    if (Is_Value_Empty(value))
-                    {
-                        Error.Show(Error.Message.ValueIsEmpty);
-                    }
-                    else
-                    {
-                        VariableEngine.Set_Value_For_Variable(name, type, value, add);
-                    }
-                }
-            }
-            else
-            {
-                value = Replace_Variable_With_Value(value);
-                if (Is_Value_Empty(value))
-                {
-                    Error.Show(Error.Message.ValueIsEmpty);
-                }
-                else
-                {
-                    VariableEngine.Set_Value_For_Variable(name, type, value, add);
-                }
-            }
-        }
+  
         public static void MakeVariable(string name, Variable.Types type)
         {
             string[] names = name.Trim().Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
@@ -219,7 +176,9 @@ namespace Torch
                             }
                             else
                             {
-                                if (Local_Variable_Memory.Any(v => v.Name == var_name.Trim()))
+                                int scopeStart = Local_Variable_Scope_Stack.Count > 0 ? Local_Variable_Scope_Stack.Peek() : 0;
+                                int scopeCount = Local_Variable_Memory.Count - scopeStart;
+                                if (Local_Variable_Memory.Take(scopeCount).Any(v => v.Name == var_name.Trim()))
                                 {
                                     Error.Show(Error.Message.VariableAlreadyExist);
                                 }
@@ -249,7 +208,7 @@ namespace Torch
             }
         }
 
-        public static void UseVariable_RunTime(string input)
+        public static void UseVariable(string input)
         {
             input = input.Substring(1);
             string var_name = null;
@@ -297,6 +256,49 @@ namespace Torch
             else
             {
                 Error.Show(Error.Message.VariableNotFound);
+            }
+        }
+        private static void GetVariableValueByMethods(string name, string value, bool add, Variable.Types type)
+        {
+            var match = Regex.Match(value.Trim(), @"^([a-zA-Z_]+(?:\.[a-zA-Z_]+)*)\((.*)\)$");
+            if (match.Success)
+            {
+                string function = match.Groups[1].Value;
+                string arg = match.Groups[2].Value;
+                Func<string, string> handler;
+                if (VariableMethods.TryGetValue(function, out handler))
+                {
+                    value = handler(arg);
+                    if (value.Trim() == "?" && Core.OffSystem == true) { }
+                    else
+                    {
+                        VariableEngine.Set_Value_For_Variable(name, type, value, add);
+                    }
+                }
+                else
+                {
+                    value = Replace_Variable_With_Value(value);
+                    if (Is_Value_Empty(value))
+                    {
+                        Error.Show(Error.Message.ValueIsEmpty);
+                    }
+                    else
+                    {
+                        VariableEngine.Set_Value_For_Variable(name, type, value, add);
+                    }
+                }
+            }
+            else
+            {
+                value = Replace_Variable_With_Value(value);
+                if (Is_Value_Empty(value))
+                {
+                    Error.Show(Error.Message.ValueIsEmpty);
+                }
+                else
+                {
+                    VariableEngine.Set_Value_For_Variable(name, type, value, add);
+                }
             }
         }
         private static string GetDefaultValue(Variable.Types type)
@@ -481,6 +483,37 @@ namespace Torch
         private static bool IsNumberVariable(string value)
         {
             return double.TryParse(value, out _);
+        }
+
+        public static Variable GetVariable(string name)
+        {
+            Variable var = null;
+            if (RunTimeEnvironment.InMethodStatus)
+            {
+                var = Local_Variable_Memory.FirstOrDefault(v => v.Name == name);
+                if (var == null)
+                {
+                    var = Variable_Memory[name];
+                }
+            }
+            else
+            {
+                var = Variable_Memory[name];
+            }
+            return var;
+            //if (RunTimeEnvironment.InMethodStatus)
+            //{
+            //    Variable local = Local_Variable_Memory.FirstOrDefault(v => v.Name == name);
+
+            //    if (local != null)
+            //        return local;
+            //}
+
+            //Variable global;
+            //if (Variable_Memory.TryGetValue(name, out global))
+            //    return global;
+
+            //return null;
         }
 
     }

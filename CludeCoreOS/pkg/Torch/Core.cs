@@ -79,6 +79,7 @@ namespace Torch
             VariableEngine.Variable_Memory = new Dictionary<string, Variable>();
             MethodEngine.Method_Memory = new Dictionary<string, Method>();
             VariableEngine.Local_Variable_Memory.Clear();
+            VariableEngine.Local_Variable_Scope_Stack.Clear();
         }
         public static void UserMethodMemoryReset()
         {
