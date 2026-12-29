@@ -182,7 +182,10 @@ namespace Torch
                     else
                     {
                         i = max_length;
-                        if (program_name == "shell") { }
+                        if (program_name == "shell")
+                        {
+                          //  Core.LocalMemoryReset();
+                        }
                         else
                         {
                             if (!inMethod)
@@ -197,7 +200,10 @@ namespace Torch
                 {
                     Error.NotSupportedError(ex.Message);
                     i = max_length;
-                    if (program_name == "shell") { }
+                    if (program_name == "shell")
+                    { 
+                        //Core.LocalMemoryReset();
+                    }
                     else
                     {
                         if (!inMethod)
@@ -215,7 +221,10 @@ namespace Torch
             }
             else
             {
-                if (program_name == "shell") { }
+                if (program_name == "shell") 
+                { 
+                    //Core.LocalMemoryReset();
+                }
                 else
                 {
                     Core.Exit_Protecol();

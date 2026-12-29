@@ -208,13 +208,21 @@ namespace Torch
                                         MethodRunTime_Stack.Push(method.Name.Trim());
                                         if (RunTimeEnvironment.program_name_ == "shell")
                                         {
+                                            int localCount = VariableEngine.Local_Variable_Memory.Count;
                                             RunTimeEnvironment.Run(codes.Count, codes, true, "shell", program_address, method.ArgsCount);
-                                            VariableEngine.Local_Variable_Memory.Clear();
+                                            while (VariableEngine.Local_Variable_Memory.Count > localCount)
+                                            {
+                                                VariableEngine.Local_Variable_Memory.Pop();
+                                            }
                                         }
                                         else
                                         {
+                                            int localCount = VariableEngine.Local_Variable_Memory.Count;
                                             RunTimeEnvironment.Run(codes.Count, codes, true, method.Name.Trim(), program_address, method.ArgsCount);
-                                            VariableEngine.Local_Variable_Memory.Clear();
+                                            while (VariableEngine.Local_Variable_Memory.Count > localCount)
+                                            {
+                                                VariableEngine.Local_Variable_Memory.Pop();
+                                            }
                                         }
                                     }
                                 }
