@@ -77,7 +77,8 @@ namespace Torch
         public static void MemoryReset()
         {
             VariableEngine.Variable_Memory = new Dictionary<string, Variable>();
-            MethodEngine.Method_Memory = new Dictionary<string, Method>();          
+            MethodEngine.Method_Memory = new Dictionary<string, Method>();
+            VariableEngine.Local_Variable_Memory.Clear();
         }
         public static void UserMethodMemoryReset()
         {
@@ -125,22 +126,59 @@ namespace Torch
                     value = value.Replace(@"$pwd", Required_GetCurrentAddress());
                 }
             }
-            foreach (var variable in VariableEngine.Variable_Memory.OrderByDescending(p => p.Key.Length))
+            if (RunTimeEnvironment.InMethodStatus)
             {
-                if (value.Contains("$" + variable.Key))
+                foreach (var variable in VariableEngine.Local_Variable_Memory.OrderByDescending(v => v.Name.Length))
                 {
-                    Variable var = variable.Value;
-                    if (!var.IsSet)
+                    if (value.Contains("$" + variable.Name))
                     {
-                        Error.Show(Error.Message.NotSetVariableIsUsed);
-                        break;
-                    }
-                    else
-                    {
-                        value = value.Replace("$" + variable.Key, var.Value);
+                        if (!variable.IsSet)
+                        {
+                            Error.Show(Error.Message.NotSetVariableIsUsed);
+                            break;
+                        }
+                        else
+                        {
+                            value = value.Replace("$" + variable.Name, variable.Value);
+                        }
                     }
                 }
-            }          
+                foreach (var variable in VariableEngine.Variable_Memory.OrderByDescending(p => p.Key.Length))
+                {
+                    if (value.Contains("$" + variable.Key))
+                    {
+                        Variable var = variable.Value;
+                        if (!var.IsSet)
+                        {
+                            Error.Show(Error.Message.NotSetVariableIsUsed);
+                            break;
+                        }
+                        else
+                        {
+                            value = value.Replace("$" + variable.Key, var.Value);
+                        }
+                    }
+                }
+            }
+            else
+            {
+                foreach (var variable in VariableEngine.Variable_Memory.OrderByDescending(p => p.Key.Length))
+                {
+                    if (value.Contains("$" + variable.Key))
+                    {
+                        Variable var = variable.Value;
+                        if (!var.IsSet)
+                        {
+                            Error.Show(Error.Message.NotSetVariableIsUsed);
+                            break;
+                        }
+                        else
+                        {
+                            value = value.Replace("$" + variable.Key, var.Value);
+                        }
+                    }
+                }
+            }
             return value;
         }
         public static bool Is_Value_Empty(string value)
@@ -150,7 +188,15 @@ namespace Torch
 
         public static Variable.Types GetVariableType(string name)
         {
-            Variable var = VariableEngine.Variable_Memory[name];
+            Variable var = null;
+            if (!RunTimeEnvironment.InMethodStatus)
+            {
+                var = VariableEngine.Variable_Memory[name];
+            }
+            else
+            {
+                var = VariableEngine.Local_Variable_Memory.FirstOrDefault(v => v.Name == name);
+            }
             return var.Type;
         }       
         public static bool Scan_Name_For_Special_Char(string name)
@@ -330,11 +376,7 @@ namespace Torch
         }
         public static void Torch_Add_SecurityRule(string name, string reason)
         {
-            if (!TorchSecurity.Rules.ContainsKey(name))
-            {
-                reason += ", ";
-                TorchSecurity.Rules.Add(name, reason);
-            }
+            TorchSecurity.Rules.TryAdd(name, reason + ", ");
         }
 
 

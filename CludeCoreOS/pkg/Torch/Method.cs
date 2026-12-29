@@ -11,7 +11,8 @@ namespace Torch
         public List<string> Codes;
         public bool IsGetArg;
         public int ArgsCount;
-        public string[] Args;
+        public string[] ArgsName;
+        public string[] ArgsType;
     }
     public class MethodEngine : Core
     {
@@ -20,6 +21,17 @@ namespace Torch
         public static void MakeMethod(string input, List<string> code, int i, int max_length)
         {
             int method_end = 0;
+            int method_start = i;
+            int check = 0;
+            for (int j = i; j < max_length; j++)
+            {
+                if (code[j].Trim() == "end.fn")
+                {
+                    method_end = j;
+                    check++;
+                    break;
+                }
+            }
             input = input.Trim().Substring(3);    
             var match = Regex.Match(input.Trim(), @"^([a-zA-Z_]+(?:\.[a-zA-Z_]+)*)\((.*)\)$");
             if (match.Success)
@@ -28,8 +40,7 @@ namespace Torch
                 string arg = "";
                 bool is_get_arg = false;
                 string[] args = { "" };
-                if (Is_Value_Empty(match.Groups[2].Value)) { }
-                else
+                if (!Is_Value_Empty(match.Groups[2].Value))
                 {
                     arg = match.Groups[2].Value.Trim();
                     is_get_arg = true;
@@ -48,18 +59,7 @@ namespace Torch
                     else
                     {
                         if (!RunTimeEnvironment.ReservedMethods.Contains(name) && !Core.Optional_ReservedMethod().Contains(name))
-                        {
-                            int method_start = i;
-                            int check = 0;
-                            for (int j = i; j < max_length; j++)
-                            {
-                                if (code[j].Trim() == "end.fn")
-                                {
-                                    method_end = j;
-                                    check++;
-                                    break;
-                                }
-                            }
+                        {                            
                             if (check == 1)
                             {
                                 List<string> method_code = new List<string>();
@@ -86,37 +86,44 @@ namespace Torch
                                 {
                                     if (is_get_arg == true)
                                     {
-                                        int ok_args = 0;
-                                        foreach (var item in args)
+                                        string[] var_type = new string[args.Length];
+                                        string[] var_name = new string[args.Length];
+                                        for (int q = 0; q < args.Length; q++)
                                         {
-                                            if (item.StartsWith("$"))
+                                            string[] parts = args[q].Split(' ');
+                                            if (parts.Length == 2)
                                             {
-                                                string var_name = item.Substring(1);
-                                                if (VariableEngine.Variable_Memory.ContainsKey(var_name))
+                                                switch(parts[0].Trim())
                                                 {
-                                                    ok_args++;
-                                                }
-                                                else
-                                                {
-                                                    Error.Show(Error.Message.VariableNotFound);
-                                                    break;
-                                                }
+                                                    case "string":
+                                                    case "num":
+                                                    case "bool":
+                                                        var_type[q] = parts[0].Trim();
+                                                        break;
+                                                        default:
+                                                        Error.Show(Error.Message.VariableFormat);
+                                                        check++; 
+                                                        break;
+                                                }                                               
+                                                var_name[q] = parts[1].Trim();
                                             }
                                             else
                                             {
-                                                Error.Show(Error.Message.EnterVariableForMethod);
+                                                Error.Show(Error.Message.Syntax);
+                                                check++;
                                                 break;
                                             }
                                         }
-                                        if (ok_args == args.Length)
+                                        if (check == 1)
                                         {
                                             Method method = new Method
                                             {
                                                 Name = name,
                                                 Codes = method_code,
                                                 IsGetArg = true,
-                                                ArgsCount = ok_args,
-                                                Args = args
+                                                ArgsCount = var_name.Length,
+                                                ArgsName = var_name,
+                                                ArgsType = var_type
                                             };
                                             Method_Memory[name] = method;
                                         }
@@ -191,7 +198,8 @@ namespace Torch
                                     List<string> codes = new List<string>();
                                     for (int i = 0; i < args.Length; i++)
                                     {
-                                        codes.Add(method.Args[i] + " = " + args[i]);
+                                        codes.Add(method.ArgsType[i] + " " + method.ArgsName[i]);
+                                        codes.Add("$" + method.ArgsName[i] + " = " + args[i]);
                                     }
                                     codes.AddRange(method.Codes);
                                     if (MethodRunTime_Stack.Contains(method.Name.Trim())) { Error.Show(Error.Message.ExecutionTerminatedInfLoop); }
@@ -201,10 +209,12 @@ namespace Torch
                                         if (RunTimeEnvironment.program_name_ == "shell")
                                         {
                                             RunTimeEnvironment.Run(codes.Count, codes, true, "shell", program_address, method.ArgsCount);
+                                            VariableEngine.Local_Variable_Memory.Clear();
                                         }
                                         else
                                         {
                                             RunTimeEnvironment.Run(codes.Count, codes, true, method.Name.Trim(), program_address, method.ArgsCount);
+                                            VariableEngine.Local_Variable_Memory.Clear();
                                         }
                                     }
                                 }

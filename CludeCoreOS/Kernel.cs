@@ -127,7 +127,7 @@ namespace CludeCoreOS
                 Registry.Registry_Create();
                 Registry.Registry_OneTimeLoad();
                 Registry.Registry_Load();
-                
+
                 if (startup_switch == "on")
                 {
                     Kernel.Startup_Load();

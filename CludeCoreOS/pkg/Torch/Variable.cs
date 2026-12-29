@@ -12,12 +12,18 @@ namespace Torch
         public Types  Type;
         public string Value;
         public bool   IsSet;
+        public Scope  scope;
 
         public enum Types
         {
             String,
             Num,
             Bool
+        };
+        public enum Scope
+        {
+            Global,
+            Local
         };
 
         public const string def_string_value = "";
@@ -27,6 +33,7 @@ namespace Torch
     public class VariableEngine : RunTimeEnvironment
     {
         public static Dictionary<string, Variable> Variable_Memory;
+        public static Stack<Variable> Local_Variable_Memory = new Stack<Variable>();
 
         private static Dictionary<string, Func<string, string>> VariableMethods = new Dictionary<string, Func<string, string>>
         {
@@ -184,26 +191,56 @@ namespace Torch
                         }
                         else
                         {
-                            if (Variable_Memory.ContainsKey(var_name.Trim()))
+                            if (!RunTimeEnvironment.InMethodStatus)
                             {
-                                Error.Show(Error.Message.VariableAlreadyExist);
-                            }
-                            else
-                            {
-                                if (Scan_Name_For_Special_Char(var_name.Trim()))
+                                if (Variable_Memory.ContainsKey(var_name.Trim()))
                                 {
-                                    Error.Show(Error.Message.NamingProblem);
+                                    Error.Show(Error.Message.VariableAlreadyExist);
                                 }
                                 else
                                 {
-                                    Variable var = new Variable
+                                    if (Scan_Name_For_Special_Char(var_name.Trim()))
                                     {
-                                        Name = var_name.Trim(),
-                                        Type = type,
-                                        Value = GetDefaultValue(type),
-                                        IsSet = false
-                                    };
-                                    Variable_Memory[var_name.Trim()] = var;
+                                        Error.Show(Error.Message.NamingProblem);
+                                    }
+                                    else
+                                    {
+                                        Variable var = new Variable
+                                        {
+                                            Name = var_name.Trim(),
+                                            Type = type,
+                                            Value = GetDefaultValue(type),
+                                            IsSet = false,
+                                            scope = Variable.Scope.Global
+                                        };
+                                        Variable_Memory[var_name.Trim()] = var;
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                if (Local_Variable_Memory.Any(v => v.Name == var_name.Trim()))
+                                {
+                                    Error.Show(Error.Message.VariableAlreadyExist);
+                                }
+                                else
+                                {
+                                    if (Scan_Name_For_Special_Char(var_name.Trim()))
+                                    {
+                                        Error.Show(Error.Message.NamingProblem);
+                                    }
+                                    else
+                                    {
+                                        Variable var = new Variable
+                                        {
+                                            Name = var_name.Trim(),
+                                            Type = type,
+                                            Value = GetDefaultValue(type),
+                                            IsSet = false,
+                                            scope = Variable.Scope.Local
+                                        };
+                                        Local_Variable_Memory.Push(var);
+                                    }
                                 }
                             }
                         }
@@ -215,7 +252,15 @@ namespace Torch
         public static void UseVariable_RunTime(string input)
         {
             input = input.Substring(1);
-            string var_name = VariableEngine.Variable_Memory.Keys.OrderByDescending(p => p.Length).FirstOrDefault(p => input.StartsWith(p));
+            string var_name = null;
+            if (RunTimeEnvironment.InMethodStatus)
+            {
+                var_name = VariableEngine.Local_Variable_Memory.OrderByDescending(p => p.Name.Length).FirstOrDefault(p => input.StartsWith(p.Name))?.Name;
+            }
+            else
+            {
+                var_name = VariableEngine.Variable_Memory.Keys.OrderByDescending(p => p.Length).FirstOrDefault(p => input.StartsWith(p));
+            }
             if (var_name != null)
             {
                 if (input.Length <= var_name.Length)
@@ -225,7 +270,7 @@ namespace Torch
                 else
                 {
                     string value = input.Substring(var_name.Length);
-                    value = value.TrimStart();
+                    value = value.TrimStart().TrimEnd('\r', '\n');
                     if (value.StartsWith("= "))
                     {
                         value = value.Substring(2);
@@ -280,9 +325,18 @@ namespace Torch
                         var result = table.Compute(value, string.Empty);
                         if (IsNumberVariable(result.ToString()) == true && result != DBNull.Value && result.ToString() != "?" && result.ToString() != "\u221E" && result.ToString() != "NaN")
                         {
-                            Variable var1 = Variable_Memory[name];
-                            var1.Value = result.ToString();
-                            return true;
+                            if (!RunTimeEnvironment.InMethodStatus)
+                            {
+                                Variable var = Variable_Memory[name];
+                                var.Value = result.ToString();
+                                return true;
+                            }
+                            else
+                            {
+                                Variable var = Local_Variable_Memory.FirstOrDefault(v => v.Name == name);
+                                var.Value = result.ToString();
+                                return true;
+                            }
                         }
                         else
                         {
@@ -297,9 +351,18 @@ namespace Torch
                 case Variable.Types.Bool:
                     if (value.Trim() == "true" || value.Trim() == "false")
                     {
-                        Variable var2 = Variable_Memory[name];
-                        var2.Value = value.Trim();
-                        return true;
+                        if (!RunTimeEnvironment.InMethodStatus)
+                        {
+                            Variable var = Variable_Memory[name];
+                            var.Value = value.Trim();
+                            return true;
+                        }
+                        else
+                        {
+                            Variable var = Local_Variable_Memory.FirstOrDefault(v => v.Name == name);
+                            var.Value = value.Trim();
+                            return true;
+                        }
                     }
                     else
                     {
@@ -307,9 +370,18 @@ namespace Torch
                     }
                 default:
                 case Variable.Types.String:
-                    Variable var3 = Variable_Memory[name];
-                    var3.Value = value;
-                    return true;
+                    if (!RunTimeEnvironment.InMethodStatus)
+                    {
+                        Variable var = Variable_Memory[name];
+                        var.Value = value;
+                        return true;
+                    }
+                    else
+                    {
+                        Variable var = Local_Variable_Memory.FirstOrDefault(v => v.Name == name);
+                        var.Value = value;
+                        return true;
+                    }
             }
         }
 
@@ -317,7 +389,16 @@ namespace Torch
         {
             if (add == true)
             {
-                Variable var1 = Variable_Memory[name];
+                Variable var1 = null;
+                if (!RunTimeEnvironment.InMethodStatus)
+                {
+                    var1 = Variable_Memory[name];
+                }
+                else
+                {
+                    var1 = Local_Variable_Memory.FirstOrDefault(v => v.Name == name);
+                }
+                
                 if (IsVariableTypeCorrect(type, var1.Value, name) == true)
                 {
                     if (GetVariableType(name) == Variable.Types.Num)
@@ -351,7 +432,15 @@ namespace Torch
                     }
                     else
                     {
-                        Variable var2 = Variable_Memory[name];
+                        Variable var2 = null;
+                        if (!RunTimeEnvironment.InMethodStatus)
+                        {
+                            var2 = Variable_Memory[name];
+                        }
+                        else
+                        {
+                            var2 = Local_Variable_Memory.FirstOrDefault(v => v.Name == name);
+                        }
                         if (var2.IsSet == true)
                         {
                             var2.Value = var2.Value + value;
@@ -371,8 +460,16 @@ namespace Torch
             else
             {
                 if (IsVariableTypeCorrect(type, value, name) == true)
-                {                   
-                    Variable var = Variable_Memory[name];
+                {
+                    Variable var = null;
+                    if (!RunTimeEnvironment.InMethodStatus)
+                    {
+                        var = Variable_Memory[name];
+                    }
+                    else
+                    {
+                        var = Local_Variable_Memory.FirstOrDefault(v => v.Name == name);
+                    }
                     var.IsSet = true;
                 }
                 else

@@ -88,7 +88,7 @@ namespace Torch
                         if (method.Value.IsGetArg)
                         {
                             string args = "";
-                            foreach (var arg in method.Value.Args)
+                            foreach (var arg in method.Value.ArgsName)
                             {
                                 args += arg + "|";
                             }
@@ -122,7 +122,7 @@ namespace Torch
                     string args = "";
                     if (method.IsGetArg)
                     {
-                        foreach (var arg in method.Args)
+                        foreach (var arg in method.ArgsName)
                         {
                             args += arg + ",";
                         }

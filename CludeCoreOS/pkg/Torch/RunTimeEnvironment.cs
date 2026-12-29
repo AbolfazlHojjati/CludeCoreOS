@@ -7,6 +7,7 @@ namespace Torch
     public class RunTimeEnvironment : Core
     {
         public static string program_name_;
+        public static bool InMethodStatus;
         public static int line_cache;
 
         public static string[] ReservedMethods = { "free", "sleep", "screen.clear", "tostring", "tonum", "tobool", "beep", "input.anykey", "screen.cursor.visible", "screen.cursor.size", "screen.cursor.pos", "screen.window.tag", "screen.window.size", "folder.make", "folder.remove", "folder.move", "open.app", "open.link", "color.fg", "color.bg", "color.clear", "echo", "echow", "file.make", "file.remove", "file.copy", "file.move", "file.addtext", "file.appendtext", "file.cleartext", "file.writetext" };
@@ -47,7 +48,7 @@ namespace Torch
         };
 
         public static void Run(int max_length, List<string> code, bool inMethod, string program_name, string program_address, int startNumberFotCoreLine)
-        {           
+        {
             if (program_name == "shell")
             {
                 if (OffSystem == true)
@@ -68,6 +69,7 @@ namespace Torch
                         function_class.color_bg_set();
                         function_class.color_fg_set();
 
+                        InMethodStatus = inMethod;
                         program_name_ = program_name;
                         if (program_name_ == "shell")
                         {
@@ -125,7 +127,7 @@ namespace Torch
                                 }
                                 else if (input.StartsWith("loop("))
                                 {
-                                    Loop.MakeLoop(input.Substring(5), i, code, max_length, program_name, program_address, startNumberFotCoreLine);
+                                    Loop.MakeLoop(input.Substring(5), i, code, max_length, program_name, inMethod, program_address, startNumberFotCoreLine);
                                     Loop.ResetUsedVariable();
                                     i = line_cache;
                                 }
@@ -223,7 +225,6 @@ namespace Torch
         
         private static void GetAllMethods(int max_length, List<string> code, string program_name, string program_address, int startNumberFotCoreLine)
         {
-            List<string> cache_varname = new List<string>();
             for (int i = 0; i < max_length; i++)
             {
                 if (!OffSystem)
@@ -252,67 +253,6 @@ namespace Torch
                         MethodEngine.MakeMethod(input, code, i, max_length);
                         i = line_cache;
                     }
-                    else if (input.StartsWith("string "))
-                    {                        
-                        input = input.Trim().Remove(0, 6);
-                        string[] vars = input.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-                        foreach (var item in vars)
-                        {
-                            if (!VariableEngine.Variable_Memory.ContainsKey(item.Trim()))
-                            {
-                                cache_varname.Add(item.Trim());
-                            }
-                        }
-                        VariableEngine.MakeVariable(input, Variable.Types.String);
-                        foreach (var item in vars)
-                        {
-                            if (!VariableEngine.Variable_Memory.ContainsKey(item.Trim()))
-                            {
-                                cache_varname.Add(item.Trim());
-                            }
-                        }
-                    }
-                    else if (input.StartsWith("num "))
-                    {
-                        input = input.Trim().Remove(0, 3);
-                        string[] vars = input.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-                        foreach (var item in vars)
-                        {
-                            if (!VariableEngine.Variable_Memory.ContainsKey(item.Trim()))
-                            {
-                                cache_varname.Add(item.Trim());
-                            }
-                        }
-                        VariableEngine.MakeVariable(input, Variable.Types.Num);
-                        foreach (var item in vars)
-                        {
-                            if (!VariableEngine.Variable_Memory.ContainsKey(item.Trim()))
-                            {
-                                cache_varname.Add(item.Trim());
-                            }
-                        }
-                    }
-                    else if (input.StartsWith("bool "))
-                    {
-                        input = input.Trim().Remove(0, 4);
-                        string[] vars = input.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-                        foreach (var item in vars)
-                        {
-                            if (!VariableEngine.Variable_Memory.ContainsKey(item.Trim()))
-                            {
-                                cache_varname.Add(item.Trim());
-                            }
-                        }
-                        VariableEngine.MakeVariable(input, Variable.Types.Bool);
-                        foreach (var item in vars)
-                        {
-                            if (!VariableEngine.Variable_Memory.ContainsKey(item.Trim()))
-                            {
-                                cache_varname.Add(item.Trim());
-                            }
-                        }
-                    }                    
-                    else { }
                 }
                 else
                 {
@@ -320,23 +260,15 @@ namespace Torch
                     break;
                 }
             }
-            foreach (string key in cache_varname)
-            {
-                VariableEngine.Variable_Memory.Remove(key);
-            }
-            cache_varname.Clear();
             foreach (var method in MethodEngine.Method_Memory)
             {
-                if (!Methods.ContainsKey(method.Value.Name))
-                {
-                    Methods.Add(method.Value.Name, arg => MethodEngine.UseMethod_RunTime(method.Value.Name + "(" + arg + ")", program_address));
-                }
+                Methods.TryAdd(method.Value.Name, arg => MethodEngine.UseMethod_RunTime(method.Value.Name + "(" + arg + ")", program_address));
             }
         }
 
 
 
-        public static void SmallCode_RunTime(int max_length, List<string> code, string program_name, string program_address, int startNumberFotCoreLine)
+        public static void SmallCode_RunTime(int max_length, List<string> code, string program_name, bool inMethod, string program_address, int startNumberFotCoreLine)
         {
             for (int i = 0; i < max_length; i++)
             {
@@ -344,6 +276,7 @@ namespace Torch
                 {
                     function_class.color_bg_set();
                     function_class.color_fg_set();
+                    InMethodStatus = inMethod;
                     program_name_ = program_name;
                     if (program_name_ == "shell")
                     {
@@ -387,7 +320,7 @@ namespace Torch
                             }
                             else if (input.StartsWith("loop("))
                             {
-                                Loop.MakeLoop(input.Substring(5), i, code, max_length, program_name, program_address, startNumberFotCoreLine);
+                                Loop.MakeLoop(input.Substring(5), i, code, max_length, program_name, inMethod, program_address, startNumberFotCoreLine);
                                 i = line_cache;
                             }
                             else if (input.StartsWith("string "))
