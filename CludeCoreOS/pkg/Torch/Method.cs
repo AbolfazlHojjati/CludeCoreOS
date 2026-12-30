@@ -37,7 +37,7 @@ namespace Torch
                 }
             }
             input = input.Trim().Substring(3);
-            var match = Regex.Match(input.Trim(), @"^([a-zA-Z_][a-zA-Z0-9_]*(?:\.[a-zA-Z_][a-zA-Z0-9_]*)*)\((.*)\)$");
+            var match = Regex.Match(input.Trim(), @"^([a-zA-Z_][a-zA-Z0-9_]*(?:\.[a-zA-Z_][a-zA-Z0-9_]*)*)\((.*)\)$", RegexOptions.Singleline);
             if (match.Success)
             {
                 string name = match.Groups[1].Value.Trim();
@@ -168,7 +168,7 @@ namespace Torch
 
         public static void UseMethod(string input, string program_address)
         {
-            var match = Regex.Match(input.Trim(), @"^([a-zA-Z_][a-zA-Z0-9_]*(?:\.[a-zA-Z_][a-zA-Z0-9_]*)*)\((.*)\)$");
+            var match = Regex.Match(input.Trim(), @"^([a-zA-Z_][a-zA-Z0-9_]*(?:\.[a-zA-Z_][a-zA-Z0-9_]*)*)\((.*)\)$", RegexOptions.Singleline);
             if (match.Success)
             {
                 string name = match.Groups[1].Value.Trim();
@@ -204,7 +204,7 @@ namespace Torch
                                     for (int i = 0; i < args.Length; i++)
                                     {
                                         codes.Add(method.ArgsType[i] + " " + method.ArgsName[i]);
-                                        codes.Add("$" + method.ArgsName[i] + " = " + args[i]);
+                                        codes.Add("$" + method.ArgsName[i] + " = string(" + args[i] + ")");                                       
                                     }
                                     codes.AddRange(method.Codes);
                                     if (MethodRunTime_Stack.Contains(method.Name.Trim())) { Error.Show(Error.Message.ExecutionTerminatedInfLoop); }

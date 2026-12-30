@@ -29,7 +29,7 @@ namespace Torch
                 {
                     try
                     {
-                        FileInfo info = new FileInfo(Required_GetCurrentAddress() + Path.GetFileName(name));
+                        FileInfo info = new FileInfo(Path.Combine(Required_GetCurrentAddress(), Path.GetFileName(name)));
                         long filesize = info.Length;
                         string size_formate = " Byte";
                         if (filesize > 1024 && filesize < 1000000)

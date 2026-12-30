@@ -128,11 +128,7 @@ namespace Torch
                     { "random.number", function_class.random_number }
         };
 
-        public static IEnumerable<Variable> CurrentLocals()
-        {
-            int scopeStart = Local_Variable_Scope_Stack.Count > 0 ? Local_Variable_Scope_Stack.Peek() : 0;
-            return Local_Variable_Memory.Take(Local_Variable_Memory.Count - scopeStart);
-        }
+        
         public static void MakeVariable(string name, Variable.Types type)
         {
             string[] names = name.Trim().Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
@@ -263,7 +259,7 @@ namespace Torch
         }
         private static void GetVariableValueByMethods(string name, string value, bool add, Variable.Types type)
         {
-            var match = Regex.Match(value.Trim(), @"^([a-zA-Z_]+(?:\.[a-zA-Z_]+)*)\((.*)\)$");
+            var match = Regex.Match(value.Trim(), @"^([a-zA-Z_][a-zA-Z0-9_]*(?:\.[a-zA-Z_][a-zA-Z0-9_]*)*)\((.*)\)$", RegexOptions.Singleline);
             if (match.Success)
             {
                 string function = match.Groups[1].Value;
@@ -453,7 +449,11 @@ namespace Torch
             Global_Variable_Memory.TryGetValue(name, out Variable global);
             return global;
         }
-
+        public static IEnumerable<Variable> CurrentLocals()
+        {
+            int scopeStart = Local_Variable_Scope_Stack.Count > 0 ? Local_Variable_Scope_Stack.Peek() : 0;
+            return Local_Variable_Memory.Take(Local_Variable_Memory.Count - scopeStart);
+        }
     }
 }
 

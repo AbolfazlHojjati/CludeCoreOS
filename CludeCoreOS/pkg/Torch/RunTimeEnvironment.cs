@@ -156,7 +156,7 @@ namespace Torch
                                 }
                                 else
                                 {
-                                    var match = Regex.Match(input.Trim(), @"^([a-zA-Z_][a-zA-Z0-9_]*(?:\.[a-zA-Z_][a-zA-Z0-9_]*)*)\((.*)\)$");
+                                    var match = Regex.Match(input.Trim(), @"^([a-zA-Z_][a-zA-Z0-9_]*(?:\.[a-zA-Z_][a-zA-Z0-9_]*)*)\((.*)\)$", RegexOptions.Singleline);
                                     if (match.Success)
                                     {
                                         string function = match.Groups[1].Value;
@@ -352,7 +352,7 @@ namespace Torch
                             }
                             else
                             {
-                                var match = Regex.Match(input.Trim(), @"^([a-zA-Z_]+(?:\.[a-zA-Z_]+)*)\((.*)\)$");
+                                var match = Regex.Match(input.Trim(), @"^([a-zA-Z_][a-zA-Z0-9_]*(?:\.[a-zA-Z_][a-zA-Z0-9_]*)*)\((.*)\)$", RegexOptions.Singleline);
                                 if (match.Success)
                                 {
                                     string function = match.Groups[1].Value;

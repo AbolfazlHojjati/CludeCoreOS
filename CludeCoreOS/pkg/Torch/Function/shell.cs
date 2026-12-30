@@ -21,7 +21,7 @@ namespace Torch
                     for (int i = 0; i < Parts.Length; i++)
                     {
                         Parts[i] = Parts[i].Trim();
-                        if (Core.Optional_GetShellRules().Any(cmd => Parts[i].Trim().ToLower().StartsWith(cmd)))
+                        if (Core.Optional_GetShellRules().Any(cmd => Parts[i].Trim().ToLower().StartsWith(cmd.Trim().ToLower())))
                         {
                             check++;
                         }

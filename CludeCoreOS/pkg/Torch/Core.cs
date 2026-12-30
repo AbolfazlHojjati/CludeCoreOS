@@ -1,4 +1,5 @@
 ﻿using System;
+using System.CodeDom;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -206,28 +207,6 @@ namespace Torch
             if (check == 0) { return false; }
             else { return true; }
         }
-        //public static bool Scan_Name_For_Special_Char(string name)
-        //{
-        //    int check = 0;
-
-        //    if (!(name.Trim('_').Length > 0))
-        //    {
-        //        check++;
-        //    }
-
-        //    foreach (var item in Special_Char_List)
-        //    {
-        //        if (name.Contains(item))
-        //        {
-        //            check++;
-        //        }               
-        //    }
-
-        //    bool flag = double.TryParse(name, out _);
-        //    if (flag == true) { check++; }
-
-        //    if (check == 0) { return false; } else { return true; }
-        //}
 
         public static string AddressGenerator(string name)
         {
@@ -241,7 +220,7 @@ namespace Torch
                 if (Required_GetCurrentAddress == null)
                 {
                     Error.Show(Error.Message.CallbackNotInitialized);
-                    return "?";
+                    throw new InvalidOperationException("Current Address Is Not Available.");
                 }
                 else
                 {
