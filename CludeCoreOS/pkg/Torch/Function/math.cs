@@ -499,10 +499,31 @@ namespace Torch
 
         public static string math_pi(string value)
         {
-            if (!Is_Value_Empty(value)) { Error.Show(Error.Message.MethodDontNeedArgButEntered); return "?"; }
-            else
+            if (Is_Value_Empty(value))
             {
                 return Math.PI.ToString();
+            }
+            else
+            {
+                try
+                {
+                    value = Replace_Variable_With_Value(value.Trim()).Trim();
+                    int decimalPlaces = Convert.ToInt32(value);
+                    if (decimalPlaces >= 1)
+                    {
+                        return Math.PI.ToString($"F{decimalPlaces}");
+                    }
+                    else
+                    {
+                        Error.Show(Error.Message.NumberLimit);
+                        return "?";
+                    }
+                }
+                catch(FormatException)
+                {
+                    Error.Show(Error.Message.EnterNumber);
+                    return "?";
+                }
             }
         }
 

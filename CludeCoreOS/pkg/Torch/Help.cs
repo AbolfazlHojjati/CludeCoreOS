@@ -678,8 +678,9 @@ num{power}",
                 Name = "math.pi",
                 Group = "Math",
                 Info = "Pi Number",
-                Syntax = "math.pi()",
-                Value = "",
+                Syntax = @"math.pi()
+math.pi(value)",
+                Value = "num{decimalplaces}",
                 Return = "num"
             },
             new HelpEntry // isdecimal
