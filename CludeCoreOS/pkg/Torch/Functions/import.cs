@@ -1,0 +1,106 @@
+﻿using System;
+using System.Collections.Generic;
+using System.IO;
+
+namespace Torch
+{
+    public partial class function_class : RunTimeEnvironment
+    {
+
+        public static void import(string address, int startNumberFotCoreLine)
+        {
+            address = address.Trim();
+            if (Is_Value_Empty(address)) { Error.Show(Error.Message.WSLMethodNeedArg); }
+            else
+            {
+                if (File.Exists(address))
+                {
+                    if (address.EndsWith(Extention))
+                    {
+                        try
+                        {
+                            if (Core.IsFileSizeValid(address, 4))
+                            {
+                                List<string> libText = new List<string>();
+                                libText.AddRange(File.ReadAllLines(address));
+                                ImportLibrary(libText, Path.GetFileName(address), address, startNumberFotCoreLine);
+                            }
+                            else
+                            {
+                                Error.Show(Error.Message.FileIsSoBig);
+                            }
+                        }
+                        catch (OutOfMemoryException)
+                        {
+                            Error.Show(Error.Message.FileIsSoBig);
+                        }
+                        catch (OverflowException)
+                        {
+                            Error.Show(Error.Message.FileIsSoBig);
+                        }
+                    }
+                    else
+                    {
+                        Error.Show(Error.Message.FormatNotSupported);    
+                    }
+                }
+                else
+                {
+                    Error.Show(Error.Message.FileNotFound);
+                }
+            }
+        }
+
+        private static void ImportLibrary(List<string> code, string program_name, string program_address, int startNumberFotCoreLine)
+        {
+            for (int i = 0; i < code.Count; i++)
+            {
+                if (!OffSystem)
+                {
+                    program_name_ = program_name;
+                    if (program_name_ == "shell")
+                    {
+                        Core.Line = program_name;
+                    }
+                    else
+                    {
+                        int line_result = (i - startNumberFotCoreLine) + 1;
+                        if (line_result <= 0)
+                        {
+                            line_result = i - 1;
+                        }
+                        if (line_result <= 0)
+                        {
+                            line_result = i;
+                        }
+                        Core.Line = line_result.ToString() + "][" + program_name;
+                    }
+                    string input = code[i].Trim();
+                    if (input.StartsWith("fn "))
+                    {
+                        MethodEngine.MakeMethod(input, code, i, code.Count);
+                        i = line_cache;
+                    }
+                    else if (input.Trim() == "") { }
+                    else if (input.Trim().StartsWith("#")) { }
+                    else
+                    {
+                        Error.Show(Error.Message.LibraryMustHaveMethodOnly);
+                        break;
+                    }
+                }
+                else
+                {
+                    i = code.Count;
+                    break;
+                }
+            }
+            foreach (var method in MethodEngine.Method_Memory)
+            {
+                Methods.TryAdd(method.Value.Name, arg => MethodEngine.UseMethod(method.Value.Name + "(" + arg + ")", program_address));
+            }
+        }
+
+
+    }
+}

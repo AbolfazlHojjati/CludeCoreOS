@@ -67,6 +67,7 @@ namespace Torch
             InvalidLink,
             NoBrowserFound,
             CantFreeLocalVariable,
+            LibraryMustHaveMethodOnly,
             DebugNotAvailable
         }
         public static void Show(Message message)
@@ -74,6 +75,9 @@ namespace Torch
             string text = $"Error[{Core.Line}]: ";
             switch (message)
             {
+                case Message.LibraryMustHaveMethodOnly:
+                    text += "Library Must Have Method Only";
+                    break;
                 case Message.CantFreeLocalVariable:
                     text += "Cant Free Local Variable";
                     break;

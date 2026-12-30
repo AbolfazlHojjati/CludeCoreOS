@@ -116,6 +116,10 @@ namespace Torch
                                 {
                                     VariableEngine.UseVariable(input);
                                 }
+                                else if (input.StartsWith("import "))
+                                {
+                                    function_class.import(input.Substring(7), startNumberFotCoreLine);
+                                }
                                 else if (input.StartsWith(">"))
                                 {
                                     function_class.shell(input.Remove(0, 1), program_name);
@@ -152,6 +156,8 @@ namespace Torch
                                     else
                                     {
                                         Error.Show(Error.Message.DebugNotAvailable);
+                                        i = max_length;
+                                        break;
                                     }
                                 }
                                 else
@@ -318,6 +324,10 @@ namespace Torch
                             {
                                 VariableEngine.UseVariable(input);
                             }
+                            else if (input.StartsWith("import "))
+                            {
+                                function_class.import(input.Substring(7), startNumberFotCoreLine);
+                            }
                             else if (input.StartsWith(">"))
                             {
                                 function_class.shell(input.Remove(0, 1), program_name);
@@ -348,6 +358,8 @@ namespace Torch
                                 else
                                 {
                                     Error.Show(Error.Message.DebugNotAvailable);
+                                    i = max_length;
+                                    break;
                                 }
                             }
                             else

@@ -18,10 +18,6 @@ namespace Torch
     {
         public static Dictionary<string, Method> Method_Memory;       
 
-        public static void test()
-        {
-
-        }
         public static void MakeMethod(string input, List<string> code, int i, int max_length)
         {
             int method_end = 0;
@@ -211,7 +207,7 @@ namespace Torch
                                     else
                                     {
                                         MethodRunTime_Stack.Push(method.Name.Trim());
-                                        RunMethodCode(codes, method.Name.Trim(), program_address, method.ArgsCount);
+                                        RunMethodCode(codes, method.Name.Trim(), program_address, method.ArgsCount * 2);
                                     }
                                 }
                                 else

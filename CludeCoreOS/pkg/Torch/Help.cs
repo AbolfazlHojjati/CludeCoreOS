@@ -160,6 +160,15 @@ namespace Torch
                 Value = "variable",
                 Return = "string"
             },
+            new HelpEntry // import
+            {
+                Name = "import",
+                Group = "Core",
+                Info = "Imports Torch Librarys",
+                Syntax = "import <value>",
+                Value = "string{full address}",
+                Return = ""
+            },
             new HelpEntry // isnum
             {
                 Name = "isnum",
