@@ -127,7 +127,12 @@ namespace Torch
                     { "random.take", function_class.random_take },
                     { "random.number", function_class.random_number }
         };
-  
+
+        public static IEnumerable<Variable> CurrentLocals()
+        {
+            int scopeStart = Local_Variable_Scope_Stack.Count > 0 ? Local_Variable_Scope_Stack.Peek() : 0;
+            return Local_Variable_Memory.Take(Local_Variable_Memory.Count - scopeStart);
+        }
         public static void MakeVariable(string name, Variable.Types type)
         {
             string[] names = name.Trim().Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
@@ -176,9 +181,7 @@ namespace Torch
                             }
                             else
                             {
-                                int scopeStart = Local_Variable_Scope_Stack.Count > 0 ? Local_Variable_Scope_Stack.Peek() : 0;
-                                int scopeCount = Local_Variable_Memory.Count - scopeStart;
-                                if (Local_Variable_Memory.Take(scopeCount).Any(v => v.Name == var_name.Trim()))
+                                if (CurrentLocals().Any(v => v.Name == var_name.Trim()))
                                 {
                                     Error.Show(Error.Message.VariableAlreadyExist);
                                 }
@@ -214,7 +217,7 @@ namespace Torch
             string var_name = null;
             if (RunTimeEnvironment.InMethodStatus)
             {
-                var_name = VariableEngine.Local_Variable_Memory.Select(p => p.Name).Concat(VariableEngine.Global_Variable_Memory.Keys).OrderByDescending(p => p.Length).FirstOrDefault(p => input.StartsWith(p));
+                var_name = VariableEngine.CurrentLocals().Select(p => p.Name).Concat(VariableEngine.Global_Variable_Memory.Keys).OrderByDescending(p => p.Length).FirstOrDefault(p => input.StartsWith(p));
             }
             else
             {
@@ -442,7 +445,7 @@ namespace Torch
         {
             if (RunTimeEnvironment.InMethodStatus)
             {
-                Variable var = Local_Variable_Memory.FirstOrDefault(v => v.Name == name);
+                Variable var = CurrentLocals().FirstOrDefault(v => v.Name == name);
 
                 if (var != null)
                     return var;

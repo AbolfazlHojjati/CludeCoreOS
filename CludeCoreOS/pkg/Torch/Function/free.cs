@@ -12,14 +12,14 @@ namespace Torch
             {
                 if (value.Trim().StartsWith("$"))
                 {
-                    string name = value.Substring(1).Trim();
-                    if (VariableEngine.Global_Variable_Memory.ContainsKey(name))
-                    {
-                        VariableEngine.Global_Variable_Memory.Remove(name);
-                    }
-                    else if (RunTimeEnvironment.InMethodStatus && VariableEngine.Local_Variable_Memory.Any(v => v.Name == name))
+                    string name = value.Trim().Substring(1).Trim();
+                    if (RunTimeEnvironment.InMethodStatus && VariableEngine.CurrentLocals().Any(v => v.Name == name))
                     {
                         Error.Show(Error.Message.CantFreeLocalVariable);
+                    }
+                    else if (VariableEngine.Global_Variable_Memory.ContainsKey(name))
+                    {
+                        VariableEngine.Global_Variable_Memory.Remove(name);
                     }
                 }
                 else

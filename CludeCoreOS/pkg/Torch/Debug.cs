@@ -74,7 +74,7 @@ namespace Torch
                 }
                 else
                 {
-                    Console.WriteLine("variable_counts=" + VariableEngine.Global_Variable_Memory.Count + VariableEngine.Local_Variable_Memory.Count);
+                    Console.WriteLine("variable_counts=" + (VariableEngine.Global_Variable_Memory.Count + VariableEngine.Local_Variable_Memory.Count));
                 }
                 if (!RunTimeEnvironment.InMethodStatus)
                 {

@@ -6,7 +6,7 @@ namespace Torch
     public class Loop : Core
     {
         public static Dictionary<string, string> UsedVariable = new Dictionary<string, string>();
-        private static int Max_Iteration = 100_000_000;
+        private const int Max_Iteration = 100_000_000;
         public static void MakeLoop(string input, int loop_start, List<string> code, int max_length, string program_name, bool inMethod, string program_address, int startNumberFotCoreLine)
         {
             int loop_end = 0;
@@ -130,11 +130,7 @@ namespace Torch
         private static void SetUp_Loop_RunTime(string var_name, int range, int adder, List<string> loop_code, string program_name, bool inMethod, string program_address, int startNumberFotCoreLine)
         {
             double start_number = Convert.ToDouble(Replace_Variable_With_Value("$" + var_name));
-            if (UsedVariable.ContainsKey(var_name)) { }
-            else
-            {
-                UsedVariable.Add(var_name, range.ToString());
-            }
+            UsedVariable.TryAdd(var_name, range.ToString());
             loop_code.Add("");
             Variable var = VariableEngine.GetVariable(var_name);
             int i = (int)start_number;

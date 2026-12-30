@@ -129,7 +129,7 @@ namespace Torch
             }
             if (RunTimeEnvironment.InMethodStatus)
             {
-                foreach (var variable in VariableEngine.Local_Variable_Memory.Concat(VariableEngine.Global_Variable_Memory.Values).OrderByDescending(v => v.Name.Length))
+                foreach (var variable in VariableEngine.CurrentLocals().Concat(VariableEngine.Global_Variable_Memory.Values).OrderByDescending(v => v.Name.Length))
                 {
                     if (value.Contains("$" + variable.Name))
                     {

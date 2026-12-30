@@ -193,7 +193,8 @@ namespace Torch
                                         break;
                                     }
                                 }
-                                if (check == 0)
+                                if (OffSystem) { }
+                                else if (check == 0)
                                 {
                                     List<string> codes = new List<string>();
                                     for (int i = 0; i < args.Length; i++)
@@ -251,6 +252,9 @@ namespace Torch
         {
             int localCount = VariableEngine.Local_Variable_Memory.Count;
             VariableEngine.Local_Variable_Scope_Stack.Push(localCount);
+            bool callerInMethod = RunTimeEnvironment.InMethodStatus;
+            var callerLoopVariables = Loop.UsedVariable;
+            Loop.UsedVariable = new Dictionary<string, string>();
             try
             {
                 string programName = RunTimeEnvironment.program_name_ == "shell" ? "shell" : methodName;
@@ -263,6 +267,8 @@ namespace Torch
                     VariableEngine.Local_Variable_Memory.Pop();
                 }
                 VariableEngine.Local_Variable_Scope_Stack.Pop();
+                RunTimeEnvironment.InMethodStatus = callerInMethod;
+                Loop.UsedVariable = callerLoopVariables;
             }
         }
         public static void ForPassMethod(List<string> code, int i, int max_length)

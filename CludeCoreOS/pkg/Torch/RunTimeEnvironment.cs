@@ -49,7 +49,7 @@ namespace Torch
 
         public static void Run(int max_length, List<string> code, bool inMethod, string program_name, string program_address, int startNumberFotCoreLine)
         {
-            if (program_name == "shell")
+            if (program_name == "shell" && !inMethod)
             {
                 if (OffSystem == true)
                 {
