@@ -18,6 +18,10 @@ namespace Torch
     {
         public static Dictionary<string, Method> Method_Memory;       
 
+        public static void test()
+        {
+
+        }
         public static void MakeMethod(string input, List<string> code, int i, int max_length)
         {
             int method_end = 0;
@@ -32,8 +36,8 @@ namespace Torch
                     break;
                 }
             }
-            input = input.Trim().Substring(3);    
-            var match = Regex.Match(input.Trim(), @"^([a-zA-Z_]+(?:\.[a-zA-Z_]+)*)\((.*)\)$");
+            input = input.Trim().Substring(3);
+            var match = Regex.Match(input.Trim(), @"^([a-zA-Z_][a-zA-Z0-9_]*(?:\.[a-zA-Z_][a-zA-Z0-9_]*)*)\((.*)\)$");
             if (match.Success)
             {
                 string name = match.Groups[1].Value.Trim();
@@ -50,7 +54,7 @@ namespace Torch
                         args[w] = args[w].Trim();
                     }
                 }
-                if (Scan_Name_For_Special_Char(name) == false && name.Contains(" ") == false && Is_Value_Empty(name) == false)
+                if (Scan_Name_For_Special_Char(name, true) == false && name.Contains(" ") == false && Is_Value_Empty(name) == false)
                 {
                     if (Method_Memory.ContainsKey(name))
                     {
@@ -164,7 +168,7 @@ namespace Torch
 
         public static void UseMethod(string input, string program_address)
         {
-            var match = Regex.Match(input.Trim(), @"^([a-zA-Z_]+(?:\.[a-zA-Z_]+)*)\((.*)\)$");
+            var match = Regex.Match(input.Trim(), @"^([a-zA-Z_][a-zA-Z0-9_]*(?:\.[a-zA-Z_][a-zA-Z0-9_]*)*)\((.*)\)$");
             if (match.Success)
             {
                 string name = match.Groups[1].Value.Trim();

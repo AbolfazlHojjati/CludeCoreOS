@@ -171,29 +171,63 @@ namespace Torch
             if (value.Trim() == "") { return true; } else { return false; }
         }
 
-       
-        public static bool Scan_Name_For_Special_Char(string name)
+        public static bool Scan_Name_For_Special_Char(string name, bool isMethod = false)
         {
             int check = 0;
 
+            name = name.Trim();
+
             if (!(name.Trim('_').Length > 0))
-            {
                 check++;
-            }
 
             foreach (var item in Special_Char_List)
             {
+                if (item == "." && isMethod)
+                    continue;
+
                 if (name.Contains(item))
-                {
                     check++;
-                }               
             }
 
-            bool flag = double.TryParse(name, out _);
-            if (flag == true) { check++; }
+            if (isMethod)
+            {
+                if (name.StartsWith(".") || name.EndsWith(".") || name.Contains(".."))
+                    check++;
+            }
+            else
+            {
+                if (name.Contains("."))
+                    check++;
+            }
 
-            if (check == 0) { return false; } else { return true; }
+            if (double.TryParse(name, out _))
+                check++;
+
+            if (check == 0) { return false; }
+            else { return true; }
         }
+        //public static bool Scan_Name_For_Special_Char(string name)
+        //{
+        //    int check = 0;
+
+        //    if (!(name.Trim('_').Length > 0))
+        //    {
+        //        check++;
+        //    }
+
+        //    foreach (var item in Special_Char_List)
+        //    {
+        //        if (name.Contains(item))
+        //        {
+        //            check++;
+        //        }               
+        //    }
+
+        //    bool flag = double.TryParse(name, out _);
+        //    if (flag == true) { check++; }
+
+        //    if (check == 0) { return false; } else { return true; }
+        //}
 
         public static string AddressGenerator(string name)
         {
