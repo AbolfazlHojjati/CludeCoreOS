@@ -69,6 +69,8 @@ namespace Torch
             CantFreeLocalVariable,
             LibraryMustHaveMethodOnly,
             AssertionFailed,
+            CantImportMainProjectAgain,
+            LibraryAlreadyImported,
             DebugNotAvailable
         }
         public static void Show(Message message)
@@ -76,6 +78,12 @@ namespace Torch
             string text = $"Error[{Core.Line}]: ";
             switch (message)
             {
+                case Message.LibraryAlreadyImported:
+                    text += "Library Already Imported";
+                    break;
+                case Message.CantImportMainProjectAgain:
+                    text += "Cant Import Main Project Again";
+                    break;
                 case Message.AssertionFailed:
                     text += "Assertion Failed";
                     break;

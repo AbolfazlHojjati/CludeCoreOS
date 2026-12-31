@@ -6,6 +6,7 @@ namespace Torch
 {
     public partial class function_class : RunTimeEnvironment
     {
+        public static Stack<string> ImportedLib = new Stack<string>();
 
         public static void import(string address, int startNumberFotCoreLine)
         {
@@ -21,9 +22,24 @@ namespace Torch
                         {
                             if (Core.IsFileSizeValid(address, 4))
                             {
-                                List<string> libText = new List<string>();
-                                libText.AddRange(File.ReadAllLines(address));
-                                ImportLibrary(libText, Path.GetFileName(address), address, startNumberFotCoreLine);
+                                if (Path.GetFileName(address) != program_name_)
+                                {
+                                    List<string> libText = new List<string>();
+                                    libText.AddRange(File.ReadAllLines(address));
+                                    if (!ImportedLib.Contains(Path.GetFileName(address)))
+                                    {
+                                        ImportedLib.Push(Path.GetFileName(address));
+                                        ImportLibrary(libText, Path.GetFileName(address), address, startNumberFotCoreLine);
+                                    }
+                                    else
+                                    {
+                                        Error.Show(Error.Message.LibraryAlreadyImported);
+                                    }
+                                }
+                                else
+                                {
+                                    Error.Show(Error.Message.CantImportMainProjectAgain);
+                                }
                             }
                             else
                             {
@@ -80,6 +96,10 @@ namespace Torch
                     {
                         MethodEngine.MakeMethod(input, code, i, code.Count);
                         i = line_cache;
+                    }
+                    else if (input.StartsWith("import "))
+                    {
+                        function_class.import(input.Substring(7),startNumberFotCoreLine);
                     }
                     else if (input.Trim() == "") { }
                     else if (input.Trim().StartsWith("#")) { }

@@ -102,6 +102,7 @@ namespace Torch
             OffSystem = false;
             Line = "0";
             TraceOn = false;
+            function_class.ImportedLib.Clear();
         }        
         public static void Torch_init()
         {
@@ -113,6 +114,7 @@ namespace Torch
             color_fg_is_random = false;
             color_bg_is_random = false;
             TraceOn = false;
+            function_class.ImportedLib.Clear();
         }
 
         public static string Replace_Variable_With_Value(string value)//RVWV
