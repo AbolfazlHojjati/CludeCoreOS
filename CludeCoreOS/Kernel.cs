@@ -138,7 +138,7 @@ namespace CludeCoreOS
                 Security.RealTime_Protection(e.Message);
             }
         }
-        public const string ver_brix = "1.8.2";
+        public const string ver_brix = "1.9";
         public const string ver_backup = "1.1";
         public const string ver_beep = "1.1";
 

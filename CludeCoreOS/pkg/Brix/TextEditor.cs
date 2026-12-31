@@ -508,6 +508,8 @@ namespace Brix
             Console.WriteLine();
             try
             {
+                int rnd = Kernel.RandomNumberGeneratorSystem(1, 64000);
+                filename = rnd + filename;
                 File.WriteAllText(Address + filename, "");
                 for (int i = 1; i <= pointer_cache; i++)
                 {
@@ -515,6 +517,10 @@ namespace Brix
                 }
                 Command.Torch_Commands_Managar(filename, false);
                 Console.WriteLine();
+                if (File.Exists(Address + filename))
+                {
+                    File.Delete(Address + filename);
+                }
             }
             catch (UnauthorizedAccessException)
             {
