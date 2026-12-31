@@ -94,6 +94,7 @@ namespace Torch
                         //loop here/////////////////////////////////////////
 
                         string input = code[i].TrimStart();
+                        Debug.Trace(input);
                         switch (input.Trim())
                         {
                             case "":
@@ -109,6 +110,12 @@ namespace Torch
                             case "num":
                             case "bool":
                                 HandleOutputSyntaxErrorMethod(program_name, input);
+                                break;
+                            case ".debug.trace.on;":
+                                TraceOn = true;
+                                break;
+                            case ".debug.trace.off;":
+                                TraceOn = false;
                                 break;
                             default:
                                 if (input.StartsWith("#")) { }
@@ -302,6 +309,7 @@ namespace Torch
                         Core.Line = line_result.ToString() + "][" + program_name;
                     }
                     string input = code[i].TrimStart();
+                    Debug.Trace(input);
                     switch (input.Trim())
                     {
                         case "":
@@ -317,6 +325,12 @@ namespace Torch
                         case "num":
                         case "bool":
                             HandleOutputSyntaxErrorMethod(program_name, input);
+                            break;
+                        case ".debug.trace.on;":
+                            TraceOn = true;
+                            break;
+                        case ".debug.trace.off;":
+                            TraceOn = false;
                             break;
                         default:
                             if (input.StartsWith("#")) { }

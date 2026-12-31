@@ -24,6 +24,8 @@ namespace Torch
         public static bool color_fg_is_random = false;
         public static bool color_bg_is_random = false;
 
+        public static bool TraceOn = false;
+
         public static Func<string>   Required_GetCurrentAddress;
         public static Action<string> Optional_ShellCommandNotFoundErrorHandler = input => Error.Show(Error.Message.Syntax);
         public static Func<string[]> Optional_GetShellRules = () => Array.Empty<string>();
@@ -99,6 +101,7 @@ namespace Torch
             MemoryReset();
             OffSystem = false;
             Line = "0";
+            TraceOn = false;
         }        
         public static void Torch_init()
         {
@@ -109,6 +112,7 @@ namespace Torch
             color_bg_value = "not";
             color_fg_is_random = false;
             color_bg_is_random = false;
+            TraceOn = false;
         }
 
         public static string Replace_Variable_With_Value(string value)//RVWV

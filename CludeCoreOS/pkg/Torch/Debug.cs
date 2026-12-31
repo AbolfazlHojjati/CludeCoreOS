@@ -2,6 +2,7 @@
 using System.IO;
 using System.Diagnostics;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Torch
 {
@@ -29,7 +30,7 @@ namespace Torch
                 {
                     try
                     {
-                        FileInfo info = new FileInfo(Path.Combine(Required_GetCurrentAddress(), Path.GetFileName(name)));
+                        FileInfo info = new FileInfo(address);
                         long filesize = info.Length;
                         string size_formate = " Byte";
                         if (filesize > 1024 && filesize < 1000000)
@@ -53,7 +54,7 @@ namespace Torch
                     Console.WriteLine("script_lines=" + max_lenght);
                     try
                     {
-                        TorchSecurity security = TorchSecurity.SecurityScan(Required_GetCurrentAddress() + name);
+                        TorchSecurity security = TorchSecurity.SecurityScan(address);
                         int cs_level = security.securityLevel;
                         string cs_result = security.securityResult;
                         Console.WriteLine("security_level=" + cs_level);
@@ -74,7 +75,7 @@ namespace Torch
                 }
                 else
                 {
-                    Console.WriteLine("variable_counts=" + (VariableEngine.Global_Variable_Memory.Count + VariableEngine.Local_Variable_Memory.Count));
+                    Console.WriteLine("variable_counts=" + (VariableEngine.Global_Variable_Memory.Count + VariableEngine.CurrentLocals().Count()));
                 }
                 if (!RunTimeEnvironment.InMethodStatus)
                 {
@@ -100,7 +101,7 @@ namespace Torch
                     if (VariableEngine.Local_Variable_Memory.Count != 0)
                     {
                         Console.WriteLine();
-                        foreach (var var in VariableEngine.Local_Variable_Memory)
+                        foreach (var var in VariableEngine.CurrentLocals())
                         {
                             Console.WriteLine("variable=[local][" + var.Name + "=" + var.Value + "][" + var.Type.ToString().ToLower() + "][" + var.IsSet + "]");
                         }
@@ -188,6 +189,38 @@ namespace Torch
                 Error.Show(Error.Message.Syntax);
             }
         }
+
+        public static void Trace(string input)
+        {
+            string text = input.Trim();
+            if (!TraceOn || text == "" || text.StartsWith("#")) return; 
+            YellowColor();
+            Console.WriteLine("["+Core.Line+"] "+ text);
+            Console.ResetColor();
+            function_class.color_bg_set();
+            function_class.color_fg_set();
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         private static void YellowColor()
         {
