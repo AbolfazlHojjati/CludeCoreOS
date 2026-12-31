@@ -296,6 +296,15 @@ echo()",
                 Value = "object",
                 Return = ""
             },
+            new HelpEntry // nameof
+            {
+                Name = "nameof",
+                Group = "Convert",
+                Info = "Get Name Of Variable",
+                Syntax = "nameof(value)",
+                Value = "variable",
+                Return = "string"
+            },
             new HelpEntry // and
             {
                 Name = "and",

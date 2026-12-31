@@ -9,7 +9,7 @@ namespace Torch
 
         public static void import(string address, int startNumberFotCoreLine)
         {
-            address = address.Trim();
+            address = Replace_Variable_With_Value(address.Trim()).Trim();
             if (Is_Value_Empty(address)) { Error.Show(Error.Message.WSLMethodNeedArg); }
             else
             {

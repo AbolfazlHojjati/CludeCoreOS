@@ -206,7 +206,31 @@ namespace Torch
             }
         }
 
-       
+        public static string nameof_method(string value)
+        {
+            if (Is_Value_Empty(value)) { Error.Show(Error.Message.WSLMethodNeedArg); return "?"; }
+            else
+            {
+                if (value.Trim().StartsWith("$"))
+                {
+                    value = value.Substring(1);
+                    if (VariableEngine.GetVariable(value.Trim()) != null)
+                    {
+                        return value.Trim();
+                    }
+                    else
+                    {
+                        Error.Show(Error.Message.VariableNotFound);
+                        return "?";
+                    }
+                }
+                else
+                {
+                    Error.Show(Error.Message.EnterVariableForMethod);
+                    return "?";
+                }
+            }
+        }
 
 
 

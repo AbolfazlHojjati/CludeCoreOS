@@ -102,6 +102,7 @@ namespace Torch
                     { "screen.get.window.max.sizex", function_class.screen_get_window_max_sizex},
                     { "screen.get.window.max.sizey", function_class.screen_get_window_max_sizey},
                     { "typeof", function_class.typeof_method },
+                    { "nameof", function_class.nameof_method },
                     { "isnum", function_class.isnum_variable },
                     { "isbool", function_class.isbool_variable },
                     { "and", function_class.and },
