@@ -10,7 +10,7 @@ namespace Torch
         public static bool InMethodStatus;
         public static int line_cache;
 
-        public static string[] ReservedMethods = { "free", "sleep", "screen.clear", "tostring", "tonum", "tobool", "beep", "input.anykey", "screen.cursor.visible", "screen.cursor.size", "screen.cursor.pos", "screen.window.tag", "screen.window.size", "folder.make", "folder.remove", "folder.move", "open.app", "open.link", "color.fg", "color.bg", "color.clear", "echo", "echow", "file.make", "file.remove", "file.copy", "file.move", "file.addtext", "file.appendtext", "file.cleartext", "file.writetext" };
+        public static string[] ReservedMethods = { "free","assert", "sleep", "screen.clear", "tostring", "tonum", "tobool", "beep", "input.anykey", "screen.cursor.visible", "screen.cursor.size", "screen.cursor.pos", "screen.window.tag", "screen.window.size", "folder.make", "folder.remove", "folder.move", "open.app", "open.link", "color.fg", "color.bg", "color.clear", "echo", "echow", "file.make", "file.remove", "file.copy", "file.move", "file.addtext", "file.appendtext", "file.cleartext", "file.writetext" };
 
         public static Dictionary<string, Action<string>> Methods = new Dictionary<string, Action<string>>
         { 
