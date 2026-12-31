@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 
 namespace Torch
 {
@@ -69,6 +70,8 @@ namespace Torch
 
         private static void ImportLibrary(List<string> code, string program_name, string program_address, int startNumberFotCoreLine)
         {
+            bool success = true;
+            var oldMethods = MethodEngine.Method_Memory.Keys.ToHashSet();
             for (int i = 0; i < code.Count; i++)
             {
                 if (!OffSystem)
@@ -106,6 +109,8 @@ namespace Torch
                     else
                     {
                         Error.Show(Error.Message.LibraryMustHaveMethodOnly);
+                        ImportedLib.Pop();
+                        success = false;
                         break;
                     }
                 }
@@ -115,9 +120,20 @@ namespace Torch
                     break;
                 }
             }
-            foreach (var method in MethodEngine.Method_Memory)
+            if (success)
             {
-                Methods.TryAdd(method.Value.Name, arg => MethodEngine.UseMethod(method.Value.Name + "(" + arg + ")", program_address));
+                foreach (var method in MethodEngine.Method_Memory)
+                {
+                    Methods.TryAdd(method.Value.Name, arg => MethodEngine.UseMethod(method.Value.Name + "(" + arg + ")", program_address));
+                }
+            }
+            else
+            {
+                var newMethods = MethodEngine.Method_Memory.Keys.Except(oldMethods).ToList();
+                foreach (var name in newMethods)
+                {
+                    MethodEngine.Method_Memory.Remove(name);
+                }
             }
         }
 
