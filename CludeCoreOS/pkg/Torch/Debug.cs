@@ -3,6 +3,7 @@ using System.IO;
 using System.Diagnostics;
 using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
 
 namespace Torch
 {
@@ -200,7 +201,25 @@ namespace Torch
             function_class.color_bg_set();
             function_class.color_fg_set();
         }
-
+        public static void Assert(string boolean)
+        {
+            if (Is_Value_Empty(boolean)) { Error.Show(Error.Message.WSLMethodNeedArg); }
+            else
+            {
+                boolean = Replace_Variable_With_Value(boolean.Trim()).Trim();
+                if (boolean == "true" || boolean == "false")
+                {
+                    if (boolean == "false")
+                    {
+                        Error.Show(Error.Message.AssertionFailed);
+                    }
+                }
+                else
+                {
+                    Error.Show(Error.Message.VariableFormat);
+                }
+            }
+        }
 
 
 

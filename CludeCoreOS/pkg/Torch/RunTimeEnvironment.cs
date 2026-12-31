@@ -44,6 +44,7 @@ namespace Torch
             { "tonum", arg => function_class.tonum(arg) },
             { "tobool", arg => function_class.tobool(arg) },
             { "free", arg => function_class.free(arg) },
+            { "assert", arg => Debug.Assert(arg) },
             { "sleep", arg => function_class.sleep(arg) }
         };
 

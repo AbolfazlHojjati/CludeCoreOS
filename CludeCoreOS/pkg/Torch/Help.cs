@@ -140,8 +140,9 @@ namespace Torch
                 Syntax = @".debug;
 .debug.<methodname>;
 .debug.trace.on;
-.debug.trace.off;",
-                Value = "",
+.debug.trace.off;
+assert(value)",
+                Value = "bool",
                 Return = ""
             },
             new HelpEntry // free

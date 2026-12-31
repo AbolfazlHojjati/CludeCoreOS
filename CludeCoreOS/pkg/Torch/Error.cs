@@ -68,6 +68,7 @@ namespace Torch
             NoBrowserFound,
             CantFreeLocalVariable,
             LibraryMustHaveMethodOnly,
+            AssertionFailed,
             DebugNotAvailable
         }
         public static void Show(Message message)
@@ -75,6 +76,9 @@ namespace Torch
             string text = $"Error[{Core.Line}]: ";
             switch (message)
             {
+                case Message.AssertionFailed:
+                    text += "Assertion Failed";
+                    break;
                 case Message.LibraryMustHaveMethodOnly:
                     text += "Library Must Have Method Only";
                     break;
