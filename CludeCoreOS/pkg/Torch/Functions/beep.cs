@@ -16,7 +16,14 @@ namespace Torch
                     double freq = Convert.ToDouble(input);
                     if (freq >= 100 && freq <= 4000)
                     {
-                        Console.Beep((int)freq, 100);
+                        if (OperatingSystem.IsWindows())
+                        {
+                            Console.Beep((int)freq, 100);
+                        }
+                        else
+                        {
+                            Error.Show(Error.Message.ThisFeatureOnlySupportedOnWindows);
+                        }
                     }
                     else
                     {

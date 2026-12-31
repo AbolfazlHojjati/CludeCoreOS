@@ -1,12 +1,11 @@
 ﻿using System;
 using System.IO;
-using System.Net;
-using System.ComponentModel;
+using System.Net.Http;
 
 namespace CludeCoreOS
 {
     public partial class Command : Kernel
-    {
+    {       
         public static void wget(string input)
         {
             if (high_security_switch == "on") { Error.HighSecurityIsOn(); }
@@ -14,28 +13,57 @@ namespace CludeCoreOS
             {
                 History.Add("wget");
                 string[] arg = input.Trim().Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+
                 if (arg.Length == 2)
                 {
-                    if (File.Exists(Address + arg[1].Trim()) || Directory.Exists(Address + arg[1].Trim()))
+                    string path = Path.Combine(Address, arg[1].Trim());
+                    if (File.Exists(path) || Directory.Exists(path))
                     {
                         Error.FileWithSameName();
                     }
                     else
                     {
+                        HttpResponseMessage response = null;
+                        Stream stream = null;
+                        FileStream file = null;
                         try
                         {
                             Console.CursorVisible = false;
-                            WebClient client = new WebClient();
-                            ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
                             isDownloading = true;
-                            client.DownloadProgressChanged += progress_for_wget;
-                            client.DownloadFileCompleted += compeleted_for_wget;
-                            client.DownloadFileAsync(new Uri(arg[0].Trim()), Address + arg[1].Trim());
+                            response = Kernel.client.GetAsync(arg[0].Trim(), HttpCompletionOption.ResponseHeadersRead).GetAwaiter().GetResult();
+                            response.EnsureSuccessStatusCode();
+                            long total = response.Content.Headers.ContentLength ?? 0;
+                            long received = 0;
+                            stream = response.Content.ReadAsStream();
+                            file = new FileStream(path, FileMode.CreateNew, FileAccess.Write);
+                            byte[] buffer = new byte[81920];
+                            int read;
+                            while ((read = stream.Read(buffer, 0, buffer.Length)) > 0)
+                            {
+                                file.Write(buffer, 0, read);
+                                received += read;
+                                if (total > 0)
+                                {
+                                    int percentage = (int)(received * 100 / total);
+                                    Console.Write($"\r{percentage}% ({received}/{total}) Byte");
+                                }
+                                else
+                                {
+                                    Console.Write($"\r{received} Bytes downloaded");
+                                }
+                            }
+                            Console.WriteLine();
                             Console.WriteLine();
                         }
                         catch (Exception)
                         {
                             Error.SomethingWrong("wget");
+                        }
+                        finally
+                        {
+                            file?.Dispose();
+                            stream?.Dispose();
+                            response?.Dispose();
                             isDownloading = false;
                             Console.CursorVisible = true;
                         }
@@ -47,18 +75,6 @@ namespace CludeCoreOS
                 }
                 Registry.Registry_Load();
             }
-        }
-        private static void progress_for_wget(object sender, DownloadProgressChangedEventArgs e)
-        {
-            Console.SetCursorPosition(0, Console.CursorTop);
-            Console.Write($"\r{e.ProgressPercentage}% ({e.BytesReceived}/{e.TotalBytesToReceive}) Byte");
-        }
-        private static void compeleted_for_wget(object sender, AsyncCompletedEventArgs e)
-        {
-            Console.WriteLine();
-            Console.WriteLine();
-            isDownloading = false;
-            Console.CursorVisible = true;
-        }
+        }    
     }
 }

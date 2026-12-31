@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Net;
+using System.Net.Http;
 
 namespace CludeCoreOS
 {
@@ -14,16 +15,14 @@ namespace CludeCoreOS
                 link = link.Trim();
                 try
                 {
-                    WebClient client = new WebClient();
-                    ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
-                    Console.WriteLine(client.DownloadString(link));
-                    Result = client.DownloadString(link);
+                    Console.WriteLine(client.GetStringAsync(link).GetAwaiter().GetResult());
+                    Result = client.GetStringAsync(link).GetAwaiter().GetResult();
                 }
                 catch (Exception)
                 {
                     Error.SomethingWrong("wssv");
                 }
             }
-        }
+        }      
     }
 }

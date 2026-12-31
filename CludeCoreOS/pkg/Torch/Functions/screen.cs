@@ -42,7 +42,14 @@ namespace Torch
                     double size = Convert.ToDouble(Replace_Variable_With_Value(input));
                     if (size >= 1 && size <= 100)
                     {
-                        Console.CursorSize = (int)size;
+                        if (OperatingSystem.IsWindows())
+                        {
+                            Console.CursorSize = (int)size;
+                        }
+                        else
+                        {
+                            Error.Show(Error.Message.ThisFeatureOnlySupportedOnWindows);
+                        }    
                     }
                     else
                     {
@@ -92,7 +99,15 @@ namespace Torch
         {
             if (Is_Value_Empty(input))
             {
-                return Console.CursorVisible.ToString().ToLower();
+                if (OperatingSystem.IsWindows())
+                {
+                    return Console.CursorVisible.ToString().ToLower();
+                }
+                else
+                {
+                    Error.Show(Error.Message.ThisFeatureOnlySupportedOnWindows);
+                    return "?";
+                }
             }
             else
             {
@@ -144,7 +159,15 @@ namespace Torch
         {
             if (Is_Value_Empty(input))
             {
-                return Console.Title.ToString();
+                if (OperatingSystem.IsWindows())
+                {
+                    return Console.Title.ToString();
+                }
+                else
+                {
+                    Error.Show(Error.Message.ThisFeatureOnlySupportedOnWindows);
+                    return "?";
+                }
             }
             else
             {
@@ -167,7 +190,14 @@ namespace Torch
                         double size_y = Convert.ToDouble(Replace_Variable_With_Value(nums[1]));
                         if (size_x >= 0 && size_x <= Console.LargestWindowWidth && size_y >= 0 && size_y <= Console.LargestWindowHeight)
                         {
-                            Console.SetWindowSize((int)size_x, (int)size_y);
+                            if (OperatingSystem.IsWindows())
+                            {
+                                Console.SetWindowSize((int)size_x, (int)size_y);
+                            }
+                            else
+                            {
+                                Error.Show(Error.Message.ThisFeatureOnlySupportedOnWindows);
+                            }
                         }
                         else
                         {

@@ -59,7 +59,14 @@ namespace CludeCoreOS
                     #region code
                     if (arg.Length == 1)
                     {
-                        Console.Beep(800, 500);
+                        if (OperatingSystem.IsWindows())
+                        {
+                            Console.Beep(800, 500);
+                        }
+                        else
+                        {
+                            Error.ThisFeatureOnlySupportedOnWindows();
+                        }
                     }
                     else
                     {

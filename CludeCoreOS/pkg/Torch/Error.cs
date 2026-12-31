@@ -71,6 +71,7 @@ namespace Torch
             AssertionFailed,
             CantImportMainProjectAgain,
             LibraryAlreadyImported,
+            ThisFeatureOnlySupportedOnWindows,
             DebugNotAvailable
         }
         public static void Show(Message message)
@@ -78,6 +79,9 @@ namespace Torch
             string text = $"Error[{Core.Line}]: ";
             switch (message)
             {
+                case Message.ThisFeatureOnlySupportedOnWindows:
+                    text += "This Feature Only Supported On Windows";
+                    break;
                 case Message.LibraryAlreadyImported:
                     text += "Library Already Imported";
                     break;

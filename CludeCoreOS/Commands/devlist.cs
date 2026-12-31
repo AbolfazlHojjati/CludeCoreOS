@@ -8,19 +8,26 @@ namespace CludeCoreOS
         public static void devlist()
         {
             History.Add("devlist");
-            try
+            if (OperatingSystem.IsWindows())
             {
-                ManagementObjectSearcher searcher = new ManagementObjectSearcher("SELECT * FROM Win32_PnPEntity");
-                EmptyResultPipe();
-                foreach (ManagementObject obj in searcher.Get())
+                try
                 {
-                    Console.WriteLine("Device: " + obj["Name"]);
-                    Result += obj["Name"] + "\n";
+                    ManagementObjectSearcher searcher = new ManagementObjectSearcher("SELECT * FROM Win32_PnPEntity");
+                    EmptyResultPipe();
+                    foreach (ManagementObject obj in searcher.Get())
+                    {
+                        Console.WriteLine("Device: " + obj["Name"]);
+                        Result += obj["Name"] + "\n";
+                    }
+                }
+                catch (Exception)
+                {
+                    Error.SomethingWrong("devlist");
                 }
             }
-            catch (Exception)
+            else
             {
-                Error.SomethingWrong("devlist");
+                Error.ThisFeatureOnlySupportedOnWindows();
             }
         }
     }

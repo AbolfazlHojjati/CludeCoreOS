@@ -296,7 +296,14 @@ namespace CludeCoreOS
             }
             if (text.Trim().ToLower().Contains("@tag"))
             {
-                text = text.Replace("@tag", Console.Title);
+                if (OperatingSystem.IsWindows())
+                {
+                    text = text.Replace("@tag", Console.Title);
+                }
+                else
+                {
+                    text = text.Replace("@tag", "?");
+                }
             }
             if (text.Trim().ToLower().Contains("@user"))
             {

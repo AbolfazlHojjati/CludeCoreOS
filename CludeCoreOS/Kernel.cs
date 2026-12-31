@@ -3,13 +3,10 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Net.Http;
 using System.Reflection;
 using System.Security.Cryptography;
 using System.Text;
-
-//pkg
-using Torch;
-using Brix;
 
 namespace CludeCoreOS
 {
@@ -34,20 +31,16 @@ namespace CludeCoreOS
         public static List<string> Comment = new List<string>();
 
         public static string ShellLastInput;
-
-        public static string[] Registry_List = new string[] { "prompt", "prompt_color", "start_address", "screen_w", "screen_h", "tag", "color", "cursor_size", "cursor_show", "startup", "high_security", "error_show" };
-        public static string[] Registry_Default_Value_List = new string[] { "@pwd-> ", "white", @"C:\CludeCore\Home\", "105", "25", " CludeCore OS", "not", "1", "on", "on", "off", "on" };
-        public static string[] Registry_Type_List = new string[] { "str", "str", "str", "int", "int", "str", "str", "int", "swt", "swt", "swt", "swt" };
-
+       
         public static string[] Restore_Points_Parts = new string[] { "breakrc.tch", "error", "history", "main.zip", "reg", "result", "saved_history", "time", "ver" };
 
         public static string Address;
-        public static string Default_Address = @"C:\CludeCore\";
-        public static string Home_Address = Default_Address + @"Home\";
-        public static string Core_Address = Default_Address + @"Core\";
-        public static string breakrc_Address = Core_Address + @"breakrc.tch";
-        public static string Registry_Address = Core_Address + @"Registry\";
         private static string Android_Address = @"/storage/emulated/0/download/CludeCore/";
+        public static string Default_Address = OperatingSystem.IsAndroid() ? Android_Address : @"C:\CludeCore\";
+        public static string Home_Address = Default_Address + "Home" + Path.DirectorySeparatorChar;
+        public static string Core_Address = Default_Address + "Core" + Path.DirectorySeparatorChar;
+        public static string breakrc_Address = Core_Address + "breakrc.tch";
+        public static string Registry_Address = Core_Address + "Registry" + Path.DirectorySeparatorChar;
 
         public static bool on_off;
 
@@ -66,6 +59,7 @@ namespace CludeCoreOS
         public static string error_show_switch;
 
         public static bool isDownloading;
+        public static readonly HttpClient client = new HttpClient();
 
         public static string char_word = "qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM";
         public static string char_number = "0123456789";
@@ -74,6 +68,11 @@ namespace CludeCoreOS
         public static bool Color_Is_Random;
         public static string ColorCH;
         public static string[] Color_List = new string[] { "darkblue", "darkcyan", "darkgray", "darkgreen", "darkmagenta", "darkred", "darkyellow", "blue", "cyan", "gray", "green", "magenta", "red", "white", "yellow", "random" };
+
+        public static string[] Registry_List = new string[] { "prompt", "prompt_color", "start_address", "screen_w", "screen_h", "tag", "color", "cursor_size", "cursor_show", "startup", "high_security", "error_show" };
+        public static string[] Registry_Default_Value_List = new string[] { "@pwd-> ", "white", Home_Address, "105", "25", " CludeCore OS", "not", "1", "on", "on", "off", "on" };
+        public static string[] Registry_Type_List = new string[] { "str", "str", "str", "int", "int", "str", "str", "int", "swt", "swt", "swt", "swt" };
+
 
         public static List<string> Command_List = Help.Entries.Select(cmd => cmd.Name).ToList();
 
@@ -228,8 +227,8 @@ namespace CludeCoreOS
 
         public const string ver_whoami = "1.1";
         public const string ver_web = "1.1";
-        public const string ver_wget = "1.1";
-        public const string ver_wssv = "1.0";
+        public const string ver_wget = "2.0.AI";
+        public const string ver_wssv = "1.1";
 
         public const string ver_zip = "1.1";
 
@@ -416,10 +415,9 @@ namespace CludeCoreOS
                     return "not";
             }
         }
-        public static void Repair(string path)
+        public static void Repair(string path, bool isDirectory)
         {
-            //if (path.EndsWith(@"/") == true)  //for android you need do this;; ANDROID
-            if (path.EndsWith(@"\") == true)
+            if (isDirectory)
             {
                 Directory.CreateDirectory(path);
             }
@@ -643,9 +641,12 @@ namespace CludeCoreOS
                 catch (OverflowException) { Registry_SetRegDefault("screen_h"); Screen_h = Convert.ToInt32(File.ReadAllText(Registry_Address + "screen_h")); }
 
                 if (Screen_w >= 1 && Screen_w <= Console.LargestWindowWidth) { } else { Registry_SetRegDefault("screen_w"); Screen_w = Convert.ToInt32(File.ReadAllText(Registry_Address + "screen_w")); }
-                if (Screen_h >= 1 && Screen_h <= Console.LargestWindowHeight) { } else { Registry_SetRegDefault("screen_h"); Screen_h = Convert.ToInt32(File.ReadAllText(Registry_Address + "screen_h")); }
-                Console.WindowWidth = Screen_w;
-                Console.WindowHeight = Screen_h;
+                if (Screen_h >= 1 && Screen_h <= Console.LargestWindowHeight) { } else { Registry_SetRegDefault("screen_h"); Screen_h = Convert.ToInt32(File.ReadAllText(Registry_Address + "screen_h")); }               
+                if (OperatingSystem.IsWindows())
+                {
+                    Console.WindowWidth = Screen_w;
+                    Console.WindowHeight = Screen_h;
+                }
                 #endregion
                 #region tag
                 Console.Title = Registry_Read("tag");
@@ -761,7 +762,10 @@ namespace CludeCoreOS
                         cursor_show = "false";
                         break;
                 }
-                Console.CursorSize = cursor_size;
+                if (OperatingSystem.IsWindows())
+                {
+                    Console.CursorSize = cursor_size;
+                }
                 Console.CursorVisible = Convert.ToBoolean(cursor_show);
                 #endregion
                 #region high security
@@ -890,7 +894,7 @@ namespace CludeCoreOS
                 File.Delete(Core_Address + "registry");
             }
             if (Directory.Exists(Registry_Address)) { }
-            else { Security.Repair(Registry_Address); }
+            else { Kernel.Repair(Registry_Address, true); }
         }
         public static void Registry_SetRegDefault(string reg_name)
         {

@@ -864,12 +864,12 @@ namespace CludeCoreOS
         }
         public static void RealTime_Scan_Repair()
         {
-            if (!Directory.Exists(Default_Address)) { Security.Repair(Default_Address); }
-            if (!Directory.Exists(Home_Address)) { Security.Repair(Home_Address); }
-            if (!Directory.Exists(Core_Address)) { Security.Repair(Core_Address); }
-            if (!File.Exists(breakrc_Address)) { Security.Repair(breakrc_Address); }
-            if (!File.Exists(Core_Address + "error.txt")) { Security.Repair(Core_Address + "error.txt"); }
-            if (!File.Exists(Core_Address + "history.txt")) { Security.Repair(Core_Address + "history.txt"); }
+            if (!Directory.Exists(Default_Address)) { Kernel.Repair(Default_Address, true); }
+            if (!Directory.Exists(Home_Address)) { Kernel.Repair(Home_Address, true); }
+            if (!Directory.Exists(Core_Address)) { Kernel.Repair(Core_Address, true); }
+            if (!File.Exists(breakrc_Address)) { Kernel.Repair(breakrc_Address, false); }
+            if (!File.Exists(Core_Address + "error.txt")) { Kernel.Repair(Core_Address + "error.txt", false); }
+            if (!File.Exists(Core_Address + "history.txt")) { Kernel.Repair(Core_Address + "history.txt", false); }
             Registry.Registry_Create();
         }
         public static bool CS_IsSpecialResources(string input)
@@ -1642,6 +1642,16 @@ namespace CludeCoreOS
             {
                 redcolor();
                 Console.WriteLine(" CludeCore: No Browser Found In This System!");
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine();
+            }
+        }
+        public static void ThisFeatureOnlySupportedOnWindows()
+        {
+            if (Kernel.error_show_switch == "on")
+            {
+                redcolor();
+                Console.WriteLine(" CludeCore: This Feature Or Command Only Supported On Windows!");
                 Console.ForegroundColor = ConsoleColor.White;
                 Console.WriteLine();
             }
