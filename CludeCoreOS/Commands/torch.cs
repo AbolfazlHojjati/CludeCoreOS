@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using Torch;
 
@@ -34,7 +35,7 @@ namespace CludeCoreOS
                     }
                     else if (File.Exists(address))
                     {
-                        TorchInCludeCore_RunFile(address,input);
+                        TorchInCludeCore_RunFile(address,input, false);
                     }
                     else
                     {
@@ -93,6 +94,17 @@ namespace CludeCoreOS
                             }
                         }
                     }
+                    else if (args[0].Trim().ToLower() == "time")
+                    {
+                        if (File.Exists(Address + args[1].Trim()))
+                        {
+                            TorchInCludeCore_RunFile(Address + args[1].Trim(), args[1].Trim(), true);                       
+                        }
+                        else
+                        {
+                            CludeCoreOS.Error.FileNotFound(args[1].Trim());
+                        }
+                    }
                     else
                     {
                         CludeCoreOS.Error.BadUsage("Torch");
@@ -112,7 +124,7 @@ namespace CludeCoreOS
                 CludeCoreOS.Error.FileIsSoBig();
             }
         }
-        public static void TorchInCludeCore_RunFile(string address, string input)
+        public static void TorchInCludeCore_RunFile(string address, string input, bool stopwatch)
         {
             if (File.Exists(address))
             {
@@ -130,7 +142,19 @@ namespace CludeCoreOS
                             if (securityLevel == 0)
                             {
                                 Core.Torch_init();
-                                RunTimeEnvironment.Run(code.Count, code, false, input.Trim(), address, 0);
+                                if (stopwatch)
+                                {
+                                    Stopwatch sw = Stopwatch.StartNew();
+                                    RunTimeEnvironment.Run(code.Count, code, false, input.Trim(), address, 0);
+                                    sw.Stop();
+                                    Console.WriteLine();
+                                    Console.ForegroundColor = ConsoleColor.White;
+                                    Console.WriteLine("time: " + (sw.ElapsedMilliseconds / 1000.0) + "s");
+                                }
+                                else
+                                {
+                                    RunTimeEnvironment.Run(code.Count, code, false, input.Trim(), address, 0);
+                                }
                                 Registry.Registry_Load();
                             }
                             else
@@ -144,7 +168,19 @@ namespace CludeCoreOS
                         else
                         {
                             Core.Torch_init();
-                            RunTimeEnvironment.Run(code.Count, code, false, input.Trim(), address, 0);
+                            if (stopwatch)
+                            {
+                                Stopwatch sw = Stopwatch.StartNew();
+                                RunTimeEnvironment.Run(code.Count, code, false, input.Trim(), address, 0);
+                                sw.Stop();
+                                Console.WriteLine();
+                                Console.ForegroundColor = ConsoleColor.White;
+                                Console.WriteLine("time: " + (sw.ElapsedMilliseconds / 1000.0) + "s");
+                            }
+                            else
+                            {
+                                RunTimeEnvironment.Run(code.Count, code, false, input.Trim(), address, 0);
+                            }
                             Registry.Registry_Load();
                         }
                     }

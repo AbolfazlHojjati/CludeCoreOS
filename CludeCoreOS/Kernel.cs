@@ -213,7 +213,7 @@ namespace CludeCoreOS
 
 
         public const string ver_tag = "1.0";
-        public const string ver_time = "1.2";
+        public const string ver_time = "1.3";
         public const string ver_touch = "1.4";
         public const string ver_tput = "1.3";
         public const string ver_top = "1.0.AI";

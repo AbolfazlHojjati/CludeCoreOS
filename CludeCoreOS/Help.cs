@@ -371,8 +371,7 @@ ver <commandname>",
             {
                 Name = "time",
                 Usage = @"time
-time <var>
-time torch <filename>",
+time <var>",
                 Work = "Show System Time",
                 Extra = @"Var: hour|minute|second",
                 Version = Kernel.ver_time,
@@ -699,6 +698,7 @@ Option: .help",
                 Name = "torch",
                 Usage = @"torch <filename>
 ;<filename>
+torch time <filename>
 torch startup <filename>
 torch startup reset
 torch help <methodname>
