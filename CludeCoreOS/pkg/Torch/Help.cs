@@ -138,7 +138,9 @@ namespace Torch
                 Group = "Core",
                 Info = "Show Debug Menu",
                 Syntax = @".debug;
-.debug.<methodname>;",
+.debug.<methodname>;
+.debug.trace.on;
+.debug.trace.off;",
                 Value = "",
                 Return = ""
             },
