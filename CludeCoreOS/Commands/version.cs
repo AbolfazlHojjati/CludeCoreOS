@@ -13,8 +13,21 @@ namespace CludeCoreOS
             Console.WriteLine();
             Console.WriteLine("Version Notes: ");
             Console.WriteLine();
-            Console.WriteLine("-.");
-
+            Console.WriteLine("-Rewrite Variable And Method In Torch For Add Support For Locals Variable In Method.");
+            Console.WriteLine("-New Syntax For Create Methods With Args.");
+            Console.WriteLine("-Add Import To Torch For Import User Or Build-In Torch Librarys.");
+            Console.WriteLine("-Add 2 New Debug Menu Trace And Assert.");
+            Console.WriteLine("-Change CludeCore .Net From 4.8.1 To 9.");
+            Console.WriteLine("-Remove All Torch Dependency From CludeCore.");
+            Console.WriteLine("-Fix So Much Torch Bugs, Better Coding For Use In Other Places Also Optimized.");
+            Console.WriteLine("-Remove run new Command.");
+            Console.WriteLine("-Rewrite wget,wssv With AI.");
+            Console.WriteLine("-Better Help Output In Torch.");
+            Console.WriteLine("-Remove time Command Run Torch Files, Now Use torch time <filename>.");
+            Console.WriteLine("-Fix Brix Bug With .run Always Save File.");
+            Console.WriteLine("-Add New Option For RealTime Protection For Restart.");            
+            Console.WriteLine("-New Torch math.pi() Usecases.");
+           
             //Console.WriteLine();
             //Console.WriteLine("Post-Release Changes: ");
             //Console.WriteLine();

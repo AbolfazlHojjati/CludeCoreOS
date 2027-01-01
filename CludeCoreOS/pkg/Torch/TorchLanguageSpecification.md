@@ -17,7 +17,8 @@ Torch is made for automating the system. It offers typed variables, loops, user 
 6. [User functions](#6-user-functions)
 7. [The `end` instruction](#7-the-end-instruction)
 8. [Shell interface](#8-shell-interface)
-9. [Function reference](#9-function-reference)
+9. [Libraries](#9-libraries)
+10. [Function reference](#10-function-reference)
 
 ---
 
@@ -37,6 +38,7 @@ echo(Hello $name)
 | Command | Description |
 |---|---|
 | `torch hello.tch` | Run a script |
+| `torch time hello.tch` | Run a script and measure its execution time with a stopwatch |
 | `;hello.tch` | Run a script |
 | `torch` | Show the Torch version |
 | `torch new` | Clear Torch memory |
@@ -129,8 +131,11 @@ CJ 15 true
 ### Variable rules
 
 - Put a space after `=` and `+=`.
-- All variables are global. Give a variable a value before reading it.
-- A name can be declared once. Declaring inside a loop or function is allowed, but running that declaration a second time is an error, so declare at the top.
+- Variables declared outside functions are global. Parameters and variables declared inside a function are local to that call.
+- A local variable shadows a global one with the same name. Without a local, the global is used.
+- Give a variable a value before reading it.
+- A name can be declared once per scope. Running the same declaration again, for example inside a loop, is an error.
+- `free($name)` removes a global variable. Local variables cannot be freed; they disappear when the function returns.
 - Names cannot be only digits or `_`, or contain special characters.
 - Reserved names: `string`, `num`, `bool`, `pwd`, `home`, `desktop`, `result`.
 
@@ -233,7 +238,7 @@ Output:
 ```torch
 num n answer
 
-fn square($n)
+fn square(num n)
     $answer = $n * $n
 end.fn
 
@@ -250,7 +255,9 @@ Output:
 ### Function rules
 
 - Parentheses are always required.
-- Parameters are global variables, declared before the `fn` line.
+- Each parameter is written as `type name`, for example `fn sum(num a,num b)`. The types are `num`, `string` and `bool`.
+- Parameters are local to the function. Do not declare them before the `fn` line.
+- The number of arguments must match the number of parameters.
 - Use letters and `_` in function names. Built-in command names are reserved.
 - A function can be called above its definition.
 - Define functions at the top level. Recursion is blocked.
@@ -335,7 +342,49 @@ The following commands are blocked from scripts:
 
 High Security mode also disables some commands.
 
-## 9. Function reference
+## 9. Libraries
+
+The `import` instruction adds functions from a library. A library can be imported only once.
+
+### Torch libraries
+
+```torch
+import C:\libs\mymath.tch
+```
+
+- Use the full path. Variables are not substituted in it.
+- The file must be a `.tch` file.
+- A library may contain only functions, comments, empty lines and `import` lines.
+- Two libraries with the same file name cannot both be imported.
+- A script cannot import itself.
+
+### The built-in utility library
+
+```torch
+import <utility>
+cd(..)
+pwd()
+ls()
+```
+
+| Function | Description |
+|---|---|
+| `pwd()` | Show the current folder |
+| `ls()` | List folders, then files, in the current folder |
+| `cd(path)` | Change the current folder; `cd(..)` goes up one level |
+| `cat(file)` | Show the contents of a file |
+| `clear()` | Clear the screen |
+| `time()` | Show the time as `HH:mm:ss` |
+| `date()` | Show the date as year/month/day |
+| `exit()` | Close the whole application, including the host |
+
+The import fails if one of these names is already used by a function.
+
+### Lifetime
+
+In a script, imported functions and their help entries are removed when the script ends. At the prompt they stay until `torch new` or until a script file is run. `torch help <name>` shows help for utility functions only while the library is imported.
+
+## 10. Function reference
 
 Functions with a **Returns** value go on the right side of `=` or `+=`. The others are written alone on a line.
 

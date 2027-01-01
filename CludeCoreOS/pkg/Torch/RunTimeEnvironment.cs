@@ -214,7 +214,7 @@ namespace Torch
                 }
                 catch (Exception ex)
                 {
-                    Error.NotSupportedError(ex.Message);
+                    Error.NotSupportedError(ex.GetBaseException().Message);
                     i = max_length;
                     if (program_name != "shell")
                     { 

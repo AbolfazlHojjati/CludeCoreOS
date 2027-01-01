@@ -295,3 +295,19 @@ Post-Release Changes:
 +Fix Torch Security Bugs Also Update Rules.
 +Fix Buffer Bug.
 +Fix Variable Bugs.
+
+2.0 >> Patch 29
+-Rewrite Variable And Method In Torch For Add Support For Locals Variable In Method.
+-New Syntax For Create Methods With Args.
+-Add Import To Torch For Import User Or Build-In Torch Librarys.
+-Add 2 New Debug Menu Trace And Assert.
+-Change CludeCore .Net From 4.8.1 To 9.
+-Remove All Torch Dependency From CludeCore.
+-Fix So Much Torch Bugs, Better Coding For Use In Other Places Also Optimized.
+-Remove run new Command.
+-Rewrite wget,wssv With AI.
+-Better Help Output In Torch.
+-Remove time Command Run Torch Files, Now Use torch time <filename>.
+-Fix Brix Bug With .run Always Save File.
+-Add New Option For RealTime Protection For Restart.
+-New Torch math.pi() Usecases.

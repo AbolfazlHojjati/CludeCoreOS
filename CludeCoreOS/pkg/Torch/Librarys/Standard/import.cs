@@ -84,6 +84,7 @@ namespace Torch
             bool success = true;
             var oldMethods = MethodEngine.Method_Memory.Keys.ToHashSet();
             var oldHandler = Methods.Keys.ToHashSet();
+            var oldHelps = HelpRegistry.Entries.ToList();
             ImportedLib.Push(program_name);
             try
             {
@@ -150,6 +151,10 @@ namespace Torch
                     foreach (var name in MethodEngine.Method_Memory.Keys.Except(oldMethods).ToList())
                     {
                         MethodEngine.Method_Memory.Remove(name);
+                    }
+                    foreach (var help in HelpRegistry.Entries.Except(oldHelps).ToList())
+                    {
+                        HelpRegistry.Entries.Remove(help);
                     }
                     while (ImportedLib.Count > libCount)
                     {

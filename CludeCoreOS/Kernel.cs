@@ -228,7 +228,7 @@ namespace CludeCoreOS
         public const string ver_whoami = "1.1";
         public const string ver_web = "1.1";
         public const string ver_wget = "2.0.AI";
-        public const string ver_wssv = "1.1";
+        public const string ver_wssv = "1.1.AI";
 
         public const string ver_zip = "1.1";
 
