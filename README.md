@@ -44,12 +44,12 @@ See the Torch language specification in [Torch Language Specification](CludeCore
 
 ## Project Information
 
-| Property | Details |
-|---|---|
-| Project | CludeCore OS |
-| Developer | Abolfazl Hojjati |
-| Main Language | C# |
-| Framework | .NET Framework 4.8.1 |
+| Property      | Details          |
+| ------------- | ---------------- |
+| Project       | CludeCore OS     |
+| Developer     | Abolfazl Hojjati |
+| Main Language | C#               |
+| Framework     | .NET 9           |
 
 ## Development History
 
@@ -78,6 +78,6 @@ Simply run `CludeCoreOS.exe` to start CludeCore.
 ## System Requirements
 
 - **Operating System:** Windows 10 / Windows 11
-- **Runtime:** .NET Framework 4.8.1
+- **Runtime:** .NET 9
 
 **CludeCore OS — Independently developed by Abolfazl Hojjati.**

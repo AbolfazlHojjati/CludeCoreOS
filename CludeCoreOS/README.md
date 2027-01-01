@@ -49,7 +49,7 @@ See the Torch language specification in [Torch Language Specification](CludeCore
 | Project | CludeCore OS |
 | Developer | Abolfazl Hojjati |
 | Main Language | C# |
-| Framework | .NET Framework 4.8.1 |
+| Framework | .NET 9 |
 
 ## Development History
 
