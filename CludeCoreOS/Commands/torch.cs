@@ -28,6 +28,7 @@ namespace CludeCoreOS
                     if (input.Trim().ToLower() == "new")
                     {
                         Core.Torch_init();
+                        Torch.Core.Required_GetCurrentAddress = () => Kernel.Address;
                     }
                     else if (input.Trim().ToLower() == "spec")
                     {

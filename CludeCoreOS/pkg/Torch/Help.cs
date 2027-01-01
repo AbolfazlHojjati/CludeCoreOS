@@ -168,9 +168,11 @@ assert(value)",
                 Name = "import",
                 Group = "Core",
                 Info = "Imports Torch Librarys",
-                Syntax = "import <value>",
+                Syntax = @"import <value>
+import <<build-in libtary>>",
                 Value = "string{full address}",
-                Return = ""
+                Return = "",
+                Extra = "Build-In Librarys: \"<utility>\""
             },
             new HelpEntry // isnum
             {

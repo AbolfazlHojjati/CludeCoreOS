@@ -95,9 +95,9 @@ namespace CludeCoreOS
                 //clear color and screen, also make text colors white
                 //clean list of history, comment, shell_input, and variable such as paste, result, old_cursor_xy, isdownloading
                 //run garbage collector of system
+                //run command 'Torch_Update' for updating torch to get cludecore specific methods,helps and rules
                 //run service 'Torch_init' to clear memory of torch programing language
                 //run service 'Torch_InitializeTorchCallbacks' to configure the torch runtime.
-                //run command 'Torch_Update' for updating torch to get cludecore specific methods,helps and rules
                 //run service 'RealTime_Scan_Repair' located in 'Security', this is most important, need to be successful or cludecore boot fail,
                 //      this service make sure all system folders and file such as home\ core\ registry\ breakrc.tch\ and all reg is created 
                 //run service 'Registry' such as Create, OneTimeLoad, Load to update system confings, Very Important
@@ -119,9 +119,9 @@ namespace CludeCoreOS
                 isDownloading = false;
                 Console.WriteLine();
                 Kernel.RunGC();
-                Torch.Core.Torch_init();
-                Kernel.Torch_InitializeTorchCallbacks();
                 Kernel.Torch_Update();
+                Torch.Core.Torch_init();
+                Kernel.Torch_InitializeTorchCallbacks();             
                 Security.RealTime_Scan_Repair();
                 Registry.Registry_Create();
                 Registry.Registry_OneTimeLoad();

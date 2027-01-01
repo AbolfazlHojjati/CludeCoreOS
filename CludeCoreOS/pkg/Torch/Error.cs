@@ -72,6 +72,7 @@ namespace Torch
             CantImportMainProjectAgain,
             LibraryAlreadyImported,
             ThisFeatureOnlySupportedOnWindows,
+            DirectoryAccess,
             DebugNotAvailable
         }
         public static void Show(Message message)
@@ -79,6 +80,9 @@ namespace Torch
             string text = $"Error[{Core.Line}]: ";
             switch (message)
             {
+                case Message.DirectoryAccess:
+                    text += "Cant Access This Directory";
+                    break;
                 case Message.ThisFeatureOnlySupportedOnWindows:
                     text += "This Feature Only Supported On Windows";
                     break;

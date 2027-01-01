@@ -34,11 +34,7 @@ namespace Torch
         public static Func<string[]> Optional_ReservedMethod = () => Array.Empty<string>();
 
 		public static string[] ReservedMethods = RunTimeEnvironment.Methods.Keys.ToArray();
-
-        public enum BuiltInLibrary
-        {
-            utility
-        };
+        public static List<HelpEntry> StandardHelps = HelpRegistry.Entries.ToList();
 
 		public static void Run_File(string address)
         {
@@ -115,7 +111,12 @@ namespace Torch
             Line = "0";
             TraceOn = false;
             StandardLibrary.ImportedLib.Clear();
-        }        
+
+			foreach (var help in HelpRegistry.Entries.Except(StandardHelps).ToList())
+			{
+				HelpRegistry.Entries.Remove(help);
+			}
+		}        
         public static void Torch_init()
         {
             OffSystem = false;
@@ -127,6 +128,12 @@ namespace Torch
             color_bg_is_random = false;
             TraceOn = false;
             StandardLibrary.ImportedLib.Clear();
+
+            foreach (var help in HelpRegistry.Entries.Except(StandardHelps).ToList())
+            {
+                HelpRegistry.Entries.Remove(help);
+            }
+
         }
 
         public static string Replace_Variable_With_Value(string value)//RVWV

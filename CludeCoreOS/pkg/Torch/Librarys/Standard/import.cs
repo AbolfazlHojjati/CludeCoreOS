@@ -12,7 +12,7 @@ namespace Torch
 
         public static void import(string address, int startNumberFotCoreLine)
         {
-            address = Replace_Variable_With_Value(address.Trim()).Trim();
+            address = address.Trim();
             if (Is_Value_Empty(address)) { Error.Show(Error.Message.WSLMethodNeedArg); }
             else
             {
@@ -175,7 +175,7 @@ namespace Torch
 				ImportedLib.Push("<utility>");
 				foreach (var method in libMethods)
 				{
-					Methods.Add(method.Name, arg =>
+					Methods.Add(method.Name.ToLower(), arg =>
 					{
                         if (method.GetParameters().Length != 0)
                             method.Invoke(null, new object[] { arg });
@@ -185,6 +185,7 @@ namespace Torch
                             method.Invoke(null, null);
 					});
 				}
+                utility_help.HelpUpdate();
 			}
 		}	
 	}
