@@ -4,7 +4,7 @@ using System.Text.RegularExpressions;
 
 namespace Torch
 {
-    public partial class function_class : RunTimeEnvironment
+    public partial class StandardLibrary : RunTimeEnvironment
     {
         public static string math_set(string value)
         {

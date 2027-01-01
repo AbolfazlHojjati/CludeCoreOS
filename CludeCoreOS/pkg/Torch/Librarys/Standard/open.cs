@@ -4,7 +4,7 @@ using System.Diagnostics;
 
 namespace Torch
 {
-    public partial class function_class : RunTimeEnvironment
+    public partial class StandardLibrary : RunTimeEnvironment
     {
         public static void open_app(string appname)
         {

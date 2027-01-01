@@ -1,5 +1,4 @@
 ﻿using System;
-using System.CodeDom;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -10,7 +9,7 @@ namespace Torch
 {
     public class Core
     {
-        public const string Torch_Version = "0.9.10";
+        public const string Torch_Version = "0.10.1";
 
         public static Stack<string> MethodRunTime_Stack = new Stack<string>();
         public static string Line = "0";
@@ -34,7 +33,14 @@ namespace Torch
         public static Func<string[]> Optional_ReservedVariable = () => Array.Empty<string>();
         public static Func<string[]> Optional_ReservedMethod = () => Array.Empty<string>();
 
-        public static void Run_File(string address)
+		public static string[] ReservedMethods = RunTimeEnvironment.Methods.Keys.ToArray();
+
+        public enum BuiltInLibrary
+        {
+            utility
+        };
+
+		public static void Run_File(string address)
         {
             address = address.Trim();
             if (File.Exists(address))
@@ -77,32 +83,38 @@ namespace Torch
             stream.Close();
             return text;
         }
-        public static void MemoryReset()
+        private static void MemoryReset()
         {
+            LibrarysMethodMemoryReset();
             VariableEngine.Global_Variable_Memory = new Dictionary<string, Variable>();
             MethodEngine.Method_Memory = new Dictionary<string, Method>();
             VariableEngine.Local_Variable_Memory.Clear();
             VariableEngine.Local_Variable_Scope_Stack.Clear();
         }
-        public static void UserMethodMemoryReset()
+		private static void UserMethodMemoryReset()
+		{
+			foreach (var method in MethodEngine.Method_Memory.Values)
+			{
+				RunTimeEnvironment.Methods.Remove(method.Name);
+			}
+		}
+		private static void LibrarysMethodMemoryReset()
         {
-            foreach (var method in MethodEngine.Method_Memory)
-            {
-                if (RunTimeEnvironment.Methods.ContainsKey(method.Value.Name))
-                {
-                    RunTimeEnvironment.Methods.Remove(method.Value.Name);
-                }
-            }
-        }
+			var newMethods = RunTimeEnvironment.Methods.Keys.Except(ReservedMethods).ToList();
+			foreach (var name in newMethods)
+			{
+				RunTimeEnvironment.Methods.Remove(name);
+			}
+		}
         public static void Exit_Protecol()
         {
             UserMethodMemoryReset();
-            function_class.color_clear("");
+            StandardLibrary.color_clear("");
             MemoryReset();
             OffSystem = false;
             Line = "0";
             TraceOn = false;
-            function_class.ImportedLib.Clear();
+            StandardLibrary.ImportedLib.Clear();
         }        
         public static void Torch_init()
         {
@@ -114,7 +126,7 @@ namespace Torch
             color_fg_is_random = false;
             color_bg_is_random = false;
             TraceOn = false;
-            function_class.ImportedLib.Clear();
+            StandardLibrary.ImportedLib.Clear();
         }
 
         public static string Replace_Variable_With_Value(string value)//RVWV

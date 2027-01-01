@@ -58,90 +58,97 @@ namespace Torch
                     }
                     else
                     {
-                        if (!RunTimeEnvironment.ReservedMethods.Contains(name) && !Core.Optional_ReservedMethod().Contains(name))
-                        {                            
-                            if (check == 1)
+                        if (!Core.ReservedMethods.Contains(name) && !Core.Optional_ReservedMethod().Contains(name))
+                        {
+                            if (!RunTimeEnvironment.Methods.ContainsKey(name))
                             {
-                                List<string> method_code = new List<string>();
-                                for (int t = method_start + 1; t < method_end; t++)
-                                {
-                                    if (code[t].TrimStart().StartsWith("fn"))
-                                    {
-                                        Error.Show(Error.Message.CantCreateMethodInMethod);
-                                        check++;
-                                        break;
-                                    }
-                                    else if (code[t].TrimStart().StartsWith(@"@" + name + "("))
-                                    {
-                                        Error.Show(Error.Message.MethodSelfInvocation);
-                                        check++;
-                                        break;
-                                    }
-                                    else
-                                    {
-                                        method_code.Add(code[t].TrimStart() + "\n");
-                                    }
-                                }
                                 if (check == 1)
                                 {
-                                    if (is_get_arg == true)
+                                    List<string> method_code = new List<string>();
+                                    for (int t = method_start + 1; t < method_end; t++)
                                     {
-                                        string[] var_type = new string[args.Length];
-                                        string[] var_name = new string[args.Length];
-                                        for (int q = 0; q < args.Length; q++)
+                                        if (code[t].TrimStart().StartsWith("fn"))
                                         {
-                                            string[] parts = args[q].Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
-                                            if (parts.Length == 2)
+                                            Error.Show(Error.Message.CantCreateMethodInMethod);
+                                            check++;
+                                            break;
+                                        }
+                                        else if (code[t].TrimStart().StartsWith(@"@" + name + "("))
+                                        {
+                                            Error.Show(Error.Message.MethodSelfInvocation);
+                                            check++;
+                                            break;
+                                        }
+                                        else
+                                        {
+                                            method_code.Add(code[t].TrimStart() + "\n");
+                                        }
+                                    }
+                                    if (check == 1)
+                                    {
+                                        if (is_get_arg == true)
+                                        {
+                                            string[] var_type = new string[args.Length];
+                                            string[] var_name = new string[args.Length];
+                                            for (int q = 0; q < args.Length; q++)
                                             {
-                                                switch(parts[0].Trim())
+                                                string[] parts = args[q].Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                                                if (parts.Length == 2)
                                                 {
-                                                    case "string":
-                                                    case "num":
-                                                    case "bool":
-                                                        var_type[q] = parts[0].Trim();
-                                                        break;
+                                                    switch (parts[0].Trim())
+                                                    {
+                                                        case "string":
+                                                        case "num":
+                                                        case "bool":
+                                                            var_type[q] = parts[0].Trim();
+                                                            break;
                                                         default:
-                                                        Error.Show(Error.Message.VariableFormat);
-                                                        check++; 
-                                                        break;
-                                                }                                               
-                                                var_name[q] = parts[1].Trim();
+                                                            Error.Show(Error.Message.VariableFormat);
+                                                            check++;
+                                                            break;
+                                                    }
+                                                    var_name[q] = parts[1].Trim();
+                                                }
+                                                else
+                                                {
+                                                    Error.Show(Error.Message.Syntax);
+                                                    check++;
+                                                    break;
+                                                }
                                             }
-                                            else
+                                            if (check == 1)
                                             {
-                                                Error.Show(Error.Message.Syntax);
-                                                check++;
-                                                break;
+                                                Method method = new Method
+                                                {
+                                                    Name = name,
+                                                    Codes = method_code,
+                                                    IsGetArg = true,
+                                                    ArgsCount = var_name.Length,
+                                                    ArgsName = var_name,
+                                                    ArgsType = var_type
+                                                };
+                                                Method_Memory[name] = method;
                                             }
                                         }
-                                        if (check == 1)
+                                        else
                                         {
                                             Method method = new Method
                                             {
                                                 Name = name,
                                                 Codes = method_code,
-                                                IsGetArg = true,
-                                                ArgsCount = var_name.Length,
-                                                ArgsName = var_name,
-                                                ArgsType = var_type
                                             };
                                             Method_Memory[name] = method;
                                         }
                                     }
-                                    else
-                                    {
-                                        Method method = new Method
-                                        {
-                                            Name = name,
-                                            Codes = method_code,
-                                        };
-                                        Method_Memory[name] = method;
-                                    }
+                                }
+                                else
+                                {
+                                    Error.Show(Error.Message.MethodDontHaveEnd);
                                 }
                             }
                             else
                             {
-                                Error.Show(Error.Message.MethodDontHaveEnd);
+                                Error.Show(Error.Message.MethodAlreadyExist);
                             }
                         }
                         else

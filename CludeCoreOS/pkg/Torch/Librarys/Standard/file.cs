@@ -3,7 +3,7 @@ using System.IO;
 
 namespace Torch
 {
-    public partial class function_class : RunTimeEnvironment
+    public partial class StandardLibrary : RunTimeEnvironment
     {
         public static void file_make(string value)
         {

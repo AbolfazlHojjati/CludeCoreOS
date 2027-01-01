@@ -1,12 +1,12 @@
 ﻿using System;
-using System.CodeDom;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 
 namespace Torch
 {
-    public partial class function_class : RunTimeEnvironment
+    public partial class StandardLibrary : RunTimeEnvironment
     {
         public static Stack<string> ImportedLib = new Stack<string>();
 
@@ -61,6 +61,17 @@ namespace Torch
                         Error.Show(Error.Message.FormatNotSupported);    
                     }
                 }
+                else if(address == "<utility>")
+                {
+					if (!ImportedLib.Contains(Path.GetFileName(address)))
+					{
+						ImportBuildInLibrary(BuiltInLibrary.utility);
+					}
+					else
+					{
+						Error.Show(Error.Message.LibraryAlreadyImported);
+					}					
+                }
                 else
                 {
                     Error.Show(Error.Message.FileNotFound);
@@ -105,7 +116,7 @@ namespace Torch
                         }
                         else if (input.StartsWith("import "))
                         {
-                            function_class.import(input.Substring(7), startNumberFotCoreLine);
+                            StandardLibrary.import(input.Substring(7), startNumberFotCoreLine);
                         }
                         else if (input.Trim() != "" && !input.StartsWith("#"))
                         {
@@ -144,75 +155,32 @@ namespace Torch
                 }
             }
         }
-        //private static void ImportLibrary(List<string> code, string program_name, string program_address, int startNumberFotCoreLine)
-        //{
-        //    bool success = true;
-        //    var oldMethods = MethodEngine.Method_Memory.Keys.ToHashSet();
-        //    for (int i = 0; i < code.Count; i++)
-        //    {
-        //        if (!OffSystem)
-        //        {
-        //            program_name_ = program_name;
-        //            if (program_name_ == "shell")
-        //            {
-        //                Core.Line = program_name;
-        //            }
-        //            else
-        //            {
-        //                int line_result = (i - startNumberFotCoreLine) + 1;
-        //                if (line_result <= 0)
-        //                {
-        //                    line_result = i - 1;
-        //                }
-        //                if (line_result <= 0)
-        //                {
-        //                    line_result = i;
-        //                }
-        //                Core.Line = line_result.ToString() + "][" + program_name;
-        //            }
-        //            string input = code[i].Trim();
-        //            if (input.StartsWith("fn "))
-        //            {
-        //                MethodEngine.MakeMethod(input, code, i, code.Count);
-        //                i = line_cache;
-        //            }
-        //            else if (input.StartsWith("import "))
-        //            {
-        //                function_class.import(input.Substring(7),startNumberFotCoreLine);
-        //            }
-        //            else if (input.Trim() == "") { }
-        //            else if (input.Trim().StartsWith("#")) { }
-        //            else
-        //            {
-        //                Error.Show(Error.Message.LibraryMustHaveMethodOnly);
-        //                ImportedLib.Pop();
-        //                success = false;
-        //                break;
-        //            }
-        //        }
-        //        else
-        //        {
-        //            i = code.Count;
-        //            break;
-        //        }
-        //    }
-        //    if (success)
-        //    {
-        //        foreach (var method in MethodEngine.Method_Memory)
-        //        {
-        //            Methods.TryAdd(method.Value.Name, arg => MethodEngine.UseMethod(method.Value.Name + "(" + arg + ")", program_address));
-        //        }
-        //    }
-        //    else
-        //    {
-        //        var newMethods = MethodEngine.Method_Memory.Keys.Except(oldMethods).ToList();
-        //        foreach (var name in newMethods)
-        //        {
-        //            MethodEngine.Method_Memory.Remove(name);
-        //        }
-        //    }
-        //}
 
-
-    }
+		private static void ImportBuildInLibrary(BuiltInLibrary libName)
+		{
+			if (libName == BuiltInLibrary.utility)
+			{
+				var libMethods = typeof(UtilityLibrary).GetMethods(BindingFlags.Public | BindingFlags.Static | BindingFlags.DeclaredOnly);
+				foreach (var method in libMethods)
+				{
+					if (Methods.ContainsKey(method.Name))
+					{
+						Error.Show(Error.Message.MethodAlreadyExist);
+						return;
+					}
+				}
+				ImportedLib.Push(BuiltInLibrary.utility.ToString());
+				foreach (var method in libMethods)
+				{
+					Methods.Add(method.Name, arg =>
+					{
+						if (method.GetParameters().Length == 0)
+							method.Invoke(null, null);
+						else
+							method.Invoke(null, new object[] { arg });
+					});
+				}
+			}
+		}	
+	}
 }

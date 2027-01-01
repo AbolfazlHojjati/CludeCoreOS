@@ -198,8 +198,8 @@ namespace Torch
             YellowColor();
             Console.WriteLine("["+Core.Line+"] "+ text);
             Console.ResetColor();
-            function_class.color_bg_set();
-            function_class.color_fg_set();
+            StandardLibrary.color_bg_set();
+            StandardLibrary.color_fg_set();
         }
         public static void Assert(string boolean)
         {

@@ -3,7 +3,7 @@ using System.Text;
 
 namespace Torch
 {
-    public partial class function_class : RunTimeEnvironment
+    public partial class StandardLibrary : RunTimeEnvironment
     {
         private static string char_word = "qwertyuiopasdfghjklzxcvbnmQWERTYUIOPASDFGHJKLZXCVBNM";
         public static string random_stringbuilder(string length)

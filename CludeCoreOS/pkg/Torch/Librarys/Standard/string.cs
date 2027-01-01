@@ -2,7 +2,7 @@
 
 namespace Torch
 {
-    public partial class function_class : RunTimeEnvironment
+    public partial class StandardLibrary : RunTimeEnvironment
     {
         public static string string_set(string value)
         {
