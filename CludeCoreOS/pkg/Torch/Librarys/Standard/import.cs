@@ -63,9 +63,9 @@ namespace Torch
                 }
                 else if(address == "<utility>")
                 {
-					if (!ImportedLib.Contains(BuiltInLibrary.utility.ToString()))
+					if (!ImportedLib.Contains("<utility>"))
 					{
-						ImportBuildInLibrary(BuiltInLibrary.utility);
+						ImportBuildInLibrary("<utility>");
 					}
 					else
 					{
@@ -83,6 +83,7 @@ namespace Torch
             int libCount = ImportedLib.Count;
             bool success = true;
             var oldMethods = MethodEngine.Method_Memory.Keys.ToHashSet();
+            var oldHandler = Methods.Keys.ToHashSet();
             ImportedLib.Push(program_name);
             try
             {
@@ -127,10 +128,10 @@ namespace Torch
                     {
                         i = code.Count;
                         break;
-                    }
-                    success = !OffSystem;
+                    }                   
                 }
-            }
+				success = !OffSystem;
+			}
             finally
             {
                 if (success)
@@ -142,11 +143,13 @@ namespace Torch
                 }
                 else
                 {
-                    var newMethods = MethodEngine.Method_Memory.Keys.Except(oldMethods).ToList();
-                    foreach (var name in newMethods)
+                    foreach (var name in Methods.Keys.Except(oldHandler).ToList())
+                    {
+                        Methods.Remove(name);
+                    }
+                    foreach (var name in MethodEngine.Method_Memory.Keys.Except(oldMethods).ToList())
                     {
                         MethodEngine.Method_Memory.Remove(name);
-                        Methods.Remove(name);
                     }
                     while (ImportedLib.Count > libCount)
                     {
@@ -156,28 +159,30 @@ namespace Torch
             }
         }
 
-		private static void ImportBuildInLibrary(BuiltInLibrary libName)
+		private static void ImportBuildInLibrary(string libName)
 		{
-			if (libName == BuiltInLibrary.utility)
+			if (libName == "<utility>")
 			{
 				var libMethods = typeof(UtilityLibrary).GetMethods(BindingFlags.Public | BindingFlags.Static | BindingFlags.DeclaredOnly);
 				foreach (var method in libMethods)
 				{
-					if (Methods.ContainsKey(method.Name))
+					if (Methods.ContainsKey(method.Name) || MethodEngine.Method_Memory.ContainsKey(method.Name))
 					{
 						Error.Show(Error.Message.MethodAlreadyExist);
 						return;
 					}
 				}
-				ImportedLib.Push(libName.ToString());
+				ImportedLib.Push("<utility>");
 				foreach (var method in libMethods)
 				{
 					Methods.Add(method.Name, arg =>
 					{
-						if (method.GetParameters().Length == 0)
-							method.Invoke(null, null);
-						else
-							method.Invoke(null, new object[] { arg });
+                        if (method.GetParameters().Length != 0)
+                            method.Invoke(null, new object[] { arg });
+                        else if (!Is_Value_Empty(arg))
+                            Error.Show(Error.Message.MethodDontNeedArgButEntered);
+                        else
+                            method.Invoke(null, null);
 					});
 				}
 			}
