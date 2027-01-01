@@ -63,7 +63,7 @@ namespace Torch
                 }
                 else if(address == "<utility>")
                 {
-					if (!ImportedLib.Contains(Path.GetFileName(address)))
+					if (!ImportedLib.Contains(BuiltInLibrary.utility.ToString()))
 					{
 						ImportBuildInLibrary(BuiltInLibrary.utility);
 					}
@@ -169,7 +169,7 @@ namespace Torch
 						return;
 					}
 				}
-				ImportedLib.Push(BuiltInLibrary.utility.ToString());
+				ImportedLib.Push(libName.ToString());
 				foreach (var method in libMethods)
 				{
 					Methods.Add(method.Name, arg =>
